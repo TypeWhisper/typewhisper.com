@@ -10,9 +10,19 @@ import {
 import { localePath, screenshotPath, t, type Locale } from "@/i18n/index";
 import {
   getWindowsStoreUrl,
+  windowsLatestAssetUrl,
   windowsReleaseUrl,
   windowsSetupUrl,
 } from "@/lib/platform-download";
+
+const portableZip = "TypeWhisper-win-x64-Portable.zip";
+const portableLayout = [
+  "TypeWhisper/",
+  "├── TypeWhisper.exe",
+  "├── Update.exe",
+  "├── current/",
+  "└── Data/",
+].join("\n");
 
 export function windowsInstallationHead(locale: Locale) {
   return {
@@ -162,6 +172,61 @@ export default function DocsWindowsInstallation({
           </p>
         </DocsCallout>
 
+        <DocsSubheading id="portable">
+          {isDe ? "Ohne Installation: Portable-ZIP" : "Without installing: portable ZIP"}
+        </DocsSubheading>
+        <p>
+          {isDe
+            ? "Das Release enthält auch eine Portable-Version: "
+            : "Each release also includes a portable version: "}
+          <a
+            href={windowsLatestAssetUrl(portableZip)}
+            data-download-platform="windows"
+            data-download-target="windows_github_portable"
+            data-tracking-placement="docs"
+          >
+            {portableZip}
+          </a>
+          {isDe
+            ? ". Entpacke sie in einen beliebigen Ordner und starte TypeWhisper.exe. Anders als der Installer richtet sie die .NET Desktop Runtime nicht ein; installiere sie vorher."
+            : ". Extract it to any folder and start TypeWhisper.exe. Unlike the installer, it does not set up the .NET Desktop Runtime, so install that first."}
+        </p>
+        <p>
+          {isDe
+            ? "Ab TypeWhisper 1.3 behält die Portable-Version auf Wunsch alle Daten bei sich, etwa auf einem USB-Stick. Lege dazu neben TypeWhisper.exe einen Ordner namens Data an. Ab dem nächsten Start liegen Einstellungen, Verlauf, Wörterbuch, Snippets, Workflows, Plugins und Modelle darin. Updates ersetzen nur den Ordner current, Data bleibt erhalten. Installierte Versionen ignorieren diesen Ordner."
+            : "From TypeWhisper 1.3, the portable version can keep all of its data with the app, for example on a USB drive. Create a folder named Data next to TypeWhisper.exe. From the next start, settings, history, dictionary, snippets, workflows, plugins, and models are stored there. Updates replace only the current folder, so Data stays. Installed versions ignore this folder."}
+        </p>
+        <DocsCode locale={locale} lang="text" code={portableLayout} />
+        <ul>
+          <li>
+            {isDe
+              ? "Ein neuer Data-Ordner beginnt mit einem leeren Profil. Um dein bisheriges Profil mitzunehmen, beende TypeWhisper und kopiere den Inhalt von "
+              : "A new Data folder starts with an empty profile. To take your existing profile along, quit TypeWhisper and copy the contents of "}
+            <code>%LOCALAPPDATA%\TypeWhisper-WinUI</code>
+            {isDe ? " nach Data." : " into Data."}
+          </li>
+          <li>
+            {isDe
+              ? "API-Schlüssel, Lizenzen und deine Anmeldung sind für dein Windows-Benutzerkonto verschlüsselt. Auf einem anderen PC oder Benutzerkonto gibst du sie dort neu ein."
+              : "API keys, licenses, and your sign-in are encrypted for your Windows user account. On another PC or user account, enter them again there."}
+          </li>
+          <li>
+            {isDe
+              ? "„Mit Windows starten“ und das Befehlszeilentool gelten für den PC, auf dem du sie einschaltest."
+              : "Start with Windows and the command line tool apply to the PC where you turn them on."}
+          </li>
+          <li>
+            {isDe
+              ? "Starte immer nur ein TypeWhisper: Beende eine installierte Version, bevor du die Portable-Version startest."
+              : "Run one TypeWhisper at a time: quit an installed version before you start the portable one."}
+          </li>
+          <li>
+            {isDe
+              ? "Die meisten USB-Sticks sind mit exFAT oder FAT32 formatiert und kennen keine Windows-Dateiberechtigungen. Wer das Laufwerk öffnen kann, kann deinen Verlauf und deine Einstellungen lesen, bei eingeschalteter HTTP-API auch ihren Zugriffstoken. FAT32 erlaubt außerdem keine Dateien über 4 GB, die manche lokalen Modelle brauchen."
+              : "Most USB drives use exFAT or FAT32, which have no Windows file permissions. Anyone who can open the drive can read your history and settings, and while the HTTP API is on, its access token. FAT32 also cannot hold files larger than 4 GB, which some local models need."}
+          </li>
+        </ul>
+
         <DocsSubheading id="organizations">
           {isDe ? "Für Organisationen" : "For organizations"}
         </DocsSubheading>
@@ -215,8 +280,10 @@ export default function DocsWindowsInstallation({
           {isDe ? "Einstellungen, Modelle, Verlauf, Plugins und Aufnahmen liegen in deinem Profilordner. Bei der direkten Installation ist das " : "Settings, models, history, plugins, and recordings are stored in your profile folder. For the direct download, this is "}
           <code>%LOCALAPPDATA%\TypeWhisper-WinUI</code>.{" "}
           {isDe
-            ? "Diese Nutzerdaten bleiben bei einer normalen App-Deinstallation erhalten."
-            : "This user data remains after a normal app uninstall."}
+            ? "Diese Nutzerdaten bleiben bei einer normalen App-Deinstallation erhalten. Die Portable-Version nutzt denselben Ordner, sofern du ihr keinen "
+            : "This user data remains after a normal app uninstall. The portable version uses the same folder unless you give it its own "}
+          <a href="#portable">{isDe ? "eigenen Data-Ordner" : "Data folder"}</a>
+          {isDe ? " gibst." : "."}
         </p>
         <p>
           {isDe
