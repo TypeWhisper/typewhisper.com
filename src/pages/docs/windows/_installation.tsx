@@ -203,8 +203,8 @@ export default function DocsWindowsInstallation({
         </p>
         <p>
           {isDe
-            ? "Ab TypeWhisper 1.3 behält die Portable-Version auf Wunsch alle Daten bei sich, etwa auf einem USB-Stick. Lege dazu neben "
-            : "From TypeWhisper 1.3, the portable version can keep all of its data with the app, for example on a USB drive. Create a folder named "}
+            ? "Ab TypeWhisper 1.3 behält die Portable-Version auf Wunsch ihr Profil bei sich, etwa auf einem USB-Stick. Lege dazu neben "
+            : "From TypeWhisper 1.3, the portable version can keep its profile with the app, for example on a USB drive. Create a folder named "}
           {isDe ? (
             <>
               <code>TypeWhisper.exe</code> einen Ordner namens <code>Data</code> an.
@@ -221,8 +221,10 @@ export default function DocsWindowsInstallation({
           {isDe ? ", " : " folder, so "}
           <code>Data</code>
           {isDe
-            ? " bleibt erhalten. Installierte Versionen ignorieren diesen Ordner."
-            : " stays. Installed versions ignore this folder."}
+            ? " bleibt erhalten. Installierte Versionen ignorieren diesen Ordner. Nur die Update-Komponente (Velopack) schreibt weiterhin ein kleines eigenes Log nach "
+            : " stays. Installed versions ignore this folder. Only the update component (Velopack) still writes a small log of its own to "}
+          <code>%LOCALAPPDATA%\velopack</code>
+          {isDe ? " auf dem jeweiligen PC." : " on each PC."}
         </p>
         <DocsCode locale={locale} lang="text" code={portableLayout} />
         <ul>
