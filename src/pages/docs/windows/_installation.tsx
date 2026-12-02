@@ -177,7 +177,7 @@ export default function DocsWindowsInstallation({
         </DocsSubheading>
         <p>
           {isDe
-            ? "Das Release enthält auch eine Portable-Version: "
+            ? "Jedes Release enthält auch eine Portable-Version: "
             : "Each release also includes a portable version: "}
           <a
             href={windowsLatestAssetUrl(portableZip)}
@@ -188,22 +188,53 @@ export default function DocsWindowsInstallation({
             {portableZip}
           </a>
           {isDe
-            ? ". Entpacke sie in einen beliebigen Ordner und starte TypeWhisper.exe. Anders als der Installer richtet sie die .NET Desktop Runtime nicht ein; installiere sie vorher."
-            : ". Extract it to any folder and start TypeWhisper.exe. Unlike the installer, it does not set up the .NET Desktop Runtime, so install that first."}
+            ? ". Entpacke die ZIP in einen beliebigen Ordner und starte "
+            : ". Extract it to any folder and start "}
+          <code>TypeWhisper.exe</code>
+          {isDe
+            ? ". Anders als der Installer bringt die ZIP die "
+            : ". Unlike the installer, the ZIP does not set up the "}
+          <a href="https://dotnet.microsoft.com/download/dotnet" target="_blank" rel="noopener noreferrer">
+            .NET Runtime
+          </a>
+          {isDe
+            ? " nicht mit. Installiere die Runtime vorher: Version 10 für TypeWhisper 1.2, Version 11 ab TypeWhisper 1.3."
+            : ", so install it first: version 10 for TypeWhisper 1.2, version 11 from TypeWhisper 1.3."}
         </p>
         <p>
           {isDe
-            ? "Ab TypeWhisper 1.3 behält die Portable-Version auf Wunsch alle Daten bei sich, etwa auf einem USB-Stick. Lege dazu neben TypeWhisper.exe einen Ordner namens Data an. Ab dem nächsten Start liegen Einstellungen, Verlauf, Wörterbuch, Snippets, Workflows, Plugins und Modelle darin. Updates ersetzen nur den Ordner current, Data bleibt erhalten. Installierte Versionen ignorieren diesen Ordner."
-            : "From TypeWhisper 1.3, the portable version can keep all of its data with the app, for example on a USB drive. Create a folder named Data next to TypeWhisper.exe. From the next start, settings, history, dictionary, snippets, workflows, plugins, and models are stored there. Updates replace only the current folder, so Data stays. Installed versions ignore this folder."}
+            ? "Ab TypeWhisper 1.3 behält die Portable-Version auf Wunsch alle Daten bei sich, etwa auf einem USB-Stick. Lege dazu neben "
+            : "From TypeWhisper 1.3, the portable version can keep all of its data with the app, for example on a USB drive. Create a folder named "}
+          {isDe ? (
+            <>
+              <code>TypeWhisper.exe</code> einen Ordner namens <code>Data</code> an.
+            </>
+          ) : (
+            <>
+              <code>Data</code> next to <code>TypeWhisper.exe</code>.
+            </>
+          )}
+          {isDe
+            ? " Ab dem nächsten Start liegen Einstellungen, Verlauf, Wörterbuch, Snippets, Workflows, Plugins und Modelle darin. Updates ersetzen nur den Ordner "
+            : " From the next start, settings, history, dictionary, snippets, workflows, plugins, and models are stored there. Updates replace only the "}
+          <code>current</code>
+          {isDe ? ", " : " folder, so "}
+          <code>Data</code>
+          {isDe
+            ? " bleibt erhalten. Installierte Versionen ignorieren diesen Ordner."
+            : " stays. Installed versions ignore this folder."}
         </p>
         <DocsCode locale={locale} lang="text" code={portableLayout} />
         <ul>
           <li>
+            {isDe ? "Ein neuer " : "A new "}
+            <code>Data</code>
             {isDe
-              ? "Ein neuer Data-Ordner beginnt mit einem leeren Profil. Um dein bisheriges Profil mitzunehmen, beende TypeWhisper und kopiere den Inhalt von "
-              : "A new Data folder starts with an empty profile. To take your existing profile along, quit TypeWhisper and copy the contents of "}
+              ? "-Ordner beginnt mit einem leeren Profil. Um dein bisheriges Profil mitzunehmen, beende TypeWhisper und kopiere den Inhalt von "
+              : " folder starts with an empty profile. To take your existing profile along, quit TypeWhisper and copy the contents of "}
             <code>%LOCALAPPDATA%\TypeWhisper-WinUI</code>
-            {isDe ? " nach Data." : " into Data."}
+            {isDe ? " nach " : " into "}
+            <code>Data</code>.
           </li>
           <li>
             {isDe
@@ -213,7 +244,7 @@ export default function DocsWindowsInstallation({
           <li>
             {isDe
               ? "„Mit Windows starten“ und das Befehlszeilentool gelten für den PC, auf dem du sie einschaltest."
-              : "Start with Windows and the command line tool apply to the PC where you turn them on."}
+              : "The Start with Windows setting and the command line tool apply to the PC where you turn them on."}
           </li>
           <li>
             {isDe

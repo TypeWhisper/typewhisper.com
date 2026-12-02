@@ -125,8 +125,11 @@ test.describe("Windows documentation", () => {
         }),
       });
     await expect(onboarding.locator("ol > li")).toHaveCount(4);
+    // The portable section names the same folder, so look in the data section.
     await expect(
-      page.getByText("%LOCALAPPDATA%\\TypeWhisper-WinUI", { exact: true }),
+      page
+        .locator("#data-and-uninstall")
+        .getByText("%LOCALAPPDATA%\\TypeWhisper-WinUI", { exact: true }),
     ).toBeVisible();
     await expect(
       page.getByText(
