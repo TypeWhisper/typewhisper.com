@@ -19,9 +19,9 @@ sourceUrls:
 
 ## Über
 
-Microsoft AI verbindet TypeWhisper mit den MAI-Transcribe-Modellen aus Azure Speech. Das Add-on sendet eine abgeschlossene Mikrofonaufnahme oder importiertes Audio an Azure und gibt anschließend Text mit erkannter Sprache und Segment-Zeitstempeln zurück. MAI Transcribe 2 kann außerdem Sprecherlabels ergänzen.
+Microsoft AI verbindet TypeWhisper mit den MAI-Transcribe-Modellen aus Azure Speech. Das Add-on sendet eine abgeschlossene Mikrofonaufnahme oder importiertes Audio an Azure und gibt anschließend Text mit erkannter Sprache und Segment-Zeitstempeln zurück. MAI Transcribe 2.5 und 2 können außerdem Sprecherlabels ergänzen.
 
-Version `1.1.0` ist für macOS verfügbar und benötigt TypeWhisper 1.8.3; TypeWhisper für Windows bietet dieses Add-on ab Version 1.1 nicht mehr an. Microsoft kennzeichnet MAI Transcribe in Azure Speech derzeit als Vorschau. Prüfe deshalb die aktuelle Azure-Verfügbarkeit und die Vorschau-Bedingungen, bevor du den Dienst produktiv oder für sensible Inhalte einsetzt.
+Version `1.2.0` ist für macOS verfügbar und benötigt TypeWhisper 1.8.3; TypeWhisper für Windows bietet dieses Add-on ab Version 1.1 nicht mehr an. Microsoft kennzeichnet MAI Transcribe in Azure Speech derzeit als Vorschau. Prüfe deshalb die aktuelle Azure-Verfügbarkeit und die Vorschau-Bedingungen, bevor du den Dienst produktiv oder für sensible Inhalte einsetzt.
 
 Quellen: [Microsoft-Dokumentation zu MAI Transcribe](https://learn.microsoft.com/de-de/azure/ai-services/speech-service/mai-transcribe), [macOS-Plugin-Quellcode](https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/MicrosoftAIPlugin)
 
@@ -34,27 +34,28 @@ Quellen: [Microsoft-Dokumentation zu MAI Transcribe](https://learn.microsoft.com
 | **Add-on / Integration** | Das vollständige Microsoft-AI-Paket in TypeWhisper. | Speichert die Azure-Verbindung, stellt MAI Transcribe als Transkriptions-Engine bereit und behält die gewählten Einstellungen. |
 | **Azure-Speech-Ressource** | Die Microsoft-Foundry-Ressource, die Endpunkt und API-Key liefert. | Bestimmt Authentifizierung, regionale Verfügbarkeit, Abrechnung und Zugriff auf den Modellkatalog. |
 | **Endpunkt oder Ressourcenname** | Der Azure-Host für Transkriptionsanfragen. | Füge den in Azure angezeigten HTTPS-Endpunkt ein oder gib nur den Ressourcennamen an, damit TypeWhisper den `cognitiveservices.azure.com`-Endpunkt bildet. |
-| **Transkriptionsmodell** | Das MAI-Modell, das Audio in Text umwandelt. | Nutze MAI Transcribe 2 für den aktuellen Funktionsumfang oder MAI Transcribe 1.5 als Kompatibilitäts-Fallback. |
+| **Transkriptionsmodell** | Das MAI-Modell, das Audio in Text umwandelt. | Nutze MAI Transcribe 2.5 für die meisten Sprachen, MAI Transcribe 2, um beim bisherigen Modell zu bleiben, oder MAI Transcribe 1.5 als Kompatibilitäts-Fallback. |
 | **Sprachauswahl** | Ein starker Sprachhinweis für die Aufnahme. | Wähle eine sicher bekannte Sprache oder lass die Auswahl für Erkennung und gemischtsprachiges Audio auf Automatisch. |
 | **Wörterbucheinträge** | Namen und Fachbegriffe aus dem TypeWhisper-Wörterbuch. | Lenkt die Erkennung auf wichtige Begriffe, ohne sie im Ergebnis zu erzwingen. |
 | **Transkriptionsstil** | Steuert, wie genau die Ausgabe Versprecher und Füllwörter übernimmt. | **Bereinigt** bevorzugt lesbaren Text; **Wörtlich** erhält Füllwörter, Fehlstarts und Selbstkorrekturen. |
-| **Sprechererkennung** | Trennt gesprochene Abschnitte nach Sprecher. | Mit MAI Transcribe 2 kann TypeWhisper in Aufnahmen und Dateien Labels wie `Speaker 1:` ergänzen und Segment-Zeitstempel erhalten. Diktate gehen ohne sie an Azure. |
+| **Sprechererkennung** | Trennt gesprochene Abschnitte nach Sprecher. | Mit MAI Transcribe 2.5 oder 2 kann TypeWhisper in Aufnahmen und Dateien Labels wie `Speaker 1:` ergänzen und Segment-Zeitstempel erhalten. Diktate gehen ohne sie an Azure. |
 | **Ausweich-Endpunkt** | Eine zweite Speech-Ressource in einer anderen Region. | Übernimmt eine Anfrage sofort, wenn die erste Region sie mangels Kapazität abweist. |
 
 ## Modelle und Ausgabe
 
 | Modell | ID | Sprachen | Verhalten in TypeWhisper |
 | --- | --- | --- | --- |
-| MAI Transcribe 2 | `MAI-Transcribe-2` | 60 | Standard und Empfehlung. Unterstützt bereinigte oder wörtliche Ausgabe, Segment-Zeitstempel und optionale Sprechererkennung. |
+| MAI Transcribe 2.5 | `MAI-Transcribe-2.5` | 65 | Standard und Empfehlung seit Version 1.2.0. Unterstützt bereinigte oder wörtliche Ausgabe, Segment-Zeitstempel und optionale Sprechererkennung. |
+| MAI Transcribe 2 | `MAI-Transcribe-2` | 60 | Der bisherige Standard mit denselben Optionen wie MAI Transcribe 2.5. Eine gespeicherte Auswahl bleibt dabei. |
 | MAI Transcribe 1.5 | `MAI-Transcribe-1.5` | 43 | Statischer Fallback für bestehende Abläufe. Das Add-on deaktiviert die Sprechererkennung für dieses Modell. |
 
-TypeWhisper kann kompatible Modell-IDs aus dem Microsoft-Foundry-Katalog der verbundenen Ressource laden. Es werden nur MAI-Transcribe-Modelle übernommen. Schlägt das Laden fehl, bleiben die beiden integrierten Modelle verfügbar; ein zuvor geladener Katalog bleibt im Cache.
+TypeWhisper kann kompatible Modell-IDs aus dem Microsoft-Foundry-Katalog der verbundenen Ressource laden. Es werden nur MAI-Transcribe-Modelle übernommen. Schlägt das Laden fehl, bleiben die drei integrierten Modelle verfügbar; ein zuvor geladener Katalog bleibt im Cache.
 
-Das Add-on lädt normalisiertes Audio als FLAC, etwa halb so groß wie WAV, über den Transkriptionsendpunkt von Azure Speech hoch. Aufnahmen über eine Stunde gehen in Teilen von bis zu einer Stunde hinaus, und jeder Teil nummeriert seine Sprecher für sich. Es streamt während des Sprechens keinen Teiltext. Für MAI Transcribe 2 fordert TypeWhisper Zeitstempel auf Segmentebene an und wandelt zurückgegebene Sprecherinformationen in lesbare Labels um. Übersetzungen werden nicht unterstützt.
+Das Add-on lädt normalisiertes Audio als FLAC, etwa halb so groß wie WAV, über den Transkriptionsendpunkt von Azure Speech hoch. Aufnahmen über eine Stunde gehen in Teilen von bis zu einer Stunde hinaus, und jeder Teil nummeriert seine Sprecher für sich. Es streamt während des Sprechens keinen Teiltext. Für MAI Transcribe 2.5 und 2 fordert TypeWhisper Zeitstempel auf Segmentebene an und wandelt zurückgegebene Sprecherinformationen in lesbare Labels um. Übersetzungen werden nicht unterstützt.
 
 ## Sprache und Fachbegriffe
 
-MAI Transcribe 2 unterstützt im aktuellen Plugin-Katalog 60 Sprachcodes, MAI Transcribe 1.5 unterstützt 43. Gibt ein TypeWhisper-Profil genau eine Sprache vor, sendet das Add-on sie als starken Azure-Sprachhinweis. Ohne Sprache oder bei mehreren Hinweisen bleibt die Sprache offen, damit MAI Transcribe sie selbst erkennt. Microsoft dokumentiert außerdem automatische Sprachwechsel für häufig gemischte Sprachpaare.
+MAI Transcribe 2.5 unterstützt im aktuellen Plugin-Katalog 65 Sprachcodes, fünf mehr als MAI Transcribe 2: Walisisch, Kroatisch, Javanisch, Birmanisch und Serbisch. MAI Transcribe 2 unterstützt 60, MAI Transcribe 1.5 unterstützt 43. Die Sprachauswahl richtet sich nach dem gewählten Modell. Gibt ein TypeWhisper-Profil genau eine Sprache vor, sendet das Add-on sie als starken Azure-Sprachhinweis. Ohne Sprache oder bei mehreren Hinweisen bleibt die Sprache offen, damit MAI Transcribe sie selbst erkennt. Microsoft dokumentiert außerdem automatische Sprachwechsel für häufig gemischte Sprachpaare.
 
 Ausgewählte Wörterbucheinträge sendet TypeWhisper als Azure-Phrasenhinweise. Das Add-on übernimmt bis zu 500 Begriffe mit insgesamt höchstens 20.000 Zeichen. Nutze das für Personen, Produktnamen, Abkürzungen und Fachvokabular, das sich aus dem normalen Sprachkontext nicht zuverlässig erschließt.
 
@@ -67,9 +68,12 @@ Das Plugin benötigt einen Azure-Speech-Endpunkt und den passenden API-Key. Es a
 MAI Transcribe ist derzeit über Speech-Ressourcen in diesen Regionen verfügbar:
 
 - Central India (`centralindia`)
+- Central US (`centralus`)
 - East US (`eastus`)
 - North Europe (`northeurope`)
 - Southeast Asia (`southeastasia`)
+- Sweden Central (`swedencentral`)
+- West Europe (`westeurope`)
 - West US (`westus`)
 - West US 2 (`westus2`)
 
@@ -87,28 +91,28 @@ Quelle: [Azure-Speech-Regionen](https://learn.microsoft.com/de-de/azure/ai-servi
 | **API-Key** | Authentifiziert Anfragen und wird im geschützten Zugangsdaten-Speicher des Betriebssystems abgelegt. | Kopiere einen der aktiven Speech-Ressourcen-Keys aus dem Azure-Portal. |
 | **Verbindung speichern/aktualisieren** | Speichert den normalisierten Endpunkt und den Zugang. | Einmal speichern und nach einer Key-Rotation aktualisieren. |
 | **Entfernen** | Löscht den gespeicherten API-Key und deaktiviert die Verbindung. | Entferne Zugangsdaten vor einem Wechsel von Azure-Abonnement oder Gerät. |
-| **Modell** | Wählt MAI Transcribe 2 oder 1.5 sowie kompatible Modelle aus dem Katalog. | Beginne mit **MAI Transcribe 2**. |
+| **Modell** | Wählt MAI Transcribe 2.5, 2 oder 1.5 sowie kompatible Modelle aus dem Katalog. | Beginne mit **MAI Transcribe 2.5**. |
 | **Modelle aktualisieren** | Lädt kompatible Modell-IDs aus der verbundenen Microsoft-Foundry-Ressource. | Aktualisiere nach der Freischaltung eines neuen MAI-Transcribe-Modells. |
 | **Transkriptionsstil** | Wählt **Bereinigt** oder **Wörtlich**. | Nutze Bereinigt für Notizen und Untertitel, Wörtlich für Prüfung oder Analyse. |
-| **Sprechererkennung** | Ergänzt Sprecherlabels, wenn das gewählte Modell sie unterstützt, für Aufnahmen, Datei-Transkriptionen, überwachte Ordner und die HTTP-API. Diktate gehen ohne Sprechererkennung an Azure. | Aktiviere sie bei Interviews und Gesprächen mit MAI Transcribe 2. |
+| **Sprechererkennung** | Ergänzt Sprecherlabels, wenn das gewählte Modell sie unterstützt, für Aufnahmen, Datei-Transkriptionen, überwachte Ordner und die HTTP-API. Diktate gehen ohne Sprechererkennung an Azure. | Aktiviere sie bei Interviews und Gesprächen mit MAI Transcribe 2.5. |
 | **Ausweich-Endpunkt** | Optionaler zweiter Endpunkt oder Ressourcenname mit eigenem **API-Schlüssel für den Ausweich-Endpunkt**, gespeichert mit **Ausweich-Endpunkt speichern**. | `https://westus.api.cognitive.microsoft.com` |
 
 ## Typische Einsatzmöglichkeiten
 
 - **Lesbares Diktat:** Wähle **Bereinigt**, damit Füllwörter vor dem Einfügen des fertigen Transkripts entfernt werden.
-- **Interview-Transkript:** Aktiviere mit MAI Transcribe 2 die Sprechererkennung, um Abschnitte nach Sprecher zu trennen.
+- **Interview-Transkript:** Aktiviere mit MAI Transcribe 2.5 die Sprechererkennung, um Abschnitte nach Sprecher zu trennen.
 - **Prüf- oder Forschungsmaterial:** Wähle **Wörtlich**, wenn Fehlstarts, Füllwörter und die ursprüngliche Sprechweise wichtig sind.
 - **Fachvokabular:** Ergänze Namen, Abkürzungen und Produktbegriffe vor der Aufnahme im TypeWhisper-Wörterbuch.
 - **Mehrsprachiges Audio:** Lass das Profil auf automatischer Spracherkennung, wenn die Aufnahme zwischen Sprachen wechselt.
-- **Datei-Transkription mit Timing:** Nutze MAI Transcribe 2, um Segment-Zeitstempel für spätere Navigation oder Verarbeitung zu erhalten.
+- **Datei-Transkription mit Timing:** Nutze MAI Transcribe 2.5, um Segment-Zeitstempel für spätere Navigation oder Verarbeitung zu erhalten.
 
 ## Einrichtungsbeispiel
 
-1. Erstelle im Azure-Portal eine Microsoft-Foundry-Ressource für Speech in Central India, East US, North Europe, Southeast Asia, West US oder West US 2.
+1. Erstelle im Azure-Portal eine Microsoft-Foundry-Ressource für Speech in Central India, Central US, East US, North Europe, Southeast Asia, Sweden Central, West Europe, West US oder West US 2.
 2. Öffne die Ressource und kopiere den Speech-Endpunkt oder Ressourcennamen sowie einen API-Key.
 3. Öffne in TypeWhisper **Einstellungen > Plugins entdecken** und installiere **Microsoft AI**. Das Add-on erscheint danach in der Seitenleiste der Einstellungen, und seine Seite öffnet sich.
 4. Öffne die Add-on-Einstellungen, gib Endpunkt und API-Key ein und speichere die Verbindung.
-5. Lass **MAI Transcribe 2** ausgewählt und aktualisiere optional den Foundry-Modellkatalog.
+5. Lass **MAI Transcribe 2.5** ausgewählt und aktualisiere optional den Foundry-Modellkatalog.
 6. Wähle **Bereinigt** oder **Wörtlich** und aktiviere die Sprechererkennung nur, wenn du Sprecherlabels benötigst.
 7. Wähle **Microsoft AI** als Transkriptions-Engine eines TypeWhisper-Profils und teste eine kurze Aufnahme.
 

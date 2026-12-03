@@ -47,7 +47,7 @@ test.describe("add-on platform editions", () => {
         'source[srcset="/screenshots/en/plugins/microsoft-ai.webp"]',
       ),
     ).toHaveCount(1);
-    await expect(page.getByText("1.1.0", { exact: true })).toBeVisible();
+    await expect(page.getByText("1.2.0", { exact: true })).toBeVisible();
     await expect(page.locator("body")).toContainText(
       "in parts of up to one hour",
     );
