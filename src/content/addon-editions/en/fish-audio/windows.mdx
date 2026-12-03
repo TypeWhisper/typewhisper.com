@@ -1,0 +1,55 @@
+---
+familySlug: "fish-audio"
+platform: "windows"
+version: "1.0.0"
+description: "Cloud transcription with Fish Audio: Transcribe 2 Pro for recordings and files, Transcribe Stream 2 for live dictation, in 29 languages with dictionary terms."
+id: "com.typewhisper.fish-audio"
+minAppVersion: "1.3.0"
+requirements:
+  - "TypeWhisper 1.3.0 or newer"
+  - "Windows 10 or newer"
+  - "An API key from Fish Audio with API credit"
+highlights:
+  - "Live: dictations stream to Transcribe Stream 2 while you speak, and in our tests the final text was ready about 0.35 seconds after the stop"
+  - "After recording: every recording goes to Transcribe 2 Pro when you stop, without a preview from Fish Audio"
+  - "Recordings, file transcriptions, watch folders and the HTTP API go to Transcribe 2 Pro when they end, in parts of up to ten minutes"
+  - "29 languages, with language detection when no language is set"
+  - "Dictionary terms reach both models, and a dictionary too large for a live session still reaches Transcribe 2 Pro for the final text"
+  - "Check connection reads your API credit with the key, without audio, and transcribes nothing"
+configuration:
+  - "Enter your Fish Audio API key and select Check connection"
+  - "Choose Live or After recording under Transcription"
+  - "Select Save settings"
+sourceUrl: "https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.FishAudio"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-fish-audio-v1.0.0"
+processing: "cloud"
+---
+
+## Setup
+
+1. Sign in at [fish.audio](https://fish.audio) and create a key under [API Keys](https://fish.audio/app/api-keys/). Fish Audio shows the key only once, so copy it right away.
+2. In TypeWhisper, open **Settings > Discover plugins** and install **Fish Audio**. The add-on then appears in the Settings sidebar, and its page opens.
+3. Paste the key under **API key** and select **Check connection**. TypeWhisper reads your API credit with the key, without audio: nothing is transcribed or billed.
+4. Under **Transcription**, choose **Live** or **After recording**, then select **Save settings**. The key is stored encrypted for your Windows account.
+5. Select **Fish Audio** as your transcription engine in the dictation settings or in a workflow.
+
+## Settings
+
+| Setting | What it controls |
+| --- | --- |
+| **API key** | The key from Fish Audio. **Check connection** tests the key you entered without saving it. **Remove saved key** deletes the stored key. |
+| **Transcription** | **Live** (the default) streams dictations to Transcribe Stream 2 while you speak and shows Fish Audio's live preview. **After recording** sends every recording to Transcribe 2 Pro when you stop, without a preview from Fish Audio. |
+
+## Transcription
+
+In the **Live** mode, a dictation streams to Transcribe Stream 2 in small pieces while you speak, and the preview shows the text Fish Audio has heard so far. TypeWhisper waits until Fish Audio has started the session with the language and dictionary terms before it sends audio. When you stop, the final text was ready about 0.35 seconds later in our tests. If the live connection fails or Fish Audio does not finish within ten seconds, TypeWhisper sends the whole recording to Transcribe 2 Pro instead. A cancelled dictation closes the connection at once, because Fish Audio bills the time a session is open.
+
+Recordings, audio files, watch folders, the HTTP API and dictations without a live preview go to Transcribe 2 Pro when they end, and so does every dictation in the **After recording** mode. A 7.5-second dictation took about two seconds in our tests. Windows sends uncompressed audio, so TypeWhisper splits recordings longer than ten minutes at pauses.
+
+Chinese and Japanese text is joined without spaces, as Fish Audio writes it.
+
+In our tests, Transcribe 2 Pro wrote German filler words such as "äh" as spoken. The [Filler Words](/en/addons/filler-words/) add-on removes them.
+
+## Dictionary terms
+
+A live session takes up to 100 terms of up to 32 characters. If your dictionary has more terms or a longer one, the dictation still shows a live preview from a session without terms, and TypeWhisper then transcribes the whole recording with Transcribe 2 Pro, which takes up to 128 terms, for the final text. The final text then takes as long as in the **After recording** mode.

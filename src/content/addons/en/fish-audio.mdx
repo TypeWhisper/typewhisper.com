@@ -10,6 +10,7 @@ categories:
   - transcription
 platforms:
   - mac
+  - windows
 source: "official"
 id: "com.typewhisper.fish-audio"
 homepage: "https://fish.audio"
@@ -17,6 +18,7 @@ apiDocsUrl: "https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to
 sourceUrl: "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/FishAudioPlugin"
 sourceUrls:
   mac: "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/FishAudioPlugin"
+  windows: "https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.FishAudio"
 screenshotAlt: "Fish Audio settings in TypeWhisper for macOS: the API key field and the transcription modes Live and After recording"
 ---
 
@@ -30,7 +32,7 @@ This is a cloud engine. Your audio is sent to Fish Audio for transcription.
 
 ## Requirements
 
-The add-on requires **TypeWhisper 1.8.3 or newer** on macOS 14 or later and an **API key from Fish Audio**.
+On Mac, the add-on requires **TypeWhisper 1.8.3 or newer** on macOS 14 or later. On Windows, it requires **TypeWhisper 1.3.0 or newer** on Windows 10 or later. Both need an **API key from Fish Audio**.
 
 Fish Audio bills transcription from the API credit on your account, which you top up at [fish.audio](https://fish.audio). Requests that fail are not billed.
 
@@ -45,7 +47,7 @@ A live session is billed for the time the connection is open.
 
 1. Sign in at [fish.audio](https://fish.audio) and create a key under [API Keys](https://fish.audio/app/api-keys/). Fish Audio shows the key only once, so copy it right away.
 2. In TypeWhisper, open **Settings > Discover plugins** and install **Fish Audio**. The add-on then appears in the Settings sidebar, and its page opens.
-3. Paste the key and select **Save**. TypeWhisper checks the key by reading your API credit, without transcribing anything, and stores it in the macOS Keychain.
+3. Paste the key and select **Save**. TypeWhisper checks the key by reading your API credit, without transcribing anything, and stores it in the macOS Keychain. On Windows, the steps differ slightly; see the Windows guide.
 4. Select **Fish Audio** as your transcription engine in the dictation settings or in a profile.
 
 ## Settings
@@ -71,14 +73,14 @@ Transcribe Stream 2 writes times and amounts as digits and symbols more often th
 
 ## Dictionary terms
 
-TypeWhisper sends your dictionary terms to both models: up to 128 terms to Transcribe 2 Pro, and the first 100 terms of up to 32 characters to Transcribe Stream 2. Fish Audio does not accept terms with commas, backslashes, angle brackets, square brackets, or braces, so TypeWhisper leaves these out. If Fish Audio still refuses a term, TypeWhisper sends the request again without terms.
+TypeWhisper sends your dictionary terms to both models: up to 128 terms to Transcribe 2 Pro, and, on Mac, the first 100 terms of up to 32 characters to Transcribe Stream 2. Fish Audio does not accept terms with commas, backslashes, angle brackets, square brackets, or braces, so TypeWhisper leaves these out. If Fish Audio still refuses a term, TypeWhisper sends the request again without terms. On Windows, a live session gets the terms only when all of them fit: up to 100 terms of up to 32 characters. A larger dictionary still shows the live preview, from a session without terms, and the final text comes from Transcribe 2 Pro with up to 128 terms.
 
 Dictionary corrections from TypeWhisper are applied to the text afterwards.
 
 ## Cloud processing and privacy
 
-Audio is sent to Fish Audio whenever Fish Audio is your transcription engine. TypeWhisper asks Fish Audio for neither speaker labels nor audio event tags. The API key is stored in the macOS Keychain, and the transcription mode as a local plugin setting.
+Audio is sent to Fish Audio whenever Fish Audio is your transcription engine. TypeWhisper asks Fish Audio for neither speaker labels nor audio event tags. The API key is stored in the macOS Keychain or, on Windows, encrypted for your Windows account. The transcription mode is stored as a local plugin setting.
 
 Review Fish Audio's current privacy terms and pricing before you send confidential recordings.
 
-Sources: [Transcribe 2](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2), [Speech to Text API](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text), [Realtime speech to text](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime), [Pricing and rate limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits), [macOS plugin source](https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/FishAudioPlugin)
+Sources: [Transcribe 2](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2), [Speech to Text API](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text), [Realtime speech to text](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime), [Pricing and rate limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits), [macOS plugin source](https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/FishAudioPlugin), [Windows plugin source](https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.FishAudio)

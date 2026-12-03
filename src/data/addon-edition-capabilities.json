@@ -47,6 +47,10 @@
     "mac": ["transcription", "llm"],
     "windows": ["transcription", "llm"]
   },
+  "fish-audio": {
+    "mac": ["transcription"],
+    "windows": ["transcription"]
+  },
   "gemini": {
     "mac": ["transcription", "llm"],
     "windows": ["transcription", "llm"]
