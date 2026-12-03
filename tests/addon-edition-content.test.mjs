@@ -422,7 +422,7 @@ test("Meta docs link the published Windows and macOS editions on main", async ()
   }
 });
 
-test("Microsoft AI keeps its published macOS 1.1.0 edition", async () => {
+test("Microsoft AI keeps its published macOS 1.2.0 edition", async () => {
   for (const locale of LOCALES) {
     const familyContent = await readFile(
       path.resolve(`src/content/addons/${locale}/microsoft-ai.mdx`),
@@ -452,7 +452,7 @@ test("Microsoft AI keeps its published macOS 1.1.0 edition", async () => {
 
     assert.equal(scalar(data, "familySlug"), "microsoft-ai");
     assert.equal(scalar(data, "platform"), "mac");
-    assert.equal(scalar(data, "version"), "1.1.0");
+    assert.equal(scalar(data, "version"), "1.2.0");
     assert.equal(scalar(data, "id"), "com.typewhisper.microsoft-ai");
     assert.equal(scalar(data, "minAppVersion"), "1.8.3");
     assert.equal(scalar(data, "minOsVersion"), "14.0");
@@ -460,7 +460,7 @@ test("Microsoft AI keeps its published macOS 1.1.0 edition", async () => {
       scalar(data, "sourceUrl"),
       "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/MicrosoftAIPlugin",
     );
-    assert.match(scalar(data, "releaseUrl"), /plugin-microsoft-ai-v1\.1\.0$/);
+    assert.match(scalar(data, "releaseUrl"), /plugin-microsoft-ai-v1\.2\.0$/);
     assert.match(guide, /MAI Transcribe 2/);
     assert.match(
       guide,

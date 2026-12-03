@@ -1,7 +1,7 @@
 ---
 familySlug: "microsoft-ai"
 platform: "mac"
-version: "1.1.0"
+version: "1.2.0"
 description: "Microsoft MAI Transcribe through Azure Speech, with language detection, dictionary biasing, transcript styles, segment timestamps, and optional speaker diarization."
 id: "com.typewhisper.microsoft-ai"
 minAppVersion: "1.8.3"
@@ -11,24 +11,25 @@ requirements:
   - "macOS 14.0 or newer"
   - "An Azure Speech resource in a supported MAI region and its API key"
 highlights:
-  - "MAI Transcribe 2 and MAI Transcribe 1.5 cloud transcription"
+  - "MAI Transcribe 2.5, MAI Transcribe 2, and MAI Transcribe 1.5 cloud transcription"
   - "Automatic language detection or one explicit language hint"
   - "Terminology biasing with up to 500 dictionary terms"
   - "Clean and Verbatim transcript styles"
-  - "Segment timestamps and optional speaker labels with MAI Transcribe 2"
+  - "65 languages with MAI Transcribe 2.5, 60 with MAI Transcribe 2"
+  - "Segment timestamps and optional speaker labels with MAI Transcribe 2.5 and 2"
   - "Foundry model discovery with a cached local fallback catalog"
   - "Optional backup endpoint in another region that takes over right away when the first region refuses a request"
   - "Speaker labels for recordings, file transcriptions, watch folders and the HTTP API; dictations are sent without diarization"
   - "Recordings longer than one hour are transcribed in parts of up to one hour"
 configuration:
   - "Save an Azure Speech endpoint or resource name and API key in the macOS Keychain"
-  - "Choose MAI Transcribe 2 or a compatible discovered model"
+  - "Choose MAI Transcribe 2.5, MAI Transcribe 2, or a compatible discovered model"
   - "Refresh the Microsoft Foundry model catalog when needed"
   - "Choose Clean or Verbatim transcript style"
-  - "Enable speaker diarization when MAI Transcribe 2 should label speakers"
+  - "Enable speaker diarization when MAI Transcribe 2.5 or 2 should label speakers"
   - "Optionally save a backup endpoint with its own API key"
 sourceUrl: "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/MicrosoftAIPlugin"
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-microsoft-ai-v1.1.0"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-microsoft-ai-v1.2.0"
 screenshots:
   - src: "/screenshots/plugins/microsoft-ai.png"
     caption: "Azure Speech endpoint and Keychain-backed API key, MAI Transcribe model, transcript style, and speaker diarization."
@@ -38,13 +39,13 @@ processing: "cloud"
 
 ## Availability
 
-Microsoft AI 1.1.0 is available as a [TypeWhisper for macOS plugin release](https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-microsoft-ai-v1.1.0). It requires TypeWhisper 1.8.3 and macOS 14 or newer. Microsoft currently marks MAI Transcribe in Azure Speech as a preview feature.
+Microsoft AI 1.2.0 is available as a [TypeWhisper for macOS plugin release](https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-microsoft-ai-v1.2.0). It requires TypeWhisper 1.8.3 and macOS 14 or newer. Microsoft currently marks MAI Transcribe in Azure Speech as a preview feature.
 
 ## What the macOS add-on does
 
 The add-on provides one cloud transcription engine: **Microsoft AI (MAI Transcribe)**. When a microphone recording ends or an audio file is submitted, TypeWhisper normalizes it, encodes it as FLAC and sends it to the connected Azure Speech resource. The response can contain detected language, text segments, timing, and speaker metadata.
 
-This edition does not stream partial text and does not support translation, LLM workflows, or text-to-speech. Its built-in catalog contains **MAI Transcribe 2** and **MAI Transcribe 1.5**. A successful refresh adds compatible MAI models returned by Microsoft Foundry and caches them locally.
+This edition does not stream partial text and does not support translation, LLM workflows, or text-to-speech. Its built-in catalog contains **MAI Transcribe 2.5**, **MAI Transcribe 2**, and **MAI Transcribe 1.5**. Since version 1.2.0, MAI Transcribe 2.5 is the default; a model saved in the settings stays selected. A successful refresh adds compatible MAI models returned by Microsoft Foundry and caches them locally.
 
 ## Settings
 
@@ -54,22 +55,22 @@ This edition does not stream partial text and does not support translation, LLM 
 | **API Key** | Stores the Speech resource key in the macOS Keychain. The eye button reveals or masks the value while editing. |
 | **Save/Update connection** | Normalizes and saves the endpoint and key. Saving a configured connection also attempts to refresh the model catalog. |
 | **Remove** | Deletes the stored API key and makes the transcription provider unavailable until another key is saved. |
-| **Model** | Selects MAI Transcribe 2 by default, MAI Transcribe 1.5 as a fallback, or another compatible discovered model. |
+| **Model** | Selects MAI Transcribe 2.5 by default, MAI Transcribe 2, MAI Transcribe 1.5 as a fallback, or another compatible discovered model. The language picker follows the model: 65 languages with 2.5, 60 with 2, 43 with 1.5. |
 | **Refresh icon** | Requests the Foundry model catalog through the saved Azure endpoint. Built-in and cached models remain available if refreshing fails. |
 | **Transcript style** | **Clean** removes fillers for readability. **Verbatim** preserves filler words, false starts, and self-corrections. |
-| **Speaker diarization** | Requests speaker labels for MAI Transcribe 2 in recordings, file transcriptions, watch folders and the HTTP API. Dictations are sent without diarization, because dictated text never shows speaker labels. The control is disabled for MAI Transcribe 1.5. |
+| **Speaker diarization** | Requests speaker labels for MAI Transcribe 2.5 and 2 in recordings, file transcriptions, watch folders and the HTTP API. Dictations are sent without diarization, because dictated text never shows speaker labels. The control is disabled for MAI Transcribe 1.5. |
 | **Backup endpoint** | Optional. An endpoint or resource name in another region and its **Backup API key**. When the first endpoint answers with HTTP 429 or a 5xx status or does not answer in time, TypeWhisper sends the same request to the backup right away, without waiting for the first region's Retry-After. Only when both fail does Automatic Fallback take over. **Save backup endpoint** stores it, **Remove** deletes it. The section appears once a connection is saved. |
 
-The settings warn when a recognizable regional endpoint, also the backup endpoint, is outside Central India, East US, North Europe, Southeast Asia, West US, or West US 2.
+The settings warn when a recognizable regional endpoint, also the backup endpoint, is outside Central India, Central US, East US, North Europe, Southeast Asia, Sweden Central, West Europe, West US, or West US 2.
 
 ## Setup tutorial
 
 1. Update TypeWhisper. The add-on needs 1.8.3 or newer.
-2. In the Azure portal, create a Microsoft Foundry resource for Speech in `centralindia`, `eastus`, `northeurope`, `southeastasia`, `westus`, or `westus2`.
+2. In the Azure portal, create a Microsoft Foundry resource for Speech in `centralindia`, `centralus`, `eastus`, `northeurope`, `southeastasia`, `swedencentral`, `westeurope`, `westus`, or `westus2`.
 3. From the resource, copy the Speech endpoint or resource name and one API key.
 4. In TypeWhisper, open **Settings > Discover plugins** and install **Microsoft AI**. The add-on then appears in the Settings sidebar, and its page opens.
 5. Enter the endpoint and API key, then select **Save connection**.
-6. Keep **MAI Transcribe 2** selected, choose a transcript style, and enable speaker diarization only if needed.
+6. Keep **MAI Transcribe 2.5** selected, choose a transcript style, and enable speaker diarization only if needed.
 7. Optionally, enter a Speech resource in another region under **Backup endpoint** and select **Save backup endpoint**.
 8. Select Microsoft AI as the transcription engine in a profile and make a short test recording.
 
@@ -79,10 +80,10 @@ The settings warn when a recognizable regional endpoint, also the backup endpoin
 2. Choose one input language when you know it with certainty. Leave language selection automatic for detection or code-switched audio.
 3. Add product names, people, acronyms, and specialist vocabulary to the TypeWhisper dictionary. The plugin sends at most 500 terms and 20,000 total characters as phrase-list hints.
 4. Use **Clean** for readable notes or captions; use **Verbatim** when the precise spoken form matters.
-5. Enable speaker diarization before recording or importing multi-speaker audio. This setting requires MAI Transcribe 2 and applies to recordings and files, not to dictations.
+5. Enable speaker diarization before recording or importing multi-speaker audio. This setting requires MAI Transcribe 2.5 or 2 and applies to recordings and files, not to dictations.
 6. Check the completed result after Azure returns it; no partial transcript appears while the recording is still running.
 
-With MAI Transcribe 2, TypeWhisper requests segment timestamps. When Azure returns speaker information, the structured result keeps the label on each segment and the displayed text uses lines such as `Speaker 1: ...`.
+With MAI Transcribe 2.5 and 2, TypeWhisper requests segment timestamps. When Azure returns speaker information, the structured result keeps the label on each segment and the displayed text uses lines such as `Speaker 1: ...`.
 
 ## Audio limits
 
@@ -91,10 +92,10 @@ Version 1.1.0 no longer rejects recordings over two hours or 300 MB. It uploads 
 ## Troubleshooting
 
 - **The connection cannot be saved:** Use an HTTPS Azure Speech endpoint without an extra path, query, user information, or fragment. You can also enter only the resource name.
-- **MAI Transcribe is unavailable in this region:** Create or use a Speech resource in Central India, East US, North Europe, Southeast Asia, West US, or West US 2.
+- **MAI Transcribe is unavailable in this region:** Create or use a Speech resource in Central India, Central US, East US, North Europe, Southeast Asia, Sweden Central, West Europe, West US, or West US 2.
 - **The first region refuses requests for lack of capacity:** Save a Speech resource in another of these regions as the **Backup endpoint**.
-- **Foundry catalog unavailable:** The connected Speech resource may not expose the model-catalog endpoint. MAI Transcribe 2 and 1.5 remain available locally.
-- **No speaker labels appear:** Select MAI Transcribe 2, enable diarization before transcription, and confirm that Azure returned speaker metadata.
+- **Foundry catalog unavailable:** The connected Speech resource may not expose the model-catalog endpoint. MAI Transcribe 2.5, 2, and 1.5 remain available locally.
+- **No speaker labels appear:** Select MAI Transcribe 2.5 or 2, enable diarization before transcription, and confirm that Azure returned speaker metadata.
 - **Translation fails:** The plugin intentionally rejects translate-to-English requests because MAI Transcribe does not support translation through this integration.
 - **Authentication fails:** Recopy the key belonging to the same Azure Speech resource as the endpoint, then update the connection.
 

@@ -19,9 +19,9 @@ sourceUrls:
 
 ## About
 
-Microsoft AI connects TypeWhisper to the MAI Transcribe models available through Azure Speech. The add-on sends a completed microphone recording or imported audio to Azure, then returns text with detected language information and segment timing. MAI Transcribe 2 can also attach speaker labels.
+Microsoft AI connects TypeWhisper to the MAI Transcribe models available through Azure Speech. The add-on sends a completed microphone recording or imported audio to Azure, then returns text with detected language information and segment timing. MAI Transcribe 2.5 and 2 can also attach speaker labels.
 
-Version `1.1.0` is available for macOS and requires TypeWhisper 1.8.3; TypeWhisper for Windows 1.1 and later no longer offers this add-on. Microsoft currently describes MAI Transcribe in Azure Speech as a preview feature, so review the current Azure availability and preview terms before relying on it for production or sensitive workloads.
+Version `1.2.0` is available for macOS and requires TypeWhisper 1.8.3; TypeWhisper for Windows 1.1 and later no longer offers this add-on. Microsoft currently describes MAI Transcribe in Azure Speech as a preview feature, so review the current Azure availability and preview terms before relying on it for production or sensitive workloads.
 
 Sources: [Microsoft MAI Transcribe documentation](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe), [macOS plugin source](https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/MicrosoftAIPlugin)
 
@@ -34,27 +34,28 @@ Sources: [Microsoft MAI Transcribe documentation](https://learn.microsoft.com/en
 | **Add-on / integration** | The complete Microsoft AI package installed in TypeWhisper. | Stores the Azure connection, exposes MAI Transcribe as a transcription engine, and keeps the selected settings. |
 | **Azure Speech resource** | The Microsoft Foundry resource that supplies the endpoint and API key. | Determines authentication, region availability, billing, and access to the model catalog. |
 | **Endpoint or resource name** | The Azure host used for transcription requests. | Paste the HTTPS endpoint shown by Azure, or enter only the resource name and let TypeWhisper build its `cognitiveservices.azure.com` endpoint. |
-| **Transcription model** | The MAI model that converts audio to text. | Use MAI Transcribe 2 for the current feature set or MAI Transcribe 1.5 as a compatibility fallback. |
+| **Transcription model** | The MAI model that converts audio to text. | Use MAI Transcribe 2.5 for the most languages, MAI Transcribe 2 to stay on the previous model, or MAI Transcribe 1.5 as a compatibility fallback. |
 | **Language selection** | A strong language hint sent with the recording. | Select one known language, or leave language selection automatic for detection and code-switched audio. |
 | **Dictionary terms** | Names and specialist vocabulary from TypeWhisper's dictionary. | Biases recognition toward important phrases without forcing them into the result. |
 | **Transcript style** | Controls how closely the result follows spoken disfluencies. | **Clean** favors readable text; **Verbatim** preserves filler words, false starts, and self-corrections. |
-| **Speaker diarization** | Separates speech by speaker. | With MAI Transcribe 2, TypeWhisper can add labels such as `Speaker 1:` and preserve segment timing in recordings and files. Dictations are sent without it. |
+| **Speaker diarization** | Separates speech by speaker. | With MAI Transcribe 2.5 or 2, TypeWhisper can add labels such as `Speaker 1:` and preserve segment timing in recordings and files. Dictations are sent without it. |
 | **Backup endpoint** | A second Speech resource in another region. | Takes over a request right away when the first region refuses it for lack of capacity. |
 
 ## Models and output
 
 | Model | ID | Languages | TypeWhisper behavior |
 | --- | --- | --- | --- |
-| MAI Transcribe 2 | `MAI-Transcribe-2` | 60 | Default and recommended. Supports Clean or Verbatim output, segment timestamps, and optional speaker diarization. |
+| MAI Transcribe 2.5 | `MAI-Transcribe-2.5` | 65 | Default and recommended since version 1.2.0. Supports Clean or Verbatim output, segment timestamps, and optional speaker diarization. |
+| MAI Transcribe 2 | `MAI-Transcribe-2` | 60 | The previous default, with the same options as MAI Transcribe 2.5. A saved selection stays on it. |
 | MAI Transcribe 1.5 | `MAI-Transcribe-1.5` | 43 | Static fallback for existing workloads. The add-on disables speaker diarization for this model. |
 
-TypeWhisper can refresh compatible model IDs from the Microsoft Foundry catalog exposed by the connected resource. Only MAI Transcribe models are kept. If catalog loading fails, the two built-in models remain available and a previously fetched catalog stays cached.
+TypeWhisper can refresh compatible model IDs from the Microsoft Foundry catalog exposed by the connected resource. Only MAI Transcribe models are kept. If catalog loading fails, the three built-in models remain available and a previously fetched catalog stays cached.
 
-The add-on uploads normalized audio as FLAC, about half the size of WAV, through Azure Speech's transcription endpoint. Recordings longer than one hour go out in parts of up to one hour, and each part numbers its speakers on its own. It does not stream partial text while you are speaking. For MAI Transcribe 2, TypeWhisper requests segment-level timestamps and turns returned speaker metadata into readable labels. Translation is not supported.
+The add-on uploads normalized audio as FLAC, about half the size of WAV, through Azure Speech's transcription endpoint. Recordings longer than one hour go out in parts of up to one hour, and each part numbers its speakers on its own. It does not stream partial text while you are speaking. For MAI Transcribe 2.5 and 2, TypeWhisper requests segment-level timestamps and turns returned speaker metadata into readable labels. Translation is not supported.
 
 ## Language and terminology
 
-MAI Transcribe 2 supports 60 language codes in the current plugin catalog; MAI Transcribe 1.5 supports 43. If a TypeWhisper profile supplies exactly one language, the add-on sends it as a strong Azure locale hint. With no language or multiple hints, it leaves the locale unspecified so MAI Transcribe can detect the language. Microsoft documents automatic code switching for commonly blended language pairs.
+MAI Transcribe 2.5 supports 65 language codes in the current plugin catalog, five more than MAI Transcribe 2: Welsh, Croatian, Javanese, Burmese, and Serbian. MAI Transcribe 2 supports 60 and MAI Transcribe 1.5 supports 43. The language picker follows the selected model. If a TypeWhisper profile supplies exactly one language, the add-on sends it as a strong Azure locale hint. With no language or multiple hints, it leaves the locale unspecified so MAI Transcribe can detect the language. Microsoft documents automatic code switching for commonly blended language pairs.
 
 TypeWhisper also sends selected dictionary terms as Azure phrase-list hints. The add-on accepts up to 500 terms with at most 20,000 characters in total. Use this for people, product names, abbreviations, and technical vocabulary that ordinary language context may not resolve reliably.
 
@@ -67,9 +68,12 @@ The plugin requires an Azure Speech endpoint and the matching API key. It accept
 MAI Transcribe is currently available through Speech resources in these regions:
 
 - Central India (`centralindia`)
+- Central US (`centralus`)
 - East US (`eastus`)
 - North Europe (`northeurope`)
 - Southeast Asia (`southeastasia`)
+- Sweden Central (`swedencentral`)
+- West Europe (`westeurope`)
 - West US (`westus`)
 - West US 2 (`westus2`)
 
@@ -87,28 +91,28 @@ Source: [Azure Speech regions](https://learn.microsoft.com/en-us/azure/ai-servic
 | **API Key** | Authenticates requests and is stored through the operating system's secure secret storage. | Copy either active Speech resource key from the Azure portal. |
 | **Save/Update connection** | Stores the normalized endpoint and credential. | Save once, then update after rotating the Azure key. |
 | **Remove** | Clears the stored API key and disables the connection. | Remove credentials before switching Azure subscriptions or devices. |
-| **Model** | Chooses MAI Transcribe 2 or 1.5, plus compatible models returned by the catalog. | Start with **MAI Transcribe 2**. |
+| **Model** | Chooses MAI Transcribe 2.5, 2, or 1.5, plus compatible models returned by the catalog. | Start with **MAI Transcribe 2.5**. |
 | **Refresh models** | Loads compatible model IDs from the connected Microsoft Foundry resource. | Refresh after Azure enables a new MAI Transcribe model for the resource. |
 | **Transcript style** | Chooses **Clean** or **Verbatim**. | Use Clean for notes and captions; use Verbatim for review or analysis. |
-| **Speaker diarization** | Adds speaker labels when the selected model supports them, for recordings, file transcriptions, watch folders and the HTTP API. Dictations are sent without diarization. | Enable it for interviews and multi-person meetings with MAI Transcribe 2. |
+| **Speaker diarization** | Adds speaker labels when the selected model supports them, for recordings, file transcriptions, watch folders and the HTTP API. Dictations are sent without diarization. | Enable it for interviews and multi-person meetings with MAI Transcribe 2.5. |
 | **Backup endpoint** | Optional second endpoint or resource name with its own **Backup API key**, saved with **Save backup endpoint**. | `https://westus.api.cognitive.microsoft.com` |
 
 ## Typical ways to use it
 
 - **Readable dictation:** Select **Clean** to remove fillers before TypeWhisper inserts the completed transcript.
-- **Interview transcript:** Enable speaker diarization with MAI Transcribe 2 to separate the returned segments by speaker.
+- **Interview transcript:** Enable speaker diarization with MAI Transcribe 2.5 to separate the returned segments by speaker.
 - **Audit or research material:** Select **Verbatim** when false starts, filler words, and the original delivery matter.
 - **Specialist vocabulary:** Add names, acronyms, and product terms to the TypeWhisper dictionary before recording.
 - **Multilingual audio:** Leave the profile on automatic language detection when a recording switches between languages.
-- **Timed file transcription:** Use MAI Transcribe 2 to retain segment timestamps for later navigation or processing.
+- **Timed file transcription:** Use MAI Transcribe 2.5 to retain segment timestamps for later navigation or processing.
 
 ## Setup example
 
-1. In the Azure portal, create a Microsoft Foundry resource for Speech in Central India, East US, North Europe, Southeast Asia, West US, or West US 2.
+1. In the Azure portal, create a Microsoft Foundry resource for Speech in Central India, Central US, East US, North Europe, Southeast Asia, Sweden Central, West Europe, West US, or West US 2.
 2. Open the resource and copy its Speech endpoint or resource name plus one API key.
 3. In TypeWhisper, open **Settings > Discover plugins** and install **Microsoft AI**. The add-on then appears in the Settings sidebar, and its page opens.
 4. Open the add-on settings, enter the endpoint and API key, then save the connection.
-5. Keep **MAI Transcribe 2** selected and optionally refresh the Foundry model catalog.
+5. Keep **MAI Transcribe 2.5** selected and optionally refresh the Foundry model catalog.
 6. Choose **Clean** or **Verbatim** and enable speaker diarization only when you need speaker labels.
 7. Select **Microsoft AI** as the transcription engine in a TypeWhisper profile and run a short test recording.
 
