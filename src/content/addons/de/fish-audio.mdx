@@ -1,0 +1,84 @@
+---
+slug: "fish-audio"
+name: "Fish Audio"
+author: "TypeWhisper"
+icon: "AudioWaveform"
+iconUrl: "/brand-logos/fish-audio/logo-light.svg"
+iconUrlDark: "/brand-logos/fish-audio/logo-dark.svg"
+description: "Cloud-Transkription mit Fish Audio: Transcribe 2 Pro für Aufnahmen und Dateien, Transcribe Stream 2 für Live-Diktate, in 29 Sprachen mit Wörterbuchbegriffen."
+categories:
+  - transcription
+platforms:
+  - mac
+source: "official"
+id: "com.typewhisper.fish-audio"
+homepage: "https://fish.audio"
+apiDocsUrl: "https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text"
+sourceUrl: "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/FishAudioPlugin"
+sourceUrls:
+  mac: "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/FishAudioPlugin"
+screenshotAlt: "Einstellungen von Fish Audio in TypeWhisper für macOS: das Feld für den API-Schlüssel und die Transkriptionsarten Live und Nach der Aufnahme"
+---
+
+## Über
+
+Fish Audio verbindet TypeWhisper mit der Spracherkennung von [Fish Audio](https://fish.audio). Diktate mit Live-Vorschau gehen schon während du sprichst an **Transcribe Stream 2**. Aufnahmen, Audiodateien und Diktate ohne Live-Vorschau gehen an **Transcribe 2 Pro**, wenn sie zu Ende sind.
+
+Im [TypeWhisper-Benchmark](https://typewhisper.github.io/typewhisper-benchmark/) machte Transcribe 2 Pro auf Deutsch die drittwenigsten Fehler von 95 Modellen und kam auf Englisch auf Platz 12 von 102.
+
+Das ist eine Cloud-Engine. Dein Audio wird zur Transkription an Fish Audio gesendet.
+
+## Voraussetzungen
+
+Das Add-on braucht **TypeWhisper 1.8.3 oder neuer** ab macOS 14 und einen **API-Schlüssel von Fish Audio**.
+
+Fish Audio rechnet Transkriptionen über das API-Guthaben deines Kontos ab, das du auf [fish.audio](https://fish.audio) auflädst. Fehlgeschlagene Anfragen werden nicht berechnet.
+
+| Modell | Bis 31. Dezember 2026 | Ab 1. Januar 2027 |
+| --- | --- | --- |
+| **Transcribe 2 Pro** | 0,06 $ pro Stunde Audio | 0,16 $ pro Stunde Audio |
+| **Transcribe Stream 2** | 0,12 $ pro Sitzungsstunde | 0,26 $ pro Sitzungsstunde |
+
+Eine Live-Sitzung wird für die Zeit berechnet, in der die Verbindung offen ist.
+
+## Einrichtung
+
+1. Melde dich auf [fish.audio](https://fish.audio) an und erstelle unter [API Keys](https://fish.audio/app/api-keys/) einen Schlüssel. Fish Audio zeigt den Schlüssel nur einmal an, kopiere ihn also sofort.
+2. Öffne in TypeWhisper **Einstellungen > Plugins entdecken** und installiere **Fish Audio**. Das Add-on erscheint danach in der Seitenleiste der Einstellungen, und seine Seite öffnet sich.
+3. Füge den Schlüssel ein und wähle **Speichern**. TypeWhisper prüft den Schlüssel, indem es dein API-Guthaben abfragt, ohne etwas zu transkribieren, und speichert ihn im macOS-Schlüsselbund.
+4. Wähle **Fish Audio** in den Diktat-Einstellungen oder in einem Profil als Transkriptions-Engine.
+
+## Einstellungen
+
+| Einstellung | Was sie steuert |
+| --- | --- |
+| **API-Schlüssel** | **Speichern** prüft den Schlüssel bei Fish Audio und legt einen gültigen im macOS-Schlüsselbund ab. **Entfernen** löscht den gespeicherten Schlüssel. |
+| **Transkription** | **Live** (Standard) schickt Diktate mit Live-Vorschau schon während des Sprechens an Transcribe Stream 2. **Nach der Aufnahme** sendet jedes Diktat erst nach dem Stoppen an Transcribe 2 Pro, ohne Vorschau von Fish Audio. |
+
+## Sprachen
+
+Beide Modelle nehmen 29 Sprachen an: Arabisch, Chinesisch, Dänisch, Deutsch, Englisch, Finnisch, Französisch, Griechisch, Hindi, Indonesisch, Italienisch, Japanisch, Koreanisch, Malaiisch, Mazedonisch, Niederländisch, Persisch, Polnisch, Portugiesisch, Rumänisch, Russisch, Schwedisch, Spanisch, Tagalog, Thailändisch, Tschechisch, Türkisch, Ungarisch und Vietnamesisch.
+
+Ist für das Diktat eine Sprache gewählt, gibt TypeWhisper sie an Fish Audio weiter. Bei mehreren wählt Transcribe Stream 2 unter ihnen, und Transcribe 2 Pro erkennt die Sprache selbst. Ohne Sprache erkennen beide sie selbst. Übersetzen wird nicht unterstützt.
+
+## Transkription
+
+Im Modus **Live** geht ein Diktat in kleinen Stücken an Fish Audio, während du sprichst, und die Vorschau zeigt den Text, den Fish Audio bis dahin gehört hat. Nach dem Stoppen ist der fertige Text meist nach etwa 0,3 Sekunden da.
+
+Aufnahmen, Audiodateien und Diktate ohne Live-Vorschau gehen an Transcribe 2 Pro, wenn sie zu Ende sind, im Modus **Nach der Aufnahme** auch jedes Diktat. Aufnahmen über zehn Minuten gehen in Teilen an Fish Audio.
+
+Transcribe Stream 2 schreibt Uhrzeiten und Beträge öfter als Ziffern und Zeichen als Transcribe 2 Pro. In deutschen Diktaten schrieb es zum Beispiel „3:30“ für „halb 4“ und „850 €“ für „850 Euro“.
+
+## Wörterbuchbegriffe
+
+TypeWhisper sendet deine Wörterbuchbegriffe an beide Modelle: bis zu 128 Begriffe an Transcribe 2 Pro und die ersten 100 Begriffe mit bis zu 32 Zeichen an Transcribe Stream 2. Begriffe mit Kommas, Backslashes, spitzen, eckigen oder geschweiften Klammern nimmt Fish Audio nicht an, deshalb lässt TypeWhisper sie weg. Lehnt Fish Audio trotzdem einen Begriff ab, sendet TypeWhisper die Anfrage noch einmal ohne Begriffe.
+
+Die Wörterbuch-Korrekturen von TypeWhisper werden anschließend auf den Text angewendet.
+
+## Cloud-Verarbeitung und Datenschutz
+
+Dein Audio geht an Fish Audio, sobald Fish Audio deine Transkriptions-Engine ist. TypeWhisper fragt bei Fish Audio weder Sprecherkennzeichnungen noch Markierungen für Geräusche an. Der API-Schlüssel liegt im macOS-Schlüsselbund, die Transkriptionsart in den lokalen Plugin-Einstellungen.
+
+Prüfe die aktuellen Datenschutzbedingungen und Preise von Fish Audio, bevor du vertrauliche Aufnahmen sendest.
+
+Quellen: [Transcribe 2](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2), [Speech-to-Text-API](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text), [Echtzeit-Spracherkennung](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime), [Preise und Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits), [Quellcode des macOS-Plugins](https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/FishAudioPlugin)
