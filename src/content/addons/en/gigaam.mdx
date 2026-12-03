@@ -4,7 +4,7 @@ name: "GigaAM"
 author: "TypeWhisper"
 icon: "AudioWaveform"
 iconUrl: "/brand-logos/sber/logo.svg"
-description: "Local Russian speech recognition with GigaAM v3 by Sber, including punctuation and capitalization."
+description: "Local speech recognition with GigaAM by Sber, with punctuation and capitalization: Russian with v3, Russian and English with v4, and 21 languages with Multilingual v2."
 categories:
   - transcription
 platforms:
@@ -20,57 +20,85 @@ sourceUrls:
 
 ## About
 
-GigaAM runs GigaAM v3, the Russian speech recognition model by Sber, on your Mac. The add-on uses the end-to-end version of the model, which writes punctuation and capital letters itself.
+GigaAM runs the speech recognition models of Sber on your Mac. The add-on offers three of them, and each writes punctuation and capital letters itself:
 
-This is a local engine. Your audio is transcribed on your Mac. The add-on uses the network to download the model.
+| Model | Languages | Download | Memory |
+| --- | --- | --- | --- |
+| GigaAM v3 | Russian | about 230 MB | 2 GB or more |
+| GigaAM v4 | Russian and English | about 255 MB | 2 GB or more |
+| GigaAM Multilingual v2 | 21 languages | about 805 MB | 4 GB or more |
 
-GigaAM recognizes only Russian. For other languages, choose another engine.
+Multilingual v2 transcribes Russian, English, German, French, Spanish, Italian, Dutch, Polish, Portuguese, Romanian, Belarusian, Kazakh, Kyrgyz, Uzbek, Tajik, Turkmen, Azerbaijani, Bashkir, Tatar, Georgian and Armenian.
+
+This is a local engine. Your audio is transcribed on your Mac. The add-on uses the network to download the models.
+
+The Windows add-on offers GigaAM v3 only.
 
 ## Requirements
 
 This release requires **TypeWhisper 1.8.0 or newer** on macOS 14 or later and a Mac with **Apple silicon**. It is available for the direct download of TypeWhisper; the Mac App Store edition does not include it.
 
-The model is a download of about 230 MB. The add-on states 2 GB of memory or more for it. You need no API key and no account.
+You need no API key and no account.
 
 ## Setup
 
 1. In TypeWhisper, open **Settings > Discover plugins** and install **GigaAM**. The add-on then appears in the Settings sidebar, and its page opens.
-2. Select **Download & Load** beside **GigaAM v3 (Russian, with punctuation)**.
-3. Select **GigaAM (Russian)** as your transcription engine in the dictation settings.
-4. Set the language of the dictation to **Russian** or leave it on automatic detection.
+2. Select **Download & Load** beside the model you want: **GigaAM v3 (Russian, with punctuation)**, **GigaAM v4 (Russian and English, with punctuation)** or **GigaAM Multilingual v2 (21 languages, with punctuation)**.
+3. Select **GigaAM** as your transcription engine in the dictation settings.
+4. Set the language of the dictation, or leave it on automatic detection.
+
+Version 1.0.0 offered only GigaAM v3. After the update, a downloaded v3 stays selected until you load another model.
 
 ## Settings
 
 | Setting | What it controls |
 | --- | --- |
 | **HuggingFace Token** | Optional. A token raises the download rate limits of Hugging Face. **Save** checks the token with Hugging Face and stores a valid one in the macOS Keychain. **Remove** deletes the stored token. |
-| **Model** | Shows GigaAM v3 with its size and memory requirement. **Download & Load** downloads the model and loads it. **Unload** releases the model from memory and deletes the downloaded files. |
+| **Model** | Shows the three models with their size and memory requirement. **Download & Load** downloads a model and loads it. **Unload** releases the model from memory and deletes its downloaded files. |
 
 ## Transcription
 
 The add-on transcribes the finished recording. It does not stream partial text while you speak. It splits a recording longer than 20 seconds into sections at a pause nearby and transcribes them one after the other.
 
-The model writes punctuation, capital letters and numbers as digits. Every recording is transcribed as Russian, also when the dictation is set to another language. Translation is not supported, and TypeWhisper dictionary terms are not passed to the model.
+The models write punctuation, capital letters and numbers as digits. How they handle the language of the dictation depends on the model:
+
+- **GigaAM v3** transcribes every recording as Russian, also when the dictation is set to another language.
+- **GigaAM v4** recognizes Russian and English by itself. The setting of the dictation does not change it.
+- **GigaAM Multilingual v2** transcribes in the language of the dictation when it is one of its 21 languages. On automatic detection, or with a language it does not know, it detects the language itself.
+
+Translation is not supported, and TypeWhisper dictionary terms are not passed to the models.
 
 ## Accuracy
 
-In the [TypeWhisper benchmark](https://typewhisper.github.io/typewhisper-benchmark/) on 300 Russian recordings, GigaAM v3 made fewer errors than the other engines TypeWhisper offers for Russian:
+The [TypeWhisper benchmark](https://typewhisper.github.io/typewhisper-benchmark/) ran the three models the way the add-on runs them. Word error rate on 350 Russian recordings:
 
 | Engine | Word error rate |
 | --- | --- |
-| GigaAM v3 with punctuation (sherpa-onnx export) | 4.3% |
-| OpenAI gpt-4o-transcribe (cloud) | 4.8% |
-| Whisper large-v3 | 5.2% |
-| Whisper large-v3 turbo | 5.9% |
-| Qwen3-ASR 1.7B | 8.9% |
-| Parakeet TDT 0.6B v3 | 10.1% |
+| GigaAM Multilingual v2, with automatic detection | 2.5% |
+| GigaAM Multilingual v2, with Russian set | 2.6% |
+| GigaAM v4 | 3.6% |
+| GigaAM v3 | 4.0% |
+| Whisper large-v3 | 5.3% |
+| Parakeet TDT 0.6B v3 | 7.7% |
 
-The benchmark ran GigaAM through the sherpa-onnx export of the model. The add-on's model files reached 4.0% when run with the add-on's runtime on the same 300 recordings. The recordings come from FLEURS, Russian LibriSpeech and Common Voice. The [benchmark repository](https://github.com/TypeWhisper/typewhisper-benchmark) describes the test sets and the method.
+Multilingual v2 in other languages, with the language set:
+
+| Language (recordings) | GigaAM Multilingual v2 | Whisper large-v3 | Parakeet TDT 0.6B v3 |
+| --- | --- | --- | --- |
+| English (255) | 5.7% | 5.7% | 6.0% |
+| German (155) | 4.3% | 4.4% | 5.5% |
+| French (350) | 5.5% | 6.6% | 7.1% |
+| Spanish (350) | 3.0% | 3.4% | 4.8% |
+| Italian (350) | 4.5% | 5.7% | 7.3% |
+| Dutch (350) | 5.8% | 6.7% | 8.9% |
+| Portuguese (350) | 6.8% | 4.9% | 6.0% |
+
+GigaAM v4 reached 5.7% on the same English recordings. Multilingual v2 is the slowest of the three: on an M5 Pro Mac mini it transcribed at about 39 times real time, v3 and v4 at about 80 times. The [benchmark repository](https://github.com/TypeWhisper/typewhisper-benchmark) describes the test sets and the method.
 
 ## Local processing and privacy
 
 Recognition runs on your Mac. The add-on sends no audio and no text to a cloud service.
 
-The model files come from the Hugging Face repository `istupakov/gigaam-v3-onnx`: the int8 versions of the encoder, decoder and joint network and the vocabulary. TypeWhisper stores them in `~/Library/Application Support/TypeWhisper/PluginData/com.typewhisper.gigaam/models`. The add-on also contacts Hugging Face when it checks a token.
+The model files come from Hugging Face: GigaAM v3 from `istupakov/gigaam-v3-onnx`, GigaAM v4 from `TypeWhisper/gigaam-v4-onnx` and Multilingual v2 from `TypeWhisper/gigaam-multilingual-v2-onnx`. The add-on downloads v4 and Multilingual v2 at a fixed revision. TypeWhisper stores the files in `~/Library/Application Support/TypeWhisper/PluginData/com.typewhisper.gigaam/models`. The add-on also contacts Hugging Face when it checks a token.
 
-GigaAM v3 is published by Sber under the MIT license. The ONNX versions of the model and the feature extractor that ships with the add-on come from the onnx-asr project by Ilya Stupakov, also under the MIT license.
+GigaAM is published by Sber under the MIT license. The ONNX versions of GigaAM v3 and the feature extractor that ships with the add-on come from the onnx-asr project by Ilya Stupakov, also under the MIT license. TypeWhisper exported GigaAM v4 and Multilingual v2 to ONNX and publishes the files under the MIT license.
