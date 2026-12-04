@@ -10,10 +10,10 @@ categories:
 platforms:
   - mac
 source: official
-version: "1.0.0"
+version: "1.1.0"
 minAppVersion: "1.8.0"
 sourceUrl: https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/LlamaCppPlugin
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-local-llm-llamacpp-v1.0.0"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-local-llm-llamacpp-v1.1.0"
 ---
 
 ## Über
@@ -23,7 +23,7 @@ Local LLM (llama.cpp) führt Workflows und Prompts mit [llama.cpp](https://githu
 ## Features
 
 - Vollständig lokale Prompt-Verarbeitung mit llama.cpp und Metal auf Apple Silicon
-- Gemma-4-, Qwen3.5- und LFM2.5-Modelle, dieselben Dateien wie in TypeWhisper für Windows
+- Gemma-4-, Qwen4-, Qwen3.5- und LFM2.5-Modelle. Bis auf Qwen4 sind es dieselben Dateien wie in TypeWhisper für Windows
 - GGUF-Modelle aus einer einzelnen Datei von Hugging Face: Repository eingeben, Datei auswählen, fertig
 - Import von `.gguf`-Dateien von deinem Mac
 - Downloads sind auf den aktuellen Commit des Repositorys festgelegt und werden per SHA-256 geprüft
@@ -40,6 +40,7 @@ Local LLM (llama.cpp) führt Workflows und Prompts mit [llama.cpp](https://githu
 | Gemma 4 E4B (Q4_K_M) | ~5 GB | 16 GB+ | Empfohlen |
 | Gemma 4 E4B (Q8_0) | ~8.2 GB | 16 GB+ | Unterstützt |
 | Gemma 4 26B-A4B (Q4_K_M, MoE) | ~17 GB | 32 GB+ | Experimentell |
+| Qwen4 35B-A3B (Q4_K_M, MoE) | ~36 GB | 48 GB+ | Experimentell |
 | Qwen3.5 2B (Q4_K_M) | ~1.3 GB | 8 GB+ | Experimentell |
 | LFM2.5 2.6B (Q4_K_M) | ~1.7 GB | 8 GB+ | Experimentell |
 
@@ -60,7 +61,7 @@ Am besten funktionieren Modelle mit Chat-Vorlage in der GGUF-Datei; die meisten 
 
 ## Hinweise
 
-- Mit dem ersten Modell lädt das Plugin auch llama.cpp 0.7.0 (etwa 12 MB) von GitHub. Es läuft als lokaler Server, den nur dein Mac erreicht, und bekommt bei jedem Start einen neuen Zufallsschlüssel.
+- Mit dem ersten Modell lädt das Plugin auch llama.cpp 1.1.1 (etwa 17 MB) von GitHub. Es läuft als lokaler Server, den nur dein Mac erreicht, und bekommt bei jedem Start einen neuen Zufallsschlüssel.
 - Nach dem automatischen Entladen oder einem Absturz des Modellservers lädt der nächste Prompt das Modell erneut.
 - Das Plugin braucht einen Mac mit Apple Silicon und TypeWhisper 1.8.0 oder neuer. In der App-Store-Version ist es nicht verfügbar, weil es das heruntergeladene llama.cpp-Programm ausführt.
 - LFM2.5 steht unter der LFM Open License, die kommerzielle Nutzung nur unter 10 Mio. USD Jahresumsatz kostenlos erlaubt. Hinzugefügte Modelle behalten die Lizenz ihres Repositorys.
