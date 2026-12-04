@@ -1,0 +1,85 @@
+---
+familySlug: "microsoft-ai"
+platform: "windows"
+version: "1.1.0"
+description: "Microsoft MAI Transcribe 2.5 und 2 über deine eigene Azure-Speech-Ressource, mit Spracherkennung, Wörterbuchbegriffen, Transkriptionsstilen, optionaler Sprechertrennung und einem Backup-Endpunkt."
+id: "com.typewhisper.microsoft-ai"
+minAppVersion: "1.3.0"
+requirements:
+  - "TypeWhisper 1.3.0 oder neuer"
+  - "Windows 10 oder neuer"
+  - "Eine Azure-Speech-Ressource in einer Region mit MAI Transcribe und ihr API-Schlüssel"
+highlights:
+  - "MAI Transcribe 2.5 (Standard) in 65 Sprachen und MAI Transcribe 2 in 60, mit Spracherkennung, wenn keine Sprache eingestellt ist"
+  - "Wörterbuchbegriffe gehen als Phrasenliste an Azure: bis zu 500 für MAI Transcribe 2.5 und bis zu 200 für MAI Transcribe 2"
+  - "Transkriptionsstile Bereinigt und Wortgetreu"
+  - "Optionale Sprechertrennung für Aufnahmen, Datei-Transkriptionen, überwachte Ordner und die HTTP-API; Diktate bekommen nie Sprecherlabels"
+  - "Optionaler Backup-Endpunkt mit eigenem Schlüssel, der bei HTTP 429, 408 oder 5xx, einem Timeout oder einem Netzwerkfehler sofort übernimmt"
+  - "„Verbindung prüfen“ schickt eine halbe Sekunde Stille mit dem gewählten Modell und prüft so Schlüssel, Region und Modell auf einmal"
+  - "Diktate dauerten in unseren Tests 0,7 bis 0,8 Sekunden"
+configuration:
+  - "Trag den Endpunkt oder Ressourcennamen deiner Azure-Speech-Ressource und ihren API-Schlüssel ein und wähle „Verbindung prüfen“"
+  - "Wähle MAI Transcribe 2.5 oder MAI Transcribe 2, den Transkriptionsstil und die Sprechertrennung"
+  - "Trag optional einen Backup-Endpunkt mit eigenem API-Schlüssel ein"
+  - "Wähle „Einstellungen speichern“"
+sourceUrl: "https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.MicrosoftAi"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-microsoft-ai-v1.1.0"
+processing: "cloud"
+---
+
+## Einrichtung
+
+1. Erstelle im Azure-Portal eine Speech-Ressource in `centralindia`, `centralus`, `eastus`, `northeurope`, `southeastasia`, `swedencentral`, `westeurope`, `westus` oder `westus2`. Nur diese Regionen bieten MAI Transcribe an. Azure rechnet das Audio über diese Ressource ab.
+2. Kopiere aus der Ressource ihren Endpunkt, etwa `https://westeurope.api.cognitive.microsoft.com`, und einen ihrer beiden API-Schlüssel.
+3. Öffne in TypeWhisper **Einstellungen > Plugins entdecken** und installiere **Microsoft AI**. Das Add-on erscheint danach in der Seitenleiste der Einstellungen, und seine Seite öffnet sich.
+4. Trag unter **Endpunkt oder Ressourcenname** den Endpunkt oder nur den Ressourcennamen ein, füge den Schlüssel unter **API-Schlüssel** ein und wähle **Verbindung prüfen**.
+5. Lass **MAI Transcribe 2.5** ausgewählt, wähle den **Transkriptionsstil** und schalte die **Sprechertrennung** nur ein, wenn du Sprecherlabels brauchst.
+6. Trag optional unter **Backup-Endpunkt** eine Speech-Ressource in einer anderen Region ein und ihren Schlüssel unter **Backup-API-Schlüssel**.
+7. Wähle **Einstellungen speichern**. Beide Schlüssel werden verschlüsselt für dein Windows-Konto gespeichert.
+8. Wähle **Microsoft AI** in den Diktat-Einstellungen oder in einem Workflow als Transkriptions-Engine.
+
+Wenn du Microsoft AI 1.0.0 in der früheren App TypeWhisper für Windows genutzt hast, übernimmt Version 1.1.0 beim ersten Start Endpunkt, Modell, Transkriptionsstil, Sprechertrennung und Schlüssel. Ein gespeichertes MAI Transcribe 1.5 wird zu MAI Transcribe 2.5.
+
+## Einstellungen
+
+| Einstellung | Was sie steuert |
+| --- | --- |
+| **Endpunkt oder Ressourcenname** | Der Endpunkt deiner Azure-Speech-Ressource oder nur ihr Ressourcenname, aus dem `https://<name>.cognitiveservices.azure.com` wird. TypeWhisper nimmt https-Hosts von Azure AI Services in der öffentlichen Cloud, der US-Government-Cloud und der China-Cloud an, ohne Pfad oder Query. |
+| **API-Schlüssel** | Der Schlüssel derselben Speech-Ressource. Das Feld bleibt maskiert und zeigt nur, dass ein Schlüssel gespeichert ist. **Gespeicherten Schlüssel entfernen** löscht ihn. |
+| **Verbindung prüfen** | Schickt eine halbe Sekunde Stille mit dem gewählten Modell an den eingegebenen Endpunkt und, wenn einer eingetragen ist, an den Backup-Endpunkt, ohne zu speichern. Das prüft Schlüssel, Region und Modell, und Azure berechnet die halbe Sekunde Audio. |
+| **Modell** | **MAI Transcribe 2.5** (Standard) kennt 65 Sprachen und bis zu 500 Wörterbuchbegriffe. **MAI Transcribe 2** kennt 60 Sprachen und bis zu 200 Begriffe. |
+| **Transkriptionsstil** | **Bereinigt** (Standard) lässt Füllwörter und Wiederholungen weg. **Wortgetreu** behält jedes gesprochene Wort. |
+| **Sprechertrennung** | Standardmäßig **Aus**. **An** kennzeichnet Sprecher in Aufnahmen, Dateien, überwachten Ordnern und der HTTP-API. Diktate lassen die Kennzeichnung weg. |
+| **Backup-Endpunkt** | Optional. Eine Speech-Ressource in einer anderen Region. Leere das Feld, um den Backup-Endpunkt und seinen Schlüssel zu entfernen. |
+| **Backup-API-Schlüssel** | Der Schlüssel der Speech-Ressource des Backup-Endpunkts, maskiert und verschlüsselt gespeichert wie der erste Schlüssel. |
+
+Die Modellliste ist fest: Windows bietet die beiden Modelle an, die Microsoft dokumentiert, und lädt keine Modelle aus dem Katalog von Microsoft Foundry. MAI Transcribe 1.5 gibt es nicht, weil Microsoft es nicht mehr dokumentiert. Das Öffnen der Einstellungen schickt keine Anfrage an Azure.
+
+## Transkription
+
+Wenn ein Diktat, eine Aufnahme, eine Datei, ein überwachter Ordner oder eine Anfrage über die HTTP-API endet, lädt TypeWhisper das Audio als WAV-Datei mit 16 kHz zur Speech-Ressource hoch und bekommt den fertigen Text zurück. Während du sprichst, erscheint noch nichts, und Übersetzungen werden nicht unterstützt. In unseren Tests dauerte ein Diktat 0,7 bis 0,8 Sekunden.
+
+Bei einer Diktiersprache schickt TypeWhisper sie als Hinweis an Azure, etwa `de-DE` als `de`. Ohne Sprache, mit mehreren Sprachhinweisen oder mit einer Sprache, die das gewählte Modell nicht kennt, erkennt MAI Transcribe die Sprache selbst. Deine Wörterbuchbegriffe gehen als Phrasenliste an Azure: bis zu 500 Begriffe für MAI Transcribe 2.5 und bis zu 200 für MAI Transcribe 2, das Keyword-Limit von Azure, mit insgesamt höchstens 20.000 Zeichen.
+
+Mit eingeschalteter **Sprechertrennung** liefern Aufnahmen, Dateien, überwachte Ordner und die HTTP-API Zeilen wie `Speaker 1: …` und `Speaker 2: …`. Diktate gehen immer ohne Sprechertrennung an Azure, weil diktierter Text nie Sprecherlabels zeigt.
+
+Ein Upload enthält höchstens eine Stunde Audio, damit eine Anfrage eine durchgehende Sprechernummerierung behält. Längere Aufnahmen teilt TypeWhisper an leisen Stellen auf, und jeder Teil nummeriert seine Sprecher für sich.
+
+## Backup-Endpunkt
+
+Azure-Speech-Regionen sind manchmal ausgelastet. Antwortet der erste Endpunkt mit HTTP 429, 408 oder einem 5xx-Status, antwortet er nicht rechtzeitig oder ist er nicht erreichbar, schickt TypeWhisper dieselbe Anfrage sofort an den Backup-Endpunkt. Erst wenn beide ablehnen, greifen die Wiederholung und der Automatische Fallback von TypeWhisper. Nimm eine Speech-Ressource in einer anderen der neun Regionen mit MAI Transcribe.
+
+## Fehlerbehebung
+
+- **401 beim Prüfen der Verbindung:** Der Schlüssel gehört nicht zur Speech-Ressource des Endpunkts. Kopiere den Schlüssel aus derselben Ressource.
+- **Ein Fehler zum Enhanced Mode:** Die Region des Endpunkts bietet MAI Transcribe nicht an. Die Meldung nennt die Regionen, die es anbieten. Nimm eine Speech-Ressource in einer davon.
+- **429 mit einer kostenlosen Ressource:** Kostenlose Speech-Ressourcen (F0) nahmen in unseren Tests etwa 20 Anfragen pro Minute an. Nimm für mehr Anfragen eine kostenpflichtige Ressource oder einen Backup-Endpunkt.
+- **Keine Sprecherlabels:** Schalte die **Sprechertrennung** ein und nutze eine Aufnahme oder Datei. Diktate bekommen nie Sprecherlabels.
+
+## Cloud-Verarbeitung und Datenschutz
+
+Dein Audio geht an deine Azure-Speech-Ressource, sobald Microsoft AI deine Transkriptions-Engine ist, und an den Backup-Endpunkt, wenn er übernimmt. Beide API-Schlüssel liegen verschlüsselt für dein Windows-Konto. Endpunkte, Modell, Transkriptionsstil und Sprechertrennung liegen in den lokalen Plugin-Einstellungen. Schlüssel und Einstellungen bleiben erhalten, wenn du das Add-on deinstallierst. Fehlermeldungen behalten den Fehlercode von Azure, aber nicht seinen Meldungstext, damit kein Anfrageinhalt in die Logs gelangt.
+
+Prüfe Microsofts aktuelle Azure-Bedingungen zu Datenschutz, Vorschau, regionaler Verfügbarkeit und Preisen, bevor du vertrauliche Aufnahmen sendest.
+
+Quellen: [Microsoft-Dokumentation zu MAI Transcribe](https://learn.microsoft.com/de-de/azure/ai-services/speech-service/mai-transcribe), [Azure-Speech-Regionen](https://learn.microsoft.com/de-de/azure/ai-services/speech-service/regions?tabs=llmspeech), [Quellcode des Windows-Plugins](https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.MicrosoftAi)
