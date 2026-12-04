@@ -10,10 +10,10 @@ categories:
 platforms:
   - mac
 source: official
-version: "1.0.0"
+version: "1.1.0"
 minAppVersion: "1.8.0"
 sourceUrl: https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/LlamaCppPlugin
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-local-llm-llamacpp-v1.0.0"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-local-llm-llamacpp-v1.1.0"
 ---
 
 ## About
@@ -23,7 +23,7 @@ Local LLM (llama.cpp) runs workflows and prompts on your Mac with [llama.cpp](ht
 ## Features
 
 - Fully local prompt processing with llama.cpp and Metal on Apple silicon
-- Gemma 4, Qwen3.5 and LFM2.5 models, the same files as in TypeWhisper for Windows
+- Gemma 4, Qwen4, Qwen3.5 and LFM2.5 models. All but Qwen4 are the same files as in TypeWhisper for Windows
 - Single-file GGUF models from Hugging Face: enter the repository, pick a file, done
 - Import of `.gguf` files from your Mac
 - Downloads pinned to the repository's current commit and checked against their SHA-256
@@ -40,6 +40,7 @@ Local LLM (llama.cpp) runs workflows and prompts on your Mac with [llama.cpp](ht
 | Gemma 4 E4B (Q4_K_M) | ~5 GB | 16 GB+ | Recommended |
 | Gemma 4 E4B (Q8_0) | ~8.2 GB | 16 GB+ | Supported |
 | Gemma 4 26B-A4B (Q4_K_M, MoE) | ~17 GB | 32 GB+ | Experimental |
+| Qwen4 35B-A3B (Q4_K_M, MoE) | ~36 GB | 48 GB+ | Experimental |
 | Qwen3.5 2B (Q4_K_M) | ~1.3 GB | 8 GB+ | Experimental |
 | LFM2.5 2.6B (Q4_K_M) | ~1.7 GB | 8 GB+ | Experimental |
 
@@ -60,7 +61,7 @@ Models with a chat template in their GGUF file work best; most instruct and chat
 
 ## Notes
 
-- The first model also downloads llama.cpp 0.7.0 (about 12 MB) from GitHub. It runs as a local server that only your Mac can reach, with a new random key on every start.
+- The first model also downloads llama.cpp 1.1.1 (about 17 MB) from GitHub. It runs as a local server that only your Mac can reach, with a new random key on every start.
 - After Auto-unload or a crash of the model server, the next prompt loads the model again.
 - The plugin needs a Mac with Apple silicon and TypeWhisper 1.8.0 or later. It is not available in the App Store edition, because it runs the downloaded llama.cpp program.
 - LFM2.5 uses the LFM Open License, which allows free commercial use only below USD 10 million in annual revenue. Models you add keep the license of their repository.
