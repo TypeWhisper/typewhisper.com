@@ -1,0 +1,85 @@
+---
+familySlug: "microsoft-ai"
+platform: "windows"
+version: "1.1.0"
+description: "Microsoft MAI Transcribe 2.5 and 2 through your own Azure Speech resource, with language detection, dictionary terms, transcript styles, optional speaker diarization, and a backup endpoint."
+id: "com.typewhisper.microsoft-ai"
+minAppVersion: "1.3.0"
+requirements:
+  - "TypeWhisper 1.3.0 or newer"
+  - "Windows 10 or newer"
+  - "An Azure Speech resource in a region with MAI Transcribe, and its API key"
+highlights:
+  - "MAI Transcribe 2.5 (the default) in 65 languages and MAI Transcribe 2 in 60, with language detection when no language is set"
+  - "Dictionary terms go to Azure as a phrase list: up to 500 for MAI Transcribe 2.5 and up to 200 for MAI Transcribe 2"
+  - "Clean and Verbatim transcript styles"
+  - "Optional speaker diarization for recordings, file transcriptions, watch folders and the HTTP API; dictations never get speaker labels"
+  - "Optional backup endpoint with its own key that takes over right away on HTTP 429, 408 or 5xx, a timeout, or a network error"
+  - "Check connection sends half a second of silence with the selected model, so it checks the key, the region and the model at once"
+  - "Dictations took 0.7 to 0.8 seconds in our tests"
+configuration:
+  - "Enter the endpoint or resource name of your Azure Speech resource and its API key, then select Check connection"
+  - "Choose MAI Transcribe 2.5 or MAI Transcribe 2, the transcript style, and speaker diarization"
+  - "Optionally enter a backup endpoint with its own API key"
+  - "Select Save settings"
+sourceUrl: "https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.MicrosoftAi"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-microsoft-ai-v1.1.0"
+processing: "cloud"
+---
+
+## Setup
+
+1. In the Azure portal, create a Speech resource in `centralindia`, `centralus`, `eastus`, `northeurope`, `southeastasia`, `swedencentral`, `westeurope`, `westus`, or `westus2`. Only these regions offer MAI Transcribe. Azure bills the audio to this resource.
+2. From the resource, copy its endpoint, such as `https://westeurope.api.cognitive.microsoft.com`, and one of its two API keys.
+3. In TypeWhisper, open **Settings > Discover plugins** and install **Microsoft AI**. The add-on then appears in the Settings sidebar, and its page opens.
+4. Enter the endpoint, or only the resource name, under **Endpoint or resource name**, paste the key under **API key**, and select **Check connection**.
+5. Keep **MAI Transcribe 2.5** selected, choose the **Transcript style**, and turn on **Speaker diarization** only if you need speaker labels.
+6. Optionally, enter a Speech resource in another region under **Backup endpoint** and its key under **Backup API key**.
+7. Select **Save settings**. Both keys are stored encrypted for your Windows account.
+8. Select **Microsoft AI** as your transcription engine in the dictation settings or in a workflow.
+
+If you used Microsoft AI 1.0.0 in the former TypeWhisper for Windows app, version 1.1.0 takes over its endpoint, model, transcript style, speaker diarization and key on first start. A saved MAI Transcribe 1.5 becomes MAI Transcribe 2.5.
+
+## Settings
+
+| Setting | What it controls |
+| --- | --- |
+| **Endpoint or resource name** | The endpoint shown for your Azure Speech resource, or only its resource name, which becomes `https://<name>.cognitiveservices.azure.com`. TypeWhisper accepts https hosts of Azure AI services in the public, US government and China clouds, without a path or query. |
+| **API key** | The key of the same Speech resource. The field stays masked and only says that a key is saved. **Remove saved key** deletes it. |
+| **Check connection** | Sends half a second of silence with the selected model to the entered endpoint, and to the backup endpoint when one is entered, without saving. This checks the key, the region and the model, and Azure bills the half second of audio. |
+| **Model** | **MAI Transcribe 2.5** (the default) knows 65 languages and up to 500 dictionary terms. **MAI Transcribe 2** knows 60 languages and up to 200 terms. |
+| **Transcript style** | **Clean** (the default) leaves out filler words and repetitions. **Verbatim** keeps every word as spoken. |
+| **Speaker diarization** | **Off** by default. **On** labels speakers in recordings, files, watch folders and the HTTP API. Dictations leave the labels out. |
+| **Backup endpoint** | Optional. A Speech resource in another region. Leave the field empty to remove the backup endpoint and its key. |
+| **Backup API key** | The key of the backup endpoint's Speech resource, masked and stored encrypted like the first key. |
+
+The model list is fixed: Windows offers the two models Microsoft documents and does not load models from the Microsoft Foundry catalog. MAI Transcribe 1.5 is not offered, because Microsoft no longer documents it. Opening the settings sends no requests to Azure.
+
+## Transcription
+
+When a dictation, recording, file, watch folder or HTTP API request ends, TypeWhisper uploads the audio as a 16 kHz WAV file to the Speech resource and gets the finished text back. Nothing appears while you are still speaking, and translation is not supported. In our tests, a dictation took 0.7 to 0.8 seconds.
+
+With one dictation language, TypeWhisper sends it to Azure as a hint, for example `de-DE` as `de`. Without a language, with several language hints, or with a language the selected model does not know, MAI Transcribe detects the language. Your dictionary terms go to Azure as a phrase list: up to 500 terms for MAI Transcribe 2.5 and up to 200 for MAI Transcribe 2, Azure's keyword limit, with at most 20,000 characters in total.
+
+With **Speaker diarization** on, recordings, files, watch folders and the HTTP API return lines such as `Speaker 1: …` and `Speaker 2: …`. Dictations are always sent without diarization, because dictated text never shows speaker labels.
+
+Each upload holds at most one hour of audio, so one request keeps one speaker numbering. TypeWhisper splits longer recordings at quiet points, and each part numbers its speakers on its own.
+
+## Backup endpoint
+
+Azure Speech regions sometimes run out of capacity. When the first endpoint answers with HTTP 429, 408 or a 5xx status, does not answer in time, or cannot be reached, TypeWhisper sends the same request to the backup endpoint right away. Only when both refuse does the error reach TypeWhisper's retry and Automatic Fallback. Use a Speech resource in another of the nine regions with MAI Transcribe.
+
+## Troubleshooting
+
+- **401 when checking the connection:** The key does not belong to the endpoint's Speech resource. Copy the key from the same resource.
+- **An error about enhanced mode:** The endpoint's region does not offer MAI Transcribe. The message names the regions that do. Use a Speech resource in one of them.
+- **429 with a free resource:** Free (F0) Speech resources accepted about 20 requests a minute in our tests. Use a paid resource or a backup endpoint for heavier use.
+- **No speaker labels:** Turn on **Speaker diarization** and use a recording or file. Dictations never get speaker labels.
+
+## Cloud processing and privacy
+
+Audio is sent to your Azure Speech resource whenever Microsoft AI is your transcription engine, and to the backup endpoint when it takes over. Both API keys are stored encrypted for your Windows account. The endpoints, model, transcript style and speaker diarization are stored as local plugin settings. Keys and settings stay when you uninstall the add-on. Error messages keep Azure's error code but not its message text, so no request content reaches the logs.
+
+Review Microsoft's current Azure privacy, preview, regional-availability and pricing terms before you send confidential recordings.
+
+Sources: [Microsoft MAI Transcribe documentation](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe), [Azure Speech regions](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/regions?tabs=llmspeech), [Windows plugin source](https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.MicrosoftAi)
