@@ -16,6 +16,7 @@ export type DownloadTarget =
   | "mac_homebrew"
   | "windows_github_installer"
   | "windows_github_msi"
+  | "windows_github_portable"
   | "windows_github_releases"
   | "windows_store"
   | "windows_store_beta"
