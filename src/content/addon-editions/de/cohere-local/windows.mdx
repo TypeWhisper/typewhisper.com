@@ -1,13 +1,13 @@
 ---
-# RELEASE-DAY: releaseUrl funktioniert erst, wenn plugin-cohere-transcribe-v1.3.0 in typewhisper-win veröffentlicht ist. Mit pr-windows-local.md auf Marco-Privat abgleichen (noch kein öffentlicher PR): Modellnamen in der App (configuration), dass die Mindestversion bei TypeWhisper 1.3.0 bleibt (wie bei 1.2.7 auf main), Größe der Laufzeit, das CUDA-Archiv für CrispASR v0.8.57 (um 18:00 waren CPU und Vulkan da, CUDA wurde noch gebaut), mitgelieferte Visual-C++-Laufzeit, Live-Vorschau mit Transcribe 2 und was mit einem gespeicherten 03-2026-Modell passiert.
+# RELEASE-DAY: releaseUrl funktioniert erst, wenn plugin-cohere-transcribe-v1.3.0 in typewhisper-win veröffentlicht ist (typewhisper-win PR #847).
 familySlug: "cohere-local"
 platform: "windows"
 version: "1.3.0"
 description: "Cohere Transcribe 2 und 03-2026 offline auf deinem PC über verwaltete CrispASR-Laufzeiten, auf der CPU oder einer GPU mit CUDA oder Vulkan."
 id: "com.typewhisper.cohere-transcribe"
-minAppVersion: "1.3.0"
+minAppVersion: "1.3.2"
 requirements:
-  - "TypeWhisper 1.3.0 oder neuer"
+  - "TypeWhisper 1.3.2 oder neuer"
   - "Windows 10 oder neuer"
   - "Speicherplatz für ein Modell von 0,5 bis 2,4 GB plus die CrispASR-Laufzeit seiner Modellfamilie"
 highlights:
@@ -20,9 +20,10 @@ highlights:
   - "Live-Vorschau beim Sprechen, der endgültige Text nach dem Stoppen"
   - "Verarbeitung auf der CPU, einer NVIDIA-GPU mit CUDA oder einer GPU mit Vulkan"
   - "Modell- und Laufzeitdownloads, geprüft gegen feste SHA-256-Werte"
-  - "Die CrispASR-Laufzeit bringt ihre eigene Visual-C++-Laufzeit mit, sodass das Modell auch auf PCs ohne Visual C++ Redistributable lädt"
+  - "Das Add-on bringt die Visual-C++-Laufzeit mit, die CrispASR braucht, sodass das Modell auch auf PCs ohne Visual C++ Redistributable lädt"
+  - "Ein vor 1.3.0 gewähltes Modell bleibt ausgewählt, und es wird nichts Neues heruntergeladen, bis du ein Transcribe-2-Modell wählst"
 configuration:
-  - "Trag bei Bedarf ein Hugging-Face-Token ein und wähle „Token speichern“"
+  - "Trag unter „Hugging-Face-Token (optional)“ ein Token ein, falls Downloads gebremst werden"
   - "Wähle bei Cohere Transcribe 2 (Q5_K) oder einem anderen Modell „Modell herunterladen“ und danach „Modell verwenden“"
   - "Wähle das „Verarbeitungsgerät“ für das nächste Laden des Modells und dann „Einstellungen speichern“"
   - "Lösche mit „Ausgewähltes Modell entladen und entfernen“ die Dateien des ausgewählten Modells"

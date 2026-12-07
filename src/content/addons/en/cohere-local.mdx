@@ -19,8 +19,6 @@ sourceUrls:
 featured: false
 ---
 
-{/* RELEASE-DAY: Before pushing, check: the macOS 1.2.0 and Windows 1.3.0 releases exist under the linked tags; CrispASR v0.8.57 has the macOS arm64 archive and the Windows CUDA archive (at 18:00 the Windows CPU and Vulkan archives were attached, the CUDA build was still running and the macOS arm64 build was queued; otherwise change the runtime rows). Compare every Windows statement with pr-windows-local.md on Marco-Privat (model names in the app, that the minimum TypeWhisper version stays 1.3.0, language handling of Transcribe 2, what happens to a saved 03-2026 model, live preview with Transcribe 2). */}
-
 ## About
 
 Cohere Transcribe (Local) runs Cohere's open-weights speech models in TypeWhisper as a separate local provider. Since macOS version 1.2.0 and Windows version 1.3.0, it includes **Cohere Transcribe 2** and **Cohere Transcribe 2 Nano** next to the earlier Cohere Transcribe 03-2026. It uses pinned GGUF model weights through CrispASR, with Metal acceleration on Apple Silicon and CPU, NVIDIA CUDA, or Vulkan on Windows.
@@ -29,7 +27,7 @@ The model and runtime are downloaded when you configure the add-on. After the re
 
 ## Releases and Requirements
 
-{/* RELEASE-DAY: The release links below only work once the plugin releases are published. */}
+{/* RELEASE-DAY: The release links below only work once the plugin releases are published (typewhisper-mac PR #2137, typewhisper-win PR #847). */}
 
 <table>
   <thead>
@@ -50,7 +48,7 @@ The model and runtime are downloaded when you configure the add-on. After the re
     <tr>
       <td>Windows</td>
       <td><code>1.3.0</code></td>
-      <td>TypeWhisper <code>1.3.0</code> or newer, Windows x64</td>
+      <td>TypeWhisper <code>1.3.2</code> or newer, Windows x64</td>
       <td><a href="https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-cohere-transcribe-v1.3.0">Windows 1.3.0 release</a></td>
     </tr>
   </tbody>
@@ -126,7 +124,7 @@ Only the selected model is loaded.
   </tbody>
 </table>
 
-The names and IDs are those of the macOS add-on. The macOS settings target 8 GB or larger Macs for Transcribe 2 Q5_K, Transcribe 2 Nano, and the 03-2026 files up to Q6_K. A 16 GB or larger Mac is recommended for both Q8_0 files.
+The names are those of the macOS add-on, and the IDs are the same on both platforms. On Windows, the models are called Cohere Transcribe 2 (Q5_K), Cohere Transcribe 2 (Q8_0), Cohere Transcribe 2 Nano (Q8_0), and Cohere Transcribe 03-2026 (Q4_K) to (Q8_0). The macOS settings target 8 GB or larger Macs for Transcribe 2 Q5_K, Transcribe 2 Nano, and the 03-2026 files up to Q6_K. A 16 GB or larger Mac is recommended for both Q8_0 files.
 
 Transcribe 2 needs a newer CrispASR release than 03-2026. The add-on keeps each release in its own folder and downloads the one for Transcribe 2 together with the first Transcribe 2 file.
 
@@ -134,7 +132,7 @@ Transcribe 2 needs a newer CrispASR release than 03-2026. The add-on keeps each 
 
 On macOS, version 1.1.0 saved the selected model. After the update to 1.2.0, your 03-2026 file stays selected and nothing new is downloaded. To switch, choose **Transcribe 2 (Q5_K · Recommended)** and select **Download & Load**. When you later remove your last 03-2026 file, the add-on also removes the CrispASR runtime that only 03-2026 used.
 
-{/* RELEASE-DAY: Add what Windows 1.3.0 does with a saved 03-2026 model, from pr-windows-local.md on Marco-Privat. */}
+On Windows, version 1.3.0 needs TypeWhisper 1.3.2 or newer. A model you chose before 1.3.0 stays selected, and nothing new is downloaded until you choose a Transcribe 2 model. Transcribe 2 installs its own CrispASR runtime next to the one 03-2026 uses and never replaces it. The Hugging Face token is now a single field in the add-on settings instead of a field in each model row. A token saved by an earlier version stays.
 
 ## Capabilities and Privacy
 
@@ -161,7 +159,7 @@ On macOS, version 1.1.0 saved the selected model. After the update to 1.2.0, you
     <tr>
       <td>Runtime</td>
       <td>CrispASR with Metal: 0.8.57 for Transcribe 2, 0.8.24 for 03-2026</td>
-      <td>CrispASR with CPU, NVIDIA CUDA, or Vulkan, with its own runtime for each CrispASR release</td>
+      <td>CrispASR on the CPU, with NVIDIA CUDA, or with Vulkan: 0.8.57 for Transcribe 2, 0.8.24 for 03-2026, each in its own folder</td>
     </tr>
     <tr>
       <td>Language handling</td>
@@ -185,8 +183,6 @@ On macOS, version 1.1.0 saved the selected model. After the update to 1.2.0, you
 
 ### Transcribe 2 on a Mac
 
-{/* RELEASE-DAY: Link the macOS pull request of Cohere Transcribe (Local) 1.2.0 here as the source of these measurements. */}
-
 TypeWhisper ran the GGUF files through CrispASR with Metal on the 4,985 recordings of the [TypeWhisper benchmark](https://typewhisper.github.io/typewhisper-benchmark/?view=model&model=cohere:cohere-transcribe-2.0) in English, German, French, Spanish, Italian, Portuguese, and Dutch, with the language of each recording set and the server options of the add-on. Word error rate over all recordings, lower is better:
 
 | Model | Word error rate |
@@ -197,7 +193,7 @@ TypeWhisper ran the GGUF files through CrispASR with Metal on the 4,985 recordin
 | 03-2026 Fast (Q5_0) | 6.53% |
 | 03-2026 Maximum precision (Q8_0) | 6.58% |
 
-Through Cohere's API, the full Transcribe 2 model reached 4.96% on the same recordings. With the voice activity detection of 03-2026 in front of it, Transcribe 2 Q5_K went from 4.98% to 5.23%, worse in every language, which is why Transcribe 2 runs without it.
+Through Cohere's API, the full Transcribe 2 model reached 4.96% on the same recordings. With the voice activity detection of 03-2026 in front of it, Transcribe 2 Q5_K went from 4.98% to 5.23%, worse in every language, which is why Transcribe 2 runs without it. The measurements and test steps are in [macOS pull request #2137](https://github.com/TypeWhisper/typewhisper-mac/pull/2137).
 
 ### 03-2026: Directional macOS Quantization Check
 
