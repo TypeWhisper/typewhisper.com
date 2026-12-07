@@ -4,7 +4,7 @@ name: Cohere Transcribe (Local)
 author: TypeWhisper
 icon: AudioWaveform
 brandLogo: cohere
-description: Local Cohere Transcribe 03-2026 speech recognition via GGUF and CrispASR on macOS and Windows.
+description: Local Cohere Transcribe 2 and 03-2026 speech recognition via GGUF and CrispASR on macOS and Windows.
 categories:
   - transcription
 platforms:
@@ -21,7 +21,7 @@ featured: false
 
 ## About
 
-Cohere Transcribe (Local) adds the open Cohere Transcribe 03-2026 model to TypeWhisper as a separate local provider. It uses pinned GGUF model weights through CrispASR, with Metal acceleration on Apple Silicon and CPU, NVIDIA CUDA, or Vulkan on Windows.
+Cohere Transcribe (Local) runs Cohere's open-weights speech models in TypeWhisper as a separate local provider. Since macOS version 1.2.0 and Windows version 1.3.0, it includes **Cohere Transcribe 2** and **Cohere Transcribe 2 Nano** next to the earlier Cohere Transcribe 03-2026. It uses pinned GGUF model weights through CrispASR, with Metal acceleration on Apple Silicon and CPU, NVIDIA CUDA, or Vulkan on Windows.
 
 The model and runtime are downloaded when you configure the add-on. After the required files are available, audio transcription runs on your computer and is not sent to the Cohere cloud API. This add-on is separate from the existing Cohere cloud provider.
 
@@ -39,22 +39,33 @@ The model and runtime are downloaded when you configure the add-on. After the re
   <tbody>
     <tr>
       <td>macOS</td>
-      <td><code>1.1.0</code></td>
+      <td><code>1.2.0</code></td>
       <td>TypeWhisper <code>1.8.1</code> or newer, macOS <code>14.0</code> or newer, Apple Silicon (<code>arm64</code>)</td>
-      <td><a href="https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-cohere-transcribe-v1.1.0">macOS 1.1.0 release</a></td>
+      <td><a href="https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-cohere-transcribe-v1.2.0">macOS 1.2.0 release</a></td>
     </tr>
     <tr>
       <td>Windows</td>
-      <td><code>1.2.4</code></td>
-      <td>TypeWhisper <code>1.1.0</code> or newer, Windows x64</td>
-      <td><a href="https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-cohere-transcribe-v1.2.4">Windows 1.2.4 release</a></td>
+      <td><code>1.3.0</code></td>
+      <td>TypeWhisper <code>1.3.2</code> or newer, Windows x64</td>
+      <td><a href="https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-cohere-transcribe-v1.3.0">Windows 1.3.0 release</a></td>
     </tr>
   </tbody>
 </table>
 
+## Which Model to Use
+
+**Transcribe 2 is the recommended model, and we recommend it in particular for German, French, Spanish, Italian, Portuguese, and Dutch.** Among the open-weights models in the [TypeWhisper benchmark](https://typewhisper.github.io/typewhisper-benchmark/?view=model&model=cohere:cohere-transcribe-2.0), it has the lowest word error rate on the core suites in these six languages.
+
+- **Transcribe 2 (Q5_K)** is the default for new installs. In TypeWhisper's measurements, this 1.52 GB file was as accurate as the full model.
+- **Transcribe 2 Nano (Q8_0)** is the smallest and fastest file, at 505 MB. It is less accurate than Transcribe 2.
+- **Transcribe 2 (Q8_0)** measured the same accuracy as Q5_K with a larger download.
+- The four **03-2026** files stay available.
+
+Transcribe 2 detects the spoken language itself, so it also handles dictations that switch between languages, such as German and English.
+
 ## Models
 
-Only the selected quantization is loaded. A larger file means higher numeric precision, but the controlled benchmarks below did not show a consistent accuracy improvement from increasing quantization size.
+Only the selected model is loaded.
 
 <table>
   <thead>
@@ -67,43 +78,70 @@ Only the selected quantization is loaded. A larger file means higher numeric pre
   </thead>
   <tbody>
     <tr>
-      <td>Compact (Q4_K)</td>
+      <td>Transcribe 2 (Q5_K)</td>
+      <td><code>cohere-transcribe-2-q5_k</code></td>
+      <td>1.52 GB</td>
+      <td><strong>Recommended.</strong> Default for new installs; as accurate as Q8_0 in the benchmark.</td>
+    </tr>
+    <tr>
+      <td>Transcribe 2 (Q8_0)</td>
+      <td><code>cohere-transcribe-2-q8_0</code></td>
+      <td>2.31 GB</td>
+      <td>Same accuracy as Q5_K in the benchmark, larger download.</td>
+    </tr>
+    <tr>
+      <td>Transcribe 2 Nano (Q8_0)</td>
+      <td><code>cohere-transcribe-2-nano-q8_0</code></td>
+      <td>505 MB</td>
+      <td>Smallest and fastest; less accurate than Transcribe 2.</td>
+    </tr>
+    <tr>
+      <td>03-2026 Compact (Q4_K)</td>
       <td><code>cohere-transcribe-03-2026-q4_k</code></td>
       <td>1.51 GB</td>
-      <td>Smallest download and memory footprint.</td>
+      <td>Smallest 03-2026 file.</td>
     </tr>
     <tr>
-      <td>Fast (Q5_0)</td>
+      <td>03-2026 Fast (Q5_0)</td>
       <td><code>cohere-transcribe-03-2026-q5_0</code></td>
       <td>1.74 GB</td>
-      <td><strong>Recommended.</strong> Best tested balance of size, speed, and accuracy.</td>
+      <td>The previous default; best balance among the 03-2026 files.</td>
     </tr>
     <tr>
-      <td>Higher precision (Q6_K)</td>
+      <td>03-2026 Higher precision (Q6_K)</td>
       <td><code>cohere-transcribe-03-2026-q6_k</code></td>
       <td>1.98 GB</td>
-      <td>Intermediate numeric precision; no overall accuracy gain measured yet.</td>
+      <td>Intermediate numeric precision; no overall accuracy gain measured.</td>
     </tr>
     <tr>
-      <td>Maximum precision (Q8_0)</td>
+      <td>03-2026 Maximum precision (Q8_0)</td>
       <td><code>cohere-transcribe-03-2026-q8_0</code></td>
       <td>2.42 GB</td>
-      <td>Experimental comparison option; no overall accuracy gain measured yet.</td>
+      <td>Largest 03-2026 file; no overall accuracy gain measured.</td>
     </tr>
   </tbody>
 </table>
 
-The macOS settings target 8 GB or larger Macs for Q4_K, Q5_0, and Q6_K. A 16 GB or larger Mac is recommended for Q8_0.
+The names are those of the macOS add-on, and the IDs are the same on both platforms. On Windows, the models are called Cohere Transcribe 2 (Q5_K), Cohere Transcribe 2 (Q8_0), Cohere Transcribe 2 Nano (Q8_0), and Cohere Transcribe 03-2026 (Q4_K) to (Q8_0). The macOS settings target 8 GB or larger Macs for Transcribe 2 Q5_K, Transcribe 2 Nano, and the 03-2026 files up to Q6_K. A 16 GB or larger Mac is recommended for both Q8_0 files.
+
+Transcribe 2 needs a newer CrispASR release than 03-2026. The add-on keeps each release in its own folder and downloads the one for Transcribe 2 together with the first Transcribe 2 file.
+
+## Updating from an Earlier Version
+
+On macOS, version 1.1.0 saved the selected model. After the update to 1.2.0, your 03-2026 file stays selected and nothing new is downloaded. To switch, choose **Transcribe 2 (Q5_K · Recommended)** and select **Download & Load**. When you later remove your last 03-2026 file, the add-on also removes the CrispASR runtime that only 03-2026 used.
+
+On Windows, version 1.3.0 needs TypeWhisper 1.3.2 or newer. A model you chose before 1.3.0 stays selected, and nothing new is downloaded until you choose a Transcribe 2 model. Transcribe 2 installs its own CrispASR runtime next to the one 03-2026 uses and never replaces it. The Hugging Face token is now a single field in the add-on settings instead of a field in each model row. A token saved by an earlier version stays.
 
 ## Capabilities and Privacy
 
-- 14 supported languages: English, French, German, Spanish, Italian, Portuguese, Dutch, Polish, Greek, Arabic, Japanese, Mandarin Chinese, Vietnamese, and Korean
-- Mandatory Silero voice activity detection before transcription to suppress silence and low-noise hallucinations
+- 14 supported languages with every model: English, French, German, Spanish, Italian, Portuguese, Dutch, Polish, Greek, Arabic, Japanese, Mandarin Chinese, Vietnamese, and Korean
+- Transcribe 2 and Transcribe 2 Nano detect the spoken language themselves, return word timestamps, and leave out fillers such as "um" (CrispASR's clean transcript mode)
+- 03-2026 runs mandatory Silero voice activity detection before transcription to suppress silence and low-noise hallucinations. Transcribe 2 runs without it: in TypeWhisper's tests, it returned no text for silence, hum, and room noise, and the voice activity detection of 03-2026 made its results worse
 - Batch transcription for dictation and file transcription
 - No cloud API key required; an optional Hugging Face token can increase model download rate limits
 - No streaming, translation, speaker diarization, or dictionary term boosting; on Windows, a local live preview transcribes the growing recording while you speak
 - Model, runtime, and VAD assets are pinned and checksum-verified
-- Cohere model weights are Apache-2.0 licensed; CrispASR and the VAD model are MIT licensed
+- The model weights of Cohere Transcribe 2 (`CohereLabs/cohere-transcribe-2.0`), Transcribe 2 Nano (`CohereLabs/cohere-transcribe-2.0-nano`), and 03-2026 are Apache-2.0 licensed. The add-on downloads GGUF conversions from `cstr/cohere-transcribe-2.0-GGUF`, `cstr/cohere-transcribe-2.0-nano-GGUF`, and `cstr/cohere-transcribe-03-2026-GGUF` on Hugging Face. CrispASR and the VAD model are MIT licensed
 
 ## Platform Differences
 
@@ -118,13 +156,13 @@ The macOS settings target 8 GB or larger Macs for Q4_K, Q5_0, and Q6_K. A 16 GB 
   <tbody>
     <tr>
       <td>Runtime</td>
-      <td>CrispASR with Metal</td>
-      <td>CrispASR with CPU, NVIDIA CUDA, or Vulkan</td>
+      <td>CrispASR with Metal: 0.8.57 for Transcribe 2, 0.8.24 for 03-2026</td>
+      <td>CrispASR on the CPU, with NVIDIA CUDA, or with Vulkan: 0.8.57 for Transcribe 2, 0.8.24 for 03-2026, each in its own folder</td>
     </tr>
     <tr>
       <td>Language handling</td>
-      <td>Uses the selected language; with automatic detection, the Language Detection add-on picks one of the 14 languages, and without it, or when it is unsure, the first of your preferred macOS languages that Cohere supports is used</td>
-      <td>Uses an explicit language hint when available; otherwise uses local ECAPA language identification</td>
+      <td>Transcribe 2 uses the selected language or detects it itself. 03-2026 uses the selected language; with automatic detection, the Language Detection add-on picks one of the 14 languages, and without it, or when it is unsure, the first of your preferred macOS languages that Cohere supports is used</td>
+      <td>Transcribe 2 uses an explicit language hint when available and otherwise detects the language itself. 03-2026 uses an explicit language hint when available; otherwise uses local ECAPA language identification</td>
     </tr>
     <tr>
       <td>Backend selection</td>
@@ -141,9 +179,23 @@ The macOS settings target 8 GB or larger Macs for Q4_K, Q5_0, and Q6_K. A 16 GB 
 
 ## Benchmarks
 
-These are controlled FLEURS comparisons, not a promise that every microphone, accent, or conversational dictation will produce the same result.
+### Transcribe 2 on a Mac
 
-### Directional macOS Quantization Check
+TypeWhisper ran the GGUF files through CrispASR with Metal on the 4,985 recordings of the [TypeWhisper benchmark](https://typewhisper.github.io/typewhisper-benchmark/?view=model&model=cohere:cohere-transcribe-2.0) in English, German, French, Spanish, Italian, Portuguese, and Dutch, with the language of each recording set and the server options of the add-on. Word error rate over all recordings, lower is better:
+
+| Model | Word error rate |
+| --- | --- |
+| Transcribe 2 (Q5_K) | **4.98%** |
+| Transcribe 2 (Q8_0) | **4.98%** |
+| Transcribe 2 Nano (Q8_0) | 5.97% |
+| 03-2026 Fast (Q5_0) | 6.53% |
+| 03-2026 Maximum precision (Q8_0) | 6.58% |
+
+Through Cohere's API, the full Transcribe 2 model reached 4.96% on the same recordings. With the voice activity detection of 03-2026 in front of it, Transcribe 2 Q5_K went from 4.98% to 5.23%, worse in every language, which is why Transcribe 2 runs without it. The measurements and test steps are in [macOS pull request #2137](https://github.com/TypeWhisper/typewhisper-mac/pull/2137). The benchmark lists the three Transcribe 2 files as local models, with results per language ([benchmark pull request #43](https://github.com/TypeWhisper/typewhisper-benchmark/pull/43)).
+
+### 03-2026: Directional macOS Quantization Check
+
+The following 03-2026 measurements are controlled FLEURS comparisons, not a promise that every microphone, accent, or conversational dictation will produce the same result.
 
 This product-selection run used an Apple M1 Pro with 16 GiB unified memory, CrispASR 0.8.24 with Metal and mandatory Silero VAD, and the same first five FLEURS clips for each of 13 languages. Each quantization processed 65 clips. WER was the primary metric except for Japanese, Mandarin Chinese, and Korean, where CER was used.
 
@@ -191,7 +243,7 @@ This product-selection run used an Apple M1 Pro with 16 GiB unified memory, Cris
 
 Q5_0 provided the best measured balance in this small run. Q4_K remained a credible compact option, while Q6_K and Q8_0 did not demonstrate a general accuracy advantage. See [macOS issue #1031](https://github.com/TypeWhisper/typewhisper-mac/issues/1031) for the per-language figures, methodology, startup measurements, and limitations.
 
-### Controlled Windows Quantization Benchmark
+### 03-2026: Controlled Windows Quantization Benchmark
 
 The Windows run used an AMD Ryzen 7 7800X3D, an NVIDIA GeForce RTX 4060 Ti, 32 GB system memory, and CrispASR 0.8.24 with CUDA. It processed the same 50 clips in all 14 languages for all four variants: 2,800 speech transcriptions in total.
 
@@ -244,7 +296,7 @@ The Windows run used an AMD Ryzen 7 7800X3D, an NVIDIA GeForce RTX 4060 Ti, 32 G
 
 All 2,800 speech clips completed successfully, and mandatory VAD returned an empty result for all 12 silence and low-noise checks. Peak working set measures process memory, not GPU VRAM. See [Windows issue #339](https://github.com/TypeWhisper/typewhisper-win/issues/339) for per-language results, exact revisions, reproduction steps, and limitations.
 
-### Earlier Cohere-versus-Parakeet Evaluation
+### 03-2026: Earlier Cohere-versus-Parakeet Evaluation
 
 An earlier 13-language FLEURS comparison found the Cohere candidate particularly strong for German, Spanish, Polish, Japanese, Mandarin Chinese, Korean, Vietnamese, and Arabic. Parakeet remained much faster and smaller and performed better for English and Italian.
 
@@ -254,15 +306,15 @@ That comparison in [macOS issue #1031](https://github.com/TypeWhisper/typewhispe
 
 1. In TypeWhisper, open **Settings > Discover plugins** and install **Cohere Transcribe (Local)**. The add-on then appears in the Settings sidebar, and its page opens.
 2. Add a Hugging Face token only if anonymous downloads are rate-limited.
-3. Choose a quantization. Start with **Fast (Q5_0)** unless download size or memory use is more important.
+3. Choose a model. Start with **Transcribe 2 (Q5_K)**, or choose **Transcribe 2 Nano** if download size or speed matters more than accuracy.
 4. On Windows, leave **Processing device** on **Automatic** or choose **CPU**, **NVIDIA CUDA**, or **Vulkan**.
-5. Download and load the selected model. On macOS, the quantizations are listed one below another; click **Download & Load** next to the one you want.
+5. Download and load the selected model. On macOS, the models are listed one below another; click **Download & Load** next to the one you want.
 6. Select Cohere Transcribe (Local) as the transcription engine in Settings or in a profile.
-7. On macOS, select one of the 14 supported languages before transcribing, or enable the **Language Detection** add-on if you use automatic detection.
+7. With Transcribe 2, leave the spoken language on automatic detection or select one language. With a 03-2026 file on macOS, select one of the 14 supported languages, or enable the **Language Detection** add-on if you use automatic detection.
 
 ## Notes
 
 - The add-on downloads model and runtime assets separately; they are not embedded in the add-on bundle.
-- Only one Cohere quantization is loaded at a time.
+- Only one Cohere model is loaded at a time.
 - Dictionary corrections can still run after transcription, but Cohere does not support dictionary term boosting during inference.
-- Use the existing Cohere add-on when you specifically want Cohere's cloud Transcribe API.
+- Use the existing [Cohere](/en/addons/cohere/) add-on when you specifically want Cohere's cloud Transcribe API.
