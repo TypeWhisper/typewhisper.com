@@ -401,7 +401,7 @@ test.describe("add-on platform editions", () => {
       page.getByRole("heading", { level: 1, name: "Cohere für macOS" }),
     ).toBeVisible();
     await expect(page.getByText("Cloud-Transkription über Cohere Transcribe")).toBeVisible();
-    await expect(page.getByText("1.0.6", { exact: true })).toBeVisible();
+    await expect(page.getByText("1.2.0", { exact: true })).toBeVisible();
     await expect(
       page.locator('img[src="/screenshots/de/plugins/cohere.png"]'),
     ).toBeVisible();
@@ -416,8 +416,8 @@ test.describe("add-on platform editions", () => {
     await page.getByTestId("addon-edition-switcher").locator('a[data-platform="windows"]').click();
     await expect(page).toHaveURL(/\/de\/addons\/cohere\/windows\/$/);
     await expect(page.getByText("LLM-Anbieter für Workflow-Prompts")).toBeVisible();
-    await expect(page.getByText("Cohere Transcribe in 14 Sprachen")).toBeVisible();
-    await expect(page.getByText("1.1.4", { exact: true })).toBeVisible();
+    await expect(page.getByText("Cohere Transcribe 2 in 14 Sprachen")).toBeVisible();
+    await expect(page.getByText("1.2.0", { exact: true })).toBeVisible();
     await expect(
       page.locator(
         'img[src="/screenshots/windows/plugins/com.typewhisper.cohere.de.png"]',

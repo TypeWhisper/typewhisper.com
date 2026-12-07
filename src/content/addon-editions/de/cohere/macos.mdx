@@ -1,24 +1,28 @@
 ---
+# RELEASE-DAY: releaseUrl funktioniert erst, wenn plugin-cohere-v1.2.0 veröffentlicht ist. Die macOS-Screenshots (public/screenshots/{en,de,}/plugins/cohere.*) mit der Modellauswahl von 1.2.0 neu aufnehmen.
 familySlug: "cohere"
 platform: "mac"
-version: "1.0.6"
-description: "Cohere Transcribe als Cloud-Spracherkennung für 14 Sprachen."
+version: "1.2.0"
+description: "Cohere Transcribe 2, Transcribe 2 Nano und 03-2026 als Cloud-Spracherkennung für 14 Sprachen."
 id: "com.typewhisper.cohere"
-minAppVersion: "1.8.0"
+minAppVersion: "1.8.1"
 minOsVersion: "14.0"
 requirements:
-  - "TypeWhisper 1.8.0 oder neuer"
+  - "TypeWhisper 1.8.1 oder neuer"
   - "macOS 14.0 oder neuer"
+  - "Ein API-Key von Cohere"
 highlights:
-  - "Cloud-Transkription über Cohere Transcribe"
-  - "Explizite Auswahl aus 14 unterstützten Sprachen"
-  - "Englisch als Fallback ohne Sprachwahl; keine automatische Erkennung"
+  - "Cloud-Transkription über Cohere Transcribe 2, seit Version 1.2.0 der Standard"
+  - "Transcribe 2 empfohlen für Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch und Niederländisch"
+  - "Transcribe 2 und Transcribe 2 Nano erkennen die gesprochene Sprache selbst; 03-2026 braucht eine ausgewählte Sprache"
+  - "Bereinigte Transkripte ohne Füllwörter wie „ähm“ und Wortzeitstempel mit Transcribe 2 und Transcribe 2 Nano"
+  - "Die 14 von Cohere dokumentierten Sprachen"
   - "Kein Wörterbuch-Boosting während der Erkennung"
   - "Aufnahmen über 10 Minuten werden in Teilen von höchstens 10 Minuten gesendet, unter Coheres Grenze von 25 MB pro Anfrage"
 configuration:
   - "API-Key im macOS-Schlüsselbund speichern, prüfen oder entfernen"
-  - "Transkriptionsmodell in den Add-on- oder Provider-Einstellungen wählen"
+  - "Cohere Transcribe 2, Transcribe 2 Nano oder 03-2026 in den Add-on- oder Provider-Einstellungen wählen"
 sourceUrl: "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/CoherePlugin"
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-cohere-v1.0.6"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-cohere-v1.2.0"
 processing: "cloud"
 ---

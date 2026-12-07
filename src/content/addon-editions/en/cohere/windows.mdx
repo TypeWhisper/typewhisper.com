@@ -1,8 +1,9 @@
 ---
+# RELEASE-DAY: releaseUrl only works once plugin-cohere-v1.2.0 is published on typewhisper-win. Compare the Transcribe 2 lines with pr-windows.md on Marco-Privat: Nano in the model list, what the default transcription language does with Transcribe 2, the one-time switch from 03-2026, and the minimum TypeWhisper version.
 familySlug: "cohere"
 platform: "windows"
-version: "1.1.4"
-description: "Cohere Transcribe for cloud dictation and Cohere Command for workflow prompts, with one Cohere API key."
+version: "1.2.0"
+description: "Cohere Transcribe 2 for cloud dictation and Cohere Command for workflow prompts, with one Cohere API key."
 id: "com.typewhisper.cohere"
 minAppVersion: "1.1.0"
 requirements:
@@ -10,7 +11,10 @@ requirements:
   - "Windows 10 or newer"
   - "A Cohere API key"
 highlights:
-  - "Cloud speech-to-text with Cohere Transcribe in 14 languages"
+  - "Cloud speech-to-text with Cohere Transcribe 2 in 14 languages; Transcribe 2 Nano and 03-2026 stay available"
+  - "Transcribe 2 recommended for German, French, Spanish, Italian, Portuguese, and Dutch"
+  - "Version 1.2.0 switches a saved 03-2026 selection to Transcribe 2 once; a model saved in a workflow or set by an administrator policy stays as it is"
+  - "Clean transcripts without fillers such as “um” with Transcribe 2"
   - "A default transcription language that is used when the spoken language is set to automatic"
   - "LLM provider for workflow prompts with Command A or another Cohere model ID"
   - "Provider-default or custom temperature from 0 to 2"
@@ -24,6 +28,6 @@ configuration:
   - "Select Save settings, then Check connection"
   - "If Use selected model appears, select it to use Cohere Transcribe for dictation"
 sourceUrl: "https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.Cohere"
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-cohere-v1.1.4"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-cohere-v1.2.0"
 processing: "cloud"
 ---

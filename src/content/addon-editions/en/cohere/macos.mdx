@@ -1,24 +1,28 @@
 ---
+# RELEASE-DAY: releaseUrl only works once plugin-cohere-v1.2.0 is published. Refresh the macOS screenshots (public/screenshots/{en,de,}/plugins/cohere.*) with the 1.2.0 model picker.
 familySlug: "cohere"
 platform: "mac"
-version: "1.0.6"
-description: "Cohere Transcribe cloud speech recognition for 14 languages."
+version: "1.2.0"
+description: "Cohere Transcribe 2, Transcribe 2 Nano, and 03-2026 as cloud speech recognition for 14 languages."
 id: "com.typewhisper.cohere"
-minAppVersion: "1.8.0"
+minAppVersion: "1.8.1"
 minOsVersion: "14.0"
 requirements:
-  - "TypeWhisper 1.8.0 or newer"
+  - "TypeWhisper 1.8.1 or newer"
   - "macOS 14.0 or newer"
+  - "A Cohere API key"
 highlights:
-  - "Cloud transcription through Cohere Transcribe"
-  - "Explicit selection from 14 supported languages"
-  - "English fallback without a language selection; no automatic detection"
+  - "Cloud transcription through Cohere Transcribe 2, the default since version 1.2.0"
+  - "Transcribe 2 recommended for German, French, Spanish, Italian, Portuguese, and Dutch"
+  - "Transcribe 2 and Transcribe 2 Nano detect the spoken language themselves; 03-2026 needs a selected language"
+  - "Clean transcripts without fillers such as “um” and word timestamps with Transcribe 2 and Transcribe 2 Nano"
+  - "Cohere's 14 documented languages"
   - "No dictionary term boosting during recognition"
   - "Recordings longer than 10 minutes are sent in parts of up to 10 minutes, below Cohere's limit of 25 MB per request"
 configuration:
   - "Store, validate, or remove the API key in macOS Keychain"
-  - "Choose the transcription model in add-on or provider settings"
+  - "Choose Cohere Transcribe 2, Transcribe 2 Nano, or 03-2026 in the add-on or provider settings"
 sourceUrl: "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/CoherePlugin"
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-cohere-v1.0.6"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-cohere-v1.2.0"
 processing: "cloud"
 ---

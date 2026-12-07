@@ -1,8 +1,9 @@
 ---
+# RELEASE-DAY: releaseUrl funktioniert erst, wenn plugin-cohere-v1.2.0 in typewhisper-win veröffentlicht ist. Die Zeilen zu Transcribe 2 mit pr-windows.md auf Marco-Privat abgleichen: Nano in der Modellliste, was die Standardsprache mit Transcribe 2 macht, der einmalige Wechsel von 03-2026, die Mindestversion von TypeWhisper.
 familySlug: "cohere"
 platform: "windows"
-version: "1.1.4"
-description: "Cohere Transcribe für Cloud-Diktat und Cohere Command für Workflow-Prompts, mit einem Cohere-API-Schlüssel."
+version: "1.2.0"
+description: "Cohere Transcribe 2 für Cloud-Diktat und Cohere Command für Workflow-Prompts, mit einem Cohere-API-Schlüssel."
 id: "com.typewhisper.cohere"
 minAppVersion: "1.1.0"
 requirements:
@@ -10,7 +11,10 @@ requirements:
   - "Windows 10 oder neuer"
   - "Ein API-Schlüssel von Cohere"
 highlights:
-  - "Cloudbasierte Sprach-zu-Text-Verarbeitung mit Cohere Transcribe in 14 Sprachen"
+  - "Cloudbasierte Sprach-zu-Text-Verarbeitung mit Cohere Transcribe 2 in 14 Sprachen; Transcribe 2 Nano und 03-2026 bleiben verfügbar"
+  - "Transcribe 2 empfohlen für Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch und Niederländisch"
+  - "Version 1.2.0 stellt ein gespeichertes 03-2026 einmalig auf Transcribe 2 um; ein in einem Workflow gespeichertes oder per Administratorrichtlinie gesetztes Modell bleibt unverändert"
+  - "Bereinigte Transkripte ohne Füllwörter wie „ähm“ mit Transcribe 2"
   - "Eine Standardsprache für die Transkription, die gilt, wenn die gesprochene Sprache auf automatisch steht"
   - "LLM-Anbieter für Workflow-Prompts mit Command A oder einer anderen Cohere-Modell-ID"
   - "Temperatur nach Anbietervorgabe oder eigener Wert von 0 bis 2"
@@ -24,6 +28,6 @@ configuration:
   - "Wähle „Einstellungen speichern“ und danach „Verbindung prüfen“"
   - "Wähle, falls angezeigt, „Ausgewähltes Modell verwenden“, damit Cohere Transcribe dein Diktat transkribiert"
 sourceUrl: "https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.Cohere"
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-cohere-v1.1.4"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-cohere-v1.2.0"
 processing: "cloud"
 ---

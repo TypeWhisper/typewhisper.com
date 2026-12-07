@@ -4,7 +4,7 @@ name: Cohere
 author: TypeWhisper
 icon: AudioWaveform
 brandLogo: cohere
-description: "Cohere Transcribe speech recognition on macOS and Windows, plus Cohere Command LLM workflows on Windows."
+description: "Cohere Transcribe 2 speech recognition on macOS and Windows, plus Cohere Command LLM workflows on Windows."
 categories:
   - transcription
   - llm
@@ -20,25 +20,61 @@ sourceUrls:
 principalClass: CoherePlugin
 ---
 
+{/* RELEASE-DAY: Before pushing, check that the benchmark link opens the Transcribe 2 model view (benchmark PR merged, Pages deployed), that docs.cohere.com/docs/transcribe describes Transcribe 2, and that the open-weights ranking still holds (notes/ranks_open_weights.py on the current benchmark main). */}
+
 ## About this edition
 
 On macOS, Cohere uses the **Cohere Transcribe** cloud API. On Windows, the add-on provides the same **Cohere Transcribe** cloud API and **Cohere Command** for text workflows. The following steps apply to macOS.
 
-## Model and language
+## Models
 
-The transcription model is `cohere-transcribe-03-2026`. [Cohere documents](https://docs.cohere.com/docs/transcribe) support for Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish, and Vietnamese.
+Since version 1.2.0, the macOS edition offers three models. **Cohere Transcribe 2** is the default.
 
-The current macOS plugin advertises a different language list: it includes Bengali, Hindi, Russian, Swahili, and Turkish, and omits Dutch, Greek, Italian, Polish, and Vietnamese. Choose a language supported by both the model and the plugin; a language appearing in the app does not establish model support.
+| Model | API ID | Language | Word timestamps |
+| --- | --- | --- | --- |
+| **Cohere Transcribe 2** (default) | `cohere-transcribe-2.0` | Detects the spoken language | Yes |
+| Cohere Transcribe 2 Nano | `cohere-transcribe-2.0-nano` | Detects the spoken language | Yes |
+| Cohere Transcribe 03-2026 | `cohere-transcribe-03-2026` | Needs a selected language | No |
 
-Select the spoken language explicitly. Without a language selection, the macOS edition sends English; it does not perform automatic language detection. Dictionary terms are not passed as inference hints. Local dictionary corrections can still run after transcription.
+**Use Transcribe 2 for German, French, Spanish, Italian, Portuguese, and Dutch.** Among the open-weights models in the [TypeWhisper benchmark](https://typewhisper.github.io/typewhisper-benchmark/?view=model&model=cohere:cohere-transcribe-2.0), it has the lowest word error rate on the core suites in these six languages.
+
+Earlier versions of the add-on saved no model choice, so after the update to 1.2.0 the add-on uses Transcribe 2. If you want to keep 03-2026, select it under **Model** in the add-on settings.
+
+## Accuracy
+
+The benchmark sent each recording the way this add-on does, with the recording's language set. Word error rate on the core suites, lower is better:
+
+| Language (recordings) | Transcribe 2 | Transcribe 2 Nano | 03-2026 |
+| --- | --- | --- | --- |
+| German (180) | **3.67%** | 4.38% | 5.15% |
+| French (350) | **3.90%** | 5.71% | 5.16% |
+| Spanish (350) | **2.16%** | 3.10% | 2.92% |
+| Italian (350) | **3.32%** | 4.71% | 4.61% |
+| Portuguese (350) | **2.83%** | 4.13% | 6.50% |
+| Dutch (350) | **4.79%** | 6.08% | 6.60% |
+| English (280) | **4.20%** | 5.35% | 5.02% |
+
+Over all 4,985 recordings in these seven languages, including the diagnostic suites, Transcribe 2 reached 4.96%, Nano 5.97%, and 03-2026 6.23%. Through Cohere's API, Nano was also slower than Transcribe 2: the median response took 653 ms, against 347 ms for Transcribe 2.
+
+## Language
+
+All three models cover the 14 languages that [Cohere documents](https://docs.cohere.com/docs/transcribe): Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish, and Vietnamese. Version 1.2.0 offers exactly these 14 languages. Versions up to 1.0.6 listed a different set.
+
+- **Transcribe 2 and Nano:** with automatic language detection in TypeWhisper, the add-on sends `language=auto` and Cohere detects the language. This also works when you switch between languages, such as German and English. A selected language is sent as it is.
+- **03-2026:** the model needs a language. With automatic detection, the Language Detection add-on picks one of the 14 languages; without it, or when it is unsure, the first of your preferred macOS languages that Cohere supports is used. The add-on no longer sends English when no language is known.
+
+For Transcribe 2 and Nano, the add-on also sends `transcript_mode=clean`. Cohere then leaves out fillers such as "um" and repeated words. 03-2026 does not accept this field, so its requests are unchanged.
+
+Transcribe 2 and Nano return word timestamps. TypeWhisper uses them where it keeps word times, for example for speaker detection and in its HTTP API. Dictionary terms are not passed as inference hints. Local dictionary corrections can still run after transcription.
 
 ## Setup
 
 1. In TypeWhisper, open **Settings > Discover plugins** and install **Cohere**. The add-on then appears in the Settings sidebar, and its page opens.
 2. Save and validate your Cohere API key. The key is stored in macOS Keychain.
-3. Select Cohere as the transcription provider and set the spoken language.
-4. Check a short recording in that language.
+3. Keep **Cohere Transcribe 2** selected under **Model**, or choose Transcribe 2 Nano or 03-2026.
+4. Select Cohere as the transcription provider. Leave the spoken language on automatic detection, or select one language if you always speak the same one.
+5. Check a short recording.
 
-Cohere takes at most 25 MB per request, about 13 minutes of audio. Since version 1.0.6, the macOS edition sends recordings longer than 10 minutes in parts of up to 10 minutes, cut at a quiet moment, and joins the text.
+Cohere takes at most 25 MB per request, about 13 minutes of audio. The macOS edition sends recordings longer than 10 minutes in parts of up to 10 minutes, cut at a quiet moment, and joins the text. Word timestamps from later parts are shifted to their place in the recording.
 
-Audio is sent to Cohere. For local recognition, use the separate **Cohere Transcribe (Local)** add-on.
+Audio is sent to Cohere. To run Transcribe 2 on your own computer, use the separate [Cohere Transcribe (Local)](/en/addons/cohere-local/) add-on.

@@ -4,7 +4,7 @@ name: Cohere
 author: TypeWhisper
 icon: AudioWaveform
 brandLogo: cohere
-description: "Cohere Transcribe für Spracherkennung auf macOS und Windows, dazu Cohere Command für LLM-Workflows auf Windows."
+description: "Cohere Transcribe 2 für Spracherkennung auf macOS und Windows, dazu Cohere Command für LLM-Workflows auf Windows."
 categories:
   - transcription
   - llm
@@ -20,25 +20,61 @@ sourceUrls:
 principalClass: CoherePlugin
 ---
 
+{/* RELEASE-DAY: Vor dem Push prüfen, ob der Benchmark-Link die Modellansicht von Transcribe 2 öffnet (Benchmark-PR gemergt, Pages deployt), ob docs.cohere.com/docs/transcribe Transcribe 2 beschreibt und ob der Open-Weights-Rang noch stimmt (notes/ranks_open_weights.py auf dem aktuellen Benchmark-main). */}
+
 ## Über diese Edition
 
 Auf macOS verwendet Cohere die Cloud-API **Cohere Transcribe**. Auf Windows stellt das gleichnamige Add-on dieselbe Cloud-API **Cohere Transcribe** und zusätzlich **Cohere Command** für Text-Workflows bereit. Die folgenden Schritte gelten für macOS.
 
-## Modell und Sprache
+## Modelle
 
-Das Transkriptionsmodell heißt `cohere-transcribe-03-2026`. [Cohere dokumentiert](https://docs.cohere.com/docs/transcribe) Unterstützung für Arabisch, Chinesisch, Deutsch, Englisch, Französisch, Griechisch, Italienisch, Japanisch, Koreanisch, Niederländisch, Polnisch, Portugiesisch, Spanisch und Vietnamesisch.
+Seit Version 1.2.0 bietet die macOS-Edition drei Modelle. **Cohere Transcribe 2** ist der Standard.
 
-Das aktuelle macOS-Plugin meldet eine abweichende Sprachliste: Es enthält Bengalisch, Hindi, Russisch, Suaheli und Türkisch; Griechisch, Italienisch, Niederländisch, Polnisch und Vietnamesisch fehlen. Wähle eine Sprache, die sowohl Modell als auch Plugin unterstützen. Ein Eintrag in der App belegt noch keine Unterstützung durch das Modell.
+| Modell | API-ID | Sprache | Wortzeitstempel |
+| --- | --- | --- | --- |
+| **Cohere Transcribe 2** (Standard) | `cohere-transcribe-2.0` | Erkennt die gesprochene Sprache | Ja |
+| Cohere Transcribe 2 Nano | `cohere-transcribe-2.0-nano` | Erkennt die gesprochene Sprache | Ja |
+| Cohere Transcribe 03-2026 | `cohere-transcribe-03-2026` | Braucht eine ausgewählte Sprache | Nein |
 
-Wähle die gesprochene Sprache ausdrücklich. Ohne Sprachwahl sendet die macOS-Edition Englisch; sie führt keine automatische Spracherkennung durch. Wörterbuchbegriffe werden nicht als Inferenz-Hinweise übergeben. Lokale Wörterbuchkorrekturen können nach der Transkription weiter angewendet werden.
+**Für Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch und Niederländisch empfehlen wir Transcribe 2.** Unter den Open-Weights-Modellen im [TypeWhisper-Benchmark](https://typewhisper.github.io/typewhisper-benchmark/?view=model&model=cohere:cohere-transcribe-2.0) hat es in diesen sechs Sprachen die niedrigste Wortfehlerrate auf den Kern-Suites.
+
+Frühere Versionen des Add-ons haben keine Modellwahl gespeichert. Nach dem Update auf 1.2.0 verwendet das Add-on deshalb Transcribe 2. Wenn du bei 03-2026 bleiben möchtest, wähle es in den Add-on-Einstellungen unter **Modell**.
+
+## Genauigkeit
+
+Der Benchmark hat jede Aufnahme so gesendet wie dieses Add-on, mit der Sprache der Aufnahme. Wortfehlerrate auf den Kern-Suites, niedriger ist besser:
+
+| Sprache (Aufnahmen) | Transcribe 2 | Transcribe 2 Nano | 03-2026 |
+| --- | --- | --- | --- |
+| Deutsch (180) | **3,67 %** | 4,38 % | 5,15 % |
+| Französisch (350) | **3,90 %** | 5,71 % | 5,16 % |
+| Spanisch (350) | **2,16 %** | 3,10 % | 2,92 % |
+| Italienisch (350) | **3,32 %** | 4,71 % | 4,61 % |
+| Portugiesisch (350) | **2,83 %** | 4,13 % | 6,50 % |
+| Niederländisch (350) | **4,79 %** | 6,08 % | 6,60 % |
+| Englisch (280) | **4,20 %** | 5,35 % | 5,02 % |
+
+Über alle 4.985 Aufnahmen in diesen sieben Sprachen, einschließlich der Diagnose-Suites, kam Transcribe 2 auf 4,96 %, Nano auf 5,97 % und 03-2026 auf 6,23 %. Über die API von Cohere war Nano außerdem langsamer als Transcribe 2: Die Antwort kam im Median nach 653 ms, bei Transcribe 2 nach 347 ms.
+
+## Sprache
+
+Alle drei Modelle decken die 14 Sprachen ab, die [Cohere dokumentiert](https://docs.cohere.com/docs/transcribe): Arabisch, Chinesisch, Deutsch, Englisch, Französisch, Griechisch, Italienisch, Japanisch, Koreanisch, Niederländisch, Polnisch, Portugiesisch, Spanisch und Vietnamesisch. Version 1.2.0 bietet genau diese 14 Sprachen an. Bis Version 1.0.6 war die Liste eine andere.
+
+- **Transcribe 2 und Nano:** Bei automatischer Spracherkennung in TypeWhisper sendet das Add-on `language=auto`, und Cohere erkennt die Sprache selbst. Das klappt auch, wenn du zwischen Sprachen wechselst, etwa zwischen Deutsch und Englisch. Eine ausgewählte Sprache wird unverändert gesendet.
+- **03-2026:** Das Modell braucht eine Sprache. Bei automatischer Spracherkennung wählt das Add-on Language Detection eine der 14 Sprachen; ohne es oder wenn es unsicher ist, gilt die erste deiner bevorzugten macOS-Sprachen, die Cohere unterstützt. Ohne bekannte Sprache sendet das Add-on nicht mehr Englisch.
+
+Für Transcribe 2 und Nano sendet das Add-on außerdem `transcript_mode=clean`. Cohere lässt dann Füllwörter wie „ähm“ und Wortwiederholungen weg. 03-2026 nimmt dieses Feld nicht an, seine Anfragen bleiben unverändert.
+
+Transcribe 2 und Nano liefern Wortzeitstempel. TypeWhisper nutzt sie dort, wo es Wortzeiten speichert, etwa für die Sprechererkennung und in seiner HTTP-API. Wörterbuchbegriffe werden nicht als Inferenz-Hinweise übergeben. Lokale Wörterbuchkorrekturen können nach der Transkription weiter angewendet werden.
 
 ## Einrichtung
 
 1. Öffne in TypeWhisper **Einstellungen > Plugins entdecken** und installiere **Cohere**. Das Add-on erscheint danach in der Seitenleiste der Einstellungen, und seine Seite öffnet sich.
 2. Speichere und validiere deinen Cohere-API-Key. Er wird im macOS-Schlüsselbund gespeichert.
-3. Wähle Cohere als Transkriptionsanbieter und stelle die gesprochene Sprache ein.
-4. Prüfe eine kurze Aufnahme mit dieser Sprache.
+3. Lass unter **Modell** **Cohere Transcribe 2** ausgewählt oder wähle Transcribe 2 Nano oder 03-2026.
+4. Wähle Cohere als Transkriptionsanbieter. Lass die gesprochene Sprache auf automatischer Erkennung oder wähle eine Sprache, wenn du immer dieselbe sprichst.
+5. Prüfe eine kurze Aufnahme.
 
-Cohere nimmt höchstens 25 MB pro Anfrage an, etwa 13 Minuten Audio. Seit Version 1.0.6 sendet die macOS-Edition Aufnahmen über 10 Minuten in Teilen von höchstens 10 Minuten, geschnitten an einer leisen Stelle, und setzt den Text zusammen.
+Cohere nimmt höchstens 25 MB pro Anfrage an, etwa 13 Minuten Audio. Die macOS-Edition sendet Aufnahmen über 10 Minuten in Teilen von höchstens 10 Minuten, geschnitten an einer leisen Stelle, und setzt den Text zusammen. Wortzeitstempel aus späteren Teilen werden an ihre Stelle in der Aufnahme verschoben.
 
-Audio wird an Cohere gesendet. Für lokale Erkennung gibt es das separate Add-on **Cohere Transcribe (Local)**.
+Audio wird an Cohere gesendet. Um Transcribe 2 auf deinem eigenen Computer auszuführen, nutze das separate Add-on [Cohere Transcribe (Local)](/de/addons/cohere-local/).
