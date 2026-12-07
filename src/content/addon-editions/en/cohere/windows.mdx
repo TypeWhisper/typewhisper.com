@@ -1,28 +1,29 @@
 ---
-# RELEASE-DAY: releaseUrl only works once plugin-cohere-v1.2.0 is published on typewhisper-win. Compare the Transcribe 2 lines with pr-windows.md on Marco-Privat: Nano in the model list, what the default transcription language does with Transcribe 2, the one-time switch from 03-2026, and the minimum TypeWhisper version.
+# RELEASE-DAY: releaseUrl only works once plugin-cohere-v1.2.0 is published on typewhisper-win (typewhisper-win PR #846).
 familySlug: "cohere"
 platform: "windows"
 version: "1.2.0"
 description: "Cohere Transcribe 2 for cloud dictation and Cohere Command for workflow prompts, with one Cohere API key."
 id: "com.typewhisper.cohere"
-minAppVersion: "1.1.0"
+minAppVersion: "1.3.0"
 requirements:
-  - "TypeWhisper 1.1.0 or newer"
+  - "TypeWhisper 1.3.0 or newer"
   - "Windows 10 or newer"
   - "A Cohere API key"
 highlights:
   - "Cloud speech-to-text with Cohere Transcribe 2 in 14 languages; Transcribe 2 Nano and 03-2026 stay available"
   - "Transcribe 2 recommended for German, French, Spanish, Italian, Portuguese, and Dutch"
-  - "Version 1.2.0 switches a saved 03-2026 selection to Transcribe 2 once; a model saved in a workflow or set by an administrator policy stays as it is"
-  - "Clean transcripts without fillers such as “um” with Transcribe 2"
-  - "A default transcription language that is used when the spoken language is set to automatic"
+  - "Version 1.2.0 moves a 03-2026 choice saved by an earlier version to Transcribe 2 once; choosing 03-2026 afterwards keeps it, and a model stored by TypeWhisper itself, such as a workflow's transcription model or a managed policy, stays as it is"
+  - "Transcribe 2 and Transcribe 2 Nano detect the spoken language when it is set to automatic, return word timestamps, and leave out fillers such as “um”"
+  - "A default transcription language for 03-2026, which is used when the spoken language is set to automatic"
   - "LLM provider for workflow prompts with Command A or another Cohere model ID"
   - "Provider-default or custom temperature from 0 to 2"
   - "Audio uploads of up to 25 MB per recording"
   - "Processing through the Cohere cloud API"
 configuration:
   - "Enter your Cohere API key"
-  - "Choose the Default transcription language"
+  - "Keep Cohere Transcribe 2 as the Transcription model or choose Cohere Transcribe 2 Nano or Cohere Transcribe 03-2026"
+  - "With Cohere Transcribe 03-2026, choose the Default transcription language"
   - "Keep command-a-03-2025 as the Text model ID or enter another Cohere model ID"
   - "Optionally set Temperature to Custom and enter a Custom temperature (0–2)"
   - "Select Save settings, then Check connection"

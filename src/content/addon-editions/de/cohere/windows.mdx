@@ -1,28 +1,29 @@
 ---
-# RELEASE-DAY: releaseUrl funktioniert erst, wenn plugin-cohere-v1.2.0 in typewhisper-win veröffentlicht ist. Die Zeilen zu Transcribe 2 mit pr-windows.md auf Marco-Privat abgleichen: Nano in der Modellliste, was die Standardsprache mit Transcribe 2 macht, der einmalige Wechsel von 03-2026, die Mindestversion von TypeWhisper.
+# RELEASE-DAY: releaseUrl funktioniert erst, wenn plugin-cohere-v1.2.0 in typewhisper-win veröffentlicht ist (typewhisper-win PR #846).
 familySlug: "cohere"
 platform: "windows"
 version: "1.2.0"
 description: "Cohere Transcribe 2 für Cloud-Diktat und Cohere Command für Workflow-Prompts, mit einem Cohere-API-Schlüssel."
 id: "com.typewhisper.cohere"
-minAppVersion: "1.1.0"
+minAppVersion: "1.3.0"
 requirements:
-  - "TypeWhisper 1.1.0 oder neuer"
+  - "TypeWhisper 1.3.0 oder neuer"
   - "Windows 10 oder neuer"
   - "Ein API-Schlüssel von Cohere"
 highlights:
   - "Cloudbasierte Sprach-zu-Text-Verarbeitung mit Cohere Transcribe 2 in 14 Sprachen; Transcribe 2 Nano und 03-2026 bleiben verfügbar"
   - "Transcribe 2 empfohlen für Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch und Niederländisch"
-  - "Version 1.2.0 stellt ein gespeichertes 03-2026 einmalig auf Transcribe 2 um; ein in einem Workflow gespeichertes oder per Administratorrichtlinie gesetztes Modell bleibt unverändert"
-  - "Bereinigte Transkripte ohne Füllwörter wie „ähm“ mit Transcribe 2"
-  - "Eine Standardsprache für die Transkription, die gilt, wenn die gesprochene Sprache auf automatisch steht"
+  - "Version 1.2.0 stellt ein von einer früheren Version gespeichertes 03-2026 einmalig auf Transcribe 2 um; wer danach 03-2026 wählt, behält es, und ein Modell, das TypeWhisper selbst speichert, etwa das Transkriptionsmodell eines Workflows oder eine verwaltete Richtlinie, bleibt unverändert"
+  - "Transcribe 2 und Transcribe 2 Nano erkennen die gesprochene Sprache, wenn sie auf automatisch steht, liefern Wortzeitstempel und lassen Füllwörter wie „ähm“ weg"
+  - "Eine Standardsprache für 03-2026, die gilt, wenn die gesprochene Sprache auf automatisch steht"
   - "LLM-Anbieter für Workflow-Prompts mit Command A oder einer anderen Cohere-Modell-ID"
   - "Temperatur nach Anbietervorgabe oder eigener Wert von 0 bis 2"
   - "Audio-Uploads bis 25 MB pro Aufnahme"
   - "Verarbeitung über die Cloud-API von Cohere"
 configuration:
   - "Trag deinen Cohere-API-Schlüssel ein"
-  - "Wähle die „Standardsprache für Transkription“"
+  - "Behalte Cohere Transcribe 2 als „Transkriptionsmodell“ oder wähle Cohere Transcribe 2 Nano oder Cohere Transcribe 03-2026"
+  - "Wähle bei Cohere Transcribe 03-2026 die „Standardsprache für Transkription“"
   - "Behalte command-a-03-2025 als „Textmodell-ID“ oder trag eine andere Cohere-Modell-ID ein"
   - "Stell bei Bedarf „Temperatur“ auf „Custom“ und trag unter „Eigene Temperatur (0–2)“ einen Wert ein"
   - "Wähle „Einstellungen speichern“ und danach „Verbindung prüfen“"
