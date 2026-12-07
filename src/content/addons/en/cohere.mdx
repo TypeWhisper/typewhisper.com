@@ -40,19 +40,19 @@ Earlier versions of the add-on saved no model choice, so after the update to 1.2
 
 ## Accuracy
 
-The benchmark sent each recording the way this add-on does, with the recording's language set. Word error rate on the core suites, lower is better:
+The benchmark sent each recording the way this add-on does, with the recording's language set. Word error rate on the core suites without accented speech, as on the benchmark page. Lower is better:
 
 | Language (recordings) | Transcribe 2 | Transcribe 2 Nano | 03-2026 |
 | --- | --- | --- | --- |
-| German (180) | **3.67%** | 4.38% | 5.15% |
+| German (155) | **3.77%** | 4.02% | 5.10% |
 | French (350) | **3.90%** | 5.71% | 5.16% |
 | Spanish (350) | **2.16%** | 3.10% | 2.92% |
 | Italian (350) | **3.32%** | 4.71% | 4.61% |
 | Portuguese (350) | **2.83%** | 4.13% | 6.50% |
 | Dutch (350) | **4.79%** | 6.08% | 6.60% |
-| English (280) | **4.20%** | 5.35% | 5.02% |
+| English (255) | **3.68%** | 4.53% | 4.25% |
 
-Over all 4,985 recordings in these seven languages, including the diagnostic suites, Transcribe 2 reached 4.96%, Nano 5.97%, and 03-2026 6.23%. Through Cohere's API, Nano was also slower than Transcribe 2: the median response took 653 ms, against 347 ms for Transcribe 2.
+Over all 4,985 recordings in these seven languages, including accented speech and the diagnostic suites, Transcribe 2 reached 4.96%, Nano 5.97%, and 03-2026 6.23%. Through Cohere's API, Nano was also slower than Transcribe 2: the median response took 653 ms, against 347 ms for Transcribe 2.
 
 ## Language
 
