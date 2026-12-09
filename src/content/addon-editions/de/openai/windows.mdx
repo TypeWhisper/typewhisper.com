@@ -1,7 +1,7 @@
 ---
 familySlug: "openai"
 platform: "windows"
-version: "1.2.0"
+version: "1.2.1"
 description: "OpenAI für Transkription, Textverarbeitung und Text-to-Speech. Transkription und Sprachausgabe brauchen einen API-Schlüssel; die Textverarbeitung kann auch deinen ChatGPT-Login nutzen."
 id: "com.typewhisper.openai"
 capabilityNames:
@@ -17,6 +17,8 @@ highlights:
   - "Transkriptionskontext, Sprachhinweise und Wörterbuchbegriffe für GPT Transcribe und GPT Live Transcribe"
   - "Übersetzung ins Englische mit Whisper 1, bis OpenAI es am 26. Februar 2027 abschaltet"
   - "Textverarbeitung mit API-Schlüssel oder deinem ChatGPT-Login, mit den Modellen, die dieses Konto anbietet"
+  - "Die Textverarbeitung läuft mit jedem GPT-6-Modell, etwa GPT-6 Luna, GPT-6 Sol, GPT-6.1 Terra und GPT-6.2 Astra; vor 1.2.1 funktionierte nur GPT-6 Astra, die anderen scheiterten mit OpenAI-API-Fehler 400"
+  - "Die Reasoning-Stufe bietet die Stufen, die das jeweilige GPT-6-Modell annimmt: low bis max bei allen, dazu none bei GPT-6 Luna, GPT-6 Sol und GPT-6.1 Terra; bei den anderen GPT-6-Modellen wird ein gespeichertes none zu medium, und GPT-6-Modelle nutzen OpenAIs Standardtemperatur"
   - "Text-to-Speech über OpenAIs Realtime API mit gpt-realtime-2.1-mini und 10 Stimmen, bevor OpenAI gpt-4o-mini-tts am 6. Januar 2027 abschaltet; Sprechanweisungen ändern nur, wie der Text gesprochen wird, und eine gespeicherte Stimme Fable, Nova oder Onyx wird als nicht mehr verfügbar angezeigt"
   - "Die API-Modellliste lädt sich einmal am Tag im Hintergrund neu; GPT-4.1 Nano und o4-mini, die OpenAI am 23. Oktober 2026 abgeschaltet hat, werden nicht mehr angeboten"
 configuration:
@@ -26,6 +28,6 @@ configuration:
   - "Trag bei Bedarf „Sprechanweisungen“ zu Tonfall, Tempo oder Akzent ein; die Stimme für das Sprachfeedback wählst du unter „Sprachfeedback“ > „Stimme“"
   - "Wähle „Textmodell“, „Reasoning-Stufe“ und „Temperatur“ und dann „Einstellungen speichern“; nach einem Kontowechsel wähle „Modelle aktualisieren“"
 sourceUrl: "https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.OpenAi"
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-openai-v1.2.0"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-openai-v1.2.1"
 processing: "cloud"
 ---

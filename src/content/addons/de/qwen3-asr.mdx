@@ -22,7 +22,7 @@ Qwen3 ASR ist TypeWhispers lokaler Sprache-zu-Text-Anbieter für Qwen3-ASR auf A
 
 Die Transkription läuft lokal auf dem Gerät, nachdem das gewählte Modell heruntergeladen wurde. TypeWhisper sendet bei diesem Anbieter kein Audio an eine Cloud-Transkriptions-API, und für die Transkription ist kein API-Key erforderlich.
 
-Quellen: [Qwen3Plugin v1.3.0 Release](https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-qwen3-v1.3.0), [TypeWhisper Plugin-Registry](https://github.com/TypeWhisper/typewhisper-mac/blob/gh-pages/plugins-community-v1.json), [Qwen3 Plugin-Quellcode](https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/Qwen3Plugin)
+Quellen: [Qwen3Plugin v1.3.1 Release](https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-qwen3-v1.3.1), [TypeWhisper Plugin-Registry](https://github.com/TypeWhisper/typewhisper-mac/blob/gh-pages/plugins-community-v1.json), [Qwen3 Plugin-Quellcode](https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/Qwen3Plugin)
 
 ## Voraussetzungen & Datenschutz
 
@@ -99,6 +99,8 @@ Qwen3 ASR erscheint in TypeWhisper als `Qwen3 ASR (MLX)`, nachdem ein Modell gel
 | **Auto-Detect** | Keinen erzwungenen Sprachhinweis. | TypeWhisper fällt nicht auf Englisch zurück, wenn im Profil keine unterstützte Qwen3-Sprache gesetzt ist. |
 | **Wörterbuchbegriffe** | Nichts. | Qwen3 ASR nimmt keine Wörterbuchbegriffe von TypeWhisper an. |
 | **Ins Englische übersetzen** | Nicht unterstützt. | Nutze einen anderen Transkriptionsanbieter, wenn der Workflow Übersetzung braucht. |
+| **Aufnahmen über 30 Sekunden** | TypeWhisper transkribiert sie in Teilen von bis zu 30 Sekunden. | Ab 1.3.1 bleibt ein letzter Teil unter fünf Sekunden beim Teil davor, sodass Diktate von 30 bis 35 Sekunden nicht mehr mit einem „Ah.“ oder „Oui.“ enden, das niemand gesagt hat. Ist der Text eines Teils viel zu kurz für die Sprache darin, transkribiert TypeWhisper diesen Teil in 15-Sekunden-Stücken erneut und behält den neuen Text, wenn er deutlich länger ist. |
+| **Zögerlaute** | Ein einzelnes „Ah.“, „Euh.“ oder „Hmm.“ am Ende des diktierten Textes wird entfernt. | Ab 1.3.1. Ein Diktat, das nur aus einem solchen Laut besteht, bleibt unverändert. |
 | **Lange oder geloopte Ausgabe** | TypeWhisper versucht wahrscheinlich geloopte Ausgabe erneut mit kürzeren Chunks und ohne Kontext-Bias. | Dieser Guard soll eine sauberere Transkription bevorzugen, wenn Qwen3 Wörter oder Phrasen wiederholt. |
 
 Unterstützte Sprachcodes sind `zh`, `en`, `yue`, `ar`, `de`, `fr`, `es`, `pt`, `id`, `it`, `ko`, `ru`, `th`, `vi`, `ja`, `tr`, `hi`, `ms`, `nl`, `sv`, `da`, `fi`, `pl`, `cs`, `fil`, `tl`, `fa`, `el`, `ro`, `hu` und `mk`. `fil` und `tl` werden beide auf Filipino abgebildet.
@@ -142,4 +144,4 @@ Installiere zuerst **Qwen3 ASR** unter **Einstellungen > Plugins entdecken**. Da
 - Die Transkription läuft lokal, nachdem das gewählte Modell heruntergeladen wurde.
 - Wörterbuchbegriffe gehen nicht an das Modell.
 - Übersetzung wird von diesem Anbieter nicht unterstützt.
-- Die öffentliche `1.3.0`-Release benötigt TypeWhisper-Hostversion `1.8.0` oder neuer.
+- Die öffentliche `1.3.1`-Release benötigt TypeWhisper-Hostversion `1.8.0` oder neuer.

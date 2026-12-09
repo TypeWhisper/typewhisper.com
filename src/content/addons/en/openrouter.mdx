@@ -40,6 +40,8 @@ OpenRouter connects TypeWhisper to cloud transcription models and LLMs through o
 
 Only compatible audio models appear in the transcription catalog. The macOS edition uses a suitable transcription endpoint or an audio-chat path; unsupported routes can trigger a fallback. Transcription does not support translation requests.
 
+From version 1.3.1, the macOS edition removes the speaker tag that Fish Audio's Pro models (`fish-audio/transcribe-2-pro`, `fish-audio/transcribe-1-pro`) put at the start of a transcript, such as `<|speaker:0|>`, and their sound cues in square brackets, such as `[typing sound]`. Text from other models stays as the model returned it, brackets included.
+
 The catalog and your API access determine available models. Pricing and balance information comes from OpenRouter. Audio or workflow text is sent through OpenRouter to the selected provider.
 
 ## Reasoning effort

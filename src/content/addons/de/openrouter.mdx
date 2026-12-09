@@ -40,6 +40,8 @@ OpenRouter verbindet TypeWhisper mit Cloud-Transkriptionsmodellen und LLMs über
 
 Nur passende Audiomodelle erscheinen im Transkriptionskatalog. Die macOS-Edition verwendet den passenden Transkriptions-Endpunkt oder einen Audio-Chat-Pfad; nicht unterstützte Routen können einen Fallback auslösen. Die Transkription unterstützt keine Übersetzungsanforderung.
 
+Ab Version 1.3.1 entfernt die macOS-Edition das Sprecher-Tag, das die Pro-Modelle von Fish Audio (`fish-audio/transcribe-2-pro`, `fish-audio/transcribe-1-pro`) an den Anfang eines Transkripts setzen, etwa `<|speaker:0|>`, und ihre Geräuschhinweise in eckigen Klammern, etwa `[typing sound]`. Text anderer Modelle bleibt so, wie das Modell ihn liefert, samt Klammern.
+
 Der Katalog und dein API-Zugang bestimmen die verfügbaren Modelle. Preis- und Guthabenanzeigen stammen von OpenRouter. Audio beziehungsweise Workflow-Text wird über OpenRouter an den ausgewählten Anbieter gesendet.
 
 ## Reasoning-Aufwand

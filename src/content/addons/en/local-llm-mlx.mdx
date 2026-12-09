@@ -10,15 +10,15 @@ categories:
 platforms:
   - mac
 source: official
-version: "1.0.8"
+version: "1.1.0"
 minAppVersion: "1.8.0"
 sourceUrl: https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/LocalLLMPlugin
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-local-llm-mlx-v1.0.8"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-local-llm-mlx-v1.1.0"
 ---
 
 ## About
 
-Local LLM (MLX) runs prompt processing entirely on your Mac. Rewrites, summaries, translations, and custom prompt workflows work without sending text to the cloud. It replaces the former Gemma 4 plugin and still recommends the dense `Gemma 4 E2B (4-bit)` and `Gemma 4 E4B (4-bit)` models, and it now also offers two smaller experimental models for Macs with less memory: `Qwen3.5 2B` and `LFM2.5 2.6B`.
+Local LLM (MLX) runs prompt processing entirely on your Mac. Rewrites, summaries, translations, and custom prompt workflows work without sending text to the cloud. It replaces the former Gemma 4 plugin and still recommends the dense `Gemma 4 E2B (4-bit)` and `Gemma 4 E4B (4-bit)` models, and it also offers three smaller experimental models for Macs with less memory: `Qwen3.5 2B`, `Qwen3.5 0.8B` and `LFM2.5 2.6B`.
 
 ## Features
 
@@ -41,6 +41,7 @@ Local LLM (MLX) runs prompt processing entirely on your Mac. Rewrites, summaries
 | Gemma 4 E4B (8-bit) | ~8 GB | 16 GB+ | Supported |
 | Gemma 4 26B-A4B (4-bit, MoE) | ~15.6 GB | 32 GB+ | Experimental |
 | Qwen3.5 2B (4-bit) | ~1.8 GB | 8 GB+ | Experimental |
+| Qwen3.5 0.8B (6-bit) | ~0.8 GB | 8 GB+ | Experimental |
 | LFM2.5 2.6B (4-bit) | ~1.6 GB | 8 GB+ | Experimental |
 
 ## Choosing a Model
@@ -50,6 +51,7 @@ The settings recommend a model for your Mac and mark it **Recommended for this M
 - **Gemma 4 E2B or E4B** gives the most reliable results for cleanup, translation, and restructuring. E2B is the fastest and suits cleanup and short texts, but handles inline commands and notes less reliably. E4B balances speed and quality for every workflow.
 - **Gemma 4 E4B (8-bit)** is slightly more accurate than the 4-bit version, but needs more memory and runs slower.
 - **Qwen3.5 2B** needs about half the memory of Gemma 4 E2B and handles dictation cleanup well, but it translates and restructures text less reliably.
+- **Qwen3.5 0.8B (6-bit)**, new in version 1.1.0, is the smallest model in the list and needs less than 1 GB of memory while it runs. It makes mistakes even in plain cleanup and often fails to translate, rewrite or follow custom prompts. Gemma 4 E2B stays the recommended model for Macs with 8 GB.
 - **LFM2.5 2.6B** thinks before it answers, so each result takes several seconds. It is released under the LFM Open License, which allows free commercial use only below USD 10 million in annual revenue.
 
 ## Configuration
@@ -69,5 +71,6 @@ The settings recommend a model for your Mac and mark it **Recommended for this M
 
 - If you still have the former Gemma 4 plugin installed, install Local LLM (MLX), download your model again, and then remove the Gemma 4 plugin. Workflows and prompts that used Gemma 4 switch to Local LLM (MLX) once the old plugin is removed.
 - Gemma 4 26B-A4B is still experimental and may fail to load depending on hardware or the current app build.
+- Version 1.1.0 adds Qwen3.5 0.8B (6-bit) as an experimental model.
 - Version 1.0.8 keeps the spaces Gemma models write before punctuation, so `x != y` no longer turns into `x!= y`.
 - A HuggingFace token is optional, but it can make downloads more reliable by increasing rate limits.

@@ -1,12 +1,12 @@
 ---
 familySlug: "cohere-local"
 platform: "windows"
-version: "1.3.0"
+version: "1.3.1"
 description: "Cohere Transcribe 2 and 03-2026 offline on your PC through managed CrispASR runtimes, on the CPU or a GPU with CUDA or Vulkan."
 id: "com.typewhisper.cohere-transcribe"
-minAppVersion: "1.3.2"
+minAppVersion: "1.3.0"
 requirements:
-  - "TypeWhisper 1.3.2 or newer"
+  - "TypeWhisper 1.3.0 or newer"
   - "Windows 10 or newer"
   - "Disk space for a 0.5 to 2.4 GB model plus the CrispASR runtime of its model family"
 highlights:
@@ -18,6 +18,7 @@ highlights:
   - "14 languages; 03-2026 identifies the language with a local language identification model"
   - "Live preview while you speak, with the final text after you stop"
   - "Processing on the CPU, an NVIDIA GPU with CUDA, or a GPU with Vulkan"
+  - "From 1.3.1, Vulkan runs on the discrete GPU when the integrated GPU is listed first; the check takes about half a second at the first Vulkan start after launching the app"
   - "Model and runtime downloads checked against pinned SHA-256 values"
   - "The add-on brings the Visual C++ runtime that CrispASR needs, so the model also loads on PCs without the Visual C++ Redistributable"
   - "A model chosen before 1.3.0 stays selected, and nothing new is downloaded until you choose a Transcribe 2 model"
@@ -27,6 +28,6 @@ configuration:
   - "Choose the Processing device for the next model load and select Save settings"
   - "Use Unload and remove selected model to delete the selected model's files"
 sourceUrl: "https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.CohereTranscribe"
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-cohere-transcribe-v1.3.0"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-cohere-transcribe-v1.3.1"
 processing: "local"
 ---
