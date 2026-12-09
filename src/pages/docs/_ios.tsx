@@ -351,8 +351,8 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
         <ol>
           <li>
             {isDe
-              ? "Öffne auf dem Mac TypeWhisper-Einstellungen > Premium > iPhone und iPad, erlaube gekoppelte Geräte und klicke auf „Gerät koppeln …“."
-              : "On your Mac, open TypeWhisper Settings > Premium > iPhone and iPad, allow paired devices, and click Pair Device…"}
+              ? "Öffne auf dem Mac TypeWhisper-Einstellungen > Premium > iPhone, iPad und Android, erlaube gekoppelte Geräte und klicke auf „Gerät koppeln …“."
+              : "On your Mac, open TypeWhisper Settings > Premium > iPhone, iPad and Android, allow paired devices, and click Pair Device…"}
           </li>
           <li>
             {isDe

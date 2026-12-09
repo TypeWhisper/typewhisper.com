@@ -1309,6 +1309,7 @@ curl http://localhost:8978/v1/dictation/status
 curl "http://localhost:8978/v1/dictation/transcription?id=<uuid>"`}
         />
         <p>{t(locale, "docs.mac.api.dictation.workflow")}</p>
+        <p>{t(locale, "docs.mac.api.dictation.banner")}</p>
         <p>{t(locale, "docs.mac.api.dictation.polling")}</p>
         <p>{withCode(t(locale, "docs.mac.api.dictation.latency"))}</p>
       </DocsSection>

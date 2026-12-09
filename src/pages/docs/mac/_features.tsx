@@ -27,8 +27,10 @@ export default function DocsMacFeatures({
         title={t(locale, "docs.mac.features.dictation.title")}
       >
         <p>{t(locale, "docs.mac.features.dictation.desc")}</p>
+        <p>{t(locale, "docs.mac.features.dictation.permission")}</p>
         <p>{t(locale, "docs.mac.features.dictation.stop")}</p>
         <p>{t(locale, "docs.mac.features.dictation.indicator")}</p>
+        <p>{t(locale, "docs.mac.features.dictation.more")}</p>
       </DocsSection>
 
       <DocsSection
@@ -70,6 +72,8 @@ export default function DocsMacFeatures({
         <p>{t(locale, "docs.mac.features.dictionary.desc2")}</p>
         <p>{t(locale, "docs.mac.features.dictionary.desc3")}</p>
         <p>{t(locale, "docs.mac.features.dictionary.localPacks")}</p>
+        <p>{t(locale, "docs.mac.features.dictionary.contacts")}</p>
+        <p>{withCode(t(locale, "docs.mac.features.dictionary.emails"))}</p>
 
         <DocsSubheading id="vocabulary-boosting">
           {t(locale, "docs.mac.features.dictionary.boostingTitle")}
@@ -135,6 +139,7 @@ export default function DocsMacFeatures({
         <p>{t(locale, "docs.mac.features.recorder.desc")}</p>
         <p>{withCode(t(locale, "docs.mac.features.recorder.desc2"))}</p>
         <p>{t(locale, "docs.mac.features.recorder.history")}</p>
+        <p>{t(locale, "docs.mac.features.recorder.indicator")}</p>
       </DocsSection>
 
       <DocsSection
@@ -157,10 +162,20 @@ export default function DocsMacFeatures({
       >
         <p>{t(locale, "docs.mac.features.history.desc1")}</p>
         <p>{t(locale, "docs.mac.features.history.desc2")}</p>
+        <p>{t(locale, "docs.mac.features.history.desc3")}</p>
         <DocsFigure
           src={screenshotPath(locale, "/screenshots/mac/history.png")}
           alt={t(locale, "docs.mac.features.history.imgAlt")}
         />
+      </DocsSection>
+
+      <DocsSection
+        id="ask-history"
+        title={t(locale, "docs.mac.features.askHistory.title")}
+      >
+        <p>{t(locale, "docs.mac.features.askHistory.desc1")}</p>
+        <p>{t(locale, "docs.mac.features.askHistory.desc2")}</p>
+        <p>{withCode(t(locale, "docs.mac.features.askHistory.desc3"))}</p>
       </DocsSection>
 
       <DocsSection
@@ -191,6 +206,7 @@ export default function DocsMacFeatures({
         title={t(locale, "docs.mac.features.plugins.title")}
       >
         <p>{t(locale, "docs.mac.features.plugins.desc")}</p>
+        <p>{withCode(t(locale, "docs.mac.features.plugins.apiKeys"))}</p>
         <p>
           {t(locale, "docs.mac.features.plugins.seeBefore")}{" "}
           <a href={localePath(locale, "/addons")}>
