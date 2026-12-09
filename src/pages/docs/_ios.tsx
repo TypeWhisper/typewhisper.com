@@ -68,7 +68,7 @@ const watchScreenshots = [
 
 // What the App Store release notes of 1.3.1 name, with the guide that explains it.
 // Live Local in the keyboard, the keyboard setup check, the format chips,
-// Spoken Punctuation, the greeting comma, spoken email addresses, Premium
+// Spoken Punctuation, spoken email addresses, Premium
 // without sign-in, Recording Time and full-quality AirPods recording are in
 // 1.3.1 without a line in the release notes.
 const newIn131 = [
@@ -78,8 +78,8 @@ const newIn131 = [
     path: "/docs/ios/dictation-and-keyboard#section-4",
   },
   {
-    en: "Live Local and Cohere Transcribe 2 Nano run inside the keyboard, so these dictations no longer open the app (Premium)",
-    de: "„Live lokal“ und Cohere Transcribe 2 Nano laufen in der Tastatur, sodass diese Diktate die App nicht mehr öffnen (Premium)",
+    en: "Live Local runs inside the keyboard, so these dictations no longer open the app (Premium)",
+    de: "„Live lokal“ läuft in der Tastatur, sodass diese Diktate die App nicht mehr öffnen (Premium)",
     path: "/docs/ios/dictation-and-keyboard#section-4",
   },
   {
@@ -113,8 +113,8 @@ const newIn131 = [
     path: "/docs/ios/dictation-and-keyboard#section-2",
   },
   {
-    en: "Cohere Transcribe 2 Nano: accurate on-device recognition for 14 languages that detects the spoken language, and the new offline choice in setup",
-    de: "Cohere Transcribe 2 Nano: genaue Erkennung auf dem Gerät für 14 Sprachen, die die gesprochene Sprache selbst erkennt, und die neue Offline-Wahl in der Einrichtung",
+    en: "Cohere Transcribe 2 and Transcribe 2 Nano on the device: more accurate than the earlier Cohere models, with detection of the spoken language, and Nano also dictates from the keyboard",
+    de: "Cohere Transcribe 2 und Transcribe 2 Nano auf dem Gerät: genauer als die früheren Cohere-Modelle, mit Erkennung der gesprochenen Sprache, und mit Nano diktierst du auch über die Tastatur",
     path: "/docs/ios/profiles-and-processing#section-1",
   },
   {
@@ -128,8 +128,8 @@ const newIn131 = [
     path: "/docs/ios/files-history-and-inbox#section-3",
   },
   {
-    en: "Spoken Punctuation as an option, no comma between a greeting and a name, and formats that keep the language you dictate in",
-    de: "„Gesprochene Satzzeichen“ als Option, kein Komma zwischen Gruß und Name und Formate, die bei der Sprache bleiben, in der du diktierst",
+    en: "Spoken Punctuation as an option, and formats that keep the language you dictate in",
+    de: "„Gesprochene Satzzeichen“ als Option und Formate, die bei der Sprache bleiben, in der du diktierst",
     path: "/docs/ios/profiles-and-processing#section-7",
   },
   {
