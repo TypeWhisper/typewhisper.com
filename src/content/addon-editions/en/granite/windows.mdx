@@ -1,15 +1,15 @@
 ---
 familySlug: "granite"
 platform: "windows"
-version: "1.2.9"
+version: "1.2.10"
 description: "IBM Granite Speech locally on the CPU or an NVIDIA GPU through a managed Python/PyTorch runtime."
 id: "com.typewhisper.granite-speech"
 appName: "IBM Granite Speech (Local)"
 capabilityNames:
   transcription: "Local (Granite Speech)"
-minAppVersion: "1.1.0"
+minAppVersion: "1.3.0"
 requirements:
-  - "TypeWhisper 1.1.0 or newer"
+  - "TypeWhisper 1.3.0 or newer"
   - "Windows 10 or newer"
 highlights:
   - "Local transcription, and translation of speech into English"
@@ -18,13 +18,15 @@ highlights:
   - "Granite 4.0 1B Speech for six languages"
   - "Runs on the CPU or, with CUDA, on an NVIDIA GPU"
   - "About 5–8 GB for runtime and model; download before first use"
+  - "After the update to 1.2.10, the model shows as not downloaded until its next setup, which brings the Python packages of the runtime to their pinned versions, including filelock 4.3.0 with its security fixes; PyTorch and the model files are not downloaded again"
   - "The model downloads into a short folder, so the download also works with long Windows user names when long path support is off; if the path is still too long, setup stops with a message that names the folder"
 configuration:
   - "Under Processing device, choose Automatic, CPU, or NVIDIA CUDA and select Save settings; with CPU, the add-on downloads a smaller runtime without CUDA"
   - "Select Download model to install the runtime and the model, then select Use model"
   - "A later change of the processing device applies the next time the model loads; switching from CPU to Automatic or NVIDIA CUDA downloads the runtime again and keeps the model files"
+  - "After an update from 1.2.9 or older, select Download model once to run the setup again"
   - "To free the disk space, select Remove model and runtime"
 sourceUrl: "https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.GraniteSpeech"
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-granite-speech-v1.2.9"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-granite-speech-v1.2.10"
 processing: "local"
 ---

@@ -18,7 +18,7 @@ import { windowsLatestAssetUrl } from "@/lib/platform-download";
 
 const msiUrl = windowsLatestAssetUrl("TypeWhisper-win-x64.msi");
 const setupUrl = windowsLatestAssetUrl("TypeWhisper-win-x64-Setup.exe");
-const dotnetUrl = "https://dotnet.microsoft.com/download/dotnet/10.0";
+const dotnetUrl = "https://dotnet.microsoft.com/download/dotnet/11.0";
 
 /** Hosts the app contacts itself: hosts, English purpose, German purpose. */
 const appHosts: Array<[hosts: string[], en: string, de: string]> = [
@@ -34,18 +34,18 @@ const appHosts: Array<[hosts: string[], en: string, de: string]> = [
   ],
   [
     ["api.github.com", "github.com", "release-assets.githubusercontent.com"],
-    "App update checks and downloads (unless `UpdateMode` is `0`), plugin package downloads, and the model and runtime files that some local plugins download from GitHub releases (Qwen3 ASR 0.6B, Parakeet Ultra, the graphics card runtime of NVIDIA Parakeet, and the CrispASR runtime of Cohere Transcribe).",
-    "Prüfung und Download von App-Updates (außer bei `UpdateMode` `0`), Downloads von Plugin-Paketen sowie die Modell- und Laufzeitdateien, die manche lokalen Plugins aus GitHub-Releases laden (Qwen3 ASR 0.6B, Parakeet Ultra, die Grafikkarten-Laufzeit von NVIDIA Parakeet und die CrispASR-Laufzeit von Cohere Transcribe).",
+    "App update checks and downloads (unless `UpdateMode` is `0`), plugin package downloads, and the model and runtime files that some local plugins download from GitHub releases (Qwen3 ASR 0.6B, Parakeet Ultra, the transcribe.cpp runtime that NVIDIA Parakeet on the graphics card and Voxtral (Local) download, and the CrispASR runtime of Cohere Transcribe).",
+    "Prüfung und Download von App-Updates (außer bei `UpdateMode` `0`), Downloads von Plugin-Paketen sowie die Modell- und Laufzeitdateien, die manche lokalen Plugins aus GitHub-Releases laden (Qwen3 ASR 0.6B, Parakeet Ultra, die transcribe.cpp-Laufzeit, die NVIDIA Parakeet auf der Grafikkarte und Voxtral (Local) laden, und die CrispASR-Laufzeit von Cohere Transcribe).",
   ],
   [
     ["typewhisper.github.io"],
-    "The plugin catalog (`plugins-v2.json`).",
-    "Der Plugin-Katalog (`plugins-v2.json`).",
+    "The plugin catalog (`plugins-v3.json` from TypeWhisper 1.3, `plugins-v2.json` before).",
+    "Der Plugin-Katalog (`plugins-v3.json` ab TypeWhisper 1.3, davor `plugins-v2.json`).",
   ],
   [
     ["huggingface.co", "*.hf.co"],
-    "Model downloads of the local plugins: Parakeet (sherpa-onnx), dictionary boosting files, whisper.cpp, GigaAM, Qwen3 ASR 1.7B, Cohere Transcribe, Granite Speech, local text models, and local speech output. The host redirects to `*.hf.co` content hosts on several subdomain levels, such as `us.aws.cdn.hf.co` and `cas-server.xethub.hf.co`; the wildcard has to cover all of them.",
-    "Modell-Downloads der lokalen Plugins: Parakeet (sherpa-onnx), Dateien für Wörterbuch-Boosting, whisper.cpp, GigaAM, Qwen3 ASR 1.7B, Cohere Transcribe, Granite Speech, lokale Textmodelle und lokale Sprachausgabe. Der Host leitet auf `*.hf.co`-Hosts über mehrere Subdomain-Ebenen weiter, etwa `us.aws.cdn.hf.co` und `cas-server.xethub.hf.co`; der Platzhalter muss alle abdecken.",
+    "Model downloads of the local plugins: Parakeet (sherpa-onnx), dictionary boosting files, whisper.cpp, GigaAM, Voxtral (Local), Qwen3 ASR 1.7B, Cohere Transcribe, Granite Speech, NVIDIA Nemotron Diarization, local text models, and local speech output. The host redirects to `*.hf.co` content hosts on several subdomain levels, such as `us.aws.cdn.hf.co` and `cas-server.xethub.hf.co`; the wildcard has to cover all of them.",
+    "Modell-Downloads der lokalen Plugins: Parakeet (sherpa-onnx), Dateien für Wörterbuch-Boosting, whisper.cpp, GigaAM, Voxtral (Local), Qwen3 ASR 1.7B, Cohere Transcribe, Granite Speech, NVIDIA Nemotron Diarization, lokale Textmodelle und lokale Sprachausgabe. Der Host leitet auf `*.hf.co`-Hosts über mehrere Subdomain-Ebenen weiter, etwa `us.aws.cdn.hf.co` und `cas-server.xethub.hf.co`; der Platzhalter muss alle abdecken.",
   ],
   [
     ["www.python.org", "raw.githubusercontent.com", "pypi.org", "files.pythonhosted.org", "download.pytorch.org", "download-r2.pytorch.org"],
@@ -71,13 +71,14 @@ const appHosts: Array<[hosts: string[], en: string, de: string]> = [
 
 /** Vendor hosts of the cloud plugins: plugin, hosts (backticks set code). */
 const pluginHosts: Array<[plugin: string, en: string, de: string]> = [
-  ["AssemblyAI", "`api.assemblyai.com`, `cdn.assemblyai.com`", ""],
+  ["AssemblyAI", "`api.assemblyai.com`, `sync.assemblyai.com`, `dictation.assemblyai.com`, `streaming.assemblyai.com`, `cdn.assemblyai.com`", ""],
   ["Cerebras", "`api.cerebras.ai`", ""],
   ["Claude", "`api.anthropic.com`", ""],
   ["Cloudflare ASR", "`api.cloudflare.com`", ""],
   ["Cohere", "`api.cohere.com`", ""],
   ["Deepgram", "`api.deepgram.com`", ""],
   ["ElevenLabs", "`api.elevenlabs.io`", ""],
+  ["Fish Audio", "`api.fish.audio`", ""],
   ["Fireworks", "`api.fireworks.ai`", ""],
   ["Gemini", "`generativelanguage.googleapis.com`", ""],
   [
@@ -90,6 +91,11 @@ const pluginHosts: Array<[plugin: string, en: string, de: string]> = [
   ["Linear", "`api.linear.app`", ""],
   ["Meta", "`api.meta.ai`", ""],
   [
+    "Microsoft AI",
+    "The configured Azure Speech endpoint, such as `<region>.api.cognitive.microsoft.com` or `<resource>.cognitiveservices.azure.com`, and the backup endpoint if one is set",
+    "Der konfigurierte Azure-Speech-Endpunkt, etwa `<region>.api.cognitive.microsoft.com` oder `<resource>.cognitiveservices.azure.com`, und der Ersatz-Endpunkt, falls einer gesetzt ist",
+  ],
+  [
     "OpenAI",
     "`api.openai.com`; `auth.openai.com` and `chatgpt.com` for ChatGPT sign-in",
     "`api.openai.com`; `auth.openai.com` und `chatgpt.com` für die Anmeldung mit ChatGPT",
@@ -98,17 +104,22 @@ const pluginHosts: Array<[plugin: string, en: string, de: string]> = [
   ["OpenRouter", "`openrouter.ai`", ""],
   ["Reson8", "`api.reson8.dev`", ""],
   ["Smallest.ai", "`api.smallest.ai`", ""],
-  ["Soniox", "`api.soniox.com`, `api.eu.soniox.com`, `api.jp.soniox.com`", ""],
+  [
+    "Soniox",
+    "`api.soniox.com`, `api.eu.soniox.com`, `api.jp.soniox.com`; `stt-rt.soniox.com`, `stt-rt.eu.soniox.com`, `stt-rt.jp.soniox.com` for live transcription; `tts-rt.soniox.com`, `tts-rt.eu.soniox.com`, `tts-rt.jp.soniox.com` for speech output",
+    "`api.soniox.com`, `api.eu.soniox.com`, `api.jp.soniox.com`; `stt-rt.soniox.com`, `stt-rt.eu.soniox.com`, `stt-rt.jp.soniox.com` für Live-Transkription; `tts-rt.soniox.com`, `tts-rt.eu.soniox.com`, `tts-rt.jp.soniox.com` für Sprachausgabe",
+  ],
   ["Speechmatics", "`eu1.asr.api.speechmatics.com`, `us1.asr.api.speechmatics.com`", ""],
   ["Voxtral (Mistral)", "`api.mistral.ai`", ""],
   ["xAI", "`api.x.ai`", ""],
+  ["Zoom Scribe", "`api.zoom.us`", ""],
   [
     "Authenticated CLI, Webhook, Script",
     "The command, CLI, or URL the user configures",
     "Der Befehl, die CLI oder die URL, die der Benutzer konfiguriert",
   ],
   [
-    "Local plugins: Parakeet, whisper.cpp, local LLM, Gemma, Qwen, GigaAM, Cohere Transcribe, Granite Speech, Supertonic TTS",
+    "Local plugins: Parakeet, whisper.cpp, local LLM, Gemma, Qwen, GigaAM, Voxtral (Local), Cohere Transcribe, Granite Speech, Supertonic TTS, NVIDIA Nemotron Diarization",
     "`huggingface.co` and `*.hf.co` for most models, the GitHub hosts above for some; runtime hosts as above",
     "`huggingface.co` und `*.hf.co` für die meisten Modelle, für einige die GitHub-Hosts oben; Laufzeit-Hosts wie oben",
   ],
@@ -123,10 +134,17 @@ msiexec /i TypeWhisper-win-x64.msi /qn /norestart VELOPACK_INSTALLDIR="D:\\Apps\
 # ${isDe ? "Mit dem Produktcode der installierten Version deinstallieren" : "Uninstall with the product code of the installed version"}
 msiexec /x '{<product code>}' /qn /norestart`;
 
-const dotnetCommands = (isDe: boolean) => `.\\dotnet-runtime-10.0.<patch>-win-x64.exe /install /quiet /norestart
+const dotnetCommands = (isDe: boolean) => `.\\dotnet-runtime-11.0.<patch>-win-x64.exe /install /quiet /norestart
 
 # ${isDe ? "oder" : "or"}
-winget install Microsoft.DotNet.Runtime.10`;
+winget install Microsoft.DotNet.Runtime.11`;
+
+const installDirCommands = (isDe: boolean) => `$dir = 'D:\\Apps\\TypeWhisper'
+if (Test-Path -LiteralPath $dir) { throw "$dir already exists; choose a new folder." }
+New-Item -ItemType Directory -Path $dir | Out-Null
+icacls $dir /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' '*S-1-5-32-545:(OI)(CI)RX'
+icacls $dir   # ${isDe ? "darf nur SYSTEM, Administratoren (F) und Benutzer (RX) nennen" : "must list only SYSTEM, Administrators (F) and Users (RX)"}
+if (Get-ChildItem -LiteralPath $dir -Force) { throw "$dir is not empty; remove it and start again." }`;
 
 const perUserCommands = (isDe: boolean) => `# ${isDe ? "Für den aktuellen Benutzer installieren" : "Install for the current user"}
 .\\TypeWhisper-win-x64-Setup.exe --silent
@@ -291,12 +309,12 @@ export default function DocsWindowsDeployment({
         </p>
 
         <DocsSubheading id="dotnet">
-          {tx("Voraussetzung: .NET 10 Runtime", "Prerequisite: .NET 10 Runtime")}
+          {tx("Voraussetzung: .NET 11 Runtime", "Prerequisite: .NET 11 Runtime")}
         </DocsSubheading>
         <p>
           {tx(
-            "Das MSI braucht die .NET 10 Runtime (x64). Eine interaktive Installation bietet an, sie zu installieren; eine stille Installation tut das nicht. Verteile die Runtime daher zuerst, etwa als Abhängigkeit in Intune; dort muss sie selbst eine Win32-App sein. Den Installer gibt es bei ",
-            "The MSI needs the .NET 10 Runtime (x64). An interactive installation offers to install it; a silent installation does not. Deploy the runtime first, for example as an Intune dependency, which has to be a Win32 app itself. The installer is available at ",
+            "Ab TypeWhisper 1.3 braucht das MSI die .NET 11 Runtime (x64); TypeWhisper 1.2.x braucht die .NET 10 Runtime. Eine interaktive Installation bietet an, sie zu installieren; eine stille Installation tut das nicht. Verteile die Runtime daher zuerst, etwa als Abhängigkeit in Intune; dort muss sie selbst eine Win32-App sein. Den Installer gibt es bei ",
+            "From TypeWhisper 1.3, the MSI needs the .NET 11 Runtime (x64); TypeWhisper 1.2.x needs the .NET 10 Runtime. An interactive installation offers to install it; a silent installation does not. Deploy the runtime first, for example as an Intune dependency, which has to be a Win32 app itself. The installer is available at ",
           )}
           <a href={dotnetUrl} target="_blank" rel="noopener noreferrer">
             dotnet.microsoft.com
@@ -318,14 +336,32 @@ export default function DocsWindowsDeployment({
           )}
         </p>
 
+        <p>
+          {withCode(
+            tx(
+              "Der Installationsordner darf nur für Administratoren beschreibbar sein, so wie `C:\\Program Files`. Er enthält die Programmdateien, die jeder Benutzer des Geräts ausführt; wer hineinschreiben kann, ändert, was andere Benutzer ausführen. Wählst du mit `VELOPACK_INSTALLDIR` einen anderen Ordner, lege ihn unterhalb von `Program Files` an oder gib ihm vor der Installation dieselben Berechtigungen: Vollzugriff für `SYSTEM` und `Administratoren`, Lesen und Ausführen für `Benutzer`, kein Schreibzugriff für andere. Beginne mit einem Ordner, den es noch nicht gibt. So legst du `D:\\Apps\\TypeWhisper` in einer PowerShell mit Administratorrechten an und setzt und prüfst die Berechtigungen:",
+              "The installation folder must be writable by administrators only, as `C:\\Program Files` is. It holds the program files that every user of the device runs, so a user who can write to it can change what other users run. If you choose another folder with `VELOPACK_INSTALLDIR`, place it below `Program Files` or give it the same permissions before you install: full control for `SYSTEM` and `Administrators`, read and execute for `Users`, and no write access for anyone else. Start with a folder that does not exist yet. To create `D:\\Apps\\TypeWhisper` and set and check its permissions in an elevated PowerShell:",
+            ),
+          )}
+        </p>
+        <DocsCode locale={locale} lang="powershell" code={installDirCommands(isDe)} />
+        <p>
+          {withCode(
+            tx(
+              "Listet `icacls` einen weiteren Eintrag, entferne ihn vor der Installation. Der Ordner muss nach dem Setzen der Berechtigungen noch leer sein. `S-1-5-18`, `S-1-5-32-544` und `S-1-5-32-545` sind `SYSTEM`, `Administratoren` und `Benutzer` in jeder Windows-Sprache. Prüfe auch, dass kein übergeordneter Ordner Benutzern erlaubt, den Ordner umzubenennen oder zu löschen.",
+              "If `icacls` lists any other entry, remove it before you install. The folder must still be empty after the permissions are set. `S-1-5-18`, `S-1-5-32-544`, and `S-1-5-32-545` are `SYSTEM`, `Administrators`, and `Users` in every Windows language. Also check that no parent folder lets users rename or delete the folder.",
+            ),
+          )}
+        </p>
+
         <DocsSubheading id="msi-updates">
           {tx("Updates", "Updates")}
         </DocsSubheading>
         <p>
           {withCode(
             tx(
-              "Eine Installation für alle Benutzer wird über deine Softwareverteilung aktualisiert. Die App prüft nicht auf App-Updates, lädt und installiert keine, zeigt unter Einstellungen > Konto & Info „App-Updates werden über die Softwareverteilung deiner Organisation verwaltet.“ und sperrt den Update-Kanal. Dafür brauchst du kein `UpdateMode`. Setzt du es trotzdem, bleib bei `0` oder `1`: Standardbenutzer können nicht nach `Program Files` schreiben, eine aus der App gestartete Installation unter `2` schlägt daher fehl. Plugin-Updates sind nicht betroffen, weil Plugins im Benutzerprofil liegen.",
-              "Your deployment updates a machine-wide installation. The app does not check for, download, or install app updates, shows “App updates are managed by your organization's deployment.” in Settings > Account & about, and locks the update channel. You don't need `UpdateMode` for this. If you set it anyway, keep it at `0` or `1`: standard users cannot write to `Program Files`, so an installation started from the app under `2` fails. Plugin updates are not affected, because plugins live in the user's profile.",
+              "Eine Installation für alle Benutzer wird über deine Softwareverteilung aktualisiert. Die App prüft nicht auf App-Updates, lädt und installiert keine, zeigt unter Einstellungen > Konto & Info „App-Updates werden über die Softwareverteilung deiner Organisation verwaltet.“ und sperrt den Update-Kanal. Dafür brauchst du kein `UpdateMode`. Mit `UpdateMode` `1` prüft die App auf neue Versionen und kündigt sie an. Ab TypeWhisper 1.3 verhält sich `2` bei einer Installation für alle Benutzer wie `1`: Die App installiert ein Update nie selbst. Bis 1.2 schlägt eine aus der App gestartete Installation unter `2` fehl, weil Standardbenutzer nicht nach `Program Files` schreiben können; bleib dort bei `0` oder `1`. Plugin-Updates sind nicht betroffen, weil Plugins im Benutzerprofil liegen.",
+              "Your deployment updates a machine-wide installation. The app does not check for, download, or install app updates, shows “App updates are managed by your organization's deployment.” in Settings > Account & about, and locks the update channel. You don't need `UpdateMode` for this. With `UpdateMode` `1`, the app checks for new versions and announces them. From TypeWhisper 1.3, `2` behaves like `1` on a machine-wide installation: the app never installs an update itself. Up to 1.2, an installation started from the app under `2` fails, because standard users cannot write to `Program Files`; keep it at `0` or `1` there. Plugin updates are not affected, because plugins live in the user's profile.",
             ),
           )}
         </p>
@@ -333,6 +369,12 @@ export default function DocsWindowsDeployment({
           {tx(
             "Für ein Upgrade verteilst du das neuere MSI auf dieselbe Weise, etwa über eine Ablösung (Supersedence) in Intune. Es ersetzt die installierte Version direkt. Ein Release Candidate zählt als niedrigere Version als das Stable-Release derselben Version.",
             "To upgrade, deploy the newer MSI the same way, for example through supersedence in Intune. It replaces the installed version in place. A Release Candidate sorts below the Stable release of the same version.",
+          )}
+        </p>
+        <p>
+          {tx(
+            "Für das Upgrade von 1.2 auf 1.3 verteilst du zuerst die .NET 11 Runtime und danach das MSI von 1.3. Profile, Plugins und Einstellungen der Benutzer bleiben erhalten.",
+            "To upgrade from 1.2 to 1.3, deploy the .NET 11 Runtime first and then the 1.3 MSI. The users' profiles, plugins, and settings stay.",
           )}
         </p>
 
@@ -364,8 +406,8 @@ export default function DocsWindowsDeployment({
             [
               tx("Abhängigkeit", "Dependency"),
               tx(
-                ".NET 10 Runtime (x64), als eigene Win32-App paketiert",
-                ".NET 10 Runtime (x64), packaged as its own Win32 app",
+                ".NET 11 Runtime (x64), als eigene Win32-App paketiert (.NET 10 für TypeWhisper 1.2.x)",
+                ".NET 11 Runtime (x64), packaged as its own Win32 app (.NET 10 for TypeWhisper 1.2.x)",
               ),
             ],
             [
@@ -401,6 +443,12 @@ export default function DocsWindowsDeployment({
           )}
         </p>
         <DocsCode locale={locale} lang="powershell" code={perUserCommands(isDe)} />
+        <p>
+          {tx(
+            "Ab TypeWhisper 1.3 braucht auch das Setup die .NET 11 Runtime. Fehlt sie, installiert das Setup sie, und Windows verlangt dafür die Zustimmung eines Administrators. Verteile die Runtime deshalb vorher wie beim MSI, auch vor dem Update von 1.2 auf 1.3.",
+            "From TypeWhisper 1.3, the setup needs the .NET 11 Runtime as well. If it is missing, the setup installs it, and Windows asks for administrator approval to do so. Deploy the runtime beforehand as for the MSI, also before the update from 1.2 to 1.3.",
+          )}
+        </p>
 
         <DocsSubheading id="per-user-intune">
           {tx("Als Win32-App in Intune", "As an Intune Win32 app")}
@@ -473,8 +521,8 @@ export default function DocsWindowsDeployment({
         <p>
           {withCode(
             tx(
-              "Cloud-Plugins kontaktieren ihren Anbieter. Die Tabelle nennt die Hosts der Plugins im Katalog, Stand TypeWhisper für Windows 1.2. Plugins mit dem Verarbeitungsort `configurable` erreichen den Endpunkt, den der Benutzer einträgt.",
-              "Cloud plugins contact their vendor. The table lists the hosts of the plugins in the catalog as of TypeWhisper for Windows 1.2. Plugins with the `configurable` locality reach whatever endpoint the user enters.",
+              "Cloud-Plugins kontaktieren ihren Anbieter. Die Tabelle nennt die Hosts der Plugins im Katalog, Stand TypeWhisper für Windows 1.3. Plugins mit dem Verarbeitungsort `configurable` erreichen den Endpunkt, den der Benutzer einträgt.",
+              "Cloud plugins contact their vendor. The table lists the hosts of the plugins in the catalog as of TypeWhisper for Windows 1.3. Plugins with the `configurable` locality reach whatever endpoint the user enters.",
             ),
           )}
         </p>
@@ -580,8 +628,8 @@ export default function DocsWindowsDeployment({
         <ol>
           <li>
             {tx(
-              "Installiere die .NET 10 Runtime und das MSI still und starte TypeWhisper als Standardbenutzer.",
-              "Install the .NET 10 Runtime and the MSI silently, then start TypeWhisper as a standard user.",
+              "Installiere die .NET 11 Runtime und das MSI still und starte TypeWhisper als Standardbenutzer.",
+              "Install the .NET 11 Runtime and the MSI silently, then start TypeWhisper as a standard user.",
             )}
           </li>
           <li>

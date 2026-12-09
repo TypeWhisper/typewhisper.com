@@ -111,6 +111,11 @@ export default function DocsWindowsTroubleshooting({
           </li>
           <li>
             {isDe
+              ? "Reagierten bis TypeWhisper 1.2.2 nach einer Weile alle Tastenkürzel nicht mehr, bis du eines neu aufgezeichnet hast, aktualisiere auf 1.3. Eine Taste, deren Loslassen eine andere App verschluckt hat, blockiert die Tastenkürzel dort nicht mehr."
+              : "If all shortcuts stopped responding after a while in TypeWhisper 1.2.2 or earlier until you recorded one again, update to 1.3. A key whose release another app swallowed no longer blocks the shortcuts there."}
+          </li>
+          <li>
+            {isDe
               ? "Beende die konkurrierende App oder ändere eines der beiden Kürzel, dann starte TypeWhisper neu."
               : "Quit the conflicting app or change one of the shortcuts, then restart TypeWhisper."}
           </li>
@@ -129,13 +134,18 @@ export default function DocsWindowsTroubleshooting({
         <ol>
           <li>
             {isDe
-              ? "Drücke direkt nach dem Diktat selbst Ctrl+V. Der Text sollte noch in der Zwischenablage liegen."
-              : "Press Ctrl+V yourself immediately after dictation. The text should still be on the clipboard."}
+              ? "Drücke direkt nach dem Diktat selbst Ctrl+V. Wenn das Einfügen blockiert wurde oder fehlgeschlagen ist, liegt der Text noch in der Zwischenablage."
+              : "Press Ctrl+V yourself immediately after dictation. When the paste was blocked or failed, the text is still on the clipboard."}
           </li>
           <li>
             {isDe
-              ? "Prüfe Einstellungen > Diktat > Nach der Transkription automatisch einfügen."
-              : "Check Settings > Dictation > Auto paste after transcription."}
+              ? "Prüfe Einstellungen > Diktat > Nach der Aufnahme. „Direkt einfügen“ fügt den Text ein. „Zuerst prüfen“ zeigt ihn in einem Fenster, und „In die Zwischenablage kopieren“ (ab 1.3) kopiert ihn nur."
+              : "Check Settings > Dictation > After recording. Insert directly inserts the text. Review first shows it in a window, and Copy to clipboard (from 1.3) only copies it."}
+          </li>
+          <li>
+            {isDe
+              ? "Ab TypeWhisper 1.3 stellt „Zwischenablage-Inhalt beibehalten“ nach dem Einfügen deine vorherige Zwischenablage wieder her. Hatte beim Einfügen kein Textfeld den Fokus, ist der Text dann nicht mehr in der Zwischenablage. Schalte die Option unter Einstellungen > Diktat aus, damit der diktierte Text nach jedem Einfügen in der Zwischenablage bleibt, oder hole ihn aus dem Verlauf."
+              : "From TypeWhisper 1.3, Preserve clipboard content restores your previous clipboard after the paste. If no text field had focus during the paste, the text is then no longer on the clipboard. Turn the option off under Settings > Dictation to keep the dictated text on the clipboard after every insertion, or get it from History."}
           </li>
           <li>
             {isDe
@@ -184,6 +194,11 @@ export default function DocsWindowsTroubleshooting({
               ? "Wenn Auto-Beschleunigung fehlschlägt, teste CPU. Nutze CUDA, Vulkan oder ROCm nur mit passender Hardware und Laufzeit."
               : "If automatic acceleration fails, try CPU. Use CUDA, Vulkan, or ROCm only with matching hardware and runtime support."}
           </li>
+          <li>
+            {isDe
+              ? "Meldet ein lokales Plugin ab TypeWhisper 1.3 „Windows hat eine Datei blockiert, die dieses Plugin benötigt.“, blockiert die Intelligente App-Steuerung oder eine App-Control-Richtlinie die nicht signierte Laufzeit des Plugins. Eine Neuinstallation hilft dann nicht. Nutze einen Cloud-Anbieter, oder lass das Plugin auf einem verwalteten PC von deiner IT zulassen."
+              : "If a local plugin in TypeWhisper 1.3 or later reports “Windows blocked a file this plugin needs.”, Smart App Control or an App Control policy blocks the plugin's unsigned runtime. Reinstalling does not help then. Use a cloud provider, or on a managed PC ask your IT department to allow the plugin."}
+          </li>
         </ol>
       </DocsSection>
 
@@ -213,8 +228,18 @@ export default function DocsWindowsTroubleshooting({
           </li>
           <li>
             {isDe
-              ? "Wenn „API-Token verlangen“ aktiv ist, bleibt /v1/status frei; alle anderen API-Routen brauchen Authorization: Bearer oder X-TypeWhisper-API-Token."
-              : "With Require API token enabled, /v1/status stays public; every other API route needs Authorization: Bearer or X-TypeWhisper-API-Token."}
+              ? "Wenn „API-Token verlangen“ aktiv ist, bleibt /v1/status frei; alle anderen API-Routen brauchen Authorization: Bearer oder X-TypeWhisper-API-Token. Ab TypeWhisper 1.3 ist die Option standardmäßig eingeschaltet. Ein Skript, das ohne Token 401 erhält, braucht das Token aus „API-Token kopieren“ oder aus api-discovery.json."
+              : "With Require API token enabled, /v1/status stays public; every other API route needs Authorization: Bearer or X-TypeWhisper-API-Token. From TypeWhisper 1.3, the option is on by default. A script that gets 401 without a token needs the token from Copy API token or from api-discovery.json."}
+          </li>
+          <li>
+            {isDe
+              ? "Ab TypeWhisper 1.3 beantwortet die API Anfragen aus einer Webseite mit 403, auch mit Token. Rufe die API aus einem Skript, der CLI oder einer Erweiterung auf, nicht per fetch aus einer Seite im Browser."
+              : "From TypeWhisper 1.3, the API answers requests from a web page with 403, even with a token. Call the API from a script, the CLI, or an extension, not with fetch from a page in the browser."}
+          </li>
+          <li>
+            {isDe
+              ? "Meldet die CLI „TypeWhisper is not running or API server is disabled.“, läuft TypeWhisper nicht, die HTTP-API ist aus, oder die CLI liest ein anderes Profil. Ab TypeWhisper 1.3 versucht die CLI Port 8978 dann nicht mehr von selbst. Starte die App, schalte die API ein, oder gib das Profil mit --profile an."
+              : "If the CLI reports “TypeWhisper is not running or API server is disabled.”, TypeWhisper is not running, the HTTP API is off, or the CLI reads another profile. From TypeWhisper 1.3, the CLI no longer tries port 8978 by itself in that case. Start the app, turn the API on, or pass the profile with --profile."}
           </li>
         </ol>
         <a href={localePath(locale, "/docs/windows/api")} className="site-link">

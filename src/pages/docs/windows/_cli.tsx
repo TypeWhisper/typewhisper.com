@@ -11,7 +11,7 @@ import { localePath, type Locale } from "@/i18n/index";
 type Flag = [name: string, descriptionDe: string, descriptionEn: string];
 
 const globalFlags: Flag[] = [
-  ["--port <N>", "Port überschreiben; sonst CLI-Discovery, danach Fallback 8978", "Override the port; otherwise try CLI discovery, then fallback 8978"],
+  ["--port <N>", "Port überschreiben und die Discovery umgehen", "Override the port and skip discovery"],
   ["--profile <directory>", "Discovery-Dateien aus diesem Profilordner lesen; ersetzt die Umgebungsvariable TYPEWHISPER_PROFILE", "Read the discovery files from this profile folder; overrides the TYPEWHISPER_PROFILE environment variable"],
   ["--api-token <token>", "Token aus Discovery und Umgebungsvariable überschreiben", "Override the discovery and environment token"],
   ["--json", "Maschinenlesbare JSON-Ausgabe", "Machine-readable JSON output"],
@@ -71,9 +71,9 @@ const modelCommands: ModelCommand[] = [
     id: "models-delete",
     name: "models delete",
     descriptionDe:
-      "Die heruntergeladenen Dateien eines Modells löschen. Das funktioniert bei lokalen Engines, deren Plugin Modelldateien entfernen kann, etwa Parakeet und whisper.cpp; bei Cloud-Engines meldet TypeWhisper einen Fehler. Das Modell, das eine Engine ausgewählt hat oder noch geladen haben könnte, löscht TypeWhisper nicht.",
+      "Die heruntergeladenen Dateien eines Modells löschen. Das funktioniert bei lokalen Engines, deren Plugin Modelldateien entfernen kann, etwa Parakeet und whisper.cpp; bei Cloud-Engines meldet TypeWhisper einen Fehler. Ab TypeWhisper 1.3 gilt das auch für das Modell, das eine Engine ausgewählt oder geladen hat: TypeWhisper entlädt es zuerst, und die Engine hat danach kein Modell bereit, bis du wieder eines lädst. Bis TypeWhisper 1.2 löscht TypeWhisper dieses Modell nicht.",
     descriptionEn:
-      "Delete the downloaded files of a model. This works for local engines whose plugin can remove model files, such as Parakeet and whisper.cpp; for cloud engines, TypeWhisper returns an error. TypeWhisper does not delete the model an engine has selected or may still have loaded.",
+      "Delete the downloaded files of a model. This works for local engines whose plugin can remove model files, such as Parakeet and whisper.cpp; for cloud engines, TypeWhisper returns an error. From TypeWhisper 1.3, this includes the model an engine has selected or loaded: TypeWhisper unloads it first, and the engine then has no model ready until you load one again. Up to TypeWhisper 1.2, TypeWhisper does not delete that model.",
     code: "typewhisper models delete --engine sherpa-onnx --model canary-180m-flash",
     output: "deleted: sherpa-onnx canary-180m-flash",
   },
@@ -115,7 +115,7 @@ export default function DocsWindowsCLI({ locale = "en" }: { locale?: Locale }) {
         title={isDe ? "Installieren und vorbereiten" : "Install and prepare"}
       >
         <ol>
-          <li>{isDe ? "Öffne Einstellungen > Erweitert > Kommandozeilen-Tool und klicke auf Installieren." : "Open Settings > Advanced > Command line tool and click Install."}</li>
+          <li>{isDe ? "Öffne Einstellungen > Erweitert > Kommandozeilen-Tool und klicke auf Installieren. Ab TypeWhisper 1.3 richtet das auch die Tab-Vervollständigung für PowerShell ein." : "Open Settings > Advanced > Command line tool and click Install. From TypeWhisper 1.3, this also sets up tab completion for PowerShell."}</li>
           <li>{isDe ? "Öffne danach ein neues Terminal, damit der aktualisierte Benutzer-PATH geladen wird." : "Open a new terminal afterward so the updated user PATH is loaded."}</li>
           <li>{isDe ? "Schalte unter Einstellungen > Erweitert > API-Server „HTTP-API aktivieren“ ein." : "In Settings > Advanced > API server, turn on Enable HTTP API."}</li>
           <li>{isDe ? "Prüfe die Verbindung mit typewhisper status." : "Verify the connection with typewhisper status."}</li>
@@ -125,6 +125,11 @@ export default function DocsWindowsCLI({ locale = "en" }: { locale?: Locale }) {
           {isDe
             ? "Die CLI ist ein Client der lokalen HTTP-API. TypeWhisper muss laufen und die HTTP-API muss aktiviert sein."
             : "The CLI is a client for the local HTTP API. TypeWhisper must be running and the HTTP API must be enabled."}
+        </p>
+        <p>
+          {isDe
+            ? "Die installierte CLI ist eine Kopie und aktualisiert sich nicht mit der App. Wähle nach einem App-Update an derselben Stelle „Aktualisieren“, um die CLI der neuen Version zu erhalten. „Entfernen“ deinstalliert sie."
+            : "The installed CLI is a copy and does not update with the app. After an app update, select Update in the same place to get the new version's CLI. Remove uninstalls it."}
         </p>
       </DocsSection>
 
@@ -137,10 +142,15 @@ export default function DocsWindowsCLI({ locale = "en" }: { locale?: Locale }) {
           <code>--port</code>
           {isDe ? " liest die CLI die Datei " : ", the CLI reads "}
           <code>api-discovery.json</code>
-          {isDe ? " im Profil der App, die sie installiert hat, danach die ältere Datei " : " in the profile of the app that installed it, then the legacy "}
-          <code>api-port</code>
-          {isDe ? ", und verwendet zuletzt 8978 als Fallback. Eine CLI ohne diese Bindung prüft " : " file, and finally falls back to 8978. A CLI without that binding checks "}
+          {isDe ? " im Profil der App, die sie installiert hat. Eine CLI ohne diese Bindung prüft " : " in the profile of the app that installed it. A CLI without that binding checks "}
           <code>%LOCALAPPDATA%\TypeWhisper-WinUI</code>.
+        </p>
+        <p>
+          {withCode(
+            isDe
+              ? "Ab TypeWhisper 1.3 zählt die Discovery-Datei nur, solange der darin genannte Prozess noch die TypeWhisper-App deines Windows-Benutzers ist. Eine Datei, die nach einem Absturz liegen geblieben ist, ignoriert die CLI und sendet ihr Token deshalb nie an ein anderes Programm auf diesem Port. Ohne gültige Discovery-Datei meldet die CLI „TypeWhisper is not running or API server is disabled.“, außer du gibst `--port` an. Bis TypeWhisper 1.2 liest die CLI stattdessen noch die ältere Datei `api-port` und verwendet zuletzt Port 8978."
+              : "From TypeWhisper 1.3, the discovery file counts only while the process it names is still the TypeWhisper app of your Windows user. The CLI ignores a file left behind by a crash, so it never sends that file's token to another program on the port. Without a valid discovery file, the CLI reports “TypeWhisper is not running or API server is disabled.” unless you pass `--port`. Up to TypeWhisper 1.2, the CLI instead reads the legacy `api-port` file next and finally uses port 8978.",
+          )}
         </p>
         <p>
           {isDe ? "Für ein anderes Profil, etwa das der Microsoft-Store-Version, gibst du dessen Ordner mit " : "To reach another profile, such as the Microsoft Store edition's, pass its folder with "}
@@ -158,6 +168,69 @@ export default function DocsWindowsCLI({ locale = "en" }: { locale?: Locale }) {
           {isDe
             ? "Das Token aus der Discovery-Datei verwendet die CLI nur für den dort angegebenen Port; meldet die Discovery, dass kein Token verlangt wird, verwendet die CLI es nicht. Die Priorität lautet: --api-token, Umgebungsvariable TYPEWHISPER_API_TOKEN, Discovery."
             : "The CLI uses the token from the discovery file only for the port listed there, and ignores it when discovery reports that no token is required. Priority is --api-token, the TYPEWHISPER_API_TOKEN environment variable, then discovery."}
+        </p>
+        <p>
+          {isDe
+            ? "Ab TypeWhisper 1.3 verlangt die HTTP-API das Token standardmäßig. Die CLI liest es aus der Discovery-Datei, du musst dafür nichts einrichten. Wenn du mit --port einen anderen Port als den der Discovery-Datei angibst, übergibst du das Token mit --api-token oder TYPEWHISPER_API_TOKEN."
+            : "From TypeWhisper 1.3, the HTTP API requires the token by default. The CLI reads it from the discovery file, so there is nothing to set up. If you pass a port with --port that differs from the one in the discovery file, pass the token with --api-token or TYPEWHISPER_API_TOKEN."}
+        </p>
+      </DocsSection>
+
+      <DocsSection
+        id="shell-completion"
+        title={isDe ? "Tab-Vervollständigung" : "Shell completion"}
+      >
+        <p>
+          {withCode(
+            isDe
+              ? "Ab TypeWhisper 1.3 vervollständigt die CLI Befehle, Unterbefehle und Optionen mit der Tabulatortaste. „Installieren“ und „Aktualisieren“ unter Einstellungen > Erweitert > Kommandozeilen-Tool richten das für PowerShell ein: Sie fügen dem Profil `$PROFILE.CurrentUserAllHosts` von Windows PowerShell 5.1 und, falls installiert, PowerShell 7 einen markierten Block hinzu. „Entfernen“ löscht den Block wieder. Der Rest des Profils bleibt unverändert."
+              : "From TypeWhisper 1.3, the CLI completes commands, subcommands, and options with the Tab key. Install and Update under Settings > Advanced > Command line tool set this up for PowerShell: they add a marked block to the `$PROFILE.CurrentUserAllHosts` profile of Windows PowerShell 5.1 and, if installed, PowerShell 7. Remove deletes the block again. The rest of the profile stays unchanged.",
+          )}
+        </p>
+        <p>
+          {isDe
+            ? "PowerShell lädt ein Profil nur, wenn die Ausführungsrichtlinie lokale Skripte erlaubt. Windows PowerShell 5.1 lehnt sie standardmäßig ab. TypeWhisper legt dann kein neues Profil an, und der Status nach der Installation nennt die PowerShell ohne Vervollständigung. Erlaube lokale Skripte und wähle danach „Aktualisieren“:"
+            : "PowerShell loads a profile only when the execution policy allows local scripts. Windows PowerShell 5.1 refuses them by default. TypeWhisper then does not create a new profile, and the status after installing names the PowerShell that got no completion. Allow local scripts, then select Update:"}
+        </p>
+        <DocsCode
+          locale={locale}
+          lang="powershell"
+          code="Set-ExecutionPolicy -Scope CurrentUser RemoteSigned"
+        />
+        <p>
+          {isDe
+            ? "Ein signiertes Profil ändert TypeWhisper nicht, weil der Block die Signatur ungültig machen würde: Füge die Zeile unten selbst ein und signiere das Profil erneut. Ein Profil, das als aus dem Internet heruntergeladen markiert ist, bleibt ebenfalls unverändert: Prüfe es, gib es frei und wähle „Aktualisieren“."
+            : "TypeWhisper does not change a signed profile, because the block would void the signature: add the line below yourself and sign the profile again. A profile marked as downloaded from the internet stays unchanged too: check and unblock it, then select Update."}
+        </p>
+        <p>
+          {withCode(
+            isDe
+              ? "`typewhisper completions <shell>` gibt das Skript für `powershell`, `bash`, `zsh` oder `fish` aus. Der Befehl braucht weder die laufende App noch die HTTP-API. So lädst du die Vervollständigung selbst, etwa nur für die aktuelle PowerShell-Sitzung:"
+              : "`typewhisper completions <shell>` prints the script for `powershell`, `bash`, `zsh`, or `fish`. The command needs neither the running app nor the HTTP API. To load the completion yourself, for example for the current PowerShell session only:",
+          )}
+        </p>
+        <DocsCode
+          locale={locale}
+          lang="powershell"
+          code="typewhisper completions powershell | Out-String | Invoke-Expression"
+        />
+        <p>{isDe ? "Git Bash, MSYS2 und andere Shells:" : "Git Bash, MSYS2, and other shells:"}</p>
+        <DocsCode
+          locale={locale}
+          lang="shell"
+          code={`# bash: add to ~/.bashrc
+source <(typewhisper completions bash)
+# zsh: add to ~/.zshrc after compinit
+source <(typewhisper completions zsh)
+# fish: save once
+typewhisper completions fish > ~/.config/fish/completions/typewhisper.fish`}
+        />
+        <p>
+          {withCode(
+            isDe
+              ? "`--engine` und `--model` vervollständigen die IDs der laufenden App. `--model` listet nur die Modelle der Engine, die du mit `--engine` schon angegeben hast. Die Abfrage wartet höchstens 1,5 Sekunden und bietet nichts an, wenn die App oder die HTTP-API nicht erreichbar ist."
+              : "`--engine` and `--model` complete the IDs of the running app. `--model` lists only the models of the engine you already gave with `--engine`. The lookup waits at most 1.5 seconds and offers nothing when the app or the HTTP API is not reachable.",
+          )}
         </p>
       </DocsSection>
 

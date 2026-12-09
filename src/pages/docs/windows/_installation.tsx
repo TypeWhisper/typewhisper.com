@@ -36,6 +36,7 @@ export default function DocsWindowsInstallation({
     ? [
         "Windows 10 oder Windows 11 (64-Bit)",
         "x64-Prozessor",
+        ".NET-11-Laufzeit ab TypeWhisper 1.3 (.NET 10 bei TypeWhisper 1.2). Die Store-Version bringt sie mit, der GitHub-Installer installiert sie, wenn sie fehlt.",
         "Ausreichend freier Speicher für die gewählten lokalen Modelle",
         "Optional: NVIDIA CUDA, Vulkan oder AMD ROCm zur Beschleunigung unterstützter lokaler Modelle",
         "Internetverbindung für Installation, Modell- und Add-on-Downloads sowie Cloud-Engines",
@@ -43,6 +44,7 @@ export default function DocsWindowsInstallation({
     : [
         "Windows 10 or Windows 11 (64-bit)",
         "x64 processor",
+        ".NET 11 runtime from TypeWhisper 1.3 (.NET 10 for TypeWhisper 1.2). The Store version includes it, and the GitHub installer installs it when it is missing.",
         "Enough free disk space for your selected local models",
         "Optional: NVIDIA CUDA, Vulkan, or AMD ROCm acceleration for supported local models",
         "Internet access for installation, model and add-on downloads, and cloud engines",
@@ -205,6 +207,56 @@ export default function DocsWindowsInstallation({
             ? "Bei einer neuen Installation ist „Mit Windows starten“ standardmäßig aktiviert; du kannst es im Onboarding oder später unter Einstellungen > Allgemein ändern. Store-Installationen erhalten Updates über den Microsoft Store, direkte Installationen über den integrierten Updater."
             : "For a new installation, Start with Windows is enabled by default. Change it during onboarding or later in Settings > General. Store installations update through the Microsoft Store; direct installations use the built-in updater."}
         </p>
+        <DocsSubheading id="update-to-1-3">
+          {isDe ? "Von 1.2 auf 1.3 aktualisieren" : "Update from 1.2 to 1.3"}
+        </DocsSubheading>
+        <p>
+          {isDe
+            ? "TypeWhisper 1.3 läuft auf .NET 11. Bei einer direkten Installation fragt „Herunterladen und neu starten“ deshalb zuerst, ob die .NET-11-Laufzeit installiert werden soll; dafür ist die Zustimmung eines Administrators nötig. Danach wird das Update abgeschlossen, und Profil, Plugins und Einstellungen bleiben erhalten. Brichst du ab oder wird die Zustimmung verweigert, läuft 1.2 weiter. Die Store-Version braucht diesen Schritt nicht."
+            : "TypeWhisper 1.3 runs on .NET 11. On a direct installation, Download and restart therefore first asks to install the .NET 11 runtime, which needs administrator approval. The update then completes and keeps your profile, plugins, and settings. If you cancel or the approval is declined, 1.2 keeps running. The Store version does not need this step."}
+        </p>
+        <ul>
+          <li>
+            {isDe
+              ? "Installierte Plugins funktionieren weiter. Plugin-Versionen, die ab 1.3 erscheinen, setzen TypeWhisper 1.3 voraus; 1.2 behält die Versionen, die es hat."
+              : "Installed plugins keep working. Plugin versions released from 1.3 on require TypeWhisper 1.3; 1.2 keeps the versions it has."}
+          </li>
+          <li>
+            {isDe ? "Das Diktieren in den Chat von World of Warcraft liegt jetzt im Plugin „Games“: " : "Dictation into the World of Warcraft chat now lives in the Games plugin: "}
+            <a href={localePath(locale, "/docs/windows/features#world-of-warcraft")}>
+              {isDe ? "Spielchat und World of Warcraft" : "Game chat and World of Warcraft"}
+            </a>
+            .
+          </li>
+          <li>
+            {isDe ? "Workflows drücken Enter nach dem Einfügen nur noch in einem bestätigten Textfeld: " : "Workflows press Enter after inserting only in a confirmed text field: "}
+            <a href={localePath(locale, "/docs/windows/workflows#hints-actions-output")}>
+              {isDe ? "Sprachhinweise, Aktionen und Ausgabe" : "Language hints, actions, and output"}
+            </a>
+            .
+          </li>
+          <li>
+            {isDe ? "Die HTTP-API verlangt bei neu eingeschaltetem Server ein Token. Ein Server, der schon ohne Token lief, läuft so weiter: " : "The HTTP API requires a token when the server is newly turned on. A server that already ran without a token keeps running that way: "}
+            <a href={localePath(locale, "/docs/windows/api#discovery-and-token")}>
+              {isDe ? "Discovery und Token" : "Discovery and token"}
+            </a>
+            .
+          </li>
+          <li>
+            {isDe ? "Installationen für alle Benutzer aktualisiert die IT: " : "Installations for all users are updated by IT: "}
+            <a href={localePath(locale, "/docs/windows/deployment#msi-updates")}>
+              {isDe ? "MSI-Updates" : "MSI updates"}
+            </a>
+            .
+          </li>
+        </ul>
+        <DocsCallout label={t(locale, "docs.callout.important")}>
+          <p>
+            {isDe
+              ? "TypeWhisper 1.1.0 bis 1.2.2 verwenden für Lizenzen eine Version der Polar-API, die Polar im Januar 2027 abschaltet. Danach können diese Versionen keinen Lizenzschlüssel mehr aktivieren, und gespeicherte Lizenzen laufen nach der Offline-Frist ab. Aktualisiere vorher auf 1.3."
+              : "TypeWhisper 1.1.0 to 1.2.2 use a version of the Polar API for licenses that Polar removes in January 2027. After that, these versions cannot activate a license key, and saved licenses expire after their offline allowance. Update to 1.3 before then."}
+          </p>
+        </DocsCallout>
       </DocsSection>
 
       <DocsSection

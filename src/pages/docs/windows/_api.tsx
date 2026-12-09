@@ -110,13 +110,15 @@ export default function DocsWindowsAPI({ locale = "en" }: { locale?: Locale }) {
   "base_url": "http://127.0.0.1:8978",
   "api_version": "1.2",
   "pid": 12345,
-  "requires_authentication": false
+  "requires_authentication": true
 }`}
         />
         <p>
-          {isDe
-            ? "Token-Authentifizierung ist optional: Schalte „API-Token verlangen“ ein und wähle „Anwenden“. /v1/status bleibt dann öffentlich. Sende das Token bei allen anderen API-Anfragen als Bearer-Token oder im Header X-TypeWhisper-API-Token."
-            : "Token authentication is optional: turn on Require API token and select Apply. /v1/status then stays public. Send the token with every other API request as a bearer token or the X-TypeWhisper-API-Token header."}
+          {withCode(
+            isDe
+              ? "Ab TypeWhisper 1.3 ist „API-Token verlangen“ standardmäßig eingeschaltet. Ohne Token antworten nur `GET /v1/status` und die eingebaute Referenz unter `/docs`, die „Dokumentation öffnen“ im Browser zeigt. Sende das Token bei allen anderen API-Anfragen als Bearer-Token oder im Header `X-TypeWhisper-API-Token`; „API-Token kopieren“ in den Einstellungen kopiert es. Die CLI und die Raycast-Erweiterung lesen das Token selbst aus `api-discovery.json`. In der Browser-Erweiterung fügst du es in ihren Einstellungen ein."
+              : "From TypeWhisper 1.3, Require API token is on by default. Without the token, only `GET /v1/status` and the built-in reference at `/docs` answer, which Open documentation shows in your browser. Send the token with every other API request as a bearer token or in the `X-TypeWhisper-API-Token` header; Copy API token in the settings copies it. The CLI and the Raycast extension read the token from `api-discovery.json` by themselves. The browser extension needs it pasted into its settings.",
+          )}
         </p>
         <DocsCode
           locale={locale}
@@ -124,6 +126,25 @@ export default function DocsWindowsAPI({ locale = "en" }: { locale?: Locale }) {
           code={`$discovery = Get-Content "$env:LOCALAPPDATA\\TypeWhisper-WinUI\\api-discovery.json" | ConvertFrom-Json
 curl.exe -H "Authorization: Bearer $($discovery.token)" "http://localhost:$($discovery.port)/v1/models"`}
         />
+        <p>
+          {isDe
+            ? "War die HTTP-API vor dem Update auf 1.3 schon ohne Token eingeschaltet, läuft sie ohne Token weiter, damit bestehende Skripte funktionieren. Die Einstellungen warnen dann: „Ohne Token kann jede App auf diesem PC über die API Diktate starten und deinen Verlauf und deine Einstellungen lesen.“ Um das Token zu verlangen, schalte „API-Token verlangen“ ein und wähle „Anwenden“. Bis TypeWhisper 1.2 ist das Token optional und standardmäßig ausgeschaltet."
+            : "If the HTTP API was already on without a token before the update to 1.3, it keeps running without one so that existing scripts keep working. The settings then warn: “Without a token, any app on this PC can start dictation and read your history and settings through the API.” To require the token, turn on Require API token and select Apply. Up to TypeWhisper 1.2, the token is optional and off by default."}
+        </p>
+        <p>
+          {withCode(
+            isDe
+              ? "Ab TypeWhisper 1.3 lehnt die API Anfragen, die eine Webseite auslöst, mit 403 ab, mit und ohne Token: Anfragen mit einem `Origin`-Header einer Webseite und Anfragen, deren Header `Sec-Fetch-Site` einen anderen Wert als `none` oder `same-origin` hat. Browser-Erweiterungen werden nur zugelassen, solange das Token verlangt wird, und nur mit Token. Skripte und Werkzeuge, die keinen der beiden Header senden, sind nicht betroffen."
+              : "From TypeWhisper 1.3, the API refuses requests that a web page triggers with 403, with or without a token: requests with an `Origin` header from a web page, and requests whose `Sec-Fetch-Site` header is anything other than `none` or `same-origin`. Browser extensions are admitted only while the token is required, and only with it. Scripts and tools that send neither header are not affected.",
+          )}
+        </p>
+        <p>
+          {withCode(
+            isDe
+              ? "Beim Ausschalten der API und beim Beenden löscht TypeWhisper die Discovery-Dateien. Nach einem Absturz bleiben sie bis zum nächsten Start liegen. Ein eigener Client sollte deshalb prüfen, ob die `pid` aus der Datei noch die TypeWhisper-App des aktuellen Benutzers ist, bevor er das Token sendet. Die CLI prüft das ab TypeWhisper 1.3 selbst."
+              : "TypeWhisper removes the discovery files when you turn the API off and when it quits. After a crash, they stay until the next start. A client of your own should therefore check that the `pid` in the file is still the TypeWhisper app of the current user before it sends the token. From TypeWhisper 1.3, the CLI checks this itself.",
+          )}
+        </p>
       </DocsSection>
 
       <DocsSection
@@ -151,8 +172,8 @@ curl.exe -H "Authorization: Bearer $($discovery.token)" "http://localhost:$($dis
         </p>
         <p>
           {isDe
-            ? "Für bereits lokale Dateien akzeptiert /v1/transcribe/local-file einen Windows-Pfad als JSON. Dadurch muss eine große Datei nicht nochmals durch den API-Prozess hochgeladen werden."
-            : "For files already on this machine, /v1/transcribe/local-file accepts a Windows path as JSON. This avoids uploading a large local file through the API process."}
+            ? "Für bereits lokale Dateien akzeptiert /v1/transcribe/local-file einen Windows-Pfad als JSON. Dadurch muss eine große Datei nicht nochmals durch den API-Prozess hochgeladen werden. Netzwerk-, UNC- und Gerätepfade ergeben 400. Ab TypeWhisper 1.3 ergibt eine Datei, die fehlt, verknüpft, nicht lesbar oder nicht dekodierbar ist, dieselbe Antwort 422, sodass ein Aufrufer nicht erkennt, welche Dateien es gibt."
+            : "For files already on this machine, /v1/transcribe/local-file accepts a Windows path as JSON. This avoids uploading a large local file through the API process. Network, UNC, and device paths return 400. From TypeWhisper 1.3, a file that is missing, linked, unreadable, or not decodable gets the same 422 answer, so a caller cannot tell which files exist."}
         </p>
       </DocsSection>
 
@@ -214,8 +235,8 @@ curl.exe -X DELETE \`
         <p>
           {withCode(
             isDe
-              ? "`DELETE /v1/models` erwartet `engine` und `model` als Query-Parameter und entfernt die heruntergeladenen Modelldateien. Das funktioniert bei lokalen Engines, deren Plugin Modelldateien entfernen kann, etwa Parakeet und whisper.cpp. Das Modell, das eine Engine ausgewählt hat oder noch geladen haben könnte, ist geschützt und ergibt 409: Lade zuerst ein anderes Modell dieser Engine und entlade bei anderen Engines als Parakeet zusätzlich die Engine."
-              : "`DELETE /v1/models` takes `engine` and `model` as query parameters and removes the downloaded model files. This works for local engines whose plugin can remove model files, such as Parakeet and whisper.cpp. The model an engine has selected or may still have loaded is protected and returns 409: load another model of that engine first and, for engines other than Parakeet, unload the engine as well.",
+              ? "`DELETE /v1/models` erwartet `engine` und `model` als Query-Parameter und entfernt die heruntergeladenen Modelldateien. Das funktioniert bei lokalen Engines, deren Plugin Modelldateien entfernen kann, etwa Parakeet und whisper.cpp. Ab TypeWhisper 1.3 löscht die Route auch das Modell, das eine Engine ausgewählt oder geladen hat: TypeWhisper entlädt es zuerst, und die Engine hat danach kein Modell bereit, bis du wieder eines lädst. Bis TypeWhisper 1.2 ist dieses Modell geschützt und ergibt 409: Lade dort zuerst ein anderes Modell dieser Engine und entlade bei anderen Engines als Parakeet zusätzlich die Engine."
+              : "`DELETE /v1/models` takes `engine` and `model` as query parameters and removes the downloaded model files. This works for local engines whose plugin can remove model files, such as Parakeet and whisper.cpp. From TypeWhisper 1.3, the route also deletes the model an engine has selected or loaded: TypeWhisper unloads it first, and the engine then has no model ready until you load one again. Up to TypeWhisper 1.2, that model is protected and returns 409: there, load another model of that engine first and, for engines other than Parakeet, unload the engine as well.",
           )}
         </p>
         <p>
@@ -252,6 +273,13 @@ curl.exe -X DELETE \`
             isDe ? descriptionDe : descriptionEn,
           ])}
         />
+        <p>
+          {withCode(
+            isDe
+              ? "Ab TypeWhisper 1.3 zeigt eine Aufnahme, die `POST /v1/recorder/start` startet, eine Windows-Benachrichtigung, und das Tray-Symbol wird während der Aufnahme zu einem roten Aufnahmeknopf."
+              : "From TypeWhisper 1.3, a recording that `POST /v1/recorder/start` starts shows a Windows notification, and the tray icon turns into a red record button while it runs.",
+          )}
+        </p>
       </DocsSection>
 
       <DocsSection
