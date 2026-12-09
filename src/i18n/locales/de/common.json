@@ -90,7 +90,7 @@
   "releaseStatus.win.githubInstaller": "GitHub-Installer herunterladen",
   "releaseStatus.win.docs": "Windows-Doku lesen",
   "releaseStatus.ios.title": "iOS {iosVersion}",
-  "releaseStatus.ios.description": "Private Sprache-zu-Text mit lokalen Engines, Diktier-Tastatur, Formaten, Dateien, Kurzbefehlen, Wörterbuch, Textbausteinen und Apple-Watch-Unterstützung. Version 1.3 bringt „Fragen zum Verlauf“ für Fragen zu all deinen Aufnahmen, das Diktieren in der Tastatur ohne App-Wechsel, „Erneut transkribieren“ für gespeicherte Aufnahmen, Fluid Speech Pro und Emoji per Namen.",
+  "releaseStatus.ios.description": "Private Sprache-zu-Text mit lokalen Engines, Diktier-Tastatur, Formaten, Dateien, Kurzbefehlen, Wörterbuch, Textbausteinen und Apple-Watch-Unterstützung. Version 1.3.1 bringt „Beim Sprechen schreiben“ in der Tastatur, eine Tastatur im iOS-Look mit mehr Tasten und Layouts, Cohere Transcribe 2 Nano auf dem Gerät, AssemblyAI und Deepgram in der Cloud, Absätze an Pausen und Namen aus Kontakten im Wörterbuch.",
   "releaseStatus.ios.download": "Im App Store laden",
   "releaseStatus.ios.docs": "iOS-Dokumentation lesen",
   "releaseStatus.android.title": "Android {androidVersion}",

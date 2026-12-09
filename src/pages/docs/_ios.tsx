@@ -66,6 +66,103 @@ const watchScreenshots = [
   },
 ] as const;
 
+// What the App Store release notes of 1.3.1 name, with the guide that explains it.
+// Live Local in the keyboard, the keyboard setup check, the format chips,
+// Spoken Punctuation, the greeting comma, spoken email addresses, Premium
+// without sign-in, Recording Time and full-quality AirPods recording are in
+// 1.3.1 without a line in the release notes.
+const newIn131 = [
+  {
+    en: "Type as You Speak: when the keyboard records by itself, your words appear in the text field while you speak (Premium)",
+    de: "Beim Sprechen schreiben: Nimmt die Tastatur selbst auf, erscheinen deine Wörter schon beim Sprechen im Textfeld (Premium)",
+    path: "/docs/ios/dictation-and-keyboard#section-4",
+  },
+  {
+    en: "Live Local and Cohere Transcribe 2 Nano run inside the keyboard, so these dictations no longer open the app (Premium)",
+    de: "„Live lokal“ und Cohere Transcribe 2 Nano laufen in der Tastatur, sodass diese Diktate die App nicht mehr öffnen (Premium)",
+    path: "/docs/ios/dictation-and-keyboard#section-4",
+  },
+  {
+    en: "A keyboard dictation is kept when the keyboard hides or the screen locks: it continues, or waits in History for you to insert it",
+    de: "Ein Diktat in der Tastatur bleibt erhalten, wenn die Tastatur ausgeblendet oder der Bildschirm gesperrt wird: Es läuft weiter oder wartet im Verlauf, bis du es einfügst",
+    path: "/docs/ios/dictation-and-keyboard#section-4",
+  },
+  {
+    en: "The keyboard matches the iOS keyboard, with Classic for the earlier grey look, a number row, comma and period keys, symbols on the letter keys, and Dutch and Russian layouts",
+    de: "Die Tastatur passt zur iOS-Tastatur, mit „Klassisch“ für das bisherige graue Aussehen, einer Zahlenreihe, Komma- und Punkttaste, Symbolen auf den Buchstabentasten und Layouts für Niederländisch und Russisch",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
+  },
+  {
+    en: "Typing: Auto-Correction for clear typos, a keyboard that learns where you tap, and Delete that brings back what you typed right after a correction",
+    de: "Tippen: Autokorrektur für eindeutige Tippfehler, eine Tastatur, die lernt, wo du tippst, und Löschen, das direkt nach einer Korrektur zurückbringt, was du getippt hast",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
+  },
+  {
+    en: "Microphone key next to the space bar or at the top right, dictation while you hold the space bar, and a button that picks the speech recognition for the next dictations",
+    de: "Mikrofontaste neben der Leertaste oder oben rechts, Diktieren beim Halten der Leertaste und eine Taste, die die Spracherkennung für die nächsten Diktate festlegt",
+    path: "/docs/ios/dictation-and-keyboard#section-6",
+  },
+  {
+    en: "Formats in the keyboard turn on with a tap and off with a second tap, and apply to one dictation",
+    de: "Formate in der Tastatur schaltest du mit einem Tippen ein und mit einem zweiten wieder aus, und sie gelten für ein Diktat",
+    path: "/docs/ios/dictation-and-keyboard#section-6",
+  },
+  {
+    en: "The keyboard confirms its own setup: Settings > Keyboard shows whether it is waiting, Full Access is off, or the keyboard is ready",
+    de: "Die Tastatur bestätigt ihre Einrichtung selbst: Einstellungen > Tastatur zeigt, ob sie noch wartet, der Vollzugriff deaktiviert oder die Tastatur bereit ist",
+    path: "/docs/ios/dictation-and-keyboard#section-2",
+  },
+  {
+    en: "Cohere Transcribe 2 Nano: accurate on-device recognition for 14 languages that detects the spoken language, and the new offline choice in setup",
+    de: "Cohere Transcribe 2 Nano: genaue Erkennung auf dem Gerät für 14 Sprachen, die die gesprochene Sprache selbst erkennt, und die neue Offline-Wahl in der Einrichtung",
+    path: "/docs/ios/profiles-and-processing#section-1",
+  },
+  {
+    en: "AssemblyAI, Deepgram, and Cohere in cloud speech recognition, and the Europe region for OpenAI projects with European data residency",
+    de: "AssemblyAI, Deepgram und Cohere in der Spracherkennung in der Cloud und die Region „Europa“ für OpenAI-Projekte mit europäischer Datenresidenz",
+    path: "/docs/ios/profiles-and-processing#section-1",
+  },
+  {
+    en: "New paragraphs where you pause for two seconds or more, and Share with Timecodes for subtitles as .srt or .vtt",
+    de: "Neue Absätze, wo du zwei Sekunden oder länger pausierst, und „Mit Zeitmarken teilen“ für Untertitel als .srt oder .vtt",
+    path: "/docs/ios/files-history-and-inbox#section-3",
+  },
+  {
+    en: "Spoken Punctuation as an option, no comma between a greeting and a name, and formats that keep the language you dictate in",
+    de: "„Gesprochene Satzzeichen“ als Option, kein Komma zwischen Gruß und Name und Formate, die bei der Sprache bleiben, in der du diktierst",
+    path: "/docs/ios/profiles-and-processing#section-7",
+  },
+  {
+    en: "Names from Contacts in the Dictionary, spoken email addresses written as addresses, and a Dictionary that no longer learns ordinary words or typos",
+    de: "„Namen aus Kontakten“ im Wörterbuch, gesprochene E-Mail-Adressen als Adressen geschrieben und ein Wörterbuch, das keine gewöhnlichen Wörter oder Tippfehler mehr lernt",
+    path: "/docs/ios/dictionary-and-snippets#section-1",
+  },
+  {
+    en: "Sync with iCloud Keychain brings the API keys of the built-in providers to your other devices",
+    de: "„Mit iCloud-Schlüsselbund synchronisieren“ bringt die API-Schlüssel der integrierten Anbieter auf deine anderen Geräte",
+    path: "/docs/ios/privacy-and-premium#section-2",
+  },
+  {
+    en: "Buy Premium without signing in. Sign in with Apple is now an optional step to connect your devices",
+    de: "Premium ohne Anmeldung kaufen. Die Anmeldung mit Apple ist jetzt ein optionaler Schritt, um deine Geräte zu verbinden",
+    path: "/docs/ios/privacy-and-premium#section-5",
+  },
+  {
+    en: "A new setup step explains Dictation, Note, Email, Translation, and Quick Fix and lets you choose which appear above the keys",
+    de: "Ein neuer Schritt in der Einrichtung erklärt Diktat, Notiz, E-Mail, Übersetzung und Schnellkorrektur und lässt dich wählen, was über den Tasten erscheint",
+    path: "/docs/ios/installation#section-2",
+  },
+  {
+    en: "Recording Time in Statistics, and the time from stop to transcript in History",
+    de: "Aufnahmezeit in den Statistiken und die Zeit vom Stoppen bis zum Transkript im Verlauf",
+    path: "/docs/ios/installation#section-4",
+  },
+  {
+    en: "Apple Speech transcribes long files in full, keyboard dictation works again after a call or Siri without opening TypeWhisper, Transcribe Again shows the new result first, speaker detection shows its progress on the recording's page, and supported AirPods record in full quality on iOS 26 and later",
+    de: "Apple Speech transkribiert lange Dateien vollständig, das Diktieren über die Tastatur funktioniert nach einem Anruf oder Siri wieder, ohne TypeWhisper zu öffnen, „Erneut transkribieren“ zeigt das neue Ergebnis zuerst, die Sprechererkennung zeigt ihren Fortschritt auf der Seite der Aufnahme, und unterstützte AirPods nehmen ab iOS 26 in voller Qualität auf",
+  },
+] as const;
+
 // What the App Store release notes of 1.3 name, with the guide that explains it.
 // Local Only, Siri on a locked iPhone and QR pairing shipped in 1.3 without a
 // line in the release notes.
@@ -529,6 +626,21 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
           {isDe ? "App Store öffnen" : "Open the App Store"}
           <ArrowRight className="size-4" aria-hidden="true" />
         </a>
+
+        <DocsSubheading id="new-in-1-3-1">
+          {isDe ? "Neu in 1.3.1" : "What's new in 1.3.1"}
+        </DocsSubheading>
+        <ul>
+          {newIn131.map((entry) => (
+            <li key={entry.en}>
+              {"path" in entry ? (
+                <a href={localePath(locale, entry.path)}>{entry[locale]}</a>
+              ) : (
+                entry[locale]
+              )}
+            </li>
+          ))}
+        </ul>
 
         <DocsSubheading id="new-in-1-3">
           {isDe ? "Neu in 1.3" : "What's new in 1.3"}
