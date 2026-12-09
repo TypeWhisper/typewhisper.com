@@ -13,9 +13,10 @@ export const en: IosDocPage = {
       bullets: [
         "Android 10 or newer.",
         "A phone or tablet with a 64-bit ARM processor (arm64).",
-        "About 670 MB of free storage for Parakeet, the recommended on-device speech model. Other models need their own space.",
+        "About 630 MB of free storage for Parakeet Ultra, the recommended on-device speech model. Other models need their own space.",
         "Internet access to download models and to use a cloud service, if you choose one.",
         "Android speech recognition as an engine needs Android 13 or newer. Parakeet and the other on-device models work from Android 10.",
+        "The app is available in English, German, Spanish, French and Italian. It follows your phone's language; on Android 13 and newer you can choose another one for TypeWhisper in Android's app language settings.",
       ],
       callout: {
         title: "Install from Google Play",
@@ -46,7 +47,7 @@ export const en: IosDocPage = {
         {
           title: "3. Speech recognition",
           description:
-            "Pick one of three options. Fast & offline is recommended: Parakeet runs on your phone after a one-time download of about 670 MB. Tap Download model; the download continues in the background while you go on. Android speech recognition uses the recognizer built into Android and needs no download. Cloud service uses Groq, OpenAI, ElevenLabs or another provider with your own API key, which you add later in Settings → Cloud providers.",
+            "Pick one of three options. Fast & offline is recommended: Parakeet runs on your phone after a one-time download of about 630 MB. Tap Download model; the download continues in the background while you go on. Android speech recognition uses the recognizer built into Android and needs no download. Cloud service lists Groq, OpenAI, ElevenLabs and the other providers that work with your own API key. Choose one and enter its key right there; the engine only changes once you pick a service. Your own server is set up later in Settings → Cloud providers.",
         },
         {
           title: "4. Access",
@@ -113,6 +114,7 @@ export const en: IosDocPage = {
         "Add names and jargon in the Dictionary tab so they are recognized correctly.",
         "Open Settings → AI writing and tap Set up step by step if you want profiles to turn dictations into messages, emails or translations.",
         "Choose another engine or download more on-device models in Settings → Speech recognition.",
+        "With Premium, pair your Mac in Settings → Mac to dictate and write with its models over your local network.",
       ],
     },
   ],
@@ -131,9 +133,10 @@ export const de: IosDocPage = {
       bullets: [
         "Android 10 oder neuer.",
         "Ein Handy oder Tablet mit 64-Bit-ARM-Prozessor (arm64).",
-        "Etwa 670 MB freier Speicher für Parakeet, das empfohlene Sprachmodell auf dem Gerät. Andere Modelle brauchen eigenen Platz.",
+        "Etwa 630 MB freier Speicher für Parakeet Ultra, das empfohlene Sprachmodell auf dem Gerät. Andere Modelle brauchen eigenen Platz.",
         "Eine Internetverbindung, um Modelle zu laden und, falls du einen wählst, einen Clouddienst zu nutzen.",
         "Die Android-Spracherkennung als Engine braucht Android 13 oder neuer. Parakeet und die anderen Modelle auf dem Gerät laufen ab Android 10.",
+        "Die App gibt es auf Deutsch, Englisch, Spanisch, Französisch und Italienisch. Sie folgt der Sprache deines Handys; ab Android 13 kannst du für TypeWhisper in den App-Spracheinstellungen von Android eine andere wählen.",
       ],
       callout: {
         title: "Über Google Play installieren",
@@ -164,7 +167,7 @@ export const de: IosDocPage = {
         {
           title: "3. Spracherkennung",
           description:
-            "Du hast drei Möglichkeiten. Empfohlen ist Schnell und offline: Parakeet läuft nach einem einmaligen Download von etwa 670 MB auf deinem Handy. Tippe auf Modell laden; der Download läuft im Hintergrund weiter, während du fortfährst. Die Android-Spracherkennung nutzt die in Android eingebaute Erkennung und braucht keinen Download. Clouddienst nutzt Groq, OpenAI, ElevenLabs oder einen anderen Anbieter mit deinem eigenen API-Schlüssel, den du später unter Einstellungen → Cloud-Anbieter einträgst.",
+            "Du hast drei Möglichkeiten. Empfohlen ist Schnell und offline: Parakeet läuft nach einem einmaligen Download von etwa 630 MB auf deinem Handy. Tippe auf Modell laden; der Download läuft im Hintergrund weiter, während du fortfährst. Die Android-Spracherkennung nutzt die in Android eingebaute Erkennung und braucht keinen Download. Clouddienst listet Groq, OpenAI, ElevenLabs und die anderen Anbieter, die mit deinem eigenen API-Schlüssel arbeiten. Wähle einen aus und trage seinen Schlüssel direkt dort ein; die Engine wechselt erst, wenn du einen Dienst auswählst. Einen eigenen Server richtest du später unter Einstellungen → Cloud-Anbieter ein.",
         },
         {
           title: "4. Zugriff",
@@ -231,6 +234,7 @@ export const de: IosDocPage = {
         "Trag Namen und Fachbegriffe im Tab Wörterbuch ein, damit sie richtig erkannt werden.",
         "Öffne Einstellungen → KI-Schreiben und tippe auf Schritt für Schritt einrichten, wenn Profile aus Diktaten Nachrichten, E-Mails oder Übersetzungen machen sollen.",
         "Unter Einstellungen → Spracherkennung wählst du eine andere Engine oder lädst weitere Modelle auf das Gerät.",
+        "Mit Premium koppelst du unter Einstellungen → Mac deinen Mac und diktierst und schreibst mit seinen Modellen über dein lokales Netzwerk.",
       ],
     },
   ],

@@ -1,5 +1,9 @@
 import { ArrowRight } from "lucide-react";
-import { DocsFigure, DocsSection } from "@/components/docs/prose";
+import {
+  DocsFigure,
+  DocsSection,
+  DocsSubheading,
+} from "@/components/docs/prose";
 import { androidDocSlugs, getAndroidDocPage } from "@/data/android-docs";
 import { resolveVersions } from "@/data/versions";
 import { localePath, screenshotPath, type Locale } from "@/i18n/index";
@@ -37,6 +41,133 @@ const phoneScreenshots = [
       en: "Inbox with quick dictations in TypeWhisper on Android",
       de: "Inbox mit Schnelldiktaten in TypeWhisper auf Android",
     },
+  },
+] as const;
+
+// What the Google Play release notes of 1.2 and 1.2.1 name, with the guide
+// that explains it.
+const newIn12 = [
+  {
+    en: "Cohere Transcribe 2 on your phone for 14 languages: Transcribe 2 Nano or the more accurate Transcribe 2, offline and with automatic language detection",
+    de: "Cohere Transcribe 2 auf dem Handy für 14 Sprachen: Transcribe 2 Nano oder das genauere Transcribe 2, offline und mit automatischer Spracherkennung",
+    path: "/docs/android/engines-and-models#section-2",
+  },
+  {
+    en: "Cohere as a cloud provider with Transcribe 2, 2 Nano and 03-2026, with your own API key",
+    de: "Cohere als Cloud-Anbieter mit Transcribe 2, 2 Nano und 03-2026, mit deinem eigenen API-Schlüssel",
+    path: "/docs/android/engines-and-models#section-7",
+  },
+  {
+    en: "The keyboard corrects typos in English and German and learns where you tap",
+    de: "Die Tastatur korrigiert Tippfehler auf Deutsch und Englisch und lernt, wo du tippst",
+    path: "/docs/android/dictation-and-keyboard#section-5",
+  },
+  {
+    en: "Emoji key with categories, recent emoji and skin tones",
+    de: "Emoji-Taste mit Kategorien, zuletzt benutzten Emojis und Hauttönen",
+    path: "/docs/android/dictation-and-keyboard#section-6",
+  },
+  {
+    en: "Keyboard settings: number row, symbols on letter keys, microphone next to the space bar, key sounds and haptics",
+    de: "Tastatureinstellungen: Zahlenreihe, Symbole auf Buchstabentasten, Mikrofon neben der Leertaste, Tastentöne und Haptik",
+    path: "/docs/android/dictation-and-keyboard#section-7",
+  },
+  {
+    en: "Hold the space bar to move the cursor, or to start a dictation",
+    de: "Leertaste halten, um den Cursor zu bewegen oder ein Diktat zu starten",
+    path: "/docs/android/dictation-and-keyboard#section-7",
+  },
+  {
+    en: "A quick dictation from the lock screen asks you to unlock first",
+    de: "Ein Schnelldiktat vom Sperrbildschirm bittet dich zuerst, das Handy zu entsperren",
+    path: "/docs/android/quick-dictation-and-inbox#section-1",
+  },
+] as const;
+
+// What the Google Play release notes of 1.1, 1.1.3 and 1.1.4 name. Local Only,
+// Meeting Notes, Correct last dictation, the Transcribe again page, the
+// microphone choice and the accessibility shortcut shipped in 1.1 without a
+// line in the release notes.
+const newIn11 = [
+  {
+    en: "Live text while you speak with Soniox, AssemblyAI, Deepgram, ElevenLabs and Mistral",
+    de: "Live-Text beim Sprechen mit Soniox, AssemblyAI, Deepgram, ElevenLabs und Mistral",
+    path: "/docs/android/engines-and-models#section-7",
+  },
+  {
+    en: "Keyboard: swipe typing, word suggestions, snippets, Quick Fix and three key sizes",
+    de: "Tastatur: Wischen zum Tippen, Wortvorschläge, Textbausteine, Schnellkorrektur und drei Tastengrößen",
+    path: "/docs/android/dictation-and-keyboard#section-5",
+  },
+  {
+    en: "Ask History and Ask about transcript: questions about all your dictations or a single recording (Premium)",
+    de: "Fragen zum Verlauf und Fragen zum Transkript: Fragen zu allen Diktaten oder zu einer einzelnen Aufnahme (Premium)",
+    path: "/docs/android/files-and-history#section-7",
+  },
+  {
+    en: "Use your Mac: dictate with its speech models and write with its language models and workflows (Premium)",
+    de: "Deinen Mac nutzen: mit seinen Spracherkennungsmodellen diktieren und mit seinen Sprachmodellen und Workflows schreiben (Premium)",
+    path: "/docs/android/engines-and-models#section-8",
+  },
+  {
+    en: "Mistral Voxtral as a cloud speech engine",
+    de: "Mistral Voxtral als Cloud-Engine",
+    path: "/docs/android/engines-and-models#section-7",
+  },
+  {
+    en: "Stop after silence ends a dictation by itself",
+    de: "Nach Stille beenden stoppt ein Diktat von selbst",
+    path: "/docs/android/engines-and-models#section-5",
+  },
+  {
+    en: "Emoji by name: say “thumbs up emoji”",
+    de: "Emoji per Namen: Sag „Daumen hoch Emoji“",
+    path: "/docs/android/dictionary-and-snippets#section-7",
+  },
+  {
+    en: "Parakeet Ultra is the default model; phones with the original Parakeet switch on Wi-Fi",
+    de: "Parakeet Ultra ist das Standardmodell; Handys mit dem ursprünglichen Parakeet wechseln im WLAN",
+    path: "/docs/android/engines-and-models#section-3",
+  },
+  {
+    en: "Local Only keeps audio and text on your phone and your local network",
+    de: "Nur lokal lässt Audio und Text auf deinem Handy und in deinem lokalen Netzwerk",
+    path: "/docs/android/engines-and-models#section-9",
+  },
+  {
+    en: "Meeting Notes format, and 52 target languages for Translation",
+    de: "Format Besprechungsnotizen und 52 Zielsprachen für die Übersetzung",
+    path: "/docs/android/profiles-and-writing#section-2",
+  },
+  {
+    en: "Correct last dictation: fix a misheard word and TypeWhisper learns it",
+    de: "Letztes Diktat korrigieren: Ein falsch verstandenes Wort ändern, und TypeWhisper lernt es",
+    path: "/docs/android/dictation-and-keyboard#section-3",
+  },
+  {
+    en: "Transcribe again with another engine, language or format and compare the versions",
+    de: "Neu transkribieren mit anderer Engine, Sprache oder anderem Format und die Versionen vergleichen",
+    path: "/docs/android/files-and-history#section-5",
+  },
+  {
+    en: "Choose the microphone: a Bluetooth headset records only when you pick it",
+    de: "Mikrofon wählen: Ein Bluetooth-Headset nimmt nur auf, wenn du es auswählst",
+    path: "/docs/android/dictation-and-keyboard#section-1",
+  },
+  {
+    en: "Dictate from Android's accessibility shortcut",
+    de: "Über den Kurzbefehl für Bedienungshilfen von Android diktieren",
+    path: "/docs/android/quick-dictation-and-inbox#section-5",
+  },
+  {
+    en: "Premium stays active when the sign-in to your TypeWhisper account has run out; only signing out ends it",
+    de: "Premium bleibt aktiv, wenn die Anmeldung bei deinem TypeWhisper-Konto abgelaufen ist; erst das Abmelden beendet es",
+    path: "/docs/android/privacy-and-premium#section-6",
+  },
+  {
+    en: "The app is also available in Spanish, French and Italian",
+    de: "Die App gibt es jetzt auch auf Spanisch, Französisch und Italienisch",
+    path: "/docs/android/installation#section-1",
   },
 ] as const;
 
@@ -240,6 +371,28 @@ export default function DocsAndroid({ locale = "en" }: { locale?: Locale }) {
           </a>
           .
         </p>
+
+        <DocsSubheading id="new-in-1-2">
+          {isDe ? "Neu in 1.2" : "What's new in 1.2"}
+        </DocsSubheading>
+        <ul>
+          {newIn12.map((entry) => (
+            <li key={entry.en}>
+              <a href={localePath(locale, entry.path)}>{entry[locale]}</a>
+            </li>
+          ))}
+        </ul>
+
+        <DocsSubheading id="new-in-1-1">
+          {isDe ? "Neu in 1.1" : "What's new in 1.1"}
+        </DocsSubheading>
+        <ul>
+          {newIn11.map((entry) => (
+            <li key={entry.en}>
+              <a href={localePath(locale, entry.path)}>{entry[locale]}</a>
+            </li>
+          ))}
+        </ul>
       </DocsSection>
 
       <DocsSection

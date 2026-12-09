@@ -4,9 +4,9 @@ export const en: IosDocPage = {
   eyebrow: "Your own words",
   title: "Dictionary and snippets",
   description:
-    "Teach TypeWhisper names and jargon, fix words it mishears, sync with Android's personal dictionary, and expand short spoken triggers into text.",
+    "Teach TypeWhisper names and jargon, fix words it mishears, sync with Android's personal dictionary, expand short triggers into text and dictate emoji by name.",
   intro:
-    "The dictionary helps TypeWhisper write names and specialist terms correctly. Snippets replace a short spoken trigger with a longer text after transcription.",
+    "The dictionary helps TypeWhisper write names and specialist terms correctly. Snippets replace a short trigger with a longer text, after a dictation and while you type on the TypeWhisper keyboard.",
   sections: [
     {
       title: "Terms and corrections",
@@ -18,6 +18,7 @@ export const en: IosDocPage = {
         "Term: a name, product or specialist word that should be recognized, such as TypeWhisper. Terms help while your speech is being recognized.",
         "Correction: replaces a word that still comes out wrong. Enter the wrong form under Heard as and the right text under Replace with, for example Par Kit → Parakeet. Leave Replace with empty to remove the word.",
         "Case sensitive makes an entry match only with exactly the same capitalization.",
+        "Regular expression, for corrections: Heard as becomes Regex pattern, and the correction replaces every match of the pattern. In Replace with, \\n stands for a new line, \\t for a tab, \\s for a space and \\\\ for a backslash; $1 stays as written. An invalid pattern cannot be saved.",
         "Corrections apply after every dictation and again to the text a writing profile returns.",
         "Entries that contain letters or digits match only whole words, so a short entry does not change parts of longer words.",
       ],
@@ -43,6 +44,9 @@ export const en: IosDocPage = {
         "Tap an entry to edit it or to delete it. Search dictionary filters the list.",
         "Learn from your edits: when you change a transcript with Edit text in the More options menu of a result or History entry, TypeWhisper offers the changed words as corrections. Pick the ones you want and tap Add corrections.",
         "Add correction in the same menu lets you tap the misheard words of a transcript and enter what you said.",
+        "Correct last dictation, offered by the keyboard, the bubble and the quick dictation notification right after a dictation, saves a single replaced word as a correction.",
+        "With Premium, Learn typed words in Settings → Keyboard adds words you type on the TypeWhisper keyboard that no word list knows, such as names, as terms. Never in password, email, web address or search fields.",
+        "The TypeWhisper keyboard suggests your terms first while you type and leaves words from your Dictionary alone when it corrects typos.",
         "The More menu next to the search field offers Import (JSON, CSV or word list), Export as JSON and Export as CSV. Entries that already exist are skipped during import.",
         "To move your dictionary and snippets to another phone, use Back up settings and Restore a backup in Settings → Data and backup.",
       ],
@@ -101,7 +105,18 @@ export const en: IosDocPage = {
         "Snippets apply after every transcription: in the app, in the TypeWhisper keyboard, with the dictation bubble, with quick dictation and for transcribed files.",
         "They expand after a writing profile has run, so the writing service does not rewrite your snippet text.",
         "Triggers that start and end with a letter or digit match only whole words, so “ok” does not fire inside “book”.",
-        "Snippets react to dictated text, not to text you type.",
+        "On the TypeWhisper keyboard, snippets also work while you type: type the trigger followed by a space or return. Delete right afterwards brings the trigger back. Expand snippets while typing in Settings → Keyboard turns this off. The snippets button in the keyboard's toolbar lists your snippets for inserting with a tap.",
+        "Typing with another keyboard does not expand snippets.",
+      ],
+    },
+    {
+      title: "Emoji by name",
+      paragraphs: [
+        "Settings → Snippets has the section Emoji with the switch Emoji by name, on by default. Say an emoji name followed by “emoji”, for example “thumbs up emoji” for 👍. Names work in English and German.",
+      ],
+      bullets: [
+        "It runs with text clean-up, so it applies to every dictation and to transcribed files.",
+        "To type emoji instead, use the emoji key of the TypeWhisper keyboard.",
       ],
     },
   ],
@@ -111,9 +126,9 @@ export const de: IosDocPage = {
   eyebrow: "Deine eigenen Wörter",
   title: "Wörterbuch und Textbausteine",
   description:
-    "Bring TypeWhisper Namen und Fachwörter bei, korrigiere falsch erkannte Wörter, gleiche mit dem persönlichen Android-Wörterbuch ab und mach aus kurzen Auslösern längere Texte.",
+    "Bring TypeWhisper Namen und Fachwörter bei, korrigiere falsch erkannte Wörter, gleiche mit dem persönlichen Android-Wörterbuch ab, mach aus kurzen Auslösern längere Texte und diktiere Emojis per Namen.",
   intro:
-    "Das Wörterbuch hilft TypeWhisper, Namen und Fachbegriffe richtig zu schreiben. Textbausteine ersetzen nach der Transkription einen kurzen gesprochenen Auslöser durch längeren Text.",
+    "Das Wörterbuch hilft TypeWhisper, Namen und Fachbegriffe richtig zu schreiben. Textbausteine ersetzen einen kurzen Auslöser durch längeren Text, nach einem Diktat und beim Tippen auf der TypeWhisper-Tastatur.",
   sections: [
     {
       title: "Begriffe und Korrekturen",
@@ -125,6 +140,7 @@ export const de: IosDocPage = {
         "Begriff: ein Name, Produkt oder Fachwort, das erkannt werden soll, etwa TypeWhisper. Begriffe helfen schon bei der Spracherkennung.",
         "Korrektur: ersetzt ein Wort, das weiterhin falsch erkannt wird. Trag die falsche Form unter Erkannt als ein und den richtigen Text unter Ersetzen durch, zum Beispiel Par Kit → Parakeet. Lässt du Ersetzen durch leer, wird das Wort entfernt.",
         "Mit Groß- und Kleinschreibung beachten greift ein Eintrag nur bei genau gleicher Schreibweise.",
+        "Regulärer Ausdruck, für Korrekturen: Aus Erkannt als wird Regex-Muster, und die Korrektur ersetzt jeden Treffer des Musters. In Ersetzen durch steht \\n für eine neue Zeile, \\t für einen Tab, \\s für ein Leerzeichen und \\\\ für einen Backslash; $1 bleibt so stehen. Ein ungültiges Muster lässt sich nicht speichern.",
         "Korrekturen wirken nach jedem Diktat und noch einmal auf den Text, den ein Schreibprofil zurückgibt.",
         "Einträge mit Buchstaben oder Ziffern greifen nur bei ganzen Wörtern. Ein kurzer Eintrag ändert also keine Teile längerer Wörter.",
       ],
@@ -150,6 +166,9 @@ export const de: IosDocPage = {
         "Tippe auf einen Eintrag, um ihn zu bearbeiten oder zu löschen. Über Wörterbuch durchsuchen filterst du die Liste.",
         "Aus Änderungen lernen: Änderst du ein Transkript mit Text bearbeiten im Menü Weitere Optionen eines Ergebnisses oder Verlaufseintrags, schlägt TypeWhisper die geänderten Wörter als Korrekturen vor. Wähl die passenden aus und tippe auf Korrekturen hinzufügen.",
         "Mit Korrektur hinzufügen im selben Menü tippst du die falsch erkannten Wörter eines Transkripts an und gibst ein, was du gesagt hast.",
+        "Letztes Diktat korrigieren, das Tastatur, Bubble und die Benachrichtigung eines Schnelldiktats direkt nach einem Diktat anbieten, speichert ein einzelnes ersetztes Wort als Korrektur.",
+        "Mit Premium übernimmt Getippte Wörter lernen unter Einstellungen → Tastatur Wörter als Begriffe, die du auf der TypeWhisper-Tastatur tippst und die keine Wortliste kennt, etwa Namen. Nie in Passwort-, E-Mail-, Webadress- oder Suchfeldern.",
+        "Die TypeWhisper-Tastatur schlägt beim Tippen zuerst deine Begriffe vor und lässt Wörter aus deinem Wörterbuch in Ruhe, wenn sie Tippfehler korrigiert.",
         "Das Menü Mehr neben dem Suchfeld bietet Importieren (JSON, CSV oder Wortliste), Als JSON exportieren und Als CSV exportieren. Einträge, die es schon gibt, überspringt der Import.",
         "Um Wörterbuch und Textbausteine auf ein anderes Handy mitzunehmen, nutzt du Einstellungen sichern und Sicherung wiederherstellen unter Einstellungen → Daten und Sicherung.",
       ],
@@ -208,7 +227,18 @@ export const de: IosDocPage = {
         "Textbausteine greifen nach jeder Transkription: in der App, in der TypeWhisper-Tastatur, mit der Diktier-Bubble, beim Schnelldiktat und bei transkribierten Dateien.",
         "Sie werden erst nach einem Schreibprofil eingesetzt. Der Schreibdienst formuliert deinen Textbaustein also nicht um.",
         "Auslöser, die mit einem Buchstaben oder einer Ziffer beginnen und enden, greifen nur bei ganzen Wörtern. „Tor“ löst also nicht mitten in „Motor“ aus.",
-        "Textbausteine reagieren auf diktierten Text, nicht auf getippten.",
+        "Auf der TypeWhisper-Tastatur greifen Textbausteine auch beim Tippen: Tippe den Auslöser und danach Leertaste oder Zeilenumbruch. Löschen direkt danach holt den Auslöser zurück. Textbausteine beim Tippen ersetzen unter Einstellungen → Tastatur schaltet das ab. Die Taste Textbausteine in der Leiste der Tastatur listet deine Textbausteine zum Einfügen per Tipp.",
+        "Beim Tippen mit einer anderen Tastatur werden Textbausteine nicht ersetzt.",
+      ],
+    },
+    {
+      title: "Emoji per Namen",
+      paragraphs: [
+        "Unter Einstellungen → Textbausteine findest du den Abschnitt Emoji mit dem Schalter Emoji per Namen, der ab Werk an ist. Sag einen Emoji-Namen und danach „Emoji“, zum Beispiel „Daumen hoch Emoji“ für 👍. Namen funktionieren auf Deutsch und Englisch.",
+      ],
+      bullets: [
+        "Das läuft mit der Textaufbereitung und gilt damit für jedes Diktat und für transkribierte Dateien.",
+        "Zum Tippen von Emojis nutzt du die Emoji-Taste der TypeWhisper-Tastatur.",
       ],
     },
   ],
