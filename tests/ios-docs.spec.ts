@@ -217,6 +217,7 @@ test.describe("detailed iOS documentation", () => {
         page.getByRole("heading", {
           level: 3,
           name: locale === "de" ? "Neu in 1.3" : "What's new in 1.3",
+          exact: true,
         }),
       ).toBeVisible();
 
@@ -244,9 +245,10 @@ test.describe("detailed iOS documentation", () => {
           locale === "de" ? "Emoji per Namen einfügen" : "Insert emoji by name",
         ],
       ]) {
-        const link = page.locator(
-          `#release-status a[href="/${locale}/docs/ios/${path}"]`,
-        );
+        // The 1.3.1 list links some of these sections too.
+        const link = page
+          .locator(`#release-status a[href="/${locale}/docs/ios/${path}"]`)
+          .first();
         await expect(link).toBeVisible();
         await link.click();
         await expect(
