@@ -66,6 +66,36 @@ const watchScreenshots = [
   },
 ] as const;
 
+// What 1.3.2 adds over 1.3.1, from the app's TestFlight notes, with the guide
+// that explains it.
+const newIn132 = [
+  {
+    en: "Cohere Transcribe 2 Nano runs inside the keyboard, so these dictations no longer open the app (Premium)",
+    de: "Cohere Transcribe 2 Nano läuft in der Tastatur, sodass diese Diktate die App nicht mehr öffnen (Premium)",
+    path: "/docs/ios/dictation-and-keyboard#section-4",
+  },
+  {
+    en: "Cohere Transcribe 2 Nano is the offline choice in setup, as Accurate & Offline, and has its own section Accurate Local Recognition in Settings",
+    de: "Cohere Transcribe 2 Nano ist die Offline-Wahl in der Einrichtung, als „Genau & offline“, und hat in den Einstellungen den eigenen Abschnitt „Genaue lokale Erkennung“",
+    path: "/docs/ios/profiles-and-processing#section-1",
+  },
+  {
+    en: "Dictation continues after you tap Send in a messenger, and your next words start a new message (Premium)",
+    de: "Das Diktat läuft weiter, wenn du in einem Messenger auf Senden tippst, und deine nächsten Wörter beginnen eine neue Nachricht (Premium)",
+    path: "/docs/ios/dictation-and-keyboard#section-4",
+  },
+  {
+    en: "Delete removes a character as soon as your finger lands, and whole words when you hold it",
+    de: "Die Löschtaste löscht ein Zeichen, sobald dein Finger sie berührt, und ganze Wörter, wenn du sie hältst",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
+  },
+  {
+    en: "Remove Comma Between Greeting and Name writes “Hi, Anna” as “Hi Anna”",
+    de: "„Komma zwischen Gruß und Name entfernen“ schreibt „Hallo, Anna“ als „Hallo Anna“",
+    path: "/docs/ios/profiles-and-processing#section-7",
+  },
+] as const;
+
 // What the App Store release notes of 1.3.1 name, with the guide that explains it.
 // Live Local in the keyboard, the keyboard setup check, the format chips,
 // Spoken Punctuation, spoken email addresses, Premium
@@ -626,6 +656,17 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
           {isDe ? "App Store öffnen" : "Open the App Store"}
           <ArrowRight className="size-4" aria-hidden="true" />
         </a>
+
+        <DocsSubheading id="new-in-1-3-2">
+          {isDe ? "Neu in 1.3.2" : "What's new in 1.3.2"}
+        </DocsSubheading>
+        <ul>
+          {newIn132.map((entry) => (
+            <li key={entry.en}>
+              <a href={localePath(locale, entry.path)}>{entry[locale]}</a>
+            </li>
+          ))}
+        </ul>
 
         <DocsSubheading id="new-in-1-3-1">
           {isDe ? "Neu in 1.3.1" : "What's new in 1.3.1"}
