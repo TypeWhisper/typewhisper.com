@@ -183,6 +183,7 @@ const en: Record<IosDocSlug, IosDocPage> = {
           "Recording starts right away, even while speech recognition is still loading. If you stop before it is ready, the entry waits in History and gets its text there, and you can record again at once.",
           "While a speech model loads, the Record tab and Settings > Speech Recognition show the current step. The first load after an install or update can take a few minutes.",
           "Format Text on the Record tab formats pasted or typed text without a recording.",
+          "TypeWhisper copies a finished result to the clipboard by itself. That copy stays on this device and does not reach your other devices through Universal Clipboard. Text you copy with Copy does.",
         ],
       },
       {
@@ -334,7 +335,7 @@ const en: Record<IosDocSlug, IosDocPage> = {
           "Key Size in Compact, Standard, or Large, and Character Preview, which enlarges each letter above your finger.",
           "Auto-Capitalization, the “.” Shortcut for a period after a double tap on the space bar, Word Suggestions, Swipe to Type with Show Swipe Trail, and Expand Snippets While Typing.",
           "Key Sounds and Haptics.",
-          "With Premium, Learn Typed Words adds unfamiliar words you type with the TypeWhisper keyboard to your Dictionary.",
+          "With Premium, Learn Typed Words adds unfamiliar words you type with the TypeWhisper keyboard to your Dictionary. The keyboard learns nothing in fields for email addresses, web addresses, searches, user names, passwords, and one-time codes, or in fields that turn off autocorrection.",
           "Reset Keyboard Settings returns every option on this page to its default.",
         ],
       },
@@ -362,6 +363,7 @@ const en: Record<IosDocSlug, IosDocPage> = {
           "Additional Local Models offers WhisperKit in five model sizes from about 39 to 800 MB with 99 languages and automatic detection, and Cohere Transcribe (Local) with 14 languages and downloads from about 1.5 to 2.4 GB.",
           "TypeWhisper on Mac transcribes on your paired Mac with Premium.",
           "Cloud Speech Recognition offers Groq, Soniox, Reson8, ElevenLabs, OpenAI, Meta with Muse Voice Transcribe, and Gemini, each with your own API key. Add Server connects an OpenAI-compatible server.",
+          "A server you add yourself can use HTTPS, or HTTP on your local network or tailnet. Over HTTP, TypeWhisper sends the API key only after you turn on Send API Key Without Encryption for that server. If you change the server address, enter the API key again. The same applies to a writing service you add yourself.",
           "You see a live preview while you speak with Apple Speech, WhisperKit, Live Local, Soniox, ElevenLabs, OpenAI, Meta, and Gemini. Fast Local, Fluid Speech Pro, Cohere Transcribe (Local), TypeWhisper on Mac, Groq, and Reson8 show the text after you stop.",
         ],
         callout: {
@@ -478,6 +480,8 @@ const en: Record<IosDocSlug, IosDocPage> = {
         ],
         bullets: [
           "Pair under Settings > Premium > Mac or under Settings > Speech Recognition > TypeWhisper on Mac.",
+          "Scan QR Code pairs without comparing a code. TypeWhisper for Mac 1.9 or later shows the QR code when you start pairing there. TypeWhisper asks for camera access the first time you scan.",
+          "With an earlier Mac version, or if you cannot scan, choose the Mac under Macs on This Network and confirm the six-digit code on both devices.",
           "Use for Speech Recognition sends recordings encrypted to the Mac over the local network. Under Model on the Mac, choose a model or As Selected on the Mac.",
           "Use for Writing sets up the Mac as a writing service. Each workflow on the Mac also appears as a format at the end of your formats.",
           "Files you share to TypeWhisper from another app are always transcribed on the device.",
@@ -621,9 +625,11 @@ const en: Record<IosDocSlug, IosDocPage> = {
         ],
         bullets: [
           "Select entries in History and tap Ask to ask about only those, up to 50 at a time.",
+          "While a filter is set in History, the menu at the top also offers Current Filters. While the Inbox holds open items, it also offers Inbox.",
           "When your search text in History reads like a question, History offers to ask it in Ask History.",
           "Conversations are saved. The clock button lists them, and New Conversation starts a fresh one. With History sync, they also appear on your other iPhone and iPad, and a conversation you delete is deleted there too.",
-          "For questions worded differently from what you said, download the optional search model under Settings > Ask History. Until it is prepared, answers use full-text search.",
+          "Delete All Conversations under Settings > Ask History removes the saved conversations and keeps your recordings. Deleting your whole History with Delete All History removes the conversations as well.",
+          "For questions worded differently from what you said, download the optional search model under Settings > Ask History. Set Semantic Search to TypeWhisper Search Model and tap Download Search Model. It is a one-time download of about 334 MB. Until it is prepared, answers use full-text search.",
           "The search index and the search model stay on this device and are neither backed up nor synced.",
           "Without a writing service, Ask History shows the passages it finds. Choose one under Settings > Writing Services to get answers.",
           "Siri answers too: say “Ask TypeWhisper about my recordings” to hear a short answer. The question is saved in Ask History.",
@@ -635,6 +641,7 @@ const en: Record<IosDocSlug, IosDocPage> = {
           "Detect Speakers separates speakers on the device after transcription. Turn it on for a format under Advanced, in File Transcription, or start it from the menu of a History entry. Meeting Notes detects speakers by default.",
           "Name Speakers gives the speakers names. In the transcript you can assign a turn to another speaker or split it.",
           "Recognize Voice in Future Recordings saves a voice profile that suggests the name in later recordings. Voice profiles stay on the device, are not synced, and contain no audio. You manage them under Settings > Voice Profiles.",
+          "On iOS and iPadOS 26 and later, speaker detection keeps running after you leave the app, and a Live Activity shows Detecting Speakers… with the progress. If you stop it there, the audio stays for another try. On earlier versions, it continues when you open TypeWhisper again.",
           "Similar voices and overlapping speech can lead to wrong assignments, which you correct in the transcript.",
           "Ask About Transcript answers questions about a single recording with your selected writing service. It has the same layout as Ask History, and you can ask by voice there too. The chat shows where text is sent and is not saved.",
           "Select misrecognized text in a transcript and choose Create Correction to add a dictionary correction for future transcriptions. The saved transcript stays unchanged.",
@@ -720,6 +727,7 @@ const en: Record<IosDocSlug, IosDocPage> = {
           "In the TypeWhisper keyboard, type the trigger and a space or return to insert the snippet. Delete right after to get the trigger back.",
           "The Snippets button in the keyboard's top bar lists your snippets.",
           "Expand Snippets While Typing under Settings > Keyboard turns the replacement while typing on or off.",
+          "A snippet with the clipboard placeholder that reached this device through sync inserts your clipboard only after you tap Allow Clipboard on it under Settings > Snippets. Until then, the placeholder stays in the text as written.",
         ],
         code: [
           "{{DATE}}",
@@ -872,7 +880,7 @@ const en: Record<IosDocSlug, IosDocPage> = {
           "“Pause TypeWhisper” and “Resume TypeWhisper” pause or resume a running recording.",
           "In CarPlay, a running recording shows buttons to pause and stop it.",
           "The Quick Capture widget captures a thought on the Home Screen, shows your Inbox, and marks items as done.",
-          "During a recording on iPhone, the Lock Screen and the Dynamic Island show the waveform. With Live Text Outside the App under Settings > General, the latest live transcript can appear there too.",
+          "During a recording on iPhone, the Lock Screen and the Dynamic Island show the waveform. With Live Text Outside the App under Settings > General, the latest live transcript can appear there too. On the Lock Screen, iOS can hide it where it hides private content.",
         ],
       },
     ],
@@ -897,6 +905,8 @@ const en: Record<IosDocSlug, IosDocPage> = {
           "Ask History searches your History on the device. The search index and the optional search model stay on the device and are neither backed up nor synced.",
           "Normal keyboard typing works without Full Access.",
           "Local Only under Settings > General > Privacy turns off cloud speech recognition and writing services that send text to a server. Audio and text then stay on the device, your paired Mac, and your local network. If your organization manages this setting, you cannot change it.",
+          "An organization that manages your device can turn off cloud speech recognition, writing services, and Ask History. In the App Store for mainland China, writing services, Ask History, and cloud speech recognition are not available. Speech recognition on the device and on your paired Mac keeps working in both cases.",
+          "A result that TypeWhisper copies to the clipboard by itself after a recording stays on the device and is not passed on through Universal Clipboard.",
         ],
       },
       {
@@ -954,6 +964,11 @@ const en: Record<IosDocSlug, IosDocPage> = {
             title: "Check devices and sync",
             description:
               "Devices lists the devices that have synced. Sync Now starts a sync right away.",
+          },
+          {
+            title: "Review large deletions",
+            description:
+              "If another device deleted more items than usual, sync deletes nothing on this device and shows Review Deletions with the number of recordings, dictionary entries, snippets, and conversations. Delete on This Device applies the deletions. Keep Everything keeps the items and syncs them back to your other devices.",
           },
           {
             title: "Disconnect or delete the sync folder",
@@ -1064,11 +1079,14 @@ const en: Record<IosDocSlug, IosDocPage> = {
         title: "Cloud processing or Premium sync fails",
         bullets: [
           "Confirm the selected provider credential and network connection, then test with a short recording.",
-          "If cloud services are missing or cannot be selected, check whether Local Only is on under Settings > General > Privacy.",
+          "If cloud services are missing or cannot be selected, check whether Local Only is on under Settings > General > Privacy. An organization that manages your device and the App Store for mainland China turn them off too, and TypeWhisper then says so.",
+          "If TypeWhisper reports that the API key was not sent, the server you added uses HTTP. Turn on Send API Key Without Encryption in that server's settings, or use an HTTPS address.",
           "Switch to an on-device engine to separate provider problems from microphone or model problems.",
           "For TypeWhisper on Mac, both devices need the same local network, TypeWhisper for Mac 1.8 or later, and access to Premium features. The Mac must allow paired devices.",
+          "Scan QR Code needs TypeWhisper for Mac 1.9 or later and camera access for TypeWhisper. Without either, choose the Mac under Macs on This Network. If you removed this iPhone on the Mac, tap Forget This Mac and pair again.",
           "For Premium sync, confirm Sign in with Apple, active entitlement, selected sync mode, and access to the chosen Files folder.",
           "Use Sync Now after reconnecting the folder. Re-select a folder when iOS reports that access is no longer available.",
+          "If Settings > Premium shows Review Deletions, another device deleted more items than usual. Nothing is deleted on this device until you choose Delete on This Device or Keep Everything.",
         ],
         callout: {
           title: "Still stuck?",
@@ -1205,6 +1223,7 @@ const de: Record<IosDocSlug, IosDocPage> = {
           "Die Aufnahme startet sofort, auch wenn die Spracherkennung noch lädt. Stoppst du, bevor sie bereit ist, wartet der Eintrag im Verlauf und bekommt dort seinen Text, und du kannst gleich weiter aufnehmen.",
           "Während ein Sprachmodell lädt, zeigen der Tab „Aufnehmen“ und Einstellungen > Spracherkennung den aktuellen Schritt. Das erste Laden nach einer Installation oder einem Update kann einige Minuten dauern.",
           "„Text formatieren“ im Tab „Aufnehmen“ formatiert eingefügten oder getippten Text ohne Aufnahme.",
+          "TypeWhisper kopiert ein fertiges Ergebnis von selbst in die Zwischenablage. Diese Kopie bleibt auf diesem Gerät und gelangt nicht über die allgemeine Zwischenablage auf deine anderen Geräte. Text, den du mit „Kopieren“ kopierst, schon.",
         ],
       },
       {
@@ -1356,7 +1375,7 @@ const de: Record<IosDocSlug, IosDocPage> = {
           "Tastengröße in Kompakt, Standard oder Groß und die Zeichenvorschau, die jeden Buchstaben über deinem Finger vergrößert.",
           "Auto-Großschreibung, der Kurzbefehl „.“ für einen Punkt nach doppeltem Tippen auf die Leertaste, Wortvorschläge, „Wischen zum Tippen“ mit „Wischspur anzeigen“ und „Textbausteine beim Tippen ersetzen“.",
           "Tastentöne und Haptik.",
-          "Mit Premium nimmt „Getippte Wörter lernen“ unbekannte Wörter, die du mit der TypeWhisper-Tastatur tippst, in dein Wörterbuch auf.",
+          "Mit Premium nimmt „Getippte Wörter lernen“ unbekannte Wörter, die du mit der TypeWhisper-Tastatur tippst, in dein Wörterbuch auf. In Feldern für E-Mail-Adressen, Webadressen, Suchen, Benutzernamen, Passwörter und Einmalcodes lernt die Tastatur nichts, ebenso wenig in Feldern, die die Autokorrektur abschalten.",
           "„Tastatureinstellungen zurücksetzen“ setzt alle Optionen dieser Seite auf die Standardwerte zurück.",
         ],
       },
@@ -1384,6 +1403,7 @@ const de: Record<IosDocSlug, IosDocPage> = {
           "„Weitere lokale Modelle“ bietet WhisperKit in fünf Modellgrößen von etwa 39 bis 800 MB mit 99 Sprachen und automatischer Erkennung sowie „Cohere Transcribe (Lokal)“ mit 14 Sprachen und Downloads von etwa 1,5 bis 2,4 GB.",
           "„TypeWhisper auf dem Mac“ transkribiert mit Premium auf deinem gekoppelten Mac.",
           "„Spracherkennung in der Cloud“ bietet Groq, Soniox, Reson8, ElevenLabs, OpenAI, Meta mit Muse Voice Transcribe und Gemini, jeweils mit deinem eigenen API-Schlüssel. „Server hinzufügen“ verbindet einen OpenAI-kompatiblen Server.",
+          "Ein selbst hinzugefügter Server kann HTTPS verwenden oder HTTP in deinem lokalen Netzwerk oder Tailnet. Über HTTP sendet TypeWhisper den API-Schlüssel erst, wenn du für diesen Server „API-Schlüssel unverschlüsselt senden“ einschaltest. Änderst du die Serveradresse, gibst du den API-Schlüssel neu ein. Dasselbe gilt für einen Schreibdienst, den du selbst hinzufügst.",
           "Eine Live-Vorschau beim Sprechen siehst du mit Apple Speech, WhisperKit, „Live lokal“, Soniox, ElevenLabs, OpenAI, Meta und Gemini. „Schnell und lokal“, Fluid Speech Pro, „Cohere Transcribe (Lokal)“, „TypeWhisper auf dem Mac“, Groq und Reson8 zeigen den Text nach dem Stoppen.",
         ],
         callout: {
@@ -1500,6 +1520,8 @@ const de: Record<IosDocSlug, IosDocPage> = {
         ],
         bullets: [
           "Du koppelst unter Einstellungen > Premium > Mac oder unter Einstellungen > Spracherkennung > TypeWhisper auf dem Mac.",
+          "„QR-Code scannen“ koppelt ohne Codevergleich. TypeWhisper für Mac ab Version 1.9 zeigt den QR-Code an, sobald du dort die Kopplung startest. Beim ersten Scannen fragt TypeWhisper nach dem Kamerazugriff.",
+          "Mit einer früheren Mac-Version oder wenn du nicht scannen kannst, wählst du den Mac unter „Macs in diesem Netzwerk“ und bestätigst den sechsstelligen Code auf beiden Geräten.",
           "„Für Spracherkennung verwenden“ sendet Aufnahmen verschlüsselt über das lokale Netzwerk an den Mac. Unter „Modell auf dem Mac“ wählst du ein Modell oder „Wie auf dem Mac ausgewählt“.",
           "„Zum Schreiben verwenden“ richtet den Mac als Schreibdienst ein. Jeder Workflow des Macs erscheint außerdem als Format am Ende deiner Formate.",
           "Dateien, die du aus einer anderen App an TypeWhisper teilst, werden immer auf dem Gerät transkribiert.",
@@ -1643,9 +1665,11 @@ const de: Record<IosDocSlug, IosDocPage> = {
         ],
         bullets: [
           "Markiere Einträge im Verlauf und tippe auf „Fragen“, um nur zu diesen Aufnahmen zu fragen, bis zu 50 auf einmal.",
+          "Ist im Verlauf ein Filter gesetzt, bietet das Menü oben zusätzlich „Aktuelle Filter“ an. Enthält die Inbox offene Einträge, bietet es zusätzlich „Inbox“ an.",
           "Liest sich dein Suchtext im Verlauf wie eine Frage, bietet der Verlauf an, sie in „Fragen zum Verlauf“ zu stellen.",
           "Gespräche werden gespeichert. Die Uhr-Taste listet sie auf, „Neues Gespräch“ beginnt ein neues. Mit Verlaufs-Sync erscheinen sie auch auf deinem anderen iPhone und iPad, und ein Gespräch, das du löschst, wird auch dort gelöscht.",
-          "Für Fragen, die anders formuliert sind als das Gesagte, lädst du unter Einstellungen > Fragen zum Verlauf das optionale Suchmodell. Bis es vorbereitet ist, nutzen Antworten die Volltextsuche.",
+          "„Alle Gespräche löschen“ unter Einstellungen > Fragen zum Verlauf entfernt die gespeicherten Gespräche und behält deine Aufnahmen. Löschst du deinen ganzen Verlauf mit „Gesamten Verlauf löschen“, werden auch die Gespräche gelöscht.",
+          "Für Fragen, die anders formuliert sind als das Gesagte, lädst du unter Einstellungen > Fragen zum Verlauf das optionale Suchmodell. Stelle „Semantische Suche“ auf „TypeWhisper-Suchmodell“ und tippe auf „Suchmodell laden“. Es ist ein einmaliger Download von etwa 334 MB. Bis es vorbereitet ist, nutzen Antworten die Volltextsuche.",
           "Suchindex und Suchmodell bleiben auf diesem Gerät und werden weder gesichert noch synchronisiert.",
           "Ohne Schreibdienst zeigt „Fragen zum Verlauf“ die gefundenen Stellen. Für Antworten wählst du unter Einstellungen > Schreibdienste einen Dienst.",
           "Siri antwortet auch: Sag „Frag TypeWhisper zu meinen Aufnahmen“ und hör eine kurze Antwort. Die Frage wird in „Fragen zum Verlauf“ gespeichert.",
@@ -1657,6 +1681,7 @@ const de: Record<IosDocSlug, IosDocPage> = {
           "„Sprecher erkennen“ unterscheidet Sprecher nach der Transkription auf dem Gerät. Schalte es für ein Format unter „Erweitert“ oder in der Dateitranskription ein oder starte es über das Menü eines Verlaufseintrags. „Besprechungsnotizen“ erkennt Sprecher standardmäßig.",
           "„Sprecher benennen“ gibt den Sprechern Namen. Im Transkript weist du eine Wortmeldung einem anderen Sprecher zu oder teilst sie auf.",
           "„Stimme in künftigen Aufnahmen erkennen“ sichert ein Sprecherprofil, das den Namen in späteren Aufnahmen vorschlägt. Sprecherprofile bleiben auf dem Gerät, werden nicht synchronisiert und enthalten kein Audio. Du verwaltest sie unter Einstellungen > Sprecherprofile.",
+          "Ab iOS und iPadOS 26 läuft die Sprechererkennung weiter, wenn du die App verlässt, und eine Live-Aktivität zeigt „Sprecher werden erkannt…“ mit dem Fortschritt. Stoppst du sie dort, bleibt das Audio für einen neuen Versuch erhalten. Auf früheren Versionen geht sie weiter, sobald du TypeWhisper wieder öffnest.",
           "Ähnliche Stimmen und gleichzeitiges Sprechen können zu falschen Zuordnungen führen, die du im Transkript korrigierst.",
           "„Fragen zum Transkript“ beantwortet Fragen zu einer einzelnen Aufnahme über deinen gewählten Schreibdienst. Es hat dasselbe Layout wie „Fragen zum Verlauf“, und auch dort kannst du per Sprache fragen. Der Chat zeigt an, wohin Text gesendet wird, und wird nicht gespeichert.",
           "Markiere falsch erkannten Text im Transkript und wähle „Korrektur anlegen“, um eine Wörterbuchkorrektur für künftige Transkriptionen anzulegen. Das gespeicherte Transkript bleibt unverändert.",
@@ -1742,6 +1767,7 @@ const de: Record<IosDocSlug, IosDocPage> = {
           "Tippe in der TypeWhisper-Tastatur den Auslöser und ein Leerzeichen oder einen Zeilenumbruch, um den Textbaustein einzufügen. Löschst du direkt danach, kommt der Auslöser zurück.",
           "Die Taste „Textbausteine“ in der oberen Leiste der Tastatur listet deine Textbausteine auf.",
           "„Textbausteine beim Tippen ersetzen“ unter Einstellungen > Tastatur schaltet das Ersetzen beim Tippen ein oder aus.",
+          "Ein Textbaustein mit dem Zwischenablage-Platzhalter, der per Sync auf dieses Gerät gekommen ist, fügt deine Zwischenablage erst ein, wenn du unter Einstellungen > Textbausteine bei ihm auf „Zwischenablage erlauben“ tippst. Bis dahin bleibt der Platzhalter als Text stehen.",
         ],
         code: [
           "{{DATE}}",
@@ -1894,7 +1920,7 @@ const de: Record<IosDocSlug, IosDocPage> = {
           "„TypeWhisper pausieren“ und „TypeWhisper fortsetzen“ pausieren eine laufende Aufnahme oder setzen sie fort.",
           "In CarPlay zeigt eine laufende Aufnahme Tasten zum Pausieren und Stoppen.",
           "Das Widget „Schnellaufnahme“ hält auf dem Home-Bildschirm einen Gedanken fest, zeigt deine Inbox und markiert Einträge als erledigt.",
-          "Während einer Aufnahme auf dem iPhone zeigen Sperrbildschirm und Dynamic Island die Wellenform. Mit „Live-Text außerhalb der App“ unter Einstellungen > Allgemein kann dort auch der neueste Live-Text erscheinen.",
+          "Während einer Aufnahme auf dem iPhone zeigen Sperrbildschirm und Dynamic Island die Wellenform. Mit „Live-Text außerhalb der App“ unter Einstellungen > Allgemein kann dort auch der neueste Live-Text erscheinen. Auf dem Sperrbildschirm kann iOS ihn ausblenden, wo es private Inhalte verbirgt.",
         ],
       },
     ],
@@ -1919,6 +1945,8 @@ const de: Record<IosDocSlug, IosDocPage> = {
           "„Fragen zum Verlauf“ durchsucht deinen Verlauf auf dem Gerät. Der Suchindex und das optionale Suchmodell bleiben auf dem Gerät und werden weder gesichert noch synchronisiert.",
           "Normales Tippen mit der Tastatur funktioniert ohne Vollzugriff.",
           "„Nur lokal“ unter Einstellungen > Allgemein > Datenschutz schaltet die Spracherkennung in der Cloud und Schreibdienste aus, die Text an einen Server senden. Audio und Text bleiben dann auf dem Gerät, deinem gekoppelten Mac und in deinem lokalen Netzwerk. Verwaltet deine Organisation diese Einstellung, kannst du sie nicht ändern.",
+          "Eine Organisation, die dein Gerät verwaltet, kann die Spracherkennung in der Cloud, Schreibdienste und „Fragen zum Verlauf“ ausschalten. Im App Store für das chinesische Festland sind Schreibdienste, „Fragen zum Verlauf“ und die Spracherkennung in der Cloud nicht verfügbar. Die Spracherkennung auf dem Gerät und auf deinem gekoppelten Mac funktioniert in beiden Fällen weiter.",
+          "Ein Ergebnis, das TypeWhisper nach einer Aufnahme von selbst in die Zwischenablage kopiert, bleibt auf dem Gerät und wird nicht über die allgemeine Zwischenablage weitergegeben.",
         ],
       },
       {
@@ -1976,6 +2004,11 @@ const de: Record<IosDocSlug, IosDocPage> = {
             title: "Geräte prüfen und synchronisieren",
             description:
               "„Geräte“ listet die Geräte auf, die synchronisiert haben. „Jetzt synchronisieren“ startet sofort einen Sync.",
+          },
+          {
+            title: "Größere Löschungen prüfen",
+            description:
+              "Hat ein anderes Gerät mehr Einträge gelöscht als üblich, löscht der Sync auf diesem Gerät nichts und zeigt „Löschungen prüfen“ mit der Zahl der Aufnahmen, Wörterbucheinträge, Textbausteine und Gespräche. „Auf diesem Gerät löschen“ wendet die Löschungen an. „Alles behalten“ behält die Einträge und synchronisiert sie zurück auf deine anderen Geräte.",
           },
           {
             title: "Sync-Ordner trennen oder löschen",
@@ -2086,11 +2119,14 @@ const de: Record<IosDocSlug, IosDocPage> = {
         title: "Cloud-Verarbeitung oder Premium-Sync schlägt fehl",
         bullets: [
           "Prüfe Zugangsdaten und Netzwerkverbindung des gewählten Anbieters mit einer kurzen Aufnahme.",
-          "Fehlen Cloud-Dienste oder lassen sie sich nicht auswählen, prüfe, ob „Nur lokal“ unter Einstellungen > Allgemein > Datenschutz eingeschaltet ist.",
+          "Fehlen Cloud-Dienste oder lassen sie sich nicht auswählen, prüfe, ob „Nur lokal“ unter Einstellungen > Allgemein > Datenschutz eingeschaltet ist. Auch eine Organisation, die dein Gerät verwaltet, und der App Store für das chinesische Festland schalten sie aus, und TypeWhisper sagt das dann.",
+          "Meldet TypeWhisper, dass der API-Schlüssel nicht gesendet wurde, verwendet der von dir hinzugefügte Server HTTP. Schalte in den Einstellungen dieses Servers „API-Schlüssel unverschlüsselt senden“ ein oder verwende eine HTTPS-Adresse.",
           "Wechsle auf eine lokale Engine, um Anbieterprobleme von Mikrofon- oder Modellproblemen zu trennen.",
           "Für „TypeWhisper auf dem Mac“ brauchen beide Geräte dasselbe lokale Netzwerk, TypeWhisper für Mac ab Version 1.8 und Zugang zu den Premium-Funktionen. Der Mac muss gekoppelte Geräte erlauben.",
+          "„QR-Code scannen“ braucht TypeWhisper für Mac ab Version 1.9 und den Kamerazugriff für TypeWhisper. Fehlt eines davon, wähle den Mac unter „Macs in diesem Netzwerk“. Hast du dieses iPhone auf dem Mac entfernt, tippe auf „Diesen Mac vergessen“ und kopple erneut.",
           "Prüfe für Premium-Sync Apple-Anmeldung, aktive Berechtigung, gewählten Modus und Zugriff auf den Cloud-Ordner.",
           "Nutze „Jetzt synchronisieren“ nach dem erneuten Verbinden. Wähle einen Ordner neu, wenn iOS den Zugriff nicht mehr bereitstellt.",
+          "Zeigt Einstellungen > Premium „Löschungen prüfen“, hat ein anderes Gerät mehr Einträge gelöscht als üblich. Auf diesem Gerät wird nichts gelöscht, bis du „Auf diesem Gerät löschen“ oder „Alles behalten“ wählst.",
         ],
         callout: {
           title: "Noch nicht gelöst?",

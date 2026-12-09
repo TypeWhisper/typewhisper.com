@@ -67,6 +67,8 @@ const watchScreenshots = [
 ] as const;
 
 // What the App Store release notes of 1.3 name, with the guide that explains it.
+// Local Only, Siri on a locked iPhone and QR pairing shipped in 1.3 without a
+// line in the release notes.
 const newIn13 = [
   {
     en: "Ask History: ask about all your recordings, typed or spoken, and get answers with their sources (Premium)",
@@ -124,8 +126,23 @@ const newIn13 = [
     path: "/docs/ios/watch-and-shortcuts#section-1",
   },
   {
-    en: "Faster keyboard dictation with Apple Speech and Parakeet models on iOS 27, long Apple Watch recordings transcribed in full with Apple Speech, and no more “unk” markers from Parakeet models",
-    de: "Schnelleres Diktieren über die Tastatur mit Apple Speech und Parakeet-Modellen unter iOS 27, vollständig transkribierte lange Apple-Watch-Aufnahmen mit Apple Speech und keine „unk“-Platzhalter mehr von Parakeet-Modellen",
+    en: "Local Only: one switch turns off cloud speech recognition and writing services that send text to a server",
+    de: "Nur lokal: Ein Schalter schaltet die Spracherkennung in der Cloud und Schreibdienste aus, die Text an einen Server senden",
+    path: "/docs/ios/privacy-and-premium#section-1",
+  },
+  {
+    en: "While your iPhone is locked, Siri and Shortcuts no longer read, copy, or answer questions about your recordings, unless you turn on Allow Siri While Locked",
+    de: "Solange dein iPhone gesperrt ist, lesen Siri und Kurzbefehle deine Aufnahmen nicht mehr vor, kopieren sie nicht und beantworten keine Fragen dazu, außer du schaltest „Siri im Sperrzustand erlauben“ ein",
+    path: "/docs/ios/watch-and-shortcuts#section-5",
+  },
+  {
+    en: "Pair with your Mac by scanning a QR code (TypeWhisper for Mac 1.9 or later)",
+    de: "Mit deinem Mac per QR-Code koppeln (TypeWhisper für Mac ab 1.9)",
+    path: "/docs/ios/profiles-and-processing#section-6",
+  },
+  {
+    en: "Faster keyboard dictation with Apple Speech and Parakeet models on iOS 27, no more timeouts with Whisper models, long Apple Watch recordings transcribed in full with Apple Speech, and no more “unk” markers from Parakeet models",
+    de: "Schnelleres Diktieren über die Tastatur mit Apple Speech und Parakeet-Modellen unter iOS 27, keine Zeitüberschreitung mehr mit Whisper-Modellen, vollständig transkribierte lange Apple-Watch-Aufnahmen mit Apple Speech und keine „unk“-Platzhalter mehr von Parakeet-Modellen",
   },
 ] as const;
 
@@ -356,13 +373,13 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
           </li>
           <li>
             {isDe
-              ? "Gehe in TypeWhisper auf dem iPhone zu Einstellungen > Premium > Mac und wähle deinen Mac unter „Macs in diesem Netzwerk“."
-              : "In TypeWhisper on the iPhone, go to Settings > Premium > Mac and choose your Mac under Macs on This Network."}
+              ? "Gehe in TypeWhisper auf dem iPhone zu Einstellungen > Premium > Mac. Zeigt dein Mac einen QR-Code, tippe auf „QR-Code scannen“ und richte die Kamera darauf. Die Kopplung ist damit abgeschlossen. Den QR-Code zeigt TypeWhisper für Mac ab Version 1.9."
+              : "In TypeWhisper on the iPhone, go to Settings > Premium > Mac. If your Mac shows a QR code, tap Scan QR Code and point the camera at it. That completes the pairing. TypeWhisper for Mac 1.9 or later shows the QR code."}
           </li>
           <li>
             {isDe
-              ? "Prüfe, ob beide Geräte denselben sechsstelligen Code zeigen. Bestätige auf dem Mac und tippe dann auf dem iPhone auf „Kopplung bestätigen“."
-              : "Check that both devices show the same six-digit code. Approve on the Mac, then tap Confirm Pairing on the iPhone."}
+              ? "Ohne QR-Code wählst du deinen Mac unter „Macs in diesem Netzwerk“. Prüfe, ob beide Geräte denselben sechsstelligen Code zeigen. Bestätige auf dem Mac und tippe dann auf dem iPhone auf „Kopplung bestätigen“."
+              : "Without a QR code, choose your Mac under Macs on This Network. Check that both devices show the same six-digit code. Approve on the Mac, then tap Confirm Pairing on the iPhone."}
           </li>
           <li>
             {isDe
