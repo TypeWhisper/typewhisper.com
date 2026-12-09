@@ -10,9 +10,19 @@ import {
 import { localePath, screenshotPath, t, type Locale } from "@/i18n/index";
 import {
   getWindowsStoreUrl,
+  windowsLatestAssetUrl,
   windowsReleaseUrl,
   windowsSetupUrl,
 } from "@/lib/platform-download";
+
+const portableZip = "TypeWhisper-win-x64-Portable.zip";
+const portableLayout = [
+  "TypeWhisper/",
+  "├── TypeWhisper.exe",
+  "├── Update.exe",
+  "├── current/",
+  "└── Data/",
+].join("\n");
 
 export function windowsInstallationHead(locale: Locale) {
   return {
@@ -164,6 +174,94 @@ export default function DocsWindowsInstallation({
           </p>
         </DocsCallout>
 
+        <DocsSubheading id="portable">
+          {isDe ? "Ohne Installation: Portable-ZIP" : "Without installing: portable ZIP"}
+        </DocsSubheading>
+        <p>
+          {isDe
+            ? "Jedes Release enthält auch eine Portable-Version: "
+            : "Each release also includes a portable version: "}
+          <a
+            href={windowsLatestAssetUrl(portableZip)}
+            data-download-platform="windows"
+            data-download-target="windows_github_portable"
+            data-tracking-placement="docs"
+          >
+            {portableZip}
+          </a>
+          {isDe
+            ? ". Entpacke die ZIP in einen beliebigen Ordner und starte "
+            : ". Extract it to any folder and start "}
+          <code>TypeWhisper.exe</code>
+          {isDe
+            ? ". Anders als der Installer bringt die ZIP die "
+            : ". Unlike the installer, the ZIP does not set up the "}
+          <a href="https://dotnet.microsoft.com/download/dotnet" target="_blank" rel="noopener noreferrer">
+            .NET Runtime
+          </a>
+          {isDe
+            ? " nicht mit. Installiere die Runtime vorher: Version 10 für TypeWhisper 1.2, Version 11 ab TypeWhisper 1.3."
+            : ", so install it first: version 10 for TypeWhisper 1.2, version 11 from TypeWhisper 1.3."}
+        </p>
+        <p>
+          {isDe
+            ? "Ab TypeWhisper 1.3 behält die Portable-Version auf Wunsch ihr Profil bei sich, etwa auf einem USB-Stick. Lege dazu neben "
+            : "From TypeWhisper 1.3, the portable version can keep its profile with the app, for example on a USB drive. Create a folder named "}
+          {isDe ? (
+            <>
+              <code>TypeWhisper.exe</code> einen Ordner namens <code>Data</code> an.
+            </>
+          ) : (
+            <>
+              <code>Data</code> next to <code>TypeWhisper.exe</code>.
+            </>
+          )}
+          {isDe
+            ? " Ab dem nächsten Start liegen Einstellungen, Verlauf, Wörterbuch, Snippets, Workflows, Plugins und Modelle darin. Updates ersetzen nur den Ordner "
+            : " From the next start, settings, history, dictionary, snippets, workflows, plugins, and models are stored there. Updates replace only the "}
+          <code>current</code>
+          {isDe ? ", " : " folder, so "}
+          <code>Data</code>
+          {isDe
+            ? " bleibt erhalten. Installierte Versionen ignorieren diesen Ordner. Nur die Update-Komponente (Velopack) schreibt weiterhin ein kleines eigenes Log nach "
+            : " stays. Installed versions ignore this folder. Only the update component (Velopack) still writes a small log of its own to "}
+          <code>%LOCALAPPDATA%\velopack</code>
+          {isDe ? " auf dem jeweiligen PC." : " on each PC."}
+        </p>
+        <DocsCode locale={locale} lang="text" code={portableLayout} />
+        <ul>
+          <li>
+            {isDe ? "Ein neuer " : "A new "}
+            <code>Data</code>
+            {isDe
+              ? "-Ordner beginnt mit einem leeren Profil. Um dein bisheriges Profil mitzunehmen, beende TypeWhisper und kopiere den Inhalt von "
+              : " folder starts with an empty profile. To take your existing profile along, quit TypeWhisper and copy the contents of "}
+            <code>%LOCALAPPDATA%\TypeWhisper-WinUI</code>
+            {isDe ? " nach " : " into "}
+            <code>Data</code>.
+          </li>
+          <li>
+            {isDe
+              ? "API-Schlüssel, Lizenzen und deine Anmeldung sind für dein Windows-Benutzerkonto verschlüsselt. Auf einem anderen PC oder Benutzerkonto gibst du sie dort neu ein."
+              : "API keys, licenses, and your sign-in are encrypted for your Windows user account. On another PC or user account, enter them again there."}
+          </li>
+          <li>
+            {isDe
+              ? "„Mit Windows starten“ und das Befehlszeilentool gelten für den PC, auf dem du sie einschaltest."
+              : "The Start with Windows setting and the command line tool apply to the PC where you turn them on."}
+          </li>
+          <li>
+            {isDe
+              ? "Starte immer nur ein TypeWhisper: Beende eine installierte Version, bevor du die Portable-Version startest."
+              : "Run one TypeWhisper at a time: quit an installed version before you start the portable one."}
+          </li>
+          <li>
+            {isDe
+              ? "Die meisten USB-Sticks sind mit exFAT oder FAT32 formatiert und kennen keine Windows-Dateiberechtigungen. Wer das Laufwerk öffnen kann, kann deinen Verlauf und deine Einstellungen lesen, bei eingeschalteter HTTP-API auch ihren Zugriffstoken. FAT32 erlaubt außerdem keine Dateien über 4 GB, die manche lokalen Modelle brauchen."
+              : "Most USB drives use exFAT or FAT32, which have no Windows file permissions. Anyone who can open the drive can read your history and settings, and while the HTTP API is on, its access token. FAT32 also cannot hold files larger than 4 GB, which some local models need."}
+          </li>
+        </ul>
+
         <DocsSubheading id="organizations">
           {isDe ? "Für Organisationen" : "For organizations"}
         </DocsSubheading>
@@ -267,8 +365,10 @@ export default function DocsWindowsInstallation({
           {isDe ? "Einstellungen, Modelle, Verlauf, Plugins und Aufnahmen liegen in deinem Profilordner. Bei der direkten Installation ist das " : "Settings, models, history, plugins, and recordings are stored in your profile folder. For the direct download, this is "}
           <code>%LOCALAPPDATA%\TypeWhisper-WinUI</code>.{" "}
           {isDe
-            ? "Diese Nutzerdaten bleiben bei einer normalen App-Deinstallation erhalten."
-            : "This user data remains after a normal app uninstall."}
+            ? "Diese Nutzerdaten bleiben bei einer normalen App-Deinstallation erhalten. Die Portable-Version nutzt denselben Ordner, sofern du ihr keinen "
+            : "This user data remains after a normal app uninstall. The portable version uses the same folder unless you give it its own "}
+          <a href="#portable">{isDe ? "eigenen Data-Ordner" : "Data folder"}</a>
+          {isDe ? " gibst." : "."}
         </p>
         <p>
           {isDe
