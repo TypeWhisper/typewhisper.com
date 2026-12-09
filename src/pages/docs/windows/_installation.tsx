@@ -348,13 +348,6 @@ export default function DocsWindowsInstallation({
             .
           </li>
         </ul>
-        <DocsCallout label={t(locale, "docs.callout.important")}>
-          <p>
-            {isDe
-              ? "TypeWhisper 1.1.0 bis 1.2.2 verwenden für Lizenzen eine Version der Polar-API, die Polar im Januar 2027 abschaltet. Danach können diese Versionen keinen Lizenzschlüssel mehr aktivieren, und gespeicherte Lizenzen laufen nach der Offline-Frist ab. Aktualisiere vorher auf 1.3."
-              : "TypeWhisper 1.1.0 to 1.2.2 use a version of the Polar API for licenses that Polar removes in January 2027. After that, these versions cannot activate a license key, and saved licenses expire after their offline allowance. Update to 1.3 before then."}
-          </p>
-        </DocsCallout>
       </DocsSection>
 
       <DocsSection
