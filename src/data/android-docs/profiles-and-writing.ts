@@ -4,9 +4,9 @@ export const en: IosDocPage = {
   eyebrow: "Writing profiles",
   title: "Profiles and AI writing",
   description:
-    "Turn Android dictations into messages, emails, notes or calendar drafts, assign profiles to apps and websites, and connect your own AI writing service.",
+    "Turn Android dictations into messages, emails, notes, meeting notes or calendar drafts, assign profiles to apps and websites, and connect your own AI writing service or your Mac.",
   intro:
-    "A profile tells TypeWhisper what to make of a dictation: a cleaned-up text, a message, an email, a translation or the result of your own instruction. Profiles use an AI writing service that you connect with your own key or server.",
+    "A profile tells TypeWhisper what to make of a dictation: a cleaned-up text, a message, an email, meeting notes, a translation or the result of your own instruction. Profiles use an AI writing service that you connect with your own key or server, or your paired Mac.",
   sections: [
     {
       title: "What a profile holds",
@@ -17,8 +17,8 @@ export const en: IosDocPage = {
         "Name (optional): without a name, the profile is named after its settings, for example “Email · Professional”.",
         "Format: what the writing service makes of your dictation.",
         "Tone (Message, Email, Note): Automatic, Casual, Friendly or Professional.",
-        "Length (Email, Note, Summary): Short, Medium or Detailed.",
-        "Translate into (Translation): one of 20 target languages.",
+        "Length (Message, Email, Note, Meeting Notes, Summary): Short, Medium or Detailed.",
+        "Translate into (Translation): one of 52 target languages, every dictation language.",
         "Custom instruction (Custom): your own instruction, for example “Translate into English and keep it short.”",
         "Use automatically in these apps and Use automatically on these websites: see below.",
         "Speech recognition and Language: As in settings, or a fixed engine and language for this profile. The model comes from that engine’s model page.",
@@ -33,10 +33,11 @@ export const en: IosDocPage = {
       title: "Formats",
       bullets: [
         "Cleaned Text: fixes punctuation, grammar, casing and spacing, and keeps your wording.",
-        "Message: the exact message to paste into a chat. If you dictate “tell Alex that…”, it writes the message to Alex. No greeting or emoji unless you dictated one.",
-        "Email: a complete email with greeting, body and closing, and the subject separately.",
+        "Message: the exact message to paste into a chat, without fillers, repeats or the words you corrected while speaking. If you dictate “tell Alex that…”, it writes the message to Alex. No greeting or emoji unless you dictated one.",
+        "Email: a complete email from you with greeting, body and closing, and the subject separately.",
         "Note: a short, readable note that keeps the important details.",
         "Calendar Event: a calendar draft with name, time, place and notes.",
+        "Meeting Notes: turns a meeting into notes with topics, decisions and action items. It uses the names of speakers you named in a file transcription. Long meetings are worked through in parts.",
         "Checklist: one item per line, each starting with “•”.",
         "Summary: a short, accurate summary.",
         "Translation: a faithful translation into the target language, without shortening.",
@@ -48,7 +49,7 @@ export const en: IosDocPage = {
       callout: {
         title: "Premium",
         description:
-          "The Email and Calendar Event formats need Premium, as does a profile that uses Nemotron Live. Such profiles show a lock without Premium. Dictating without a profile stays free.",
+          "The Email and Calendar Event formats need Premium, as does a profile that uses Nemotron Live or Your Mac, and every workflow of your Mac. Such profiles show a lock without Premium. Dictating without a profile stays free.",
       },
     },
     {
@@ -76,7 +77,7 @@ export const en: IosDocPage = {
         {
           title: "Service",
           description:
-            "Choose OpenAI, OpenRouter, Groq, Meta, Anthropic (Claude), Google Gemini, xAI (Grok) or Own server for an OpenAI-compatible server such as Ollama or LM Studio.",
+            "Choose OpenAI, OpenRouter, Groq, Meta, Anthropic (Claude), Google Gemini, xAI (Grok) or Own server for an OpenAI-compatible server such as Ollama or LM Studio. Your paired Mac is not set up here; see Write with your Mac below.",
         },
         {
           title: "Access",
@@ -103,6 +104,7 @@ export const en: IosDocPage = {
         "The AI writing page also lets you change the service, the model (Load models fetches the list) and the switch Send dictations to … for rewriting.",
         "Switching to another service resets the model and your consent; a new server address resets your consent.",
         "Groq, OpenAI, Meta and Own server share one key between speech recognition and AI writing; Own server also shares its Server URL. All keys are also listed under Settings → Cloud providers.",
+        "With Local Only turned on in Settings → General → Privacy, only TypeWhisper on Mac and an own server on your phone or your local network may receive text. With any other service, a dictation goes in without the profile and TypeWhisper says so.",
       ],
       image: {
         path: "/screenshots/android/writing-settings.png",
@@ -112,8 +114,21 @@ export const en: IosDocPage = {
       callout: {
         title: "What a writing service receives",
         description:
-          "Only the text of dictations with a writing profile and text you choose to rewrite, after clean-up and dictionary corrections, plus the profile’s instructions and, for calendar events, the current date, time and time zone. It never receives your audio, your history or your dictionary. If the service is not set up or fails, TypeWhisper inserts the plain dictation and tells you why.",
+          "Only the text of dictations with a writing profile and text you choose to rewrite, after clean-up and dictionary corrections, plus the profile’s instructions and, for calendar events, the current date, time and time zone. It never receives your audio or your dictionary, and nothing from your History unless you ask about it with Ask about transcript or Ask History. If the service is not set up or fails, TypeWhisper inserts the plain dictation and tells you why.",
       },
+    },
+    {
+      title: "Write with your Mac",
+      paragraphs: [
+        "With Premium and a paired Mac, TypeWhisper on Mac is a writing service without key, server address or consent step. The text goes to your Mac over your local network. Pair the Mac under Settings → Mac; see Dictate with your Mac on the speech engines page.",
+      ],
+      bullets: [
+        "Choose it under Settings → AI writing, or tap Use next to Write with this Mac in Settings → Mac.",
+        "Model: As selected on the Mac, or one of the language models your Mac offers.",
+        "The workflows of your Mac appear in Settings → Profiles and in the profile menus, marked Workflow on your Mac. Pick one in a profile menu like any other profile. You cannot edit it on the phone; to change or remove one, edit the workflow on the Mac.",
+        "The Mac needs TypeWhisper for Mac 1.8 or later, with Allow Writing with This Mac turned on in its TypeWhisper settings.",
+        "Workflows of your Mac are not part of backups.",
+      ],
     },
     {
       title: "Email and calendar drafts",
@@ -134,7 +149,7 @@ export const en: IosDocPage = {
       bullets: [
         "Remove filler words (on by default): ähm, äh, uh, erm and the like; “um” only in English, “euh” only in French.",
         "Collapse stutters (on by default): a word repeated three times or more is kept once, “I, I, I think” becomes “I think”.",
-        "Spoken punctuation (off by default): “comma”, “period”, “question mark”, “new line” and “new paragraph” become marks, also in German.",
+        "Spoken punctuation (off by default): “comma”, “period”, “question mark”, “new line” and “new paragraph” become marks, also in German. In English also brackets, quotes (“open quote”, “close quote”) and “hashtag”.",
         "Numbers as digits (off by default): spoken numbers from ten up become digits, “twenty three” becomes 23.",
         "Chinese characters: As recognized, Simplified, Traditional, Traditional (Taiwan) or Traditional (Hong Kong).",
         "In email, web and number fields, the keyboard never adds a final period.",
@@ -147,9 +162,9 @@ export const de: IosDocPage = {
   eyebrow: "Schreibprofile",
   title: "Profile und KI-Schreiben",
   description:
-    "Mach unter Android aus Diktaten Nachrichten, E-Mails, Notizen oder Kalender-Entwürfe, ordne Profile Apps und Websites zu und verbinde deinen Schreibdienst.",
+    "Mach unter Android aus Diktaten Nachrichten, E-Mails, Notizen, Besprechungsnotizen oder Kalender-Entwürfe, ordne Profile Apps und Websites zu und verbinde deinen Schreibdienst oder deinen Mac.",
   intro:
-    "Ein Profil legt fest, was TypeWhisper aus einem Diktat macht: einen bereinigten Text, eine Nachricht, eine E-Mail, eine Übersetzung oder das Ergebnis deiner eigenen Anweisung. Dafür nutzen Profile einen KI-Dienst, den du mit deinem eigenen Schlüssel oder Server verbindest.",
+    "Ein Profil legt fest, was TypeWhisper aus einem Diktat macht: einen bereinigten Text, eine Nachricht, eine E-Mail, Besprechungsnotizen, eine Übersetzung oder das Ergebnis deiner eigenen Anweisung. Dafür nutzen Profile einen KI-Dienst, den du mit deinem eigenen Schlüssel oder Server verbindest, oder deinen gekoppelten Mac.",
   sections: [
     {
       title: "Was ein Profil festlegt",
@@ -160,8 +175,8 @@ export const de: IosDocPage = {
         "Name (optional): Ohne Namen heißt das Profil nach seinen Einstellungen, zum Beispiel „E-Mail · Professionell“.",
         "Format: was der Schreibdienst aus deinem Diktat macht.",
         "Ton (Nachricht, E-Mail, Notiz): Automatisch, Locker, Freundlich oder Professionell.",
-        "Länge (E-Mail, Notiz, Zusammenfassung): Kurz, Mittel oder Ausführlich.",
-        "Übersetzen nach (Übersetzung): eine von 20 Zielsprachen.",
+        "Länge (Nachricht, E-Mail, Notiz, Besprechungsnotizen, Zusammenfassung): Kurz, Mittel oder Ausführlich.",
+        "Übersetzen nach (Übersetzung): eine von 52 Zielsprachen, jede Diktiersprache.",
         "Eigene Anweisung (Benutzerdefiniert): deine eigene Vorgabe, zum Beispiel „Ins Englische übersetzen und kurz halten.“",
         "Automatisch in diesen Apps und Automatisch auf diesen Websites: siehe unten.",
         "Spracherkennung und Sprache: Wie in den Einstellungen oder eine feste Engine und Sprache für dieses Profil. Das Modell kommt von der Modellseite der jeweiligen Engine.",
@@ -176,10 +191,11 @@ export const de: IosDocPage = {
       title: "Formate",
       bullets: [
         "Bereinigter Text: korrigiert Satzzeichen, Grammatik, Groß- und Kleinschreibung und Abstände und lässt deine Formulierungen stehen.",
-        "Nachricht: genau die Nachricht, die du in einen Chat einfügst. Diktierst du „sag Alex, dass …“, schreibt es die Nachricht an Alex. Anrede oder Emoji nur, wenn du sie diktiert hast.",
-        "E-Mail: eine vollständige E-Mail mit Anrede, Text und Gruß, der Betreff steht separat.",
+        "Nachricht: genau die Nachricht, die du in einen Chat einfügst, ohne Füllwörter, Wiederholungen und Versprecher, die du beim Sprechen korrigiert hast. Diktierst du „sag Alex, dass …“, schreibt es die Nachricht an Alex. Anrede oder Emoji nur, wenn du sie diktiert hast.",
+        "E-Mail: eine vollständige E-Mail von dir mit Anrede, Text und Gruß, der Betreff steht separat.",
         "Notiz: eine kurze, gut lesbare Notiz mit allen wichtigen Details.",
         "Kalendertermin: ein Kalender-Entwurf mit Name, Zeit, Ort und Notizen.",
+        "Besprechungsnotizen: macht aus einer Besprechung Notizen mit Themen, Entscheidungen und Aufgaben. Das Format nutzt die Namen der Sprecher, die du in einer transkribierten Datei benannt hast. Lange Besprechungen werden in Teilen verarbeitet.",
         "Checkliste: ein Punkt pro Zeile, jeweils mit „•“ davor.",
         "Zusammenfassung: eine knappe, sachlich genaue Zusammenfassung.",
         "Übersetzung: eine getreue Übersetzung in die Zielsprache, ohne Kürzungen.",
@@ -191,7 +207,7 @@ export const de: IosDocPage = {
       callout: {
         title: "Premium",
         description:
-          "Die Formate E-Mail und Kalendertermin brauchen Premium, ebenso ein Profil, das Nemotron Live nutzt. Ohne Premium tragen solche Profile ein Schloss. Diktieren ohne Profil bleibt kostenlos.",
+          "Die Formate E-Mail und Kalendertermin brauchen Premium, ebenso ein Profil, das Nemotron Live oder Dein Mac nutzt, und jeder Workflow deines Macs. Ohne Premium tragen solche Profile ein Schloss. Diktieren ohne Profil bleibt kostenlos.",
       },
     },
     {
@@ -219,7 +235,7 @@ export const de: IosDocPage = {
         {
           title: "Dienst",
           description:
-            "Wähle OpenAI, OpenRouter, Groq, Meta, Anthropic (Claude), Google Gemini, xAI (Grok) oder Eigener Server für einen OpenAI-kompatiblen Server wie Ollama oder LM Studio.",
+            "Wähle OpenAI, OpenRouter, Groq, Meta, Anthropic (Claude), Google Gemini, xAI (Grok) oder Eigener Server für einen OpenAI-kompatiblen Server wie Ollama oder LM Studio. Dein gekoppelter Mac wird hier nicht eingerichtet; siehe Mit deinem Mac schreiben weiter unten.",
         },
         {
           title: "Zugang",
@@ -246,6 +262,7 @@ export const de: IosDocPage = {
         "Auf der Seite KI-Schreiben änderst du außerdem Schreibdienst, Modell (Modelle laden holt die Liste) und den Schalter Diktate zum Umschreiben an … senden.",
         "Wechselst du den Dienst, werden Modell und Zustimmung zurückgesetzt; bei einer neuen Server-Adresse nur die Zustimmung.",
         "Groq, OpenAI, Meta und Eigener Server nutzen einen Schlüssel für Spracherkennung und KI-Schreiben; der eigene Server teilt auch seine Server-URL. Alle Schlüssel findest du auch unter Einstellungen → Cloud-Anbieter.",
+        "Ist Nur lokal unter Einstellungen → Allgemein → Datenschutz eingeschaltet, dürfen nur TypeWhisper auf dem Mac und ein eigener Server auf deinem Handy oder in deinem lokalen Netzwerk Text bekommen. Mit jedem anderen Dienst wird ein Diktat ohne das Profil eingefügt, und TypeWhisper weist darauf hin.",
       ],
       image: {
         path: "/screenshots/android/writing-settings.png",
@@ -255,8 +272,21 @@ export const de: IosDocPage = {
       callout: {
         title: "Was der Schreibdienst bekommt",
         description:
-          "Nur den Text von Diktaten mit Schreibprofil und von Text, den du umschreiben lässt, nach Textaufbereitung und Wörterbuch-Korrekturen, dazu die Vorgaben des Profils und bei Kalenderterminen das aktuelle Datum mit Uhrzeit und Zeitzone. Dein Audio, deinen Verlauf und dein Wörterbuch bekommt er nie. Ist der Dienst nicht eingerichtet oder schlägt er fehl, fügt TypeWhisper das reine Diktat ein und sagt dir, warum.",
+          "Nur den Text von Diktaten mit Schreibprofil und von Text, den du umschreiben lässt, nach Textaufbereitung und Wörterbuch-Korrekturen, dazu die Vorgaben des Profils und bei Kalenderterminen das aktuelle Datum mit Uhrzeit und Zeitzone. Dein Audio und dein Wörterbuch bekommt er nie, und aus deinem Verlauf nur etwas, wenn du mit Fragen zum Transkript oder Fragen zum Verlauf danach fragst. Ist der Dienst nicht eingerichtet oder schlägt er fehl, fügt TypeWhisper das reine Diktat ein und sagt dir, warum.",
       },
+    },
+    {
+      title: "Mit deinem Mac schreiben",
+      paragraphs: [
+        "Mit Premium und einem gekoppelten Mac ist TypeWhisper auf dem Mac ein Schreibdienst ohne Schlüssel, Server-Adresse und Zustimmungsschritt. Der Text geht über dein lokales Netzwerk an deinen Mac. Gekoppelt wird der Mac unter Einstellungen → Mac; siehe Mit deinem Mac diktieren auf der Seite zu den Sprach-Engines.",
+      ],
+      bullets: [
+        "Wähle ihn unter Einstellungen → KI-Schreiben, oder tippe unter Einstellungen → Mac neben Mit diesem Mac schreiben auf Nutzen.",
+        "Modell: Wie auf dem Mac gewählt oder eines der Sprachmodelle, die dein Mac anbietet.",
+        "Die Workflows deines Macs erscheinen unter Einstellungen → Profile und in den Profilmenüs, markiert mit Workflow auf deinem Mac. Du wählst sie im Profilmenü wie jedes andere Profil. Auf dem Handy lassen sie sich nicht bearbeiten; ändern oder entfernen kannst du einen Workflow auf dem Mac.",
+        "Der Mac braucht TypeWhisper für Mac 1.8 oder neuer, und in dessen TypeWhisper-Einstellungen muss „Schreiben mit diesem Mac erlauben“ eingeschaltet sein.",
+        "Workflows deines Macs sind nicht Teil von Sicherungen.",
+      ],
     },
     {
       title: "E-Mail- und Kalender-Entwürfe",
@@ -277,7 +307,7 @@ export const de: IosDocPage = {
       bullets: [
         "Füllwörter entfernen (standardmäßig an): ähm, äh, öhm, uh, erm und Ähnliches; „um“ nur im Englischen, „euh“ nur im Französischen.",
         "Stotterer zusammenfassen (standardmäßig an): Ein Wort, das drei- oder mehrmals hintereinander kommt, bleibt einmal stehen, aus „ich, ich, ich weiß“ wird „ich weiß“.",
-        "Gesprochene Satzzeichen (standardmäßig aus): „Komma“, „Punkt“, „Fragezeichen“, „neue Zeile“ und „neuer Absatz“ werden zu Zeichen, auch auf Englisch.",
+        "Gesprochene Satzzeichen (standardmäßig aus): „Komma“, „Punkt“, „Fragezeichen“, „neue Zeile“ und „neuer Absatz“ werden zu Zeichen, auch auf Englisch. Auf Englisch zusätzlich Klammern, Anführungszeichen („open quote“, „close quote“) und „hashtag“.",
         "Zahlen als Ziffern (standardmäßig aus): Gesprochene Zahlen ab zehn werden zu Ziffern, aus „dreiundzwanzig“ wird 23.",
         "Chinesische Schriftzeichen: Wie erkannt, Vereinfacht, Traditionell, Traditionell (Taiwan) oder Traditionell (Hongkong).",
         "In E-Mail-, Web- und Zahlenfeldern setzt die Tastatur nie einen Schlusspunkt.",

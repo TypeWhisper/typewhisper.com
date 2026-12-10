@@ -36,7 +36,7 @@ export const iosVersion: string | null = feed.ios?.version ?? null;
 
 // Entered by hand: the versionName of the current production release on
 // Google Play. Update it with each Android release.
-export const androidVersion = "1.0.0";
+export const androidVersion = "1.2.1";
 
 export const versions: Record<VersionPlatform, PlatformVersion> = {
   mac: describeVersion(feed.mac?.version),
