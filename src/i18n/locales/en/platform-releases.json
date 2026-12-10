@@ -2,7 +2,7 @@
   "releaseStatus.mac.intro": "macOS {macSeries} is the supported stable release.",
   "releaseStatus.mac.detail": "This is the official path for daily use, documentation, support, and stable updates.",
   "releaseStatus.mac.title": "macOS {macSeries}",
-  "releaseStatus.mac.description": "Stable 1.7 direct-download release with iCloud synchronization for History and Inbox, a redesigned History window, file transcription from Finder, spoken submit and Inline Commands for workflows, and expanded plugin capabilities.",
+  "releaseStatus.mac.description": "Stable 1.9 direct-download release with Ask History for Premium, an optional Accessibility permission, API key sync through iCloud Keychain, the Safari extension inside the app, and text and Markdown export in File Transcription.",
   "support.mac.title": "macOS {macSeries}",
   "support.mac.description": "Stable release support for installation, permissions, dictation, file transcription, workflows, history and sync, dictionary, snippets, integrations, local APIs, and model management."
 }

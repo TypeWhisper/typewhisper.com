@@ -199,6 +199,26 @@ const keys: PolicyKey[] = [
       "`false` lehnt Modell-Downloads ab: Modelle, die ein Plugin aus seinen Einstellungen, beim Laden oder beim Wiederherstellen lädt, Importe von Hugging Face und die Modelle der Sprechererkennung. Installierte Modelle funktionieren weiter. Ältere Plugin-Versionen prüfen den Schlüssel nicht und können weiter Modelle laden; aktualisiere die Plugins, bevor du ihn setzt.",
     ],
   },
+  {
+    group: "data",
+    names: ["AllowHistoryAsk"],
+    type: ["Boolean", "Boolean"],
+    scope: "enforced",
+    behavior: [
+      "From TypeWhisper 1.9. `false` turns Ask History off: the panel says that your organization turned it off, nothing is sent to a language model from it, and the search index of History takes in no recordings and loses those it holds as History changes. `AllowCloudTextProcessing` and `AllowedLlmProviders` also apply to Ask History while it is on.",
+      "Ab TypeWhisper 1.9. `false` schaltet „Fragen zum Verlauf“ ab: Das Panel meldet, dass die Organisation die Funktion abgeschaltet hat, daraus geht nichts an ein Sprachmodell, und der Suchindex des Verlaufs nimmt keine Aufnahmen mehr auf und verliert die enthaltenen, sobald sich der Verlauf ändert. `AllowCloudTextProcessing` und `AllowedLlmProviders` gelten auch für „Fragen zum Verlauf“, solange es eingeschaltet ist.",
+    ],
+  },
+  {
+    group: "data",
+    names: ["AllowAPIKeySync"],
+    type: ["Boolean", "Boolean"],
+    scope: "enforced",
+    behavior: [
+      "From TypeWhisper 1.9. `false` keeps plugin API keys on the Mac: Settings > General > API Keys > Sync with iCloud Keychain turns off and is locked. If sync was on, the keys are first copied back to the Mac; the copies in iCloud Keychain stay for the user's other devices. Sync is also off while both `AllowCloudTranscription` and `AllowCloudTextProcessing` are `false`. TypeWhisper for iOS reads the same key from its managed app configuration.",
+      "Ab TypeWhisper 1.9. `false` hält die API-Schlüssel der Plugins auf dem Mac: Einstellungen > Allgemein > API-Schlüssel > „Mit iCloud-Schlüsselbund synchronisieren“ wird ausgeschaltet und gesperrt. War die Synchronisierung an, werden die Schlüssel zuerst auf den Mac zurückkopiert; die Kopien im iCloud-Schlüsselbund bleiben für die anderen Geräte des Benutzers erhalten. Die Synchronisierung ist auch aus, solange `AllowCloudTranscription` und `AllowCloudTextProcessing` beide `false` sind. TypeWhisper für iOS liest denselben Schlüssel aus seiner verwalteten App-Konfiguration.",
+    ],
+  },
 ];
 
 const groups: Array<[id: Group, en: string, de: string]> = [
@@ -212,7 +232,7 @@ const deploymentFilesUrl = `${macGitHubUrl}/tree/main/deployment/macos`;
 const deploymentFileUrl = (path: string) =>
   `${macGitHubUrl}/blob/main/deployment/macos/${path}`;
 /** Release whose generator the commands download; it knows exactly the keys of that version. */
-const generatorRelease = "v1.8.0";
+const generatorRelease = "v1.9.0";
 const generatorRawUrl = `https://raw.githubusercontent.com/TypeWhisper/typewhisper-mac/${generatorRelease}/deployment/macos/make-typewhisper-profile.py`;
 const licenseProfileUrl = `${macGitHubUrl}/blob/main/docs/mdm/TypeWhisper-License.mobileconfig`;
 
@@ -385,8 +405,8 @@ export default function DocsMacManagedSettings({
         <p>
           {withCode(
             tx(
-              "Verwaltete Einstellungen gibt es ab TypeWhisper für Mac 1.8. Den verwalteten Lizenzschlüssel (`ManagedLicenseKey`) gibt es schon seit 1.6.1. Ohne Profil ändert sich nichts. Wie du TypeWhisper selbst verteilst, beschreibt die Seite ",
-              "Managed settings are available from TypeWhisper for Mac 1.8. The managed license key (`ManagedLicenseKey`) has been available since 1.6.1. Without a profile nothing changes. To roll out the app itself, see ",
+              "Verwaltete Einstellungen gibt es ab TypeWhisper für Mac 1.8. Den verwalteten Lizenzschlüssel (`ManagedLicenseKey`) gibt es schon seit 1.6.1, `AllowHistoryAsk` und `AllowAPIKeySync` ab 1.9; frühere Versionen melden die beiden als unbekannte Schlüssel und ignorieren sie. Ohne Profil ändert sich nichts. Wie du TypeWhisper selbst verteilst, beschreibt die Seite ",
+              "Managed settings are available from TypeWhisper for Mac 1.8. The managed license key (`ManagedLicenseKey`) has been available since 1.6.1, and `AllowHistoryAsk` and `AllowAPIKeySync` since 1.9; earlier versions report these two as unknown keys and ignore them. Without a profile nothing changes. To roll out the app itself, see ",
             ),
           )}
           <a href={deployment}>{tx("Bereitstellung", "Deployment")}</a>.

@@ -44,8 +44,8 @@ const appHosts: Array<[hosts: string[], en: string, de: string]> = [
   ],
   [
     ["huggingface.co", "*.hf.co"],
-    "Model downloads of the local plugins: Parakeet, WhisperKit, Qwen3, Canary, Granite, Voxtral, Cohere Transcribe, GigaAM, Local LLM, Supertonic, speaker detection, and Hugging Face imports. The host redirects to `*.hf.co` content hosts on several subdomain levels; the wildcard has to cover all of them.",
-    "Modell-Downloads der lokalen Plugins: Parakeet, WhisperKit, Qwen3, Canary, Granite, Voxtral, Cohere Transcribe, GigaAM, Local LLM, Supertonic, Sprechererkennung und Importe von Hugging Face. Der Host leitet auf `*.hf.co`-Hosts über mehrere Subdomain-Ebenen weiter; der Platzhalter muss alle abdecken.",
+    "Model downloads of the local plugins: Parakeet, WhisperKit, Qwen3, Canary, Granite, Voxtral, Cohere Transcribe, GigaAM, SOV-Transcribe, Local LLM, Supertonic, speaker detection, and Hugging Face imports. The host redirects to `*.hf.co` content hosts on several subdomain levels; the wildcard has to cover all of them.",
+    "Modell-Downloads der lokalen Plugins: Parakeet, WhisperKit, Qwen3, Canary, Granite, Voxtral, Cohere Transcribe, GigaAM, SOV-Transcribe, Local LLM, Supertonic, Sprechererkennung und Importe von Hugging Face. Der Host leitet auf `*.hf.co`-Hosts über mehrere Subdomain-Ebenen weiter; der Platzhalter muss alle abdecken.",
   ],
   [
     ["www.typewhisper.com"],
@@ -68,6 +68,7 @@ const pluginHosts: Array<[plugin: string, en: string, de: string]> = [
     "`api.fireworks.ai`, `audio-prod.api.fireworks.ai`, `audio-turbo.api.fireworks.ai`",
     "",
   ],
+  ["Fish Audio", "`api.fish.audio`", ""],
   ["Gemini", "`generativelanguage.googleapis.com`", ""],
   ["Gladia", "`api.gladia.io`", ""],
   ["Google Cloud Speech-to-Text", "`speech.googleapis.com`, `oauth2.googleapis.com`", ""],
@@ -100,6 +101,7 @@ const pluginHosts: Array<[plugin: string, en: string, de: string]> = [
   ],
   ["Vercel AI Gateway", "`ai-gateway.vercel.sh`", ""],
   ["xAI / Grok", "`api.x.ai`", ""],
+  ["Zoom Scribe", "`api.zoom.us`", ""],
   [
     "Reson8",
     "`api.reson8.dev` or the configured endpoint",
@@ -350,8 +352,8 @@ export default function DocsMacDeployment({
               tx("Bedienungshilfen", "Accessibility"),
               withCode(
                 tx(
-                  "Direkt-Download: Diktat-Tastenkürzel, Text einfügen und den Kontext der aktiven App lesen. `Accessibility`: Allow; ab macOS 27 veraltet, dort schlägt die Konfiguration für App-Einstellungen es stattdessen vor.",
-                  "Direct download: dictation shortcuts, inserting text, and reading the active app's context. `Accessibility`: Allow; deprecated from macOS 27, where the app settings configuration proposes it instead.",
+                  "Direkt-Download: Text einfügen, Diktat-Tastenkürzel mit Fn oder nur mit Modifier-Tasten und den Kontext der aktiven App lesen. Ab TypeWhisper 1.9 optional: Ohne sie landet der Text in der Zwischenablage, und Benutzer nehmen ein Tastenkürzel mit einer normalen Taste. `Accessibility`: Allow; ab macOS 27 veraltet, dort schlägt die Konfiguration für App-Einstellungen es stattdessen vor.",
+                  "Direct download: inserting text, dictation shortcuts with Fn or with modifier keys only, and reading the active app's context. Optional from TypeWhisper 1.9: without it, the text goes to the clipboard, and users pick a shortcut with a regular key. `Accessibility`: Allow; deprecated from macOS 27, where the app settings configuration proposes it instead.",
                 ),
               ),
             ],
@@ -404,8 +406,8 @@ export default function DocsMacDeployment({
               tx("Lokales Netzwerk", "Local Network"),
               withCode(
                 tx(
-                  "Gekoppelte iPhones und iPads, die den Mac zum Transkribieren nutzen. Nicht per PPPC einstellbar; Benutzer bestätigen die Abfrage. Ab macOS 27 kann die Konfiguration für App-Einstellungen es vorschlagen (`LocalNetwork`: Allow).",
-                  "Paired iPhones and iPads that use the Mac for transcription. Not configurable through PPPC; users approve the prompt. From macOS 27, the app settings configuration can propose it (`LocalNetwork`: Allow).",
+                  "Gekoppelte iPhones, iPads und Android-Geräte, die den Mac zum Transkribieren nutzen. Nicht per PPPC einstellbar; Benutzer bestätigen die Abfrage. Ab macOS 27 kann die Konfiguration für App-Einstellungen es vorschlagen (`LocalNetwork`: Allow).",
+                  "Paired iPhones, iPads, and Android devices that use the Mac for transcription. Not configurable through PPPC; users approve the prompt. From macOS 27, the app settings configuration can propose it (`LocalNetwork`: Allow).",
                 ),
               ),
             ],
@@ -489,15 +491,15 @@ export default function DocsMacDeployment({
         />
         <p>
           {tx(
-            "Schaltet ein Benutzer die Verbindung für gekoppelte iPhones und iPads ein, lauscht TypeWhisper dafür im lokalen Netzwerk. Die HTTP-API lauscht nur auf der Loopback-Schnittstelle.",
-            "When a user turns on the connection for paired iPhones and iPads, TypeWhisper listens on the local network for them. The HTTP API listens on the loopback interface only.",
+            "Schaltet ein Benutzer die Verbindung für gekoppelte iPhones, iPads und Android-Geräte ein, lauscht TypeWhisper dafür im lokalen Netzwerk. Die HTTP-API lauscht nur auf der Loopback-Schnittstelle.",
+            "When a user turns on the connection for paired iPhones, iPads, and Android devices, TypeWhisper listens on the local network for them. The HTTP API listens on the loopback interface only.",
           )}
         </p>
         <p>
           {withCode(
             tx(
-              "Cloud-Plugins kontaktieren ihren Anbieter. Die Tabelle nennt die Hosts der Plugins im Katalog, Stand TypeWhisper für Mac 1.8. Plugins mit dem Verarbeitungsort `configurable` erreichen den Endpunkt, Befehl oder Dienst, den der Benutzer einträgt.",
-              "Cloud plugins contact their vendor. The table lists the hosts of the plugins in the catalog as of TypeWhisper for Mac 1.8. Plugins with the `configurable` locality reach whatever endpoint, command, or service the user configures.",
+              "Cloud-Plugins kontaktieren ihren Anbieter. Die Tabelle nennt die Hosts der Plugins im Katalog, Stand TypeWhisper für Mac 1.9. Plugins mit dem Verarbeitungsort `configurable` erreichen den Endpunkt, Befehl oder Dienst, den der Benutzer einträgt.",
+              "Cloud plugins contact their vendor. The table lists the hosts of the plugins in the catalog as of TypeWhisper for Mac 1.9. Plugins with the `configurable` locality reach whatever endpoint, command, or service the user configures.",
             ),
           )}
         </p>

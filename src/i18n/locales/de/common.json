@@ -81,7 +81,7 @@
   "releaseStatus.ios.intro": "iOS {iosVersion} ist im App Store verfügbar.",
   "releaseStatus.ios.detail": "Dies ist das stabile Release für iPhone und iPad, einschließlich der begleitenden Apple-Watch-App.",
   "releaseStatus.mac.title": "macOS {macSeries}",
-  "releaseStatus.mac.description": "Stabiles Direct-Download-Release 1.7 mit iCloud-Synchronisierung für Verlauf und Posteingang, neu gestaltetem Verlaufsfenster, Datei-Transkription aus dem Finder, Absenden per Sprachbefehl und Inline-Befehlen für Workflows sowie mehr Möglichkeiten für Plugins.",
+  "releaseStatus.mac.description": "Stabiles Direct-Download-Release 1.9 mit Fragen zum Verlauf für Premium, optionaler Bedienungshilfen-Berechtigung, Synchronisierung der API-Schlüssel über den iCloud-Schlüsselbund, der Safari-Erweiterung in der App sowie Text- und Markdown-Export in der Datei-Transkription.",
   "releaseStatus.mac.download": "Neuestes Release herunterladen",
   "releaseStatus.mac.docs": "macOS-Doku lesen",
   "releaseStatus.win.title": "Windows {windowsVersion}",
