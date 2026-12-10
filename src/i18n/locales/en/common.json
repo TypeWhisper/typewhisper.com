@@ -90,7 +90,7 @@
   "releaseStatus.win.githubInstaller": "Download GitHub installer",
   "releaseStatus.win.docs": "Read Windows docs",
   "releaseStatus.ios.title": "iOS {iosVersion}",
-  "releaseStatus.ios.description": "Private speech-to-text with on-device engines, a voice keyboard, formats, files, Shortcuts, dictionary, snippets, and Apple Watch support. Version 1.3.1 adds Type as You Speak in the keyboard, a keyboard that matches iOS with more keys and layouts, Cohere Transcribe 2 Nano on the device, AssemblyAI and Deepgram in the cloud, paragraphs at pauses, and names from Contacts in the Dictionary.",
+  "releaseStatus.ios.description": "Private speech-to-text with on-device engines, a voice keyboard, formats, files, Shortcuts, dictionary, snippets, and Apple Watch support. Version 1.3.2 runs Cohere Transcribe 2 Nano inside the keyboard with Premium, offers Nano as the offline choice in setup, continues a dictation after Send, and makes Delete act as your finger lands.",
   "releaseStatus.ios.download": "Download on the App Store",
   "releaseStatus.ios.docs": "Read the iOS docs",
   "releaseStatus.android.title": "Android {androidVersion}",
