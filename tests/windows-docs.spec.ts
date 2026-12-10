@@ -125,8 +125,11 @@ test.describe("Windows documentation", () => {
         }),
       });
     await expect(onboarding.locator("ol > li")).toHaveCount(4);
+    // The portable section names the same folder, so look in the data section.
     await expect(
-      page.getByText("%LOCALAPPDATA%\\TypeWhisper-WinUI", { exact: true }),
+      page
+        .locator("#data-and-uninstall")
+        .getByText("%LOCALAPPDATA%\\TypeWhisper-WinUI", { exact: true }),
     ).toBeVisible();
     await expect(
       page.getByText(
@@ -213,6 +216,7 @@ test.describe("Windows documentation", () => {
       "SuppressOptionalPrompts",
       "AllowCloudTranscription",
       "AllowCloudTextProcessing",
+      "AllowHistoryAsk",
       "AllowedTranscriptionProviders",
       "AllowedLlmProviders",
       "AllowedPlugins",
@@ -287,8 +291,14 @@ test.describe("Windows documentation", () => {
     ).toHaveCount(0);
 
     await page.goto("/en/docs/windows/cli/");
+    // From 1.3 the CLI no longer falls back to port 8978 without discovery.
     await expect(
-      page.getByText("fallback 8978", { exact: false }).first(),
+      page.getByText("finally uses port 8978", { exact: false }).first(),
+    ).toBeVisible();
+    await expect(
+      page.getByText("TypeWhisper is not running or API server is disabled.", {
+        exact: false,
+      }),
     ).toBeVisible();
     await expect(
       page.getByText("in the profile of the app that installed it", {

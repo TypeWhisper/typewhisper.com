@@ -10,9 +10,19 @@ import {
 import { localePath, screenshotPath, t, type Locale } from "@/i18n/index";
 import {
   getWindowsStoreUrl,
+  windowsLatestAssetUrl,
   windowsReleaseUrl,
   windowsSetupUrl,
 } from "@/lib/platform-download";
+
+const portableZip = "TypeWhisper-win-x64-Portable.zip";
+const portableLayout = [
+  "TypeWhisper/",
+  "├── TypeWhisper.exe",
+  "├── Update.exe",
+  "├── current/",
+  "└── Data/",
+].join("\n");
 
 export function windowsInstallationHead(locale: Locale) {
   return {
@@ -36,6 +46,7 @@ export default function DocsWindowsInstallation({
     ? [
         "Windows 10 oder Windows 11 (64-Bit)",
         "x64-Prozessor",
+        ".NET-11-Laufzeit ab TypeWhisper 1.3 (.NET 10 bei TypeWhisper 1.2). Die Store-Version bringt sie mit, der GitHub-Installer installiert sie, wenn sie fehlt.",
         "Ausreichend freier Speicher für die gewählten lokalen Modelle",
         "Optional: NVIDIA CUDA, Vulkan oder AMD ROCm zur Beschleunigung unterstützter lokaler Modelle",
         "Internetverbindung für Installation, Modell- und Add-on-Downloads sowie Cloud-Engines",
@@ -43,6 +54,7 @@ export default function DocsWindowsInstallation({
     : [
         "Windows 10 or Windows 11 (64-bit)",
         "x64 processor",
+        ".NET 11 runtime from TypeWhisper 1.3 (.NET 10 for TypeWhisper 1.2). The Store version includes it, and the GitHub installer installs it when it is missing.",
         "Enough free disk space for your selected local models",
         "Optional: NVIDIA CUDA, Vulkan, or AMD ROCm acceleration for supported local models",
         "Internet access for installation, model and add-on downloads, and cloud engines",
@@ -162,6 +174,94 @@ export default function DocsWindowsInstallation({
           </p>
         </DocsCallout>
 
+        <DocsSubheading id="portable">
+          {isDe ? "Ohne Installation: Portable-ZIP" : "Without installing: portable ZIP"}
+        </DocsSubheading>
+        <p>
+          {isDe
+            ? "Jedes Release enthält auch eine Portable-Version: "
+            : "Each release also includes a portable version: "}
+          <a
+            href={windowsLatestAssetUrl(portableZip)}
+            data-download-platform="windows"
+            data-download-target="windows_github_portable"
+            data-tracking-placement="docs"
+          >
+            {portableZip}
+          </a>
+          {isDe
+            ? ". Entpacke die ZIP in einen beliebigen Ordner und starte "
+            : ". Extract it to any folder and start "}
+          <code>TypeWhisper.exe</code>
+          {isDe
+            ? ". Anders als der Installer bringt die ZIP die "
+            : ". Unlike the installer, the ZIP does not set up the "}
+          <a href="https://dotnet.microsoft.com/download/dotnet" target="_blank" rel="noopener noreferrer">
+            .NET Runtime
+          </a>
+          {isDe
+            ? " nicht mit. Installiere die Runtime vorher: Version 10 für TypeWhisper 1.2, Version 11 ab TypeWhisper 1.3."
+            : ", so install it first: version 10 for TypeWhisper 1.2, version 11 from TypeWhisper 1.3."}
+        </p>
+        <p>
+          {isDe
+            ? "Ab TypeWhisper 1.3 behält die Portable-Version auf Wunsch ihr Profil bei sich, etwa auf einem USB-Stick. Lege dazu neben "
+            : "From TypeWhisper 1.3, the portable version can keep its profile with the app, for example on a USB drive. Create a folder named "}
+          {isDe ? (
+            <>
+              <code>TypeWhisper.exe</code> einen Ordner namens <code>Data</code> an.
+            </>
+          ) : (
+            <>
+              <code>Data</code> next to <code>TypeWhisper.exe</code>.
+            </>
+          )}
+          {isDe
+            ? " Ab dem nächsten Start liegen Einstellungen, Verlauf, Wörterbuch, Snippets, Workflows, Plugins und Modelle darin. Updates ersetzen nur den Ordner "
+            : " From the next start, settings, history, dictionary, snippets, workflows, plugins, and models are stored there. Updates replace only the "}
+          <code>current</code>
+          {isDe ? ", " : " folder, so "}
+          <code>Data</code>
+          {isDe
+            ? " bleibt erhalten. Installierte Versionen ignorieren diesen Ordner. Nur die Update-Komponente (Velopack) schreibt weiterhin ein kleines eigenes Log nach "
+            : " stays. Installed versions ignore this folder. Only the update component (Velopack) still writes a small log of its own to "}
+          <code>%LOCALAPPDATA%\velopack</code>
+          {isDe ? " auf dem jeweiligen PC." : " on each PC."}
+        </p>
+        <DocsCode locale={locale} lang="text" code={portableLayout} />
+        <ul>
+          <li>
+            {isDe ? "Ein neuer " : "A new "}
+            <code>Data</code>
+            {isDe
+              ? "-Ordner beginnt mit einem leeren Profil. Um dein bisheriges Profil mitzunehmen, beende TypeWhisper und kopiere den Inhalt von "
+              : " folder starts with an empty profile. To take your existing profile along, quit TypeWhisper and copy the contents of "}
+            <code>%LOCALAPPDATA%\TypeWhisper-WinUI</code>
+            {isDe ? " nach " : " into "}
+            <code>Data</code>.
+          </li>
+          <li>
+            {isDe
+              ? "API-Schlüssel, Lizenzen und deine Anmeldung sind für dein Windows-Benutzerkonto verschlüsselt. Auf einem anderen PC oder Benutzerkonto gibst du sie dort neu ein."
+              : "API keys, licenses, and your sign-in are encrypted for your Windows user account. On another PC or user account, enter them again there."}
+          </li>
+          <li>
+            {isDe
+              ? "„Mit Windows starten“ und das Befehlszeilentool gelten für den PC, auf dem du sie einschaltest."
+              : "The Start with Windows setting and the command line tool apply to the PC where you turn them on."}
+          </li>
+          <li>
+            {isDe
+              ? "Starte immer nur ein TypeWhisper: Beende eine installierte Version, bevor du die Portable-Version startest."
+              : "Run one TypeWhisper at a time: quit an installed version before you start the portable one."}
+          </li>
+          <li>
+            {isDe
+              ? "Die meisten USB-Sticks sind mit exFAT oder FAT32 formatiert und kennen keine Windows-Dateiberechtigungen. Wer das Laufwerk öffnen kann, kann deinen Verlauf und deine Einstellungen lesen, bei eingeschalteter HTTP-API auch ihren Zugriffstoken. FAT32 erlaubt außerdem keine Dateien über 4 GB, die manche lokalen Modelle brauchen."
+              : "Most USB drives use exFAT or FAT32, which have no Windows file permissions. Anyone who can open the drive can read your history and settings, and while the HTTP API is on, its access token. FAT32 also cannot hold files larger than 4 GB, which some local models need."}
+          </li>
+        </ul>
+
         <DocsSubheading id="organizations">
           {isDe ? "Für Organisationen" : "For organizations"}
         </DocsSubheading>
@@ -205,6 +305,49 @@ export default function DocsWindowsInstallation({
             ? "Bei einer neuen Installation ist „Mit Windows starten“ standardmäßig aktiviert; du kannst es im Onboarding oder später unter Einstellungen > Allgemein ändern. Store-Installationen erhalten Updates über den Microsoft Store, direkte Installationen über den integrierten Updater."
             : "For a new installation, Start with Windows is enabled by default. Change it during onboarding or later in Settings > General. Store installations update through the Microsoft Store; direct installations use the built-in updater."}
         </p>
+        <DocsSubheading id="update-to-1-3">
+          {isDe ? "Von 1.2 auf 1.3 aktualisieren" : "Update from 1.2 to 1.3"}
+        </DocsSubheading>
+        <p>
+          {isDe
+            ? "TypeWhisper 1.3 läuft auf .NET 11. Bei einer direkten Installation fragt „Herunterladen und neu starten“ deshalb zuerst, ob die .NET-11-Laufzeit installiert werden soll; dafür ist die Zustimmung eines Administrators nötig. Danach wird das Update abgeschlossen, und Profil, Plugins und Einstellungen bleiben erhalten. Brichst du ab oder wird die Zustimmung verweigert, läuft 1.2 weiter. Die Store-Version braucht diesen Schritt nicht."
+            : "TypeWhisper 1.3 runs on .NET 11. On a direct installation, Download and restart therefore first asks to install the .NET 11 runtime, which needs administrator approval. The update then completes and keeps your profile, plugins, and settings. If you cancel or the approval is declined, 1.2 keeps running. The Store version does not need this step."}
+        </p>
+        <ul>
+          <li>
+            {isDe
+              ? "Installierte Plugins funktionieren weiter. Plugin-Versionen, die ab 1.3 erscheinen, setzen TypeWhisper 1.3 voraus; 1.2 behält die Versionen, die es hat."
+              : "Installed plugins keep working. Plugin versions released from 1.3 on require TypeWhisper 1.3; 1.2 keeps the versions it has."}
+          </li>
+          <li>
+            {isDe ? "Das Diktieren in den Chat von World of Warcraft liegt jetzt im Plugin „Games“: " : "Dictation into the World of Warcraft chat now lives in the Games plugin: "}
+            <a href={localePath(locale, "/docs/windows/features#world-of-warcraft")}>
+              {isDe ? "Spielchat und World of Warcraft" : "Game chat and World of Warcraft"}
+            </a>
+            .
+          </li>
+          <li>
+            {isDe ? "Workflows drücken Enter nach dem Einfügen nur noch in einem bestätigten Textfeld: " : "Workflows press Enter after inserting only in a confirmed text field: "}
+            <a href={localePath(locale, "/docs/windows/workflows#hints-actions-output")}>
+              {isDe ? "Sprachhinweise, Aktionen und Ausgabe" : "Language hints, actions, and output"}
+            </a>
+            .
+          </li>
+          <li>
+            {isDe ? "Die HTTP-API verlangt bei neu eingeschaltetem Server ein Token. Ein Server, der schon ohne Token lief, läuft so weiter: " : "The HTTP API requires a token when the server is newly turned on. A server that already ran without a token keeps running that way: "}
+            <a href={localePath(locale, "/docs/windows/api#discovery-and-token")}>
+              {isDe ? "Discovery und Token" : "Discovery and token"}
+            </a>
+            .
+          </li>
+          <li>
+            {isDe ? "Installationen für alle Benutzer aktualisiert die IT: " : "Installations for all users are updated by IT: "}
+            <a href={localePath(locale, "/docs/windows/deployment#msi-updates")}>
+              {isDe ? "MSI-Updates" : "MSI updates"}
+            </a>
+            .
+          </li>
+        </ul>
       </DocsSection>
 
       <DocsSection
@@ -215,8 +358,10 @@ export default function DocsWindowsInstallation({
           {isDe ? "Einstellungen, Modelle, Verlauf, Plugins und Aufnahmen liegen in deinem Profilordner. Bei der direkten Installation ist das " : "Settings, models, history, plugins, and recordings are stored in your profile folder. For the direct download, this is "}
           <code>%LOCALAPPDATA%\TypeWhisper-WinUI</code>.{" "}
           {isDe
-            ? "Diese Nutzerdaten bleiben bei einer normalen App-Deinstallation erhalten."
-            : "This user data remains after a normal app uninstall."}
+            ? "Diese Nutzerdaten bleiben bei einer normalen App-Deinstallation erhalten. Die Portable-Version nutzt denselben Ordner, sofern du ihr keinen "
+            : "This user data remains after a normal app uninstall. The portable version uses the same folder unless you give it its own "}
+          <a href="#portable">{isDe ? "eigenen Data-Ordner" : "Data folder"}</a>
+          {isDe ? " gibst." : "."}
         </p>
         <p>
           {isDe

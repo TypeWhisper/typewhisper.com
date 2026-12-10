@@ -77,8 +77,8 @@ const keys: PolicyKey[] = [
     type: ["REG_DWORD 0–2", "REG_DWORD 0–2"],
     scope: "enforced",
     behavior: [
-      "`0` External deployment: no update checks, downloads or installations; the app points to your organization's deployment. `1` Check only: the app checks for new versions and announces them but never installs them. `2` User-initiated installation: users install updates themselves; nothing installs unattended. Not set: the normal update behavior.",
-      "`0` Externe Bereitstellung: keine Update-Prüfungen, Downloads oder Installationen; die App verweist auf die Softwareverteilung deiner Organisation. `1` Nur prüfen: Die App prüft auf neue Versionen und zeigt sie an, installiert sie aber nie. `2` Installation durch den Benutzer: Benutzer installieren Updates selbst; nichts wird unbeaufsichtigt installiert. Nicht gesetzt: normales Update-Verhalten.",
+      "`0` External deployment: no update checks, downloads or installations; the app points to your organization's deployment. `1` Check only: the app checks for new versions and announces them but never installs them. `2` User-initiated installation: users install updates themselves; nothing installs unattended. From TypeWhisper 1.3, a machine-wide installation treats `2` as `1`. Not set: the normal update behavior.",
+      "`0` Externe Bereitstellung: keine Update-Prüfungen, Downloads oder Installationen; die App verweist auf die Softwareverteilung deiner Organisation. `1` Nur prüfen: Die App prüft auf neue Versionen und zeigt sie an, installiert sie aber nie. `2` Installation durch den Benutzer: Benutzer installieren Updates selbst; nichts wird unbeaufsichtigt installiert. Ab TypeWhisper 1.3 behandelt eine Installation für alle Benutzer `2` wie `1`. Nicht gesetzt: normales Update-Verhalten.",
     ],
   },
   {
@@ -143,8 +143,8 @@ const keys: PolicyKey[] = [
     type: ["REG_DWORD 0/1", "REG_DWORD 0/1"],
     scope: "enforced",
     behavior: [
-      "`0` keeps audio away from every transcription plugin that is not local: cloud providers, user-configured endpoints and packages without a known locality. Dictation, file transcription, recovery, training and the HTTP API refuse with a message instead of switching providers.",
-      "`0` hält Audio von jedem Transkriptions-Plugin fern, das nicht lokal arbeitet: Cloud-Anbieter, benutzerdefinierte Endpunkte und Pakete ohne bekannten Verarbeitungsort. Diktat, Dateitranskription, Wiederherstellung, Training und die HTTP-API lehnen mit einer Meldung ab, statt den Anbieter zu wechseln.",
+      "`0` keeps audio away from every transcription plugin that is not local: cloud providers, user-configured endpoints and packages without a known locality. Dictation, file transcription, recovery, training and the HTTP API refuse with a message instead of switching providers. From TypeWhisper 1.3, this also covers speaker diarization plugins.",
+      "`0` hält Audio von jedem Transkriptions-Plugin fern, das nicht lokal arbeitet: Cloud-Anbieter, benutzerdefinierte Endpunkte und Pakete ohne bekannten Verarbeitungsort. Diktat, Dateitranskription, Wiederherstellung, Training und die HTTP-API lehnen mit einer Meldung ab, statt den Anbieter zu wechseln. Ab TypeWhisper 1.3 gilt das auch für Plugins zur Sprechererkennung.",
     ],
   },
   {
@@ -156,6 +156,17 @@ const keys: PolicyKey[] = [
     behavior: [
       "`0` keeps transcript, prompt and context text away from plugins that are not local: LLM providers, text processors, actions, speech output and memory sources. Dictionary terms are no longer sent as prompts to cloud transcription providers either. Workflows report the refusal; the HTTP API answers 403.",
       "`0` hält Transkript-, Prompt- und Kontexttext von Plugins fern, die nicht lokal arbeiten: LLM-Anbieter, Textprozessoren, Aktionen, Sprachausgabe und Gedächtnisquellen. Auch Wörterbuchbegriffe gehen dann nicht mehr als Prompt an Cloud-Transkriptionsanbieter. Workflows melden die Ablehnung; die HTTP-API antwortet mit 403.",
+    ],
+  },
+  {
+    group: "data",
+    names: ["AllowHistoryAsk"],
+    policy: ["Allow Ask History", "Fragen zum Verlauf erlauben"],
+    type: ["REG_DWORD 0/1", "REG_DWORD 0/1"],
+    scope: "enforced",
+    behavior: [
+      "From TypeWhisper 1.3. `0` turns off Ask History, a Premium feature, and deletes its History search index and its saved conversations; History then offers no questions about its entries. `1` or no value leaves the choice to the users, who turn Ask History on or off on the Premium page. TypeWhisper 1.2 reports the value as unknown and ignores it.",
+      "Ab TypeWhisper 1.3. `0` schaltet die Premium-Funktion „Fragen zum Verlauf“ aus und löscht ihren Suchindex des Verlaufs und ihre gespeicherten Gespräche; der Verlauf bietet dann keine Fragen zu seinen Einträgen an. `1` oder kein Wert überlässt die Wahl den Benutzern, die „Fragen zum Verlauf“ auf der Premium-Seite ein- oder ausschalten. TypeWhisper 1.2 meldet den Wert als unbekannt und ignoriert ihn.",
     ],
   },
   {
@@ -861,8 +872,8 @@ export default function DocsWindowsManagedSettings({
         </DocsSubheading>
         <p>
           {tx(
-            "Jedes Paar ist eine Einstellung, daher stehen 18 Registry-Werte in 16 Einstellungen:",
-            "Each pair is one setting, so 18 registry values appear as 16 settings:",
+            "Jedes Paar ist eine Einstellung, daher stehen 19 Registry-Werte in 17 Einstellungen. „Fragen zum Verlauf erlauben“ ist in den Vorlagen ab TypeWhisper 1.3 enthalten; ersetze dafür die Vorlagendateien von 1.2 durch die des neuen Releases:",
+            "Each pair is one setting, so 19 registry values appear as 17 settings. “Allow Ask History” is in the templates from TypeWhisper 1.3 on; to get it, replace the 1.2 template files with those of the new release:",
           )}
         </p>
         <DocsTable
