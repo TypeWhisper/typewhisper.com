@@ -1,23 +1,24 @@
 ---
 familySlug: obsidian
 platform: mac
-version: "1.3.0"
+version: "1.4.0"
 description: Speichere Diktate und Recorder-Transkripte als anpassbare Markdown-Notizen in deinem Obsidian-Vault, mit Vorlagen, Auto-Export und Live-Sync.
 id: com.typewhisper.obsidian
-minAppVersion: "1.8.0"
+minAppVersion: "1.9.0"
 minOsVersion: "14.0"
 requirements:
-  - TypeWhisper 1.8.0 oder neuer
+  - TypeWhisper 1.9.0 oder neuer
   - macOS 14.0 oder neuer
 highlights:
   - Anpassbare Markdown-Notizvorlagen
   - Auto-Export für Diktate, Recorder-Transkripte oder beides
   - Meeting-Notizen mit Titel und Teilnehmern im Frontmatter
+  - Recorder-Notizen, die mit Sprechererkennung zeigen, wer was gesagt hat
   - Recorder-Notizen, die im Frontmatter die Aufnahme und ihre Datei mit Wort-Zeitstempeln nennen
   - Live-Sync für spätere Verlaufskorrekturen
   - Flexible Tagesnotizen und YAML-Frontmatter
 sourceUrl: https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/ObsidianPlugin
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-obsidian-v1.3.0"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-obsidian-v1.4.0"
 screenshots:
   - src: /screenshots/plugins/obsidian.png
     caption: Die macOS-Edition erkennt vorhandene Vaults und bietet nach der Auswahl alle Optionen für Vorlagen, Tagesnotizen, Auto-Export und Live-Sync. Auto-Export kann Diktate, Recorder-Transkripte oder beides speichern.
@@ -28,7 +29,7 @@ processing: "local"
 
 Das Obsidian-Plugin speichert TypeWhisper-Transkriptionen als normale Markdown-Dateien direkt in einem Ordner deines Vaults. Du kannst einzelne Notizen über ein Workflow-Action-Ziel erstellen oder mit **Auto-Export** jede abgeschlossene Transkription automatisch ablegen.
 
-Version `1.3.0` nennt im Frontmatter von Recorder-Notizen die Aufnahme und ihre Datei mit Wort-Zeitstempeln und trägt die Länge der Aufnahme ein. Version `1.2.0` speichert auch Recorder-Transkripte, einschließlich Kalender-Meetings, und Auto-Export kann Diktate auslassen. Beide benötigen TypeWhisper `1.8.0` oder neuer auf macOS. Version `1.1.0` hat konfigurierbare Notizvorlagen, zusätzliche Metadaten und Live-Sync für spätere Korrekturen im TypeWhisper-Verlauf ergänzt.
+Version `1.4.0` zeigt in Notizen von Recorder-Transkripten, wer was gesagt hat, wenn die Sprechererkennung an ist, listet die Sprecher im Frontmatter auf, ergänzt den Platzhalter `{{SPEAKERS}}` und datiert Notizen von Aufnahmen auf den Beginn der Aufnahme. Sie benötigt TypeWhisper `1.9.0` oder neuer auf macOS. Version `1.3.0` nennt im Frontmatter von Recorder-Notizen die Aufnahme und ihre Datei mit Wort-Zeitstempeln und trägt die Länge der Aufnahme ein. Version `1.2.0` speichert auch Recorder-Transkripte, einschließlich Kalender-Meetings, und Auto-Export kann Diktate auslassen. Beide benötigen TypeWhisper `1.8.0` oder neuer auf macOS. Version `1.1.0` hat konfigurierbare Notizvorlagen, zusätzliche Metadaten und Live-Sync für spätere Korrekturen im TypeWhisper-Verlauf ergänzt.
 
 Quellen: [macOS-Plugin-Code](https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/ObsidianPlugin), [Implementierungs-PR #1089](https://github.com/TypeWhisper/typewhisper-mac/pull/1089)
 
@@ -96,8 +97,9 @@ Die **Notizvorlage** bestimmt den vollständigen Markdown-Inhalt einer einzelnen
 
 | Platzhalter | Inhalt |
 | --- | --- |
-| `{{TRANSCRIPT}}` | Fertiges, gegebenenfalls durch den Workflow aufbereitetes Transkript |
-| `{{RAW_TRANSCRIPT}}` | Ursprüngliches Transkript vor der Workflow-Aufbereitung |
+| `{{TRANSCRIPT}}` | Fertiges, gegebenenfalls durch den Workflow aufbereitetes Transkript. Bei einem Recorder-Transkript mit Sprechern die Sprecherbeiträge |
+| `{{RAW_TRANSCRIPT}}` | Ursprüngliches Transkript vor der Workflow-Aufbereitung, ohne Sprechernamen |
+| `{{SPEAKERS}}` | Sprecher eines Recorder-Transkripts, durch Kommas getrennt |
 | `{{DATE}}` | Aufnahmedatum als `YYYY-MM-DD` |
 | `{{TIME}}` | Aufnahmezeit als `HH-MM-SS` |
 | `{{APP}}` | Aktive App |
@@ -241,14 +243,49 @@ Wenn du exportierte Notizen anschließend hauptsächlich in Obsidian weiterbearb
 
 Mit **Auto-Export** und **Recorder-Transkripte** wird jedes Transkript, das der Recorder speichert, zu einer Notiz im konfigurierten Unterordner. Das gilt für manuelle Aufnahmen, für Aufnahmen der Meeting-Automatik und für Aufnahmen, die über die API gestartet wurden.
 
-- **Kalender-Meetings** übernehmen die Markdown-Datei, die der Recorder neben der Aufnahme schreibt. Ihr Frontmatter enthält Titel, Datum, Beginn und Ende, Ort, Organisator und Teilnehmer des Meetings, sodass Dataview Meetings nach Teilnehmer oder Datum auflisten kann. Mit **YAML-Frontmatter** ergänzt das Plugin deine Tags.
-- **Andere Aufnahmen** verwenden deine **Notizvorlage** und das Frontmatter. `{{APP}}` steht dabei für `Recorder`, Datum und Uhrzeit sind der Zeitpunkt, an dem das Transkript gespeichert wurde, und `{{DURATION}}` ist die Länge der Aufnahme.
+- **Kalender-Meetings** übernehmen die Markdown-Datei, die der Recorder neben der Aufnahme schreibt. Ihr Frontmatter enthält Titel, Datum, Beginn und Ende, Ort, Organisator und Teilnehmer des Meetings, sodass Dataview Meetings nach Teilnehmer oder Datum auflisten kann. Mit **YAML-Frontmatter** ergänzt das Plugin deine Tags. Lässt sich diese Datei nicht lesen, baut das Plugin dieselbe Notiz aus dem Kalendertermin der Aufnahme.
+- **Andere Aufnahmen** verwenden deine **Notizvorlage** und das Frontmatter. `{{APP}}` steht dabei für `Recorder`, Datum und Uhrzeit sind der Beginn der Aufnahme, und `{{DURATION}}` ist die Länge der Aufnahme. Eine neue Transkription Tage später ändert das Datum nicht.
 - Mit **YAML-Frontmatter** bekommt jede Recorder-Notiz `audio:` mit dem Pfad der Aufnahme und, wenn TypeWhisper eine geschrieben hat, `timestamps:` mit dem Pfad von `<aufnahme>.timestamps.json`. TypeWhisper ab 1.8.3 schreibt diese Datei für Engines, die Wort-Zeitstempel liefern. Werkzeuge, die Audio anhand des Transkripts schneiden, etwa die TypeWhisper-Skripte für REAPER, finden so über eine Notiz, die auf diese verlinkt, die Aufnahme und die Zeiten ihrer Wörter.
 - Die Notiz heißt wie die Aufnahmedatei, zum Beispiel `20261022 - Weekly sync.md`.
 - Aufnahmen bekommen immer eine eigene Notiz, auch im **Tagesnotiz-Modus**.
 - Mit **Live-Sync** aktualisiert eine neue Transkription derselben Aufnahme ihre Notiz, statt eine zweite anzulegen.
 
-Die Notiz enthält den Text des Transkripts ohne Sprechernamen.
+### Sprecher
+
+Mit Sprechererkennung zeigt die Notiz, wer was gesagt hat. Aufeinanderfolgende Passagen eines Sprechers bilden einen Beitrag, und jeder Beitrag ist ein Absatz unter dem Namen des Sprechers und seiner Startzeit, wie im Markdown-Export eines Sprechertranskripts in TypeWhisper:
+
+```markdown
+---
+title: "Weekly sync"
+attendees:
+  - "Anna <anna@example.com> (accepted)"
+audio: "/Users/me/Recordings/Weekly sync.m4a"
+speakers:
+  - "Anna"
+  - "Sprecher 2"
+tags:
+  - "meeting"
+---
+
+# Weekly sync
+
+**Anna** (0:00)
+
+Hallo zusammen. Fangen wir mit dem Release an.
+
+**Sprecher 2** (0:12)
+
+Danke. Der Build ist fertig.
+```
+
+- **Kalender-Meetings** behalten Frontmatter und Titel der Datei des Recorders. Die Sprecherbeiträge ersetzen den reinen Text unter dem Titel.
+- **Andere Aufnahmen** setzen die Sprecherbeiträge in `{{TRANSCRIPT}}` ein. `{{RAW_TRANSCRIPT}}` behält den reinen Text, und `{{SPEAKERS}}` nennt die Namen. `{{WORDS}}` zählt nur die Wörter des Transkripts.
+- Mit **YAML-Frontmatter** listet `speakers:` die Namen in der Reihenfolge, in der sie zuerst sprechen, für Suche und Dataview.
+- Sprecher, denen du keinen Namen gegeben hast, erscheinen als Sprecher 1, Sprecher 2 und so weiter, in der Sprache der App. Ein Name, den TypeWhisper nur anhand eines Stimmprofils vorschlägt, kommt nicht in die Notiz.
+- Benennst du einen Sprecher später in TypeWhisper um, ändert sich die Notiz nicht.
+- Eine neue Transkription einer Aufnahme, die schon Sprecher hat, behält sie nur, wenn sie denselben Text ergibt. Sonst zeigt die Notiz den neuen Text ohne Sprechernamen.
+
+Die Sprechererkennung benötigt TypeWhisper Premium. Du schaltest sie unter **Einstellungen > Sprecher** im Tab **Einstellungen** bei **Sprecher automatisch erkennen** ein. **Recorder** gilt für jede Aufnahme und entspricht dem Schalter **Sprecher erkennen** im Recorder. **Kalender-Meetings** gilt für Aufnahmen, die zu einem Kalender-Meeting starten. Das Plugin selbst hat keinen Schalter für Sprecher. Ohne Sprechererkennung, oder wenn sie fehlschlägt, enthält die Notiz den Text des Transkripts ohne Sprechernamen.
 
 ## Empfohlene Konfigurationen
 
@@ -259,3 +296,4 @@ Die Notiz enthält den Text des Transkripts ohne Sprechernamen.
 | Laufendes Sprachjournal | Auto-Export an; Tagesnotiz-Modus an; Zeitstempelabschnitt oder Aufzählung |
 | Notizen nach dem Export manuell in Obsidian pflegen | Einzelne Notizen; Live-Sync aus |
 | Nur Aufnahmen und Meetings, keine Diktate | Auto-Export an; **Diktate** aus; **Recorder-Transkripte** an |
+| Meeting-Notizen, die zeigen, wer was gesagt hat | Auto-Export an; **Recorder-Transkripte** an; Sprechererkennung an für **Kalender-Meetings** oder **Recorder** (Premium) |
