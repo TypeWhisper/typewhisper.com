@@ -77,7 +77,7 @@ export const en: IosDocPage = {
         {
           title: "Service",
           description:
-            "Choose OpenAI, OpenRouter, Groq, Meta, Anthropic (Claude), Google Gemini, xAI (Grok), Own server for an OpenAI-compatible server such as Ollama or LM Studio, or TypeWhisper on Mac for the language models of your paired Mac.",
+            "Choose OpenAI, OpenRouter, Groq, Meta, Anthropic (Claude), Google Gemini, xAI (Grok) or Own server for an OpenAI-compatible server such as Ollama or LM Studio. Your paired Mac is not set up here; see Write with your Mac below.",
         },
         {
           title: "Access",
@@ -235,7 +235,7 @@ export const de: IosDocPage = {
         {
           title: "Dienst",
           description:
-            "Wähle OpenAI, OpenRouter, Groq, Meta, Anthropic (Claude), Google Gemini, xAI (Grok), Eigener Server für einen OpenAI-kompatiblen Server wie Ollama oder LM Studio oder TypeWhisper auf dem Mac für die Sprachmodelle deines gekoppelten Macs.",
+            "Wähle OpenAI, OpenRouter, Groq, Meta, Anthropic (Claude), Google Gemini, xAI (Grok) oder Eigener Server für einen OpenAI-kompatiblen Server wie Ollama oder LM Studio. Dein gekoppelter Mac wird hier nicht eingerichtet; siehe Mit deinem Mac schreiben weiter unten.",
         },
         {
           title: "Zugang",

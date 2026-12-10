@@ -160,7 +160,7 @@ export const en: IosDocPage = {
     {
       title: "Local Only",
       paragraphs: [
-        "Settings → General → Privacy has the switch Local Only. It turns off cloud speech recognition and writing services that send text to a server. Audio and text stay on your phone and your local network.",
+        "Settings → General → Privacy has the switch Local Only. It turns off cloud speech recognition and writing services that send text to a server. Audio and text stay on your phone and your local network. Your paired Mac counts as local. It handles them with the engine and language model selected on the Mac, and a cloud provider selected there still receives them.",
       ],
       bullets: [
         "Cloud engines and a speech server of your own are turned off and marked “Turned off on this device”. Android speech recognition no longer uses its online fallback.",
@@ -332,7 +332,7 @@ export const de: IosDocPage = {
     {
       title: "Nur lokal",
       paragraphs: [
-        "Unter Einstellungen → Allgemein → Datenschutz findest du den Schalter Nur lokal. Er schaltet die Spracherkennung in der Cloud und Schreibdienste aus, die Text an einen Server senden. Audio und Text bleiben auf deinem Handy und in deinem lokalen Netzwerk.",
+        "Unter Einstellungen → Allgemein → Datenschutz findest du den Schalter Nur lokal. Er schaltet die Spracherkennung in der Cloud und Schreibdienste aus, die Text an einen Server senden. Audio und Text bleiben auf deinem Handy und in deinem lokalen Netzwerk. Dein gekoppelter Mac zählt als lokal. Er verarbeitet sie mit der Engine und dem Sprachmodell, die auf dem Mac ausgewählt sind, und ein dort gewählter Cloud-Anbieter erhält sie weiterhin.",
       ],
       bullets: [
         "Cloud-Engines und ein eigener Sprachserver sind ausgeschaltet und mit „Auf diesem Gerät ausgeschaltet“ markiert. Die Android-Spracherkennung nutzt ihren Online-Fallback nicht mehr.",

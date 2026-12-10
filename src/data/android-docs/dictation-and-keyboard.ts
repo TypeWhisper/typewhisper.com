@@ -200,7 +200,7 @@ export const en: IosDocPage = {
       bullets: [
         "Dictations into password fields and incognito fields are not saved in history, and their recording is not kept. The Recent transcriptions button is hidden there.",
         "In password fields the keyboard always dictates without a profile and does not offer Rewrite.",
-        "What you type is processed on your phone. Only Quick Fix and Rewrite send text to your AI writing service, and only the text you chose.",
+        "What you type is processed on your phone. Only Quick Fix and Rewrite send text to your AI writing service: the selected text or, for Quick Fix without a selection, the paragraph before the cursor.",
         "While the TypeWhisper keyboard is your active keyboard, TypeWhisper exchanges words with Android's personal dictionary, at most every 10 minutes when the keyboard opens. Android shares this dictionary only with the active keyboard.",
         "On the Dictionary tab, Android dictionary shows the result and, while the TypeWhisper keyboard is active, offers Sync now. Words you delete in TypeWhisper are not imported again.",
       ],
@@ -408,7 +408,7 @@ export const de: IosDocPage = {
       bullets: [
         "Diktate in Passwortfeldern und Inkognito-Feldern landen nicht im Verlauf, und die Aufnahme wird nicht behalten. Die Taste für Letzte Transkriptionen ist dort ausgeblendet.",
         "In Passwortfeldern diktiert die Tastatur immer ohne Profil und bietet kein Umschreiben an.",
-        "Was du tippst, wird auf deinem Handy verarbeitet. Nur Schnellkorrektur und Umschreiben senden Text an deinen KI-Schreibdienst, und nur den Text, den du gewählt hast.",
+        "Was du tippst, wird auf deinem Handy verarbeitet. Nur Schnellkorrektur und Umschreiben senden Text an deinen KI-Schreibdienst: den markierten Text oder, bei der Schnellkorrektur ohne Markierung, den Absatz vor dem Cursor.",
         "Solange die TypeWhisper-Tastatur deine aktive Tastatur ist, tauscht TypeWhisper Wörter mit dem persönlichen Wörterbuch von Android aus, höchstens alle 10 Minuten beim Öffnen der Tastatur. Android teilt dieses Wörterbuch nur mit der aktiven Tastatur.",
         "Im Tab Wörterbuch zeigt Android-Wörterbuch das Ergebnis und bietet, solange die TypeWhisper-Tastatur aktiv ist, Jetzt abgleichen an. Wörter, die du in TypeWhisper löschst, kommen nicht zurück.",
       ],
