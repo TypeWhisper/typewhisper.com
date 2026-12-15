@@ -25,6 +25,10 @@ const phoneScreenshots = [
       en: "TypeWhisper voice keyboard in an iPhone text field",
       de: "TypeWhisper-Diktier-Tastatur in einem iPhone-Textfeld",
     },
+    caption: {
+      en: "TypeWhisper voice keyboard before version 1.3.2. Since 1.3.2, the microphone is at the top right.",
+      de: "TypeWhisper-Diktier-Tastatur vor Version 1.3.2. Seit 1.3.2 sitzt das Mikrofon oben rechts.",
+    },
   },
   {
     filename: "04-history.png",
@@ -618,8 +622,8 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
         headingId="ios-screens-title"
         title={
           isDe
-            ? "iPhone und iPad, aktuell abgebildet."
-            : "iPhone and iPad, shown as they are now."
+            ? "iPhone und iPad im Bild."
+            : "iPhone and iPad in pictures."
         }
       >
         <p>
@@ -637,6 +641,9 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
                 `/screenshots/ios/${screenshot.filename}`,
               )}
               alt={screenshot.alt[locale]}
+              caption={
+                "caption" in screenshot ? screenshot.caption[locale] : undefined
+              }
             />
           ))}
         </div>

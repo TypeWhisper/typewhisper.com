@@ -112,6 +112,7 @@ export function DocsGuidePage({
               kind={figureKinds[section.image.layout ?? "wide"]}
               src={screenshotPath(locale, section.image.path)}
               alt={section.image.alt}
+              caption={section.image.caption}
             />
           )}
 

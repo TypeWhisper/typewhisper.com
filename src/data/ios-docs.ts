@@ -21,6 +21,8 @@ export interface IosDocStep {
 export interface IosDocImage {
   path: string;
   alt: string;
+  /** Defaults to the alternative text. */
+  caption?: string;
   layout?: "phone" | "tablet" | "wide";
 }
 
@@ -224,6 +226,7 @@ const en: Record<IosDocSlug, IosDocPage> = {
         image: {
           path: "/screenshots/ios/03-keyboard.png",
           alt: "TypeWhisper voice keyboard in an iPhone text field",
+          caption: "TypeWhisper voice keyboard before version 1.3.2. Since 1.3.2, the microphone is at the top right.",
           layout: "phone",
         },
         tutorial: {
@@ -261,7 +264,7 @@ const en: Record<IosDocSlug, IosDocPage> = {
         bullets: [
           "Hold the space bar still until it vibrates, speak, and lift your finger to insert the text. If you lift right after the vibration, the dictation goes on until you tap the space bar. Holding the microphone works the same way: speak, then release it to insert the text.",
           "The keyboard records as soon as you tap the microphone, even while speech recognition is still loading. If you stop before it is ready, the keyboard shows Speech recognition is still loading… and inserts the text once it is done.",
-          "Dictation Follows Keyboard Language under Settings > Keyboard > Keyboard Dictation is on by default. A dictation then uses the language shown on the space bar, unless the format sets one. If the speech model does not support that language, your Input Languages apply. Turn it off to have the language detected automatically, for example when you dictate in another language than you type.",
+          "Dictation Follows Keyboard Language under Settings > Keyboard > Keyboard Dictation is on by default. A dictation then uses the language shown on the space bar, unless the format sets one. If the speech model does not support that language, your Input Languages apply. Turn it off if you dictate in another language than you type. Your Input Languages under Settings > General then apply: with Detect Language Automatically on, the speech model detects the language. Models without detection, such as Cohere Transcribe 03-2026, use the first language in the list that they support. Put the language you dictate in at the top for them.",
           "The undo button in the top bar removes the dictation you just inserted.",
           "iOS does not allow third-party keyboards in password fields and in some apps. Apple's keyboard appears there instead.",
         ],
@@ -1321,6 +1324,7 @@ const de: Record<IosDocSlug, IosDocPage> = {
         image: {
           path: "/screenshots/ios/03-keyboard.png",
           alt: "TypeWhisper-Diktier-Tastatur in einem iPhone-Textfeld",
+          caption: "TypeWhisper-Diktier-Tastatur vor Version 1.3.2. Seit 1.3.2 sitzt das Mikrofon oben rechts.",
           layout: "phone",
         },
         tutorial: {
@@ -1358,7 +1362,7 @@ const de: Record<IosDocSlug, IosDocPage> = {
         bullets: [
           "Halte die Leertaste ruhig, bis sie vibriert, sprich und heb den Finger, um den Text einzufügen. Hebst du ihn gleich nach der Vibration, läuft das Diktat weiter, bis du auf die Leertaste tippst. Auch das Mikrofon kannst du beim Sprechen halten und zum Einfügen loslassen.",
           "Die Tastatur nimmt auf, sobald du auf das Mikrofon tippst, auch wenn die Spracherkennung noch lädt. Stoppst du, bevor sie bereit ist, zeigt die Tastatur „Spracherkennung lädt noch…“ und fügt den Text ein, sobald er fertig ist.",
-          "„Diktat folgt der Tastatursprache“ unter Einstellungen > Tastatur > Tastatur-Diktat ist standardmäßig eingeschaltet. Ein Diktat nutzt dann die Sprache, die die Leertaste zeigt, außer das Format legt eine fest. Unterstützt das Modell diese Sprache nicht, gelten deine Eingabesprachen. Schalte es aus, damit die Sprache automatisch erkannt wird, etwa wenn du in einer anderen Sprache diktierst, als du tippst.",
+          "„Diktat folgt der Tastatursprache“ unter Einstellungen > Tastatur > Tastatur-Diktat ist standardmäßig eingeschaltet. Ein Diktat nutzt dann die Sprache, die die Leertaste zeigt, außer das Format legt eine fest. Unterstützt das Modell diese Sprache nicht, gelten deine Eingabesprachen. Schalte es aus, wenn du in einer anderen Sprache diktierst, als du tippst. Dann gelten deine Eingabesprachen unter Einstellungen > Allgemein: Ist dort „Sprache automatisch erkennen“ eingeschaltet, erkennt das Modell die Sprache selbst. Modelle ohne Erkennung wie Cohere Transcribe 03-2026 nehmen die erste Sprache der Liste, die sie unterstützen. Setze dafür die Sprache, in der du diktierst, an den Anfang.",
           "Die Zurücknehmen-Taste in der oberen Leiste entfernt das gerade eingefügte Diktat.",
           "In Passwortfeldern und einzelnen Apps lässt iOS keine Tastaturen von Drittanbietern zu. Dort erscheint Apples Tastatur.",
         ],
