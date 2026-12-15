@@ -66,18 +66,44 @@ const watchScreenshots = [
   },
 ] as const;
 
-// What 1.3.2 adds over 1.3.1, from the app's TestFlight notes, with the guide
-// that explains it.
+// What the App Store release notes of 1.3.2 name, with the guide that explains it.
+// Keep Ready for up to 12 hours, dictation after Send, the Delete key, the two
+// greeting options and Claude are in 1.3.2 without a line in the release notes.
 const newIn132 = [
   {
-    en: "Cohere Transcribe 2 Nano runs inside the keyboard, so these dictations no longer open the app (Premium)",
-    de: "Cohere Transcribe 2 Nano läuft in der Tastatur, sodass diese Diktate die App nicht mehr öffnen (Premium)",
+    en: "Cohere Transcribe 2 Nano is the recommended speech recognition for new installations. With Premium it also runs inside the keyboard, so these dictations no longer open the app",
+    de: "Cohere Transcribe 2 Nano ist die empfohlene Spracherkennung für neue Installationen. Mit Premium läuft es auch in der Tastatur, sodass diese Diktate die App nicht mehr öffnen",
     path: "/docs/ios/dictation-and-keyboard#section-4",
   },
   {
-    en: "Cohere Transcribe 2 Nano is the offline choice in setup, as Accurate & Offline, and has its own section Accurate Local Recognition in Settings",
-    de: "Cohere Transcribe 2 Nano ist die Offline-Wahl in der Einrichtung, als „Genau & offline“, und hat in den Einstellungen den eigenen Abschnitt „Genaue lokale Erkennung“",
-    path: "/docs/ios/profiles-and-processing#section-1",
+    en: "Transcribe 2 Nano writes your Dictionary terms as you saved them, including rare names it hears differently and your email address",
+    de: "Transcribe 2 Nano schreibt die Begriffe aus deinem Wörterbuch so, wie du sie gespeichert hast, auch seltene Namen, die es anders hört, und deine E-Mail-Adresse",
+    path: "/docs/ios/dictionary-and-snippets#section-1",
+  },
+  {
+    en: "The bottom row has 123, emoji, the space bar, period, and return, and the microphone sits at the top right. Hold the period key for marks such as ? or @",
+    de: "In der unteren Reihe liegen 123, Emoji, Leertaste, Punkt und Zeilenumbruch, das Mikrofon sitzt oben rechts. Halte die Punkttaste für Zeichen wie ? oder @",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
+  },
+  {
+    en: "Hold the space bar to dictate and lift your finger to insert the text",
+    de: "Halte die Leertaste zum Diktieren und heb den Finger, um den Text einzufügen",
+    path: "/docs/ios/dictation-and-keyboard#section-3",
+  },
+  {
+    en: "Tools, the button with four squares, opens Quick Fix, Snippets, Speech Recognition, all formats, and Reply to copied mail. Formats Only in Tools keeps the bar short",
+    de: "„Werkzeuge“, die Taste mit den vier Quadraten, öffnet Schnellkorrektur, Textbausteine, Spracherkennung, alle Formate und „Auf kopierte Mail antworten“. „Formate nur unter Werkzeuge“ hält die Leiste kurz",
+    path: "/docs/ios/dictation-and-keyboard#section-6",
+  },
+  {
+    en: "Dictation follows the keyboard language: with two layouts, it uses the language on the space bar",
+    de: "Das Diktat folgt der Tastatursprache: Mit zwei Layouts nutzt es die Sprache, die auf der Leertaste steht",
+    path: "/docs/ios/dictation-and-keyboard#section-3",
+  },
+  {
+    en: "Keep Ready for Next Dictation lasts up to 12 hours or until you turn it off",
+    de: "„Für nächstes Diktat bereit halten“ gilt bis zu 12 Stunden oder bis zum Ausschalten",
+    path: "/docs/ios/dictation-and-keyboard#section-5",
   },
   {
     en: "Dictation continues after you tap Send in a messenger, and your next words start a new message (Premium)",
@@ -85,14 +111,34 @@ const newIn132 = [
     path: "/docs/ios/dictation-and-keyboard#section-4",
   },
   {
-    en: "Delete removes a character as soon as your finger lands, and whole words when you hold it",
-    de: "Die Löschtaste löscht ein Zeichen, sobald dein Finger sie berührt, und ganze Wörter, wenn du sie hältst",
+    en: "An emoji key with Recently Used and skin tones, and text replacements from iOS Settings that expand while you type",
+    de: "Eine Emoji-Taste mit „Zuletzt verwendet“ und Hautfarben, und Textersetzungen aus den iOS-Einstellungen, die beim Tippen eingesetzt werden",
     path: "/docs/ios/dictation-and-keyboard#section-8",
   },
   {
-    en: "Remove Comma Between Greeting and Name writes “Hi, Anna” as “Hi Anna”",
-    de: "„Komma zwischen Gruß und Name entfernen“ schreibt „Hallo, Anna“ als „Hallo Anna“",
+    en: "Swipe and Auto-Correction in Dutch. In Spanish, French, and Italian, missing accents are added and words typed together are split",
+    de: "Wischen und Autokorrektur auf Niederländisch. Auf Spanisch, Französisch und Italienisch ergänzt die Tastatur fehlende Akzente und trennt zusammengetippte Wörter",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
+  },
+  {
+    en: "Capitals while another finger holds Shift, and a Delete key that acts as soon as your finger lands and removes whole words when you hold it",
+    de: "Großbuchstaben, während ein anderer Finger die Umschalttaste hält, und eine Löschtaste, die sofort beim Berühren löscht und beim Halten ganze Wörter entfernt",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
+  },
+  {
+    en: "Settings > Keyboard shows whether the keyboard is on and has Full Access, without opening it",
+    de: "Einstellungen > Tastatur zeigt, ob die Tastatur eingeschaltet ist und vollen Zugriff hat, ohne sie zu öffnen",
+    path: "/docs/ios/dictation-and-keyboard#section-2",
+  },
+  {
+    en: "Remove Comma Between Greeting and Name writes “Hi, Anna” as “Hi Anna”, and Put Greeting and Sign-Off on Their Own Lines lays out a dictation like an email",
+    de: "„Komma zwischen Gruß und Namen entfernen“ schreibt „Hallo, Anna“ als „Hallo Anna“, und „Anrede und Grußformel in eigene Zeilen“ gestaltet ein Diktat wie eine E-Mail",
     path: "/docs/ios/profiles-and-processing#section-7",
+  },
+  {
+    en: "Claude as a writing service with your own API key",
+    de: "Claude als Schreibdienst mit deinem eigenen API-Schlüssel",
+    path: "/docs/ios/profiles-and-processing#section-4",
   },
 ] as const;
 
@@ -118,8 +164,8 @@ const newIn131 = [
     path: "/docs/ios/dictation-and-keyboard#section-4",
   },
   {
-    en: "The keyboard matches the iOS keyboard, with Classic for the earlier grey look, a number row, comma and period keys, symbols on the letter keys, and Dutch and Russian layouts",
-    de: "Die Tastatur passt zur iOS-Tastatur, mit „Klassisch“ für das bisherige graue Aussehen, einer Zahlenreihe, Komma- und Punkttaste, Symbolen auf den Buchstabentasten und Layouts für Niederländisch und Russisch",
+    en: "The keyboard matches the iOS keyboard, with Classic for the earlier grey look, a number row, symbols on the letter keys, and Dutch and Russian layouts",
+    de: "Die Tastatur passt zur iOS-Tastatur, mit „Klassisch“ für das bisherige graue Aussehen, einer Zahlenreihe, Symbolen auf den Buchstabentasten und Layouts für Niederländisch und Russisch",
     path: "/docs/ios/dictation-and-keyboard#section-8",
   },
   {
@@ -128,8 +174,8 @@ const newIn131 = [
     path: "/docs/ios/dictation-and-keyboard#section-8",
   },
   {
-    en: "Microphone key next to the space bar or at the top right, dictation while you hold the space bar, and a button that picks the speech recognition for the next dictations",
-    de: "Mikrofontaste neben der Leertaste oder oben rechts, Diktieren beim Halten der Leertaste und eine Taste, die die Spracherkennung für die nächsten Diktate festlegt",
+    en: "Pick the speech recognition for the next dictations right in the keyboard",
+    de: "Die Spracherkennung für die nächsten Diktate direkt in der Tastatur wählen",
     path: "/docs/ios/dictation-and-keyboard#section-6",
   },
   {
