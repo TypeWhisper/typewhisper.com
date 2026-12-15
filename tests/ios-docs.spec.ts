@@ -158,7 +158,8 @@ test.describe("detailed iOS documentation", () => {
     await expect(
       page.getByText(/Keep Ready for Next Dictation/),
     ).toBeVisible();
-    await expect(page.getByText(/between 1 and 30 minutes/)).toBeVisible();
+    await expect(page.getByText(/12 hours, or Until Turned Off/)).toBeVisible();
+    await expect(page.getByText(/button with four squares opens Tools/)).toBeVisible();
     await expect(page.getByText(/Tools Only with Hardware Keyboard/)).toBeVisible();
     await expect(
       page.getByText(/Settings > Accessibility > Touch > AssistiveTouch/),
@@ -455,7 +456,7 @@ test.describe("detailed iOS documentation", () => {
       ]) {
         const link = page.locator(
           `#release-status a[href="/${locale}/docs/ios/${slug}/#section-4"]`,
-        );
+        ).last(); // Newer lists above can link the same section.
         await expect(link).toBeVisible();
         await link.click();
         await expect(

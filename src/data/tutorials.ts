@@ -64,7 +64,7 @@ export const tutorials: Tutorial[] = [
         ],
         notes: [
           "To turn it off, open Settings > Keyboard in TypeWhisper and switch off Record in the Keyboard under Keyboard Dictation. Every dictation then goes through the app again.",
-          "It works with Apple Speech, Fast Local, Fast Local Ultra, Fluid Speech Pro and cloud services with your own API key. Other speech models still open TypeWhisper.",
+          "It works with Apple Speech, Fast Local, Fast Local Ultra, Fluid Speech Pro and cloud services with your own API key, since 1.3.1 also with Live Local and since 1.3.2 with Cohere Transcribe 2 Nano. Other speech models still open TypeWhisper.",
           "On iPad and on iPhones with 4 GB of memory, the keyboard uses Apple Speech instead of the local models.",
           "Music and other audio pause while you dictate.",
           "The keyboard needs Full Access, as keyboard dictation did before.",
@@ -89,7 +89,7 @@ export const tutorials: Tutorial[] = [
         ],
         notes: [
           "Zum Ausschalten öffnest du in TypeWhisper Einstellungen > Tastatur und schaltest unter Tastatur-Diktat „In der Tastatur aufnehmen“ aus. Dann läuft jedes Diktat wieder über die App.",
-          "Es funktioniert mit Apple Speech, „Schnell und lokal“, „Schnell und lokal Ultra“, Fluid Speech Pro und Cloud-Diensten mit deinem eigenen API-Schlüssel. Andere Sprachmodelle öffnen weiterhin TypeWhisper.",
+          "Es funktioniert mit Apple Speech, „Schnell und lokal“, „Schnell und lokal Ultra“, Fluid Speech Pro und Cloud-Diensten mit deinem eigenen API-Schlüssel, seit 1.3.1 auch mit „Live lokal“ und seit 1.3.2 mit Cohere Transcribe 2 Nano. Andere Sprachmodelle öffnen weiterhin TypeWhisper.",
           "Auf dem iPad und auf iPhones mit 4 GB Arbeitsspeicher nutzt die Tastatur Apple Speech statt der lokalen Modelle.",
           "Musik und andere Wiedergaben pausieren, solange du diktierst.",
           "Die Tastatur braucht vollen Zugriff, wie das Tastatur-Diktat bisher auch.",
@@ -127,7 +127,7 @@ export const tutorials: Tutorial[] = [
         notes: [
           "Dictation needs Full Access: it's how the keyboard and the TypeWhisper app talk to each other. Normal typing works without it. iOS shows the same warning for every keyboard that asks for Full Access.",
           "In this video, recorded with version 1.2.4, the app records for the keyboard. That's why it opens on the first dictation. Since 1.3, this applies without Premium or with Record in the Keyboard turned off. With Premium, the keyboard records by itself.",
-          "Set the Ready Duration under Settings > Keyboard > Keyboard Dictation (1 to 30 minutes), or turn Keep Ready for Next Dictation off. In 1.2.4, the iOS microphone indicator can stay visible until the time runs out. Since 1.3, TypeWhisper mutes the microphone between keyboard dictations, and the orange indicator goes away. Music and videos keep their normal volume while the keyboard stays ready.",
+          "Set the Ready Time under Settings > Keyboard > Keyboard Dictation (5 minutes to 12 hours, or Until Turned Off), or turn Keep Ready for Next Dictation off. While TypeWhisper is ready, iOS shows the microphone indicator. Since 1.3, TypeWhisper mutes the microphone between keyboard dictations. Music and videos keep their normal volume while the keyboard stays ready.",
           "The first time, preparing a local speech model can take a few minutes. Keep TypeWhisper open until it's done.",
           "On iPad, the key at the bottom right of the keyboard hides it.",
           "With a Magic Keyboard or another hardware keyboard on iPad, TypeWhisper shows only its tools: the microphone, your formats and the globe key. Keyboard Mode under Settings > Keyboard in TypeWhisper offers Full Keyboard and Tools Only, and Tools Only with Hardware Keyboard is on by default.",
@@ -151,7 +151,7 @@ export const tutorials: Tutorial[] = [
         notes: [
           "Fürs Diktat braucht die Tastatur vollen Zugriff: So reden Tastatur und TypeWhisper-App miteinander. Normales Tippen geht auch ohne. Die Warnung dazu zeigt iOS bei jeder Tastatur, die vollen Zugriff möchte.",
           "In diesem Video, aufgenommen mit Version 1.2.4, nimmt die App für die Tastatur auf. Darum öffnet sie sich beim ersten Diktat. Seit 1.3 gilt das ohne Premium oder wenn „In der Tastatur aufnehmen“ ausgeschaltet ist. Mit Premium nimmt die Tastatur selbst auf.",
-          "Die Bereitschaftsdauer stellst du unter Einstellungen > Tastatur > Tastatur-Diktat ein (1 bis 30 Minuten), oder du schaltest „Für nächstes Diktat bereit halten“ aus. In 1.2.4 kann die Mikrofonanzeige von iOS sichtbar bleiben, bis die Zeit abläuft. Seit 1.3 schaltet TypeWhisper das Mikrofon zwischen zwei Tastatur-Diktaten stumm, und die orange Anzeige verschwindet. Musik und Videos behalten ihre normale Lautstärke, solange die Tastatur bereit ist.",
+          "Die Bereitschaftsdauer stellst du unter Einstellungen > Tastatur > Tastatur-Diktat ein (5 Minuten bis 12 Stunden oder „Bis zum Ausschalten“), oder du schaltest „Für nächstes Diktat bereit halten“ aus. Solange TypeWhisper bereit ist, zeigt iOS die Mikrofonanzeige. Seit 1.3 schaltet TypeWhisper das Mikrofon zwischen zwei Tastatur-Diktaten stumm. Musik und Videos behalten ihre normale Lautstärke, solange die Tastatur bereit ist.",
           "Beim ersten Mal kann es einige Minuten dauern, bis ein lokales Sprachmodell vorbereitet ist. Lass TypeWhisper so lange geöffnet.",
           "Auf dem iPad blendet die Taste unten rechts die Tastatur aus.",
           "Mit einem Magic Keyboard oder einer anderen Hardware-Tastatur am iPad zeigt TypeWhisper nur noch seine Werkzeuge: das Mikrofon, deine Formate und die Globustaste. Unter Einstellungen > Tastatur > Tastaturmodus in TypeWhisper wählst du „Volle Tastatur“ oder „Nur Werkzeuge“, und „Nur Werkzeuge mit Hardware-Tastatur“ ist standardmäßig eingeschaltet.",

@@ -25,6 +25,10 @@ const phoneScreenshots = [
       en: "TypeWhisper voice keyboard in an iPhone text field",
       de: "TypeWhisper-Diktier-Tastatur in einem iPhone-Textfeld",
     },
+    caption: {
+      en: "TypeWhisper voice keyboard before version 1.3.2. Since 1.3.2, the microphone is at the top right.",
+      de: "TypeWhisper-Diktier-Tastatur vor Version 1.3.2. Seit 1.3.2 sitzt das Mikrofon oben rechts.",
+    },
   },
   {
     filename: "04-history.png",
@@ -66,6 +70,82 @@ const watchScreenshots = [
   },
 ] as const;
 
+// What the App Store release notes of 1.3.2 name, with the guide that explains it.
+// Keep Ready for up to 12 hours, dictation after Send, the Delete key, the two
+// greeting options and Claude are in 1.3.2 without a line in the release notes.
+const newIn132 = [
+  {
+    en: "Cohere Transcribe 2 Nano is the recommended speech recognition for new installations. With Premium it also runs inside the keyboard, so these dictations no longer open the app",
+    de: "Cohere Transcribe 2 Nano ist die empfohlene Spracherkennung für neue Installationen. Mit Premium läuft es auch in der Tastatur, sodass diese Diktate die App nicht mehr öffnen",
+    path: "/docs/ios/dictation-and-keyboard#section-4",
+  },
+  {
+    en: "Transcribe 2 Nano writes your Dictionary terms as you saved them, including rare names it hears differently and your email address",
+    de: "Transcribe 2 Nano schreibt die Begriffe aus deinem Wörterbuch so, wie du sie gespeichert hast, auch seltene Namen, die es anders hört, und deine E-Mail-Adresse",
+    path: "/docs/ios/dictionary-and-snippets#section-1",
+  },
+  {
+    en: "The bottom row has 123, emoji, the space bar, period, and return, and the microphone sits at the top right. Hold the period key for marks such as ? or @",
+    de: "In der unteren Reihe liegen 123, Emoji, Leertaste, Punkt und Zeilenumbruch, das Mikrofon sitzt oben rechts. Halte die Punkttaste für Zeichen wie ? oder @",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
+  },
+  {
+    en: "Hold the space bar to dictate and lift your finger to insert the text",
+    de: "Halte die Leertaste zum Diktieren und heb den Finger, um den Text einzufügen",
+    path: "/docs/ios/dictation-and-keyboard#section-3",
+  },
+  {
+    en: "Tools, the button with four squares, opens Quick Fix, Snippets, Speech Recognition, all formats, and Reply to copied mail. Formats Only in Tools keeps the bar short",
+    de: "„Werkzeuge“, die Taste mit den vier Quadraten, öffnet Schnellkorrektur, Textbausteine, Spracherkennung, alle Formate und „Auf kopierte Mail antworten“. „Formate nur unter Werkzeuge“ hält die Leiste kurz",
+    path: "/docs/ios/dictation-and-keyboard#section-6",
+  },
+  {
+    en: "Dictation follows the keyboard language: with two layouts, it uses the language on the space bar",
+    de: "Das Diktat folgt der Tastatursprache: Mit zwei Layouts nutzt es die Sprache, die auf der Leertaste steht",
+    path: "/docs/ios/dictation-and-keyboard#section-3",
+  },
+  {
+    en: "Keep Ready for Next Dictation lasts up to 12 hours or until you turn it off",
+    de: "„Für nächstes Diktat bereit halten“ gilt bis zu 12 Stunden oder bis zum Ausschalten",
+    path: "/docs/ios/dictation-and-keyboard#section-5",
+  },
+  {
+    en: "Dictation continues after you tap Send in a messenger, and your next words start a new message (Premium)",
+    de: "Das Diktat läuft weiter, wenn du in einem Messenger auf Senden tippst, und deine nächsten Wörter beginnen eine neue Nachricht (Premium)",
+    path: "/docs/ios/dictation-and-keyboard#section-4",
+  },
+  {
+    en: "An emoji key with Recently Used and skin tones, and text replacements from iOS Settings that expand while you type",
+    de: "Eine Emoji-Taste mit „Zuletzt verwendet“ und Hautfarben, und Textersetzungen aus den iOS-Einstellungen, die beim Tippen eingesetzt werden",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
+  },
+  {
+    en: "Swipe and Auto-Correction in Dutch. In Spanish, French, and Italian, missing accents are added and words typed together are split",
+    de: "Wischen und Autokorrektur auf Niederländisch. Auf Spanisch, Französisch und Italienisch ergänzt die Tastatur fehlende Akzente und trennt zusammengetippte Wörter",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
+  },
+  {
+    en: "Capitals while another finger holds Shift, and a Delete key that acts as soon as your finger lands and removes whole words when you hold it",
+    de: "Großbuchstaben, während ein anderer Finger die Umschalttaste hält, und eine Löschtaste, die sofort beim Berühren löscht und beim Halten ganze Wörter entfernt",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
+  },
+  {
+    en: "Settings > Keyboard shows whether the keyboard is on and has Full Access, without opening it",
+    de: "Einstellungen > Tastatur zeigt, ob die Tastatur eingeschaltet ist und vollen Zugriff hat, ohne sie zu öffnen",
+    path: "/docs/ios/dictation-and-keyboard#section-2",
+  },
+  {
+    en: "Remove Comma Between Greeting and Name writes “Hi, Anna” as “Hi Anna”, and Put Greeting and Sign-Off on Their Own Lines lays out a dictation like an email",
+    de: "„Komma zwischen Gruß und Namen entfernen“ schreibt „Hallo, Anna“ als „Hallo Anna“, und „Anrede und Grußformel in eigene Zeilen“ gestaltet ein Diktat wie eine E-Mail",
+    path: "/docs/ios/profiles-and-processing#section-7",
+  },
+  {
+    en: "Claude as a writing service with your own API key",
+    de: "Claude als Schreibdienst mit deinem eigenen API-Schlüssel",
+    path: "/docs/ios/profiles-and-processing#section-4",
+  },
+] as const;
+
 // What the App Store release notes of 1.3.1 name, with the guide that explains it.
 // Live Local in the keyboard, the keyboard setup check, the format chips,
 // Spoken Punctuation, spoken email addresses, Premium
@@ -88,8 +168,8 @@ const newIn131 = [
     path: "/docs/ios/dictation-and-keyboard#section-4",
   },
   {
-    en: "The keyboard matches the iOS keyboard, with Classic for the earlier grey look, a number row, comma and period keys, symbols on the letter keys, and Dutch and Russian layouts",
-    de: "Die Tastatur passt zur iOS-Tastatur, mit „Klassisch“ für das bisherige graue Aussehen, einer Zahlenreihe, Komma- und Punkttaste, Symbolen auf den Buchstabentasten und Layouts für Niederländisch und Russisch",
+    en: "The keyboard matches the iOS keyboard, with Classic for the earlier grey look, a number row, symbols on the letter keys, and Dutch and Russian layouts",
+    de: "Die Tastatur passt zur iOS-Tastatur, mit „Klassisch“ für das bisherige graue Aussehen, einer Zahlenreihe, Symbolen auf den Buchstabentasten und Layouts für Niederländisch und Russisch",
     path: "/docs/ios/dictation-and-keyboard#section-8",
   },
   {
@@ -98,8 +178,8 @@ const newIn131 = [
     path: "/docs/ios/dictation-and-keyboard#section-8",
   },
   {
-    en: "Microphone key next to the space bar or at the top right, dictation while you hold the space bar, and a button that picks the speech recognition for the next dictations",
-    de: "Mikrofontaste neben der Leertaste oder oben rechts, Diktieren beim Halten der Leertaste und eine Taste, die die Spracherkennung für die nächsten Diktate festlegt",
+    en: "Pick the speech recognition for the next dictations right in the keyboard",
+    de: "Die Spracherkennung für die nächsten Diktate direkt in der Tastatur wählen",
     path: "/docs/ios/dictation-and-keyboard#section-6",
   },
   {
@@ -542,8 +622,8 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
         headingId="ios-screens-title"
         title={
           isDe
-            ? "iPhone und iPad, aktuell abgebildet."
-            : "iPhone and iPad, shown as they are now."
+            ? "iPhone und iPad im Bild."
+            : "iPhone and iPad in pictures."
         }
       >
         <p>
@@ -561,6 +641,9 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
                 `/screenshots/ios/${screenshot.filename}`,
               )}
               alt={screenshot.alt[locale]}
+              caption={
+                "caption" in screenshot ? screenshot.caption[locale] : undefined
+              }
             />
           ))}
         </div>
@@ -626,6 +709,17 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
           {isDe ? "App Store öffnen" : "Open the App Store"}
           <ArrowRight className="size-4" aria-hidden="true" />
         </a>
+
+        <DocsSubheading id="new-in-1-3-2">
+          {isDe ? "Neu in 1.3.2" : "What's new in 1.3.2"}
+        </DocsSubheading>
+        <ul>
+          {newIn132.map((entry) => (
+            <li key={entry.en}>
+              <a href={localePath(locale, entry.path)}>{entry[locale]}</a>
+            </li>
+          ))}
+        </ul>
 
         <DocsSubheading id="new-in-1-3-1">
           {isDe ? "Neu in 1.3.1" : "What's new in 1.3.1"}
