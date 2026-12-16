@@ -140,6 +140,8 @@ export default function DocsMacFeatures({
         <p>{withCode(t(locale, "docs.mac.features.recorder.desc2"))}</p>
         <p>{t(locale, "docs.mac.features.recorder.history")}</p>
         <p>{t(locale, "docs.mac.features.recorder.indicator")}</p>
+        <p>{withCode(t(locale, "docs.mac.features.recorder.calendar"))}</p>
+        <p>{withCode(t(locale, "docs.mac.features.recorder.speakers"))}</p>
       </DocsSection>
 
       <DocsSection

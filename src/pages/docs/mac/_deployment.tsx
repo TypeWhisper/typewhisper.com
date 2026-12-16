@@ -491,8 +491,8 @@ export default function DocsMacDeployment({
         />
         <p>
           {tx(
-            "Schaltet ein Benutzer die Verbindung für gekoppelte iPhones, iPads und Android-Geräte ein, lauscht TypeWhisper dafür im lokalen Netzwerk. Die HTTP-API lauscht nur auf der Loopback-Schnittstelle.",
-            "When a user turns on the connection for paired iPhones, iPads, and Android devices, TypeWhisper listens on the local network for them. The HTTP API listens on the loopback interface only.",
+            "Schaltet ein Benutzer die Verbindung für gekoppelte iPhones, iPads und Android-Geräte ein, lauscht TypeWhisper dafür im lokalen Netzwerk. Ab TypeWhisper 1.9 nimmt es nur Verbindungen aus dem lokalen Netzwerk an, keine, die aus einem anderen Netzwerk hereingeleitet werden. Die HTTP-API lauscht nur auf der Loopback-Schnittstelle.",
+            "When a user turns on the connection for paired iPhones, iPads, and Android devices, TypeWhisper listens on the local network for them. From TypeWhisper 1.9, it accepts connections from the local network only, not ones routed in from another network. The HTTP API listens on the loopback interface only.",
           )}
         </p>
         <p>

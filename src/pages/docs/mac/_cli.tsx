@@ -93,11 +93,10 @@ Dictionary: 0 imported, 52 skipped
 Snippets: 0 imported, 6 skipped
 Prompt Actions: 0 imported, 0 updated, 2 skipped
 Profiles: 0 imported, 0 updated, 2 skipped
-Hotkeys: 1 applied, 7 skipped
+Hotkeys: 0 applied, 8 skipped
 Plugins: 0 installed, 2 skipped
 History: 0 imported, 41 skipped as duplicates, 0 skipped by retention
-Preferences: 27 applied
-Update channel applied`,
+Preferences: 27 applied`,
     since18: true,
     api: { anchor: "settings-backup", titleKey: "docs.mac.api.settings.title" },
   },
@@ -281,7 +280,7 @@ export default function DocsMacCLI({ locale = "en" }: { locale?: Locale }) {
       </DocsSection>
 
       <DocsSection id="file-size" title={t(locale, "docs.mac.cli.fileSize.title")}>
-        <p>{t(locale, "docs.mac.cli.fileSize.localFiles")}</p>
+        <p>{withCode(t(locale, "docs.mac.cli.fileSize.localFiles"))}</p>
         <p>{t(locale, "docs.mac.cli.fileSize.stdin")}</p>
       </DocsSection>
 

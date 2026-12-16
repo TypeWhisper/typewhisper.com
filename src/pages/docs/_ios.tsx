@@ -555,8 +555,8 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
           </li>
           <li>
             {isDe
-              ? "Ohne QR-Code wählst du deinen Mac unter „Macs in diesem Netzwerk“. Prüfe, ob beide Geräte denselben sechsstelligen Code zeigen. Bestätige auf dem Mac und tippe dann auf dem iPhone auf „Kopplung bestätigen“."
-              : "Without a QR code, choose your Mac under Macs on This Network. Check that both devices show the same six-digit code. Approve on the Mac, then tap Confirm Pairing on the iPhone."}
+              ? "Ohne QR-Code wählst du deinen Mac unter „Macs in diesem Netzwerk“. Mit TypeWhisper für Mac ab Version 1.9 gibst du den sechsstelligen Code, den das iPhone zeigt, auf dem Mac ein und klickst auf „Koppeln“. Bei früheren Versionen prüfst du, ob beide Geräte denselben Code zeigen, und bestätigst auf dem Mac. Tippe danach auf dem iPhone auf „Kopplung bestätigen“."
+              : "Without a QR code, choose your Mac under Macs on This Network. With TypeWhisper for Mac 1.9 or later, type the six-digit code the iPhone shows on the Mac and click Pair. With earlier versions, check that both devices show the same code and approve on the Mac. Then tap Confirm Pairing on the iPhone."}
           </li>
           <li>
             {isDe

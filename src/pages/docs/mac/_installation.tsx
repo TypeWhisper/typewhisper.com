@@ -100,8 +100,8 @@ export default function DocsMacInstallation({
       >
         <p>
           {isDe
-            ? "Ab TypeWhisper 1.8 transkribiert ein gekoppeltes iPhone oder iPad mit TypeWhisper für iOS 1.2 über das lokale Netzwerk mit den Modellen dieses Macs. Wenn du es erlaubst, nutzt es auch die Sprachmodelle und Workflows des Macs. Beides gehört zu Premium und ist standardmäßig aus. Ab TypeWhisper 1.9 koppelst du per QR-Code, und der Abschnitt in den Einstellungen heißt „iPhone, iPad und Android“ statt „iPhone und iPad“. Ein Android-Gerät koppelst du in TypeWhisper für Android unter Einstellungen → Mac."
-            : "From TypeWhisper 1.8, a paired iPhone or iPad running TypeWhisper for iOS 1.2 transcribes with this Mac's models over the local network. If you allow it, it also uses the Mac's language models and workflows. Both are part of Premium and off by default. From TypeWhisper 1.9, you pair by scanning a QR code, and the section in Settings is called iPhone, iPad and Android instead of iPhone and iPad. An Android device pairs in TypeWhisper for Android under Settings → Mac."}
+            ? "Ab TypeWhisper 1.8 transkribiert ein gekoppeltes iPhone oder iPad mit TypeWhisper für iOS 1.2 über das lokale Netzwerk mit den Modellen dieses Macs. Wenn du es erlaubst, nutzt es auch die Sprachmodelle und Workflows des Macs. Beides gehört zu Premium und ist standardmäßig aus. Ab TypeWhisper 1.9 koppelst du per QR-Code oder gibst am Mac den Code ein, den das Gerät zeigt, und der Abschnitt in den Einstellungen heißt „iPhone, iPad und Android“ statt „iPhone und iPad“. Ein Android-Gerät koppelst du in TypeWhisper für Android unter Einstellungen → Mac."
+            : "From TypeWhisper 1.8, a paired iPhone or iPad running TypeWhisper for iOS 1.2 transcribes with this Mac's models over the local network. If you allow it, it also uses the Mac's language models and workflows. Both are part of Premium and off by default. From TypeWhisper 1.9, you pair by scanning a QR code or by typing the code the device shows on the Mac, and the section in Settings is called iPhone, iPad and Android instead of iPhone and iPad. An Android device pairs in TypeWhisper for Android under Settings → Mac."}
         </p>
         <StudioVideo
           slug="mac-ios-release"
@@ -130,8 +130,8 @@ export default function DocsMacInstallation({
           </li>
           <li>
             {isDe
-              ? "Kannst du den Code nicht scannen oder kennt deine Version von TypeWhisper für iOS den QR-Code noch nicht, wähle deinen Mac unter „Macs in diesem Netzwerk“. Beide Geräte zeigen dann denselben sechsstelligen Code. Klicke auf dem Mac auf „Bestätigen“ und tippe auf dem iPhone auf „Kopplung bestätigen“."
-              : "If you cannot scan the code, or your version of TypeWhisper for iOS does not offer the QR code yet, choose your Mac under Macs on This Network. Both devices then show the same six-digit code. Click Approve on the Mac and tap Confirm Pairing on the iPhone."}
+              ? "Kannst du den Code nicht scannen oder kennt deine Version von TypeWhisper für iOS den QR-Code noch nicht, wähle deinen Mac unter „Macs in diesem Netzwerk“. Das iPhone zeigt dann einen sechsstelligen Code. Gib ihn auf dem Mac ein, klicke auf „Koppeln“ und tippe danach auf dem iPhone auf „Kopplung bestätigen“. Nach drei falschen Codes lehnt der Mac die Anfrage ab."
+              : "If you cannot scan the code, or your version of TypeWhisper for iOS does not offer the QR code yet, choose your Mac under Macs on This Network. The iPhone then shows a six-digit code. Type it on the Mac, click Pair, and then tap Confirm Pairing on the iPhone. After three wrong codes, the Mac declines the request."}
           </li>
           <li>
             {isDe
@@ -147,8 +147,8 @@ export default function DocsMacInstallation({
         <DocsCallout label={t(locale, "docs.callout.important")}>
           <p>
             {isDe
-              ? "Die Verbindung ist verschlüsselt, und der Mac nimmt nur gekoppelte Geräte an. Ist auf dem Mac ein Cloud-Modell gewählt, sendet der Mac Audio oder Text weiterhin an diesen Anbieter. Bleibt der Mac auf dem iPhone unsichtbar, erlaube TypeWhisper in den Systemeinstellungen unter Datenschutz & Sicherheit > Lokales Netzwerk."
-              : "The connection is encrypted, and the Mac accepts only paired devices. If a cloud model is selected on the Mac, the Mac still sends audio or text to that provider. If the Mac stays invisible on the iPhone, allow TypeWhisper in System Settings under Privacy & Security > Local Network."}
+              ? "Die Verbindung ist verschlüsselt, und der Mac nimmt nur gekoppelte Geräte an, ab TypeWhisper 1.9 nur aus dem lokalen Netzwerk und nicht über Verbindungen, die aus einem anderen Netzwerk hereingeleitet werden. Ist auf dem Mac ein Cloud-Modell gewählt, sendet der Mac Audio oder Text weiterhin an diesen Anbieter. Bleibt der Mac auf dem iPhone unsichtbar, erlaube TypeWhisper in den Systemeinstellungen unter Datenschutz & Sicherheit > Lokales Netzwerk."
+              : "The connection is encrypted, and the Mac accepts only paired devices, from TypeWhisper 1.9 only from the local network and not through connections routed in from another network. If a cloud model is selected on the Mac, the Mac still sends audio or text to that provider. If the Mac stays invisible on the iPhone, allow TypeWhisper in System Settings under Privacy & Security > Local Network."}
           </p>
         </DocsCallout>
         <a href={localePath(locale, "/docs/ios#mac")} className="site-link">
@@ -190,9 +190,11 @@ export default function DocsMacInstallation({
 
           <h2>{t(locale, "docs.mac.installation.highlights.title")}</h2>
           <ul>
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((item) => (
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((item) => (
               <li key={item}>
-                {t(locale, `docs.mac.installation.highlights.item${item}`)}
+                {withCode(
+                  t(locale, `docs.mac.installation.highlights.item${item}`),
+                )}
               </li>
             ))}
           </ul>

@@ -155,6 +155,7 @@ export default function DocsMacRules({ locale = "en" }: { locale?: Locale }) {
 
       <DocsSection id="manual-shortcut" title={t(locale, "docs.mac.rules.manualShortcut.title")}>
         <p>{t(locale, "docs.mac.rules.manualShortcut.desc")}</p>
+        <p>{t(locale, "docs.mac.rules.manualShortcut.recordingMode")}</p>
         <SectionTutorial
           locale={locale}
           slug="translate-selected-text"
