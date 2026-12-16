@@ -4,7 +4,7 @@ export const en: IosDocPage = {
   eyebrow: "Quick capture",
   title: "Quick dictation and Inbox",
   description:
-    "Dictate without opening TypeWhisper: use the quick settings tile, the home screen widget, an app shortcut or the assist gesture, then check the Inbox.",
+    "Dictate without opening TypeWhisper: use the quick settings tile, the home screen widget, an app shortcut, the assist gesture or the accessibility shortcut, then check the Inbox.",
   intro:
     "Quick dictation records without opening the app. The text is copied to the clipboard and waits in the Inbox in History until you open it.",
   sections: [
@@ -14,7 +14,7 @@ export const en: IosDocPage = {
         {
           title: "Start recording",
           description:
-            "Tap the Dictate tile in quick settings, the microphone on the widget or the Dictate app shortcut, or use the assist gesture. Recording starts right away and TypeWhisper stays in the background.",
+            "Tap the Dictate tile in quick settings, the microphone on the widget or the Dictate app shortcut, or use the assist gesture or the accessibility shortcut. Recording starts right away and TypeWhisper stays in the background.",
         },
         {
           title: "Speak",
@@ -24,7 +24,7 @@ export const en: IosDocPage = {
         {
           title: "Stop",
           description:
-            "Tap the tile again, the stop button on the widget or Stop in the notification. The Dictate shortcut and the assist gesture also stop a running quick dictation.",
+            "Tap the tile again, the stop button on the widget or Stop in the notification. The Dictate shortcut, the assist gesture and the accessibility shortcut also stop a running quick dictation.",
         },
         {
           title: "Paste the text",
@@ -35,6 +35,8 @@ export const en: IosDocPage = {
       bullets: [
         "The active profile is the one shown as Profile: … on the Record screen. Choose Dictation there for plain text.",
         "Quick dictation needs microphone access. If it is missing, TypeWhisper opens instead and asks you to allow it.",
+        "On the lock screen, a quick dictation asks you to unlock the phone first and starts once it is unlocked. While the screen is off, nothing starts. Stopping a running dictation needs no unlock.",
+        "While a model on your phone transcribes, the notification and the widget show for how many seconds it has been working.",
       ],
     },
     {
@@ -123,12 +125,35 @@ export const en: IosDocPage = {
       },
     },
     {
+      title: "The accessibility shortcut",
+      paragraphs: [
+        "TypeWhisper dictation is a second, separate service in Android's accessibility settings. It lets you dictate from Android's accessibility shortcut, for example the accessibility button, the accessibility menu or the volume keys. It reads nothing on your screen.",
+      ],
+      steps: [
+        {
+          title: "Turn on the shortcut",
+          description:
+            "Open Android's accessibility settings, choose TypeWhisper dictation under the installed apps or services and turn on its shortcut. Android lets you pick how the shortcut is triggered. Names and places differ between phones.",
+        },
+        {
+          title: "Dictate",
+          description:
+            "Trigger the shortcut to start a dictation and trigger it again to stop.",
+        },
+      ],
+      bullets: [
+        "If the dictation bubble is on and sits on a text field, the text goes into that field.",
+        "Otherwise it is a quick dictation: the text is copied and kept in the Inbox.",
+        "TypeWhisper has no switch for this service. You turn it on and off in Android's accessibility settings.",
+      ],
+    },
+    {
       title: "Notifications and calendar drafts",
       paragraphs: [
         "Allow notifications to see quick dictations while they run and when they are ready. In Android's notification settings for TypeWhisper, they appear as the categories Recording and Quick dictation results.",
       ],
       bullets: [
-        "Dictation copied and in Inbox appears when the text is ready. Tap it to open the entry in History.",
+        "Dictation copied and in Inbox appears when the text is ready. Tap it to open the entry in History. Its Correct button opens Correct last dictation: change a misheard word and tap Save and copy. History is updated, the corrected text is copied, and a single replaced word is saved to the Dictionary as a correction.",
         "Dictation failed shows the reason. If a recording was made, it waits in Recoverable recordings in History, so you can transcribe it again.",
         "With a Calendar Event profile active, Calendar draft ready appears instead. Its Add to calendar button opens your calendar app with the event filled in.",
         "If the date, the time or the end time was missing, the draft says so and uses a placeholder you can change in the calendar app.",
@@ -147,7 +172,7 @@ export const en: IosDocPage = {
     {
       title: "Work through the Inbox",
       paragraphs: [
-        "The Inbox is a filter in History. It collects quick dictations from the tile, the widget, the Dictate shortcut and the assist gesture. Dictations from the Record screen, the keyboard and the bubble, and file transcriptions, go straight to History.",
+        "The Inbox is a filter in History. It collects quick dictations from the tile, the widget, the Dictate shortcut, the assist gesture and the accessibility shortcut. Dictations from the Record screen, the keyboard and the bubble, and file transcriptions, go straight to History.",
       ],
       bullets: [
         "While entries wait, the History tab shows a badge with their number, and History opens on the Inbox filter. Tap All to see everything.",
@@ -172,7 +197,7 @@ export const de: IosDocPage = {
   eyebrow: "Schnell erfassen",
   title: "Schnelldiktat und Inbox",
   description:
-    "Diktieren, ohne TypeWhisper zu öffnen: per Schnelleinstellungs-Kachel, Widget, App-Verknüpfung oder Assistent-Geste. Danach wartet alles in der Inbox.",
+    "Diktieren, ohne TypeWhisper zu öffnen: per Schnelleinstellungs-Kachel, Widget, App-Verknüpfung, Assistent-Geste oder Bedienungshilfen-Kurzbefehl. Danach wartet alles in der Inbox.",
   intro:
     "Ein Schnelldiktat nimmt auf, ohne dass du die App öffnest. Der Text landet in der Zwischenablage und wartet in der Inbox im Verlauf, bis du ihn öffnest.",
   sections: [
@@ -182,7 +207,7 @@ export const de: IosDocPage = {
         {
           title: "Aufnahme starten",
           description:
-            "Tippe in den Schnelleinstellungen auf die Kachel „Diktieren“, im Widget auf das Mikrofon oder auf die App-Verknüpfung „Diktieren“, oder nutze die Assistent-Geste. Die Aufnahme startet sofort, TypeWhisper bleibt im Hintergrund.",
+            "Tippe in den Schnelleinstellungen auf die Kachel „Diktieren“, im Widget auf das Mikrofon oder auf die App-Verknüpfung „Diktieren“, oder nutze die Assistent-Geste oder den Kurzbefehl für Bedienungshilfen. Die Aufnahme startet sofort, TypeWhisper bleibt im Hintergrund.",
         },
         {
           title: "Sprechen",
@@ -192,7 +217,7 @@ export const de: IosDocPage = {
         {
           title: "Stoppen",
           description:
-            "Tippe noch einmal auf die Kachel, im Widget auf die Stopp-Taste oder in der Benachrichtigung auf „Stopp“. Auch die Verknüpfung „Diktieren“ und die Assistent-Geste beenden ein laufendes Schnelldiktat.",
+            "Tippe noch einmal auf die Kachel, im Widget auf die Stopp-Taste oder in der Benachrichtigung auf „Stopp“. Auch die Verknüpfung „Diktieren“, die Assistent-Geste und der Kurzbefehl für Bedienungshilfen beenden ein laufendes Schnelldiktat.",
         },
         {
           title: "Text einfügen",
@@ -203,6 +228,8 @@ export const de: IosDocPage = {
       bullets: [
         "Aktiv ist das Profil, das im Tab „Aufnehmen“ als „Profil: …“ angezeigt wird. Wähle dort „Diktat“ für reinen Text.",
         "Ein Schnelldiktat braucht Zugriff aufs Mikrofon. Fehlt er, öffnet sich stattdessen TypeWhisper und bittet dich, ihn zu erlauben.",
+        "Auf dem Sperrbildschirm bittet dich ein Schnelldiktat zuerst, das Handy zu entsperren, und startet danach. Bei ausgeschaltetem Bildschirm startet nichts. Ein laufendes Diktat stoppst du auch ohne Entsperren.",
+        "Solange ein Modell auf dem Handy transkribiert, zeigen Benachrichtigung und Widget, seit wie vielen Sekunden es arbeitet.",
       ],
     },
     {
@@ -291,12 +318,35 @@ export const de: IosDocPage = {
       },
     },
     {
+      title: "Der Kurzbefehl für Bedienungshilfen",
+      paragraphs: [
+        "„TypeWhisper-Diktat“ ist ein zweiter, eigener Dienst in den Android-Bedienungshilfen. Damit diktierst du über den Kurzbefehl für Bedienungshilfen von Android, zum Beispiel über die Schaltfläche für Bedienungshilfen, das Bedienungshilfen-Menü oder die Lautstärketasten. Der Dienst liest nichts auf deinem Bildschirm.",
+      ],
+      steps: [
+        {
+          title: "Kurzbefehl einschalten",
+          description:
+            "Öffne die Android-Bedienungshilfen, wähle unter den installierten Apps oder Diensten „TypeWhisper-Diktat“ und schalte den Kurzbefehl ein. Android lässt dich wählen, wie der Kurzbefehl ausgelöst wird. Namen und Orte hängen vom Handy ab.",
+        },
+        {
+          title: "Diktieren",
+          description:
+            "Löse den Kurzbefehl aus, um ein Diktat zu starten, und noch einmal, um es zu stoppen.",
+        },
+      ],
+      bullets: [
+        "Ist die Diktier-Bubble an und steht an einem Textfeld, landet der Text in diesem Feld.",
+        "Sonst ist es ein Schnelldiktat: Der Text wird kopiert und in der Inbox abgelegt.",
+        "TypeWhisper hat für diesen Dienst keinen Schalter. Du schaltest ihn in den Android-Bedienungshilfen ein und aus.",
+      ],
+    },
+    {
       title: "Benachrichtigungen und Kalender-Entwürfe",
       paragraphs: [
         "Erlaube Benachrichtigungen, damit du Schnelldiktate während der Aufnahme siehst und erfährst, wann sie fertig sind. In den Android-Benachrichtigungseinstellungen für TypeWhisper heißen die Kategorien „Aufnahme“ und „Ergebnisse von Schnelldiktaten“.",
       ],
       bullets: [
-        "„Diktat kopiert und in der Inbox“ erscheint, sobald der Text fertig ist. Tippst du darauf, öffnet sich der Eintrag im Verlauf.",
+        "„Diktat kopiert und in der Inbox“ erscheint, sobald der Text fertig ist. Tippst du darauf, öffnet sich der Eintrag im Verlauf. Die Schaltfläche „Korrigieren“ öffnet „Letztes Diktat korrigieren“: Ändere ein falsch verstandenes Wort und tippe auf „Speichern und kopieren“. Der Verlauf wird aktualisiert, der korrigierte Text kopiert, und ein einzelnes ersetztes Wort landet als Korrektur im Wörterbuch.",
         "„Diktat fehlgeschlagen“ nennt den Grund. Gab es eine Aufnahme, wartet sie im Verlauf unter „Wiederherstellbare Aufnahmen“, damit du sie erneut transkribieren kannst.",
         "Ist ein Profil „Kalendertermin“ aktiv, erscheint stattdessen „Kalender-Entwurf bereit“. Die Schaltfläche „Zum Kalender hinzufügen“ öffnet deine Kalender-App mit dem ausgefüllten Termin.",
         "Fehlten Datum, Uhrzeit oder Endzeit, weist der Entwurf darauf hin und trägt einen Platzhalter ein, den du in der Kalender-App ändern kannst.",
@@ -315,7 +365,7 @@ export const de: IosDocPage = {
     {
       title: "Die Inbox abarbeiten",
       paragraphs: [
-        "Die Inbox ist ein Filter im Verlauf. Dort sammeln sich Schnelldiktate von Kachel, Widget, Verknüpfung „Diktieren“ und Assistent-Geste. Diktate aus dem Tab „Aufnehmen“, von der Tastatur und der Bubble sowie transkribierte Dateien landen direkt im Verlauf.",
+        "Die Inbox ist ein Filter im Verlauf. Dort sammeln sich Schnelldiktate von Kachel, Widget, Verknüpfung „Diktieren“, Assistent-Geste und Kurzbefehl für Bedienungshilfen. Diktate aus dem Tab „Aufnehmen“, von der Tastatur und der Bubble sowie transkribierte Dateien landen direkt im Verlauf.",
       ],
       bullets: [
         "Solange Einträge warten, zeigt der Tab „Verlauf“ ein Badge mit ihrer Anzahl, und der Verlauf öffnet sich mit dem Filter „Inbox“. Tippe auf „Alle“, um alles zu sehen.",

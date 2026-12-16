@@ -26,6 +26,17 @@ for (const directory of macSources) {
   }
 }
 
+// Phone captures of the docs. The overviews build their paths from file
+// names, so the folders are the inventory.
+const phonePaths = [];
+for (const platform of ["android", "ios"]) {
+  const base = new URL(`../public/screenshots/en/${platform}/`, import.meta.url);
+  for (const entry of await readdir(base, { withFileTypes: true })) {
+    if (entry.isFile() && entry.name.endsWith(".webp"))
+      phonePaths.push(`/screenshots/${platform}/${entry.name}`);
+  }
+}
+
 const paths = [
   ...new Set(
     [
@@ -33,6 +44,7 @@ const paths = [
         (match) => match[1],
       ),
       ...macPaths,
+      ...phonePaths,
     ].map((path) => path.replace(/\.png$/, ".webp")),
   ),
 ];

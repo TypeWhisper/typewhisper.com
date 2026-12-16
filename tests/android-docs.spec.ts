@@ -80,6 +80,34 @@ test.describe("Android documentation", () => {
     });
   }
 
+  test("phone screenshots keep their own shape", async ({ page }) => {
+    // Android captures are 9:16 or 9:20, iPhone captures 1320 × 2868.
+    for (const path of [
+      "/en/docs/android/",
+      "/en/docs/android/privacy-and-premium/",
+      "/en/docs/ios/",
+    ]) {
+      await page.goto(path);
+      const images = await page.locator(".docs-figure--phone img").all();
+      expect(images.length).toBeGreaterThan(0);
+      for (const image of images) {
+        await image.scrollIntoViewIfNeeded();
+        await expect
+          .poll(() =>
+            image.evaluate((element: HTMLImageElement) => element.naturalWidth),
+          )
+          .toBeGreaterThan(0);
+        const drift = await image.evaluate((element: HTMLImageElement) =>
+          Math.abs(
+            element.clientWidth / element.clientHeight -
+              element.naturalWidth / element.naturalHeight,
+          ),
+        );
+        expect(drift).toBeLessThan(0.01);
+      }
+    }
+  });
+
   test("the bubble guide names the AccessibilityService API and the disclosure", async ({
     page,
   }) => {

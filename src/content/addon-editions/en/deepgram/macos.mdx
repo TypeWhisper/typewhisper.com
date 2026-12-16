@@ -1,7 +1,7 @@
 ---
 familySlug: "deepgram"
 platform: "mac"
-version: "1.0.18"
+version: "1.0.21"
 description: "Deepgram transcription with real-time streaming, dictionary terms, and an optional proxy."
 id: "com.typewhisper.deepgram"
 minAppVersion: "1.8.0"
@@ -16,12 +16,13 @@ highlights:
   - "Support for custom endpoints or proxies"
   - "The language list follows the selected model: 59 languages with Nova 3, 33 with Nova 2"
   - "Without a selected language, Deepgram detects it on streams and on REST requests"
+  - "With two or more spoken languages selected, dictations, live sessions and files go to Deepgram's code-switching mode (multi) instead of the first selected language"
   - "Files and other audio longer than five minutes go straight to the REST API, which waits longer for long recordings"
 configuration:
   - "Store, validate, or remove the API key in macOS Keychain"
   - "Choose the transcription model in add-on or provider settings"
   - "Optionally set a custom base URL and auth header for a gateway or proxy"
 sourceUrl: "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/DeepgramPlugin"
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-deepgram-v1.0.18"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-deepgram-v1.0.21"
 processing: "cloud"
 ---

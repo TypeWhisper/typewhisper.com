@@ -1,7 +1,7 @@
 ---
 familySlug: "qwen3-asr"
 platform: "mac"
-version: "1.3.0"
+version: "1.3.1"
 description: "Qwen3-ASR und Rumble-2-Flash lokal über MLX auf Apple Silicon, mit herunterladbaren Modellen und eigenen importierten Qwen3-ASR-Modellen."
 id: "com.typewhisper.qwen3"
 minAppVersion: "1.8.0"
@@ -16,12 +16,13 @@ highlights:
   - "30 Sprachen plus chinesische Dialekte"
   - "Rumble-2-Flash (8-bit), Reson8s Feinabstimmung von Qwen3 0.6B: fast so genau wie 1.7B, schneller als 0.6B, etwa 0,7 GB für Macs ab 8 GB; es schreibt Zahlen als Ziffern und lässt Füllwörter weg"
   - "Modell importieren … ergänzt eigene Qwen3-ASR-Modelle von Hugging Face oder aus einem lokalen Ordner; ab 1.3.0 auch Checkpoints im nativen Transformers-Format"
+  - "Ab 1.3.1 enden Diktate von 30 bis 35 Sekunden nicht mehr mit einem „Ah.“ oder „Oui.“, das niemand gesagt hat, und ein Teil einer langen Aufnahme, der nach dem ersten Wort abbricht, wird in 15-Sekunden-Stücken erneut transkribiert"
   - "Wörterbuchbegriffe gehen nicht an das Modell, und Übersetzung wird nicht unterstützt"
 configuration:
   - "Optionalen Hugging-Face-Token für zuverlässigere Modell-Downloads speichern"
   - "Lokales Modell wählen, herunterladen und verwalten"
   - "Mit Modell importieren … ein Modell über eine Hugging-Face-Modell-URL oder aus einem lokalen Ordner importieren; es wird vor Abschluss des Imports geprüft und geladen"
 sourceUrl: "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/Qwen3Plugin"
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-qwen3-v1.3.0"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-qwen3-v1.3.1"
 processing: "local"
 ---
