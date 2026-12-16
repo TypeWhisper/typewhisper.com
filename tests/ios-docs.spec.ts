@@ -355,6 +355,8 @@ test.describe("detailed iOS documentation", () => {
     ).toBeVisible();
 
     await page.goto("/en/docs/ios/");
+    // Mac 1.9 asks for the code, and the iPhone confirms once the Mac took it.
+    await expect(page.locator("#mac")).toContainText("My Mac Accepted the Code");
     await expect(page.locator("#mac")).toContainText("Confirm Pairing");
     await expect(page.locator("#mac")).not.toContainText("The Codes Match");
 
@@ -362,7 +364,9 @@ test.describe("detailed iOS documentation", () => {
     await expect(page.locator("#iphone")).toContainText(
       "Settings > Premium > Mac",
     );
-    await expect(page.locator("#iphone")).toContainText("Confirm Pairing");
+    await expect(page.locator("#iphone")).toContainText(
+      "My Mac Accepted the Code",
+    );
   });
 
   test("installation and troubleshooting describe the public App Store path", async ({

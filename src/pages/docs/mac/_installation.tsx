@@ -130,8 +130,8 @@ export default function DocsMacInstallation({
           </li>
           <li>
             {isDe
-              ? "Kannst du den Code nicht scannen oder kennt deine Version von TypeWhisper für iOS den QR-Code noch nicht, wähle deinen Mac unter „Macs in diesem Netzwerk“. Das iPhone zeigt dann einen sechsstelligen Code. Gib ihn auf dem Mac ein, klicke auf „Koppeln“ und tippe danach auf dem iPhone auf „Kopplung bestätigen“. Nach drei falschen Codes lehnt der Mac die Anfrage ab."
-              : "If you cannot scan the code, or your version of TypeWhisper for iOS does not offer the QR code yet, choose your Mac under Macs on This Network. The iPhone then shows a six-digit code. Type it on the Mac, click Pair, and then tap Confirm Pairing on the iPhone. After three wrong codes, the Mac declines the request."}
+              ? "Kannst du den Code nicht scannen oder kennt deine Version von TypeWhisper für iOS den QR-Code noch nicht, wähle deinen Mac unter „Macs in diesem Netzwerk“. Das iPhone zeigt dann einen sechsstelligen Code. Gib ihn auf dem Mac ein, klicke auf „Koppeln“ und tippe danach auf dem iPhone auf „Mein Mac hat den Code angenommen“. In Versionen ohne QR-Code heißt der Button „Die Codes stimmen überein“. Nach drei falschen Codes lehnt der Mac die Anfrage ab."
+              : "If you cannot scan the code, or your version of TypeWhisper for iOS does not offer the QR code yet, choose your Mac under Macs on This Network. The iPhone then shows a six-digit code. Type it on the Mac, click Pair, and then tap My Mac Accepted the Code on the iPhone. In versions without the QR code, the button is called The Codes Match. After three wrong codes, the Mac declines the request."}
           </li>
           <li>
             {isDe
