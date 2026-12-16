@@ -165,6 +165,20 @@ for (const locale of ["en", "de"]) {
     );
   });
 
+  test(`${locale}: pricing lists Ask History among the commercial features`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}/pricing/`);
+    const features = page.locator(
+      "#commercial-plans .commercial-compare__rows li",
+    );
+    await expect(features.nth(2)).toHaveText(
+      locale === "de"
+        ? "Fragen zum Verlauf für deine Diktate und Aufnahmen auf Mac, iPhone, iPad und Android"
+        : "Ask History for questions about your dictations and recordings on Mac, iPhone, iPad, and Android",
+    );
+  });
+
   test(`${locale}: license questions go to licensing@ and support to hello@`, async ({
     page,
   }) => {

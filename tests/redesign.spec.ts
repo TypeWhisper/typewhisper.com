@@ -747,6 +747,23 @@ test.describe("premium section", () => {
     expect(Math.abs(second!.x - 176)).toBeLessThanOrEqual(1);
   });
 
+  for (const [locale, lede] of [
+    ["en", "adds Meeting Automation and Ask History on macOS."],
+    ["de", "ergänzt auf macOS die Meeting-Automation und „Fragen zum Verlauf“."],
+  ] as const) {
+    test(`${locale}: macOS and Windows name Ask History as a macOS Premium feature`, async ({
+      page,
+    }) => {
+      for (const platform of ["mac", "windows"]) {
+        await page.goto(`/${locale}/?platform=${platform}`);
+        const premium = page.getByTestId("premium-features");
+        await premium.scrollIntoViewIfNeeded();
+        await expect(premium).toHaveAttribute("data-platform", platform);
+        await expect(premium.locator(".site-head")).toContainText(lede);
+      }
+    });
+  }
+
   test("macOS stacks text and window on small screens", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/en/?platform=mac");
