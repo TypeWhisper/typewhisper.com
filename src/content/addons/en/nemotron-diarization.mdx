@@ -1,0 +1,68 @@
+---
+slug: nemotron-diarization
+name: NVIDIA Nemotron Diarization
+author: TypeWhisper
+version: "1.0.0"
+icon: Speech
+brandLogo: nvidia
+description: "Detects on your PC who spoke when in a recording, for up to 8 speakers. The local engine behind speaker transcripts in TypeWhisper for Windows Premium."
+categories:
+  - utility
+platforms:
+  - windows
+source: official
+id: "com.typewhisper.nemotron-diarization"
+minAppVersion: "1.3.0"
+releaseUrl: https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-nemotron-diarization-v1.0.0
+sourceUrl: https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.Diarization.Nemotron
+sourceUrls:
+  windows: https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.Diarization.Nemotron
+---
+
+## About
+
+NVIDIA Nemotron Diarization tells who spoke when in a recording. It supplies the speakers for the speaker transcripts of TypeWhisper for Windows and runs NVIDIA's Nemotron 3 Diarization model on your PC.
+
+The add-on does not turn speech into text. Your transcription engine does that, and TypeWhisper combines its text with the detected speakers.
+
+## Requirements
+
+- **TypeWhisper 1.3.0 or newer** on Windows 10 or newer, x64
+- A commercial license or a Premium account for speaker transcripts
+- About 400 MB of disk space for the model
+- To split the text by speaker, a transcription model that returns timestamps, such as Parakeet
+
+You need no API key. A graphics card is optional.
+
+## Features
+
+- Detects up to 8 speakers in recordings of up to 60 minutes
+- Runs on the CPU or on a graphics card through DirectML
+- The audio never leaves your PC for speaker detection
+- Model downloads are checked against their size and SHA-256 and continue after an interruption
+
+## Setup
+
+1. In TypeWhisper, open **Settings > Discover plugins** and install **NVIDIA Nemotron Diarization**. It then appears in the Settings sidebar, and its page opens.
+2. Select **Download model**. The model is ready when the page shows **Ready**.
+3. Open file transcription, turn on **Detect speakers** and transcribe a file.
+4. Select **Speakers…** on the result or on the entry in History to name, merge and replay the speakers.
+
+## Settings
+
+| Setting | What it does |
+| --- | --- |
+| **Context** | How much audio the model reads per step. **Fast · 2.9 s steps** is the default. **Long context · 30 s steps** takes more memory and suits long recordings with few speaker changes. |
+| **Processing device** | The CPU is the default and works on every PC. A graphics card through DirectML is usually faster. The setting appears only when the PC has a graphics card and applies from the next detection. |
+| **Remove model** | Deletes the downloaded model. |
+
+## Notes
+
+- If the chosen graphics card cannot open the model, detection runs on the CPU.
+- Without timestamps from the transcription model, TypeWhisper still detects and plays the speakers but does not split the text.
+- If you transcribe with a cloud engine, that engine's provider receives the audio. Everything stays on your PC only with a local transcription engine.
+- The model is licensed under the [OpenMDW License Agreement 1.1](https://openmdw.ai/license/1-1/).
+
+More about naming and correcting speakers is under [Speaker transcripts](/en/docs/windows/file-transcription/#speakers) in the Windows docs.
+
+Sources: [NVIDIA Nemotron 3 Diarization](https://huggingface.co/nvidia/Nemotron-3-Diarization), [ONNX export](https://huggingface.co/onnx-community/Nemotron-3-Diarization-ONNX)

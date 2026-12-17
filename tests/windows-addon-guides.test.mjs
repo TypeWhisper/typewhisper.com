@@ -178,7 +178,8 @@ test("Windows add-ons name the first app version with Discover plugins", async (
       }
 
       const minimum = scalar(data, "minAppVersion");
-      assert.equal(minimum, FIRST_APP_WITH_DISCOVER, `${locale}/${file}: minAppVersion`);
+      assert.match(minimum ?? "", /^\d+\.\d+\.\d+$/, `${locale}/${file}: minAppVersion`);
+      assert.ok(compareVersions(minimum, FIRST_APP_WITH_DISCOVER) >= 0, `${locale}/${file}: minAppVersion before Discover plugins`);
     }
   }
 });
