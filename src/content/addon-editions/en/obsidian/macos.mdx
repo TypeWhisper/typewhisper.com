@@ -1,7 +1,7 @@
 ---
 familySlug: obsidian
 platform: mac
-version: "1.4.0"
+version: "1.6.0"
 description: Save dictations and Recorder transcripts as customizable Markdown notes in your Obsidian vault, with templates, auto-export, and live sync.
 id: com.typewhisper.obsidian
 minAppVersion: "1.9.0"
@@ -15,10 +15,11 @@ highlights:
   - Meeting notes with title and attendees in the frontmatter
   - Recorder notes that show who said what when speaker detection is on
   - Recorder notes that name the recording and its word timestamps file in the frontmatter
-  - Live sync for later History corrections
+  - Names of your own for Recorder notes, with the start of the recording and the meeting title
+  - Live sync for later History corrections, speaker names, and meeting changes
   - Flexible daily notes and YAML frontmatter
 sourceUrl: https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/ObsidianPlugin
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-obsidian-v1.4.0"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-obsidian-v1.6.0"
 screenshots:
   - src: /screenshots/plugins/obsidian.png
     caption: The macOS edition detects existing vaults and reveals all template, daily-note, auto-export, and live-sync options after a vault is selected. Auto-Export can include dictations, Recorder transcripts, or both.
@@ -29,7 +30,7 @@ processing: "local"
 
 The Obsidian plugin saves TypeWhisper transcriptions as regular Markdown files directly inside a folder in your vault. You can create selected notes through a workflow action target or enable **Auto-Export** to save every completed transcription automatically.
 
-Version `1.4.0` shows who said what in notes of Recorder transcripts when speaker detection is on, lists the speakers in the frontmatter, adds the `{{SPEAKERS}}` placeholder, and dates notes of recordings by when the recording started. It requires TypeWhisper `1.9.0` or newer on macOS. Version `1.3.0` names the recording and its word timestamps file in the frontmatter of Recorder notes and fills in the recording's length. Version `1.2.0` can also save Recorder transcripts, including calendar meetings, and lets Auto-Export leave out dictations. Both require TypeWhisper `1.8.0` or newer on macOS. Version `1.1.0` added configurable note templates, additional metadata, and live sync for later corrections in TypeWhisper History.
+Version `1.6.0` names notes of recordings by a template of your own, such as `{{DATE}} {{TIME}} - {{TITLE}}`, and with Live Sync renames the note when you set or change the recording's meeting later. Version `1.5.0` updates the note of a recording when you name, merge, or confirm its speakers in TypeWhisper later, detect them again, or link the recording to another calendar meeting, as long as Live Sync is on. Version `1.4.0` shows who said what in notes of Recorder transcripts when speaker detection is on, lists the speakers in the frontmatter, adds the `{{SPEAKERS}}` placeholder, and dates notes of recordings by when the recording started. These three versions require TypeWhisper `1.9.0` or newer on macOS. Version `1.3.0` names the recording and its word timestamps file in the frontmatter of Recorder notes and fills in the recording's length. Version `1.2.0` can also save Recorder transcripts, including calendar meetings, and lets Auto-Export leave out dictations. Both require TypeWhisper `1.8.0` or newer on macOS. Version `1.1.0` added configurable note templates, additional metadata, and live sync for later corrections in TypeWhisper History.
 
 Sources: [macOS plugin source](https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/ObsidianPlugin), [implementation PR #1089](https://github.com/TypeWhisper/typewhisper-mac/pull/1089)
 
@@ -90,6 +91,8 @@ This produces a filename such as `2026-08-10 17-23-52 Safari.md`. The preview in
 | `{{LANGUAGE}}` | Detected language, such as `de` or `en` |
 
 To keep names compatible with Obsidian and the file system, the plugin removes invalid characters such as `/`, `:`, `*`, `?`, `"`, `<`, `>`, `|`, `[` and `]`.
+
+Notes of Recorder transcripts have a template of their own, **Note name**. See [Recorder and Meeting Transcripts](#recorder-and-meeting-transcripts).
 
 ## Note Templates
 
@@ -246,9 +249,9 @@ With **Auto-Export** and **Recorder transcripts** on, every transcript the Recor
 - **Calendar meetings** keep the Markdown file the Recorder writes next to the recording. Its frontmatter contains the meeting title, date, start and end time, location, organizer, and attendees, so Dataview can list meetings by attendee or date. With **YAML Frontmatter** on, the plugin adds your tags. If that file cannot be read, the plugin builds the same note from the calendar event of the recording.
 - **Other recordings** use your **Note Template** and frontmatter, with `{{APP}}` set to `Recorder`, the start of the recording as date and time, and the recording's length as `{{DURATION}}`. A new transcription days later keeps the date.
 - With **YAML Frontmatter** on, every Recorder note gets `audio:` with the path of the recording and, when TypeWhisper wrote one, `timestamps:` with the path of `<recording>.timestamps.json`. TypeWhisper 1.8.3 and newer write that file for engines that report word timestamps. Tools that cut audio by its transcript, such as the TypeWhisper scripts for REAPER, find the recording and the times of its words from a note that links this one.
-- The note is named after the recording file, for example `20261022 - Weekly sync.md`.
+- The note is named after the recording file, for example `20261022 - Weekly sync.md`. From version 1.6.0, **Note name** under **Auto-Export** > **Recorder transcripts** takes a template of your own. `{{DATE}}` and `{{TIME}}` are when the recording started, and `{{TITLE}}` is the meeting's title, or the audio file's name without its date for a recording not started from the calendar. `{{DATE}} {{TIME}} - {{TITLE}}` names a meeting at 11:00 `2026-12-16 11-00-00 - Weekly sync`, so two meetings with the same title on one day get different names. A changed template leaves notes already exported as they are.
 - Recordings always get their own note, also in **Daily Note Mode**.
-- With **Live Sync History Edits** on, a new transcription of the same recording updates its note instead of creating a second one.
+- With **Live Sync History Edits** on, a new transcription of the same recording updates its note instead of creating a second one. From version 1.5.0, so does linking the recording to another calendar meeting or removing the link in TypeWhisper. From version 1.6.0, setting or changing the meeting also renames the note, to the name from **Note name** or, without a template, to `yyyyMMdd - <meeting>` like the Recorder's own files. Removing the meeting names it by the template again, or without a template gives it the audio file's name back. A note you renamed or moved in Obsidian is left alone, and Obsidian does not update links to a note renamed this way.
 
 ### Speakers
 
@@ -282,7 +285,7 @@ Thanks. The build is ready.
 - **Other recordings** put the speaker turns into `{{TRANSCRIPT}}`. `{{RAW_TRANSCRIPT}}` keeps the plain text, and `{{SPEAKERS}}` lists the names. `{{WORDS}}` counts only the words of the transcript.
 - With **YAML Frontmatter** on, `speakers:` lists the names in the order they first speak, for search and Dataview.
 - Speakers you have not named appear as Speaker 1, Speaker 2, and so on, in the language of the app. A name that TypeWhisper only suggests from a voice profile stays out of the note.
-- Renaming a speaker in TypeWhisper later does not change the note.
+- From version 1.5.0, with **Live Sync History Edits** on, the note follows when you later name, merge, or confirm speakers in TypeWhisper. With version 1.4.0, or with live sync off, the note keeps the names it was saved with.
 - A new transcription of a recording that already has speakers keeps them only when it gives the same text. Otherwise the note shows the new text without speaker names.
 
 Speaker detection requires TypeWhisper Premium. Turn it on in **Settings > Speakers**, on the **Settings** tab under **Detect Speakers Automatically**. **Recorder** covers every recording and matches the **Detect Speakers** switch in the Recorder. **Calendar meetings** covers recordings that start for a calendar meeting. The plugin itself has no switch for speakers. Without speaker detection, or when it fails, the note contains the transcript text without speaker names.

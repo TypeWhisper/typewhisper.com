@@ -76,7 +76,7 @@
   "features.android.transcription.description": "Transkribiere Audio- und Videodateien mit Untertiteln, lass Ordner auf neue Aufnahmen überwachen und finde jedes Diktat im Verlauf wieder.",
   "premiumFeatures.eyebrow": "Premium-Features",
   "premiumFeatures.title": "Cloud-Sync und ein Wörterbuch, das lernt.",
-  "premiumFeatures.subtitle": "Premium hält Wörterbuch und Snippets synchron und lernt aus deinen Korrekturen. Auf macOS kommt die Meeting-Automation dazu, unter Windows „Fragen zum Verlauf“ und Sprechertranskripte.",
+  "premiumFeatures.subtitle": "Premium hält Wörterbuch und Snippets synchron und lernt aus deinen Korrekturen. Auf macOS kommen die Meeting-Automation und „Fragen zum Verlauf“ dazu, unter Windows „Fragen zum Verlauf“ und Sprechertranskripte.",
   "premiumFeatures.screenshotAlt": "TypeWhisper Premium-Einstellungen mit Korrektur-Lernen und Cloud-Ordner-Sync",
   "premiumFeatures.mac.sync.caption": "Wörterbuch & Snippets synchronisieren: Modus Cloud-Ordner mit Dropbox als Anbieter, Ordner, letzter Sync und Geräte",
   "premiumFeatures.mac.dictionary.caption": "Aus Korrekturen lernen: eingeschaltet, mit der letzten Aktivität und Korrekturbeispielen wie „Standart“\u00a0→\u00a0„Standard“",

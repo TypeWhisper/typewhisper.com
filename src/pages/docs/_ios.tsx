@@ -545,8 +545,8 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
         <ol>
           <li>
             {isDe
-              ? "Öffne auf dem Mac TypeWhisper-Einstellungen > Premium > iPhone und iPad, erlaube gekoppelte Geräte und klicke auf „Gerät koppeln …“."
-              : "On your Mac, open TypeWhisper Settings > Premium > iPhone and iPad, allow paired devices, and click Pair Device…"}
+              ? "Öffne auf dem Mac TypeWhisper-Einstellungen > Premium > iPhone, iPad und Android, erlaube gekoppelte Geräte und klicke auf „Gerät koppeln …“."
+              : "On your Mac, open TypeWhisper Settings > Premium > iPhone, iPad and Android, allow paired devices, and click Pair Device…"}
           </li>
           <li>
             {isDe
@@ -555,8 +555,8 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
           </li>
           <li>
             {isDe
-              ? "Ohne QR-Code wählst du deinen Mac unter „Macs in diesem Netzwerk“. Prüfe, ob beide Geräte denselben sechsstelligen Code zeigen. Bestätige auf dem Mac und tippe dann auf dem iPhone auf „Kopplung bestätigen“."
-              : "Without a QR code, choose your Mac under Macs on This Network. Check that both devices show the same six-digit code. Approve on the Mac, then tap Confirm Pairing on the iPhone."}
+              ? "Ohne QR-Code wählst du deinen Mac unter „Macs in diesem Netzwerk“. Mit TypeWhisper für Mac ab Version 1.9 gibst du den sechsstelligen Code, den das iPhone zeigt, auf dem Mac ein, klickst auf „Koppeln“ und tippst danach auf dem iPhone auf „Mein Mac hat den Code angenommen“. Bei früheren Versionen prüfst du, ob beide Geräte denselben Code zeigen, bestätigst auf dem Mac und tippst auf dem iPhone auf „Kopplung bestätigen“."
+              : "Without a QR code, choose your Mac under Macs on This Network. With TypeWhisper for Mac 1.9 or later, type the six-digit code the iPhone shows on the Mac, click Pair, and then tap My Mac Accepted the Code on the iPhone. With earlier versions, check that both devices show the same code, approve on the Mac, and tap Confirm Pairing on the iPhone."}
           </li>
           <li>
             {isDe

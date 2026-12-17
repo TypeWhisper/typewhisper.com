@@ -143,7 +143,7 @@ test.describe("macOS workflows documentation", () => {
   });
 
   for (const locale of ["en", "de"] as const) {
-    test(`${locale} macOS docs present the current release and what is new in 1.8`, async ({
+    test(`${locale} macOS docs present the current release and what is new in 1.9`, async ({
       page,
     }) => {
       // The release line comes from the feed, the highlights are written by hand.
@@ -173,15 +173,15 @@ test.describe("macOS workflows documentation", () => {
       await expect(
         page.getByRole("heading", {
           level: 2,
-          name: locale === "de" ? "Neu in 1.8" : "What's new in 1.8",
+          name: locale === "de" ? "Neu in 1.9" : "What's new in 1.9",
         }),
       ).toBeVisible();
       await expect(
         page
           .getByText(
             locale === "de"
-              ? "Sprechererkennung mit Premium"
-              : "Speaker detection with Premium",
+              ? "Fragen zum Verlauf mit Premium"
+              : "Ask History with Premium",
           )
           .first(),
       ).toBeVisible();

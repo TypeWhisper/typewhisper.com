@@ -11,7 +11,7 @@ import { expect, test, type Page } from "@playwright/test";
 const copy = {
   en: {
     available: "Available from TypeWhisper 1.8.",
-    token: "From TypeWhisper 1.8, the API server requires the token by default",
+    token: "From TypeWhisper 1.9, the token is always required",
     models: "Load, unload, and delete models",
     audio: "Audio settings",
     audioFields: "Fields",
@@ -38,7 +38,7 @@ const copy = {
   },
   de: {
     available: "Verfügbar ab TypeWhisper 1.8.",
-    token: "Ab TypeWhisper 1.8 verlangt der API-Server standardmäßig das Token",
+    token: "Ab TypeWhisper 1.9 ist das Token immer erforderlich",
     models: "Modelle laden, entladen und löschen",
     audio: "Audioeinstellungen",
     audioFields: "Felder",
@@ -143,7 +143,7 @@ test.describe("macOS 1.8 API documentation", () => {
       }
     });
 
-    test(`${locale} describes the token and browser checks of 1.8`, async ({
+    test(`${locale} describes the token and browser checks`, async ({
       page,
     }) => {
       await page.goto(`/${locale}/docs/mac/api/`);
@@ -158,6 +158,35 @@ test.describe("macOS 1.8 API documentation", () => {
       await expect(
         page.locator("#error-codes ~ ul li", { hasText: "403" }),
       ).toHaveCount(1);
+    });
+
+    test(`${locale} describes the API changes of 1.9`, async ({ page }) => {
+      await page.goto(`/${locale}/docs/mac/api/`);
+      const main = page.locator("main");
+      // The token can no longer be turned off, and examples use the address the server listens on.
+      await expect(main).not.toContainText("until you turn on Require API Token");
+      await expect(main).not.toContainText("whether or not the token is required");
+      await expect(main).not.toContainText("http://localhost:");
+      await expect(section(page, "setup-authentication")).toContainText(
+        'curl "http://127.0.0.1:$TYPEWHISPER_API_PORT/v1/models"',
+      );
+      // API imports leave hotkeys, plugins, and the update channel to the app.
+      await expect(section(page, "settings-backup")).toContainText(
+        '"requiresImportInApp": ["hotkeys", "plugins", "updateChannel"]',
+      );
+      for (const [status, code] of [
+        ["413", "audio_too_long"],
+        ["429", "busy"],
+      ] as const) {
+        await expect(
+          page.locator("#error-codes ~ ul li", {
+            has: page.locator("code", { hasText: new RegExp(`^${status}$`) }),
+          }),
+        ).toContainText(code);
+      }
+      await expect(section(page, "recorder-recordings")).toContainText(
+        "recorderTranscriptUpdated",
+      );
     });
 
     test(`${locale} documents model management, audio settings, and Recorder catch-up`, async ({
@@ -608,6 +637,9 @@ test.describe("Recorder automation in add-ons", () => {
       await page.goto(`/${locale}/addons/develop/`);
       await expect(page.locator("main")).toContainText(
         "case recorderTranscriptReady(RecorderTranscriptReadyPayload)",
+      );
+      await expect(page.locator("main")).toContainText(
+        "case recorderTranscriptUpdated(RecorderTranscriptReadyPayload)",
       );
       await expect(
         page.locator(`a[href="/${locale}/docs/mac/api/#recorder-recordings"]`),

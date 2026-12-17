@@ -549,6 +549,7 @@ export TYPEWHISPER_API_PORT="$(jq -r '.port' "$DISCOVERY")"
         </p>
         <p>{t(locale, "docs.mac.api.auth.discovery")}</p>
         <p>{t(locale, "docs.mac.api.auth.browserRequests")}</p>
+        <p>{t(locale, "docs.mac.api.auth.limits")}</p>
       </DocsSection>
 
       <DocsSection
@@ -590,7 +591,7 @@ export TYPEWHISPER_API_PORT="$(jq -r '.port' "$DISCOVERY")"
         id="status"
         title={t(locale, "docs.mac.api.checkStatus.title")}
       >
-        <Shell code={`curl http://localhost:8978/v1/status`} />
+        <Shell code={`curl http://127.0.0.1:8978/v1/status`} />
         <Json
           code={`{
   "status": "ready",
@@ -614,7 +615,7 @@ export TYPEWHISPER_API_PORT="$(jq -r '.port' "$DISCOVERY")"
         title={t(locale, "docs.mac.api.transcribe.title")}
       >
         <Shell
-          code={`curl -X POST http://localhost:8978/v1/transcribe \\
+          code={`curl -X POST http://127.0.0.1:8978/v1/transcribe \\
   -F "file=@recording.wav" \\
   -F "language_hint=de" \\
   -F "language_hint=en" \\
@@ -721,7 +722,7 @@ export TYPEWHISPER_API_PORT="$(jq -r '.port' "$DISCOVERY")"
           {withCode(t(locale, "docs.mac.api.transcribe.speakers.description"))}
         </p>
         <Shell
-          code={`curl -X POST http://localhost:8978/v1/transcribe \\
+          code={`curl -X POST http://127.0.0.1:8978/v1/transcribe \\
   -F "file=@interview.m4a" \\
   -F "response_format=verbose_json" \\
   -F "detect_speakers=true" \\
@@ -760,7 +761,7 @@ export TYPEWHISPER_API_PORT="$(jq -r '.port' "$DISCOVERY")"
         id="models"
         title={t(locale, "docs.mac.api.listModels.title")}
       >
-        <Shell code={`curl http://localhost:8978/v1/models`} />
+        <Shell code={`curl http://127.0.0.1:8978/v1/models`} />
         <Json
           code={`{
   "models": [
@@ -789,15 +790,15 @@ export TYPEWHISPER_API_PORT="$(jq -r '.port' "$DISCOVERY")"
       >
         <p>{withCode(t(locale, "docs.mac.api.manageModels.description"))}</p>
         <Shell
-          code={`curl -X POST http://localhost:8978/v1/models/load \\
+          code={`curl -X POST http://127.0.0.1:8978/v1/models/load \\
   -H "Content-Type: application/json" \\
   -d '{"engine":"parakeet","model":"parakeet-tdt-0.6b-v3"}'
 
-curl -X POST http://localhost:8978/v1/models/unload \\
+curl -X POST http://127.0.0.1:8978/v1/models/unload \\
   -H "Content-Type: application/json" \\
   -d '{"engine":"parakeet"}'
 
-curl -X DELETE "http://localhost:8978/v1/models?engine=whisper&model=openai_whisper-large-v3_turbo"`}
+curl -X DELETE "http://127.0.0.1:8978/v1/models?engine=whisper&model=openai_whisper-large-v3_turbo"`}
         />
         <Json
           code={`{
@@ -814,8 +815,8 @@ curl -X DELETE "http://localhost:8978/v1/models?engine=whisper&model=openai_whis
 
       <DocsSection id="history" title={t(locale, "docs.mac.api.history.title")}>
         <Shell
-          code={`curl "http://localhost:8978/v1/history?q=meeting&limit=10&offset=0"
-curl -X DELETE "http://localhost:8978/v1/history?id=<uuid>"`}
+          code={`curl "http://127.0.0.1:8978/v1/history?q=meeting&limit=10&offset=0"
+curl -X DELETE "http://127.0.0.1:8978/v1/history?id=<uuid>"`}
         />
         <p>{t(locale, "docs.mac.api.history.description")}</p>
         <p>
@@ -832,7 +833,7 @@ curl -X DELETE "http://localhost:8978/v1/history?id=<uuid>"`}
         <p>{availableFrom18}</p>
         <p>{withCode(t(locale, "docs.mac.api.history.speakers.intro"))}</p>
         <Shell
-          code={`curl "http://localhost:8978/v1/history?limit=10&include=speaker_segments"`}
+          code={`curl "http://127.0.0.1:8978/v1/history?limit=10&include=speaker_segments"`}
         />
         <Json
           code={`{
@@ -982,31 +983,31 @@ SPEAKERS_URL="http://127.0.0.1:$(jq -r '.port' "$DISCOVERY")/v1/history/speakers
       >
         <p>{t(locale, "docs.mac.api.dictionary.description")}</p>
         <Shell
-          code={`curl http://localhost:8978/v1/dictionary/terms
+          code={`curl http://127.0.0.1:8978/v1/dictionary/terms
 
-curl -X PUT http://localhost:8978/v1/dictionary/terms \\
+curl -X PUT http://127.0.0.1:8978/v1/dictionary/terms \\
   -H "Content-Type: application/json" \\
   -d '{"term_entries":[{"term":"TypeWhisper","ctc_min_similarity":0.65}],"replace":false}'
 
-curl -X DELETE http://localhost:8978/v1/dictionary/terms \\
+curl -X DELETE http://127.0.0.1:8978/v1/dictionary/terms \\
   -H "Content-Type: application/json" \\
   -d '{"term":"TypeWhisper"}'`}
         />
         <p>{t(locale, "docs.mac.api.dictionary.termsNote")}</p>
         <Shell
-          code={`curl http://localhost:8978/v1/dictionary/corrections
+          code={`curl http://127.0.0.1:8978/v1/dictionary/corrections
 
-curl -X PUT http://localhost:8978/v1/dictionary/corrections \\
+curl -X PUT http://127.0.0.1:8978/v1/dictionary/corrections \\
   -H "Content-Type: application/json" \\
   -d '{"original":"teh","replacement":"the","caseSensitive":false}'
 
-curl -X DELETE http://localhost:8978/v1/dictionary/corrections \\
+curl -X DELETE http://127.0.0.1:8978/v1/dictionary/corrections \\
   -H "Content-Type: application/json" \\
   -d '{"original":"teh"}'`}
         />
         <p>{withCode(t(locale, "docs.mac.api.dictionary.regex"))}</p>
         <Shell
-          code={`curl -X PUT http://localhost:8978/v1/dictionary/corrections \\
+          code={`curl -X PUT http://127.0.0.1:8978/v1/dictionary/corrections \\
   -H "Content-Type: application/json" \\
   -d '{"original":"type ?whisper","replacement":"TypeWhisper","isRegex":true}'`}
         />
@@ -1028,12 +1029,12 @@ TYPEWHISPER_API_PORT="$(jq -r '.port' "$DISCOVERY")"
   jq -r '"Authorization: Bearer " + .token' "$DISCOVERY" > "$AUTH_HEADER"
 
   curl --fail --silent --show-error \\
-    "http://localhost:$TYPEWHISPER_API_PORT/v1/settings/export" \\
+    "http://127.0.0.1:$TYPEWHISPER_API_PORT/v1/settings/export" \\
     -H @"$AUTH_HEADER" \\
     --output "$settings_backup_tmp" &&
     mv "$settings_backup_tmp" typewhisper-settings.json &&
     curl --fail --silent --show-error -X POST \\
-      "http://localhost:$TYPEWHISPER_API_PORT/v1/settings/import" \\
+      "http://127.0.0.1:$TYPEWHISPER_API_PORT/v1/settings/import" \\
       -H @"$AUTH_HEADER" \\
       -H "Content-Type: application/json" \\
       --data-binary @typewhisper-settings.json
@@ -1042,7 +1043,7 @@ TYPEWHISPER_API_PORT="$(jq -r '.port' "$DISCOVERY")"
         <p>{t(locale, "docs.mac.api.settings.importBehavior")}</p>
         <p>{withCode(t(locale, "docs.mac.api.settings.replace"))}</p>
         <Shell
-          code={`curl -X POST "http://localhost:8978/v1/settings/import?mode=replace" \\
+          code={`curl -X POST "http://127.0.0.1:8978/v1/settings/import?mode=replace" \\
   -H "Content-Type: application/json" \\
   --data-binary @typewhisper-settings.json`}
         />
@@ -1064,17 +1065,18 @@ TYPEWHISPER_API_PORT="$(jq -r '.port' "$DISCOVERY")"
   "profilesImported": 2,
   "profilesUpdated": 0,
   "profilesSkipped": 0,
-  "hotkeysApplied": 1,
-  "hotkeysSkipped": 1,
-  "pluginsInstalled": 2,
-  "pluginsSkipped": 1,
+  "hotkeysApplied": 0,
+  "hotkeysSkipped": 2,
+  "pluginsInstalled": 0,
+  "pluginsSkipped": 3,
   "pluginsRegistryFetchFailed": false,
   "historyImported": 120,
   "historySkippedByRetention": 8,
   "historySkippedAsDuplicate": 0,
   "historySkippedUnreadableDestination": 0,
-  "updateChannelApplied": true,
-  "preferencesApplied": 27
+  "updateChannelApplied": false,
+  "preferencesApplied": 27,
+  "requiresImportInApp": ["hotkeys", "plugins", "updateChannel"]
 }`}
         />
         <p>{withCode(t(locale, "docs.mac.api.settings.importFields"))}</p>
@@ -1100,16 +1102,16 @@ typewhisper import ~/.config/typewhisper/settings.json --replace`}
         <p>{withCode(t(locale, "docs.mac.api.audio.description"))}</p>
         <p>{t(locale, "docs.mac.api.audio.useCase")}</p>
         <Shell
-          code={`curl http://localhost:8978/v1/settings/audio
+          code={`curl http://127.0.0.1:8978/v1/settings/audio
 
-curl -X PATCH http://localhost:8978/v1/settings/audio \\
+curl -X PATCH http://127.0.0.1:8978/v1/settings/audio \\
   -H "Content-Type: application/json" \\
   -d '{
     "input_priority": [{ "id": "BlackHole2ch_UID", "name": "BlackHole 2ch" }],
     "audio_ducking_enabled": false
   }'
 
-curl -X PATCH http://localhost:8978/v1/settings/audio \\
+curl -X PATCH http://127.0.0.1:8978/v1/settings/audio \\
   -H "Content-Type: application/json" \\
   -d '{"input_priority":[]}'`}
         />
@@ -1166,7 +1168,7 @@ curl -X PATCH http://localhost:8978/v1/settings/audio \\
         <Shell
           code={`DISCOVERY="$HOME/Library/Application Support/TypeWhisper/api-discovery.json"
 TYPEWHISPER_API_PORT="$(jq -r '.port' "$DISCOVERY")"
-AUDIO_URL="http://localhost:$TYPEWHISPER_API_PORT/v1/settings/audio"
+AUDIO_URL="http://127.0.0.1:$TYPEWHISPER_API_PORT/v1/settings/audio"
 
 (
   AUTH_HEADER="$(mktemp)" || exit
@@ -1203,8 +1205,8 @@ AUDIO_URL="http://localhost:$TYPEWHISPER_API_PORT/v1/settings/audio"
 
       <DocsSection id="rules" title={t(locale, "docs.mac.api.rules.title")}>
         <Shell
-          code={`curl http://localhost:8978/v1/rules
-curl -X PUT "http://localhost:8978/v1/rules/toggle?id=<uuid>"`}
+          code={`curl http://127.0.0.1:8978/v1/rules
+curl -X PUT "http://127.0.0.1:8978/v1/rules/toggle?id=<uuid>"`}
         />
         <p>{t(locale, "docs.mac.api.rules.description")}</p>
         <p>{t(locale, "docs.mac.api.rules.legacyAlias")}</p>
@@ -1220,9 +1222,9 @@ curl -X PUT "http://localhost:8978/v1/rules/toggle?id=<uuid>"`}
           {t(locale, "docs.mac.api.text.llmTitle")}
         </DocsSubheading>
         <Shell
-          code={`curl http://localhost:8978/v1/llm/models
+          code={`curl http://127.0.0.1:8978/v1/llm/models
 
-curl -X POST http://localhost:8978/v1/llm/process \\
+curl -X POST http://127.0.0.1:8978/v1/llm/process \\
   -H "Content-Type: application/json" \\
   -d '{"system_prompt":"Rewrite the text as a short, friendly reply. Return only the reply.","text":"thanks got it will send the file tomorrow"}'`}
         />
@@ -1262,11 +1264,11 @@ curl -X POST http://localhost:8978/v1/llm/process \\
           {t(locale, "docs.mac.api.text.workflowsTitle")}
         </DocsSubheading>
         <Shell
-          code={`curl http://localhost:8978/v1/workflows
+          code={`curl http://127.0.0.1:8978/v1/workflows
 
 jq -n --rawfile text call-notes.txt \\
   '{workflow_id: "<uuid>", text: $text, language: "en"}' |
-  curl -X POST http://localhost:8978/v1/workflows/run \\
+  curl -X POST http://127.0.0.1:8978/v1/workflows/run \\
     -H "Content-Type: application/json" \\
     --data-binary @- |
   jq -r .text`}
@@ -1300,15 +1302,16 @@ jq -n --rawfile text call-notes.txt \\
       >
         <p>{t(locale, "docs.mac.api.dictation.description")}</p>
         <Shell
-          code={`curl -X POST http://localhost:8978/v1/dictation/start \\
+          code={`curl -X POST http://127.0.0.1:8978/v1/dictation/start \\
   -H "Content-Type: application/json" \\
   -d '{"workflow_id":"<uuid>"}'
 
-curl -X POST http://localhost:8978/v1/dictation/stop
-curl http://localhost:8978/v1/dictation/status
-curl "http://localhost:8978/v1/dictation/transcription?id=<uuid>"`}
+curl -X POST http://127.0.0.1:8978/v1/dictation/stop
+curl http://127.0.0.1:8978/v1/dictation/status
+curl "http://127.0.0.1:8978/v1/dictation/transcription?id=<uuid>"`}
         />
         <p>{t(locale, "docs.mac.api.dictation.workflow")}</p>
+        <p>{t(locale, "docs.mac.api.dictation.banner")}</p>
         <p>{t(locale, "docs.mac.api.dictation.polling")}</p>
         <p>{withCode(t(locale, "docs.mac.api.dictation.latency"))}</p>
       </DocsSection>
@@ -1327,11 +1330,11 @@ curl "http://localhost:8978/v1/dictation/transcription?id=<uuid>"`}
           {t(locale, "docs.mac.api.browser.extensionAfter")}
         </p>
         <Shell
-          code={`curl -X PUT http://localhost:8978/v1/browser/context \\
+          code={`curl -X PUT http://127.0.0.1:8978/v1/browser/context \\
   -H "Content-Type: application/json" \\
   -d '{"client_id":"c7d1e0f2-4b3a-4f9e-9a1d-2b6c8e0f1a3d","focused":true,"url":"https://github.com/TypeWhisper/typewhisper-mac/pulls","title":"Pull requests"}'
 
-curl -X PUT http://localhost:8978/v1/browser/context \\
+curl -X PUT http://127.0.0.1:8978/v1/browser/context \\
   -H "Content-Type: application/json" \\
   -d '{"client_id":"c7d1e0f2-4b3a-4f9e-9a1d-2b6c8e0f1a3d","focused":false}'`}
         />
@@ -1359,10 +1362,10 @@ curl -X PUT http://localhost:8978/v1/browser/context \\
       >
         <p>{t(locale, "docs.mac.api.recorder.description")}</p>
         <Shell
-          code={`curl -X POST "http://localhost:8978/v1/recorder/start?mic=true&system_audio=true"
-curl -X POST http://localhost:8978/v1/recorder/stop
-curl http://localhost:8978/v1/recorder/status
-curl "http://localhost:8978/v1/recorder/session?id=<uuid>"`}
+          code={`curl -X POST "http://127.0.0.1:8978/v1/recorder/start?mic=true&system_audio=true"
+curl -X POST http://127.0.0.1:8978/v1/recorder/stop
+curl http://127.0.0.1:8978/v1/recorder/status
+curl "http://127.0.0.1:8978/v1/recorder/session?id=<uuid>"`}
         />
         <p>{t(locale, "docs.mac.api.recorder.parameters")}</p>
         <Json
@@ -1383,8 +1386,8 @@ curl "http://localhost:8978/v1/recorder/session?id=<uuid>"`}
         <p>{availableFrom18}</p>
         <p>{withCode(t(locale, "docs.mac.api.recordings.description"))}</p>
         <Shell
-          code={`curl "http://localhost:8978/v1/recorder/recordings?since=1791100000.123456"
-curl "http://localhost:8978/v1/recorder/recordings?since=2026-10-04T07:46:40Z"`}
+          code={`curl "http://127.0.0.1:8978/v1/recorder/recordings?since=1791100000.123456"
+curl "http://127.0.0.1:8978/v1/recorder/recordings?since=2026-10-04T07:46:40Z"`}
         />
         <Json
           code={`{
@@ -1437,6 +1440,7 @@ curl "http://localhost:8978/v1/recorder/recordings?since=2026-10-04T07:46:40Z"`}
         <p>{withCode(t(locale, "docs.mac.api.recordings.cursor"))}</p>
         <p>{withCode(t(locale, "docs.mac.api.recordings.revisions"))}</p>
         <p>{withCode(t(locale, "docs.mac.api.recordings.receipts"))}</p>
+        <p>{withCode(t(locale, "docs.mac.api.recordings.speakerFiles"))}</p>
         <DocsSubheading id="recorder-automation">
           {t(locale, "docs.mac.api.recordings.automationTitle")}
         </DocsSubheading>
@@ -1457,6 +1461,12 @@ curl "http://localhost:8978/v1/recorder/recordings?since=2026-10-04T07:46:40Z"`}
               <code>recorderTranscriptReady</code>
             </a>{" "}
             – {withCode(t(locale, "docs.mac.api.recordings.event"))}
+          </li>
+          <li>
+            <a href={localePath(locale, "/addons/develop#eventbus")}>
+              <code>recorderTranscriptUpdated</code>
+            </a>{" "}
+            – {withCode(t(locale, "docs.mac.api.recordings.eventUpdated"))}
           </li>
         </ul>
         <p>{withCode(t(locale, "docs.mac.api.recordings.bestEffort"))}</p>
@@ -1480,7 +1490,7 @@ curl "http://localhost:8978/v1/recorder/recordings?since=2026-10-04T07:46:40Z"`}
             (status) => (
               <li key={status}>
                 <InlineCode>{status}</InlineCode> –{" "}
-                {t(locale, `docs.mac.api.errors.${status}`)}
+                {withCode(t(locale, `docs.mac.api.errors.${status}`))}
               </li>
             ),
           )}

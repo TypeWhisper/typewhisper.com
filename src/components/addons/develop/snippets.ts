@@ -173,6 +173,8 @@ public enum TypeWhisperEvent: Sendable {
     case partialTranscriptionUpdate(PartialTranscriptionPayload)
     // TypeWhisper 1.8 or later
     case recorderTranscriptReady(RecorderTranscriptReadyPayload)
+    // TypeWhisper 1.9 or later
+    case recorderTranscriptUpdated(RecorderTranscriptReadyPayload)
 }`;
 
 export const exampleLlmPlugin = `import Foundation
