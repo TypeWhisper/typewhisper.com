@@ -748,10 +748,10 @@ test.describe("premium section", () => {
   });
 
   for (const [locale, lede] of [
-    ["en", "adds Meeting Automation and Ask History on macOS."],
-    ["de", "ergänzt auf macOS die Meeting-Automation und „Fragen zum Verlauf“."],
+    ["en", "It adds Meeting Automation and Ask History on macOS, and Ask History and speaker transcripts on Windows."],
+    ["de", "Auf macOS kommen die Meeting-Automation und „Fragen zum Verlauf“ dazu, unter Windows „Fragen zum Verlauf“ und Sprechertranskripte."],
   ] as const) {
-    test(`${locale}: macOS and Windows name Ask History as a macOS Premium feature`, async ({
+    test(`${locale}: the Premium lede names Ask History for macOS and Windows`, async ({
       page,
     }) => {
       for (const platform of ["mac", "windows"]) {
