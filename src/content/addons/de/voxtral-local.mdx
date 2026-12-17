@@ -1,0 +1,74 @@
+---
+slug: voxtral-local
+name: Voxtral (Local)
+author: TypeWhisper
+version: "1.0.1"
+icon: Waves
+brandLogo: mistral
+description: "Mistrals Voxtral Mini 4B Realtime offline auf deinem Windows-PC in 13 Sprachen. Zum Diktieren braucht es eine Grafikkarte mit Vulkan."
+categories:
+  - transcription
+platforms:
+  - windows
+source: official
+id: "com.typewhisper.voxtral-local"
+minAppVersion: "1.3.0"
+releaseUrl: https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-voxtral-local-v1.0.1
+sourceUrl: https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.VoxtralLocal
+sourceUrls:
+  windows: https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.VoxtralLocal
+---
+
+## Über
+
+Voxtral (Local) führt Mistrals Spracherkennung Voxtral Mini 4B Realtime auf deinem Windows-PC aus. Nach dem Modelldownload funktioniert die Transkription offline, mit Satzzeichen und Zahlen.
+
+Auf dem Mac läuft dieses Modell über MLX im Add-on [Voxtral](/de/addons/voxtral/). Für Mistrals Cloud-Transkription nutzt du [Mistral AI](/de/addons/mistral/).
+
+## Voraussetzungen
+
+- **TypeWhisper 1.3.0 oder neuer** unter Windows 10 oder neuer, x64
+- Zum Diktieren eine Grafikkarte mit Vulkan
+- Etwa 2,8 GB Speicherplatz für das Modell
+
+Du brauchst keinen API-Schlüssel und kein Konto.
+
+## Features
+
+- Lokale Transkription in 13 Sprachen: Arabisch, Chinesisch, Deutsch, Englisch, Französisch, Hindi, Italienisch, Japanisch, Koreanisch, Niederländisch, Portugiesisch, Russisch und Spanisch
+- Das Modell erkennt die gesprochene Sprache selbst
+- Läuft über Vulkan auf der Grafikkarte und weicht sonst auf die CPU aus
+- Downloads werden gegen feste SHA-256-Werte geprüft, ein unterbrochener Modelldownload wird fortgesetzt
+
+## Geschwindigkeit
+
+| Gerät | Dauer für eine Aufnahme |
+| --- | --- |
+| NVIDIA GeForce RTX 4060 Ti | Etwa 0,6 Sekunden für 4 bis 9 Sekunden Sprache |
+| AMD Ryzen 7 7800X3D, nur CPU | Etwa so lange wie die Aufnahme |
+
+Das sind eigene Messungen. Auf der CPU ist Voxtral zum Diktieren zu langsam. Der erste Durchlauf nach der Installation dauert mehrere Sekunden länger, weil die Grafikkarte einmalig ihre Shader vorbereitet.
+
+Bei 40 eigenen deutschen Diktaten lag Voxtral bei 9,6 % Wortfehlern, NVIDIA Parakeet bei 12,3 % bis 14,2 %. Das ist ein kleiner Test in einer Sprache.
+
+## Einrichtung
+
+1. Öffne in TypeWhisper **Einstellungen > Plugins entdecken** und installiere **Voxtral (Local)**. Es erscheint danach in der Seitenleiste der Einstellungen, und seine Seite öffnet sich.
+2. Wähle neben **Voxtral Mini 4B Realtime** **Modell herunterladen**.
+3. Wähle **Modell verwenden**, um damit zu diktieren.
+
+## Einstellungen
+
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| **Verarbeitungsgerät** | **Automatisch** nutzt die Grafikkarte und weicht sonst auf die CPU aus. **Grafikkarte (Vulkan)** und **CPU** legen die Wahl fest. Der Text darunter nennt das verwendete Gerät. |
+| **Entfernen** | Löscht das heruntergeladene Modell, auch wenn es gerade verwendet wird. |
+
+## Hinweise
+
+- Der Text erscheint, nachdem du stoppst. Eine Live-Vorschau gibt es nicht.
+- Das Add-on übersetzt nicht und nutzt keine Wörterbuchbegriffe. Die in TypeWhisper eingestellte Sprache wird nicht übergeben.
+- Bei mehreren Grafikkarten nutzt TypeWhisper die erste dedizierte mit Vulkan, sonst die integrierte Grafik.
+- Das Modell steht unter der Lizenz Apache 2.0.
+
+Quellen: [Voxtral Mini 4B Realtime](https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602), [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp)

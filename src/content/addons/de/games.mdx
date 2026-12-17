@@ -1,0 +1,83 @@
+---
+slug: games
+name: Games
+author: TypeWhisper
+version: "1.0.0"
+icon: Gamepad2
+description: "Diktiere unter Windows in den Chat von Spielen: TypeWhisper öffnet den Chat, fügt deinen Text ein und sendet ihn. World of Warcraft mit Zauberbalken im Spiel, dazu jedes Spiel, das du hinzufügst."
+categories:
+  - utility
+platforms:
+  - windows
+source: official
+id: "com.typewhisper.games"
+minAppVersion: "1.3.0"
+releaseUrl: https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-games-v1.0.0
+sourceUrl: https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.Games
+sourceUrls:
+  windows: https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.Games
+---
+
+## Über
+
+Games diktiert in den Text-Chat deiner Spiele. Ist ein Spiel aus der Liste im Vordergrund, öffnet ein Diktat den Chat, fügt den Text ein und sendet ihn mit Enter. World of Warcraft ist dabei, weitere Spiele fügst du mit der Taste hinzu, die ihren Chat öffnet.
+
+Das Plugin ersetzt den Schalter **In den World-of-Warcraft-Chat diktieren** aus TypeWhisper 1.2.2.
+
+## Voraussetzungen
+
+Games benötigt **TypeWhisper 1.3.0 oder neuer** unter Windows 10 oder neuer, x64. Das Plugin selbst braucht kein Konto und keinen API-Schlüssel. Deine Sprache wandelt wie in jeder anderen App deine Spracherkennung in Text um. Zum Übersetzen von Nachrichten brauchst du ein Sprachmodell unter **Standard-LLM** in **Workflows**.
+
+## Features
+
+- Öffnet den Chat, fügt den Text ein und drückt Enter
+- Teilt langen Text in mehrere Nachrichten, gesendet im Abstand von einer Sekunde
+- Eine Nachricht beginnt nie mit einem Schrägstrich, ein Diktat kann also keinen Spielbefehl auslösen
+- Tasten werden nur gesendet, solange das Spiel im Vordergrund ist
+- Auf Wunsch Übersetzung deiner Nachrichten
+- Ein Add-on für World of Warcraft, das den Chat zuverlässig öffnet und das Diktat als Zauberbalken zeigt
+
+## World of Warcraft
+
+1. Öffne in TypeWhisper **Einstellungen > Plugins entdecken** und installiere **Games**. Es erscheint danach in der Seitenleiste der Einstellungen, und seine Seite öffnet sich.
+2. Wähle links **World of Warcraft** und dann **Add-on installieren**. Das Plugin findet das Spiel über Battle.net und kopiert das TypeWhisper-Add-on in jede installierte Version: Retail, Classic und Forever. Findet es das Spiel nicht, wähle unter **World-of-Warcraft-Ordner** den Ordner, der `_retail_`, `_classic_` oder `_forever_` enthält.
+3. Läuft das Spiel, gib im Chat `/reload` ein.
+4. Diktiere, während das Spiel im Vordergrund ist. Um auf ein Flüstern zu antworten, drückst du zuerst die Antworttaste des Spiels und diktierst dann.
+
+Nachrichten sind höchstens 255 Bytes lang, das ist die Grenze des Spiels. Das Add-on öffnet einen geschlossenen Chat und lässt einen offenen, wie er ist. Ohne das Add-on öffnet TypeWhisper den Chat mit Enter. Starte dann mit geschlossenem Chat.
+
+Der Zauberbalken zeigt Aufnahme und Transkription und wird rot, wenn ein Diktat abgebrochen wird oder fehlschlägt. TypeWhisper blendet seine eigene Anzeige solange aus.
+
+Gib im Spiel `/tw` ein, um die Einstellungen des Add-ons zu öffnen:
+
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| **Nachrichten automatisch senden** | Enter sendet jede Nachricht. Schalte das aus, um den Text vorher im Chat zu prüfen. |
+| **Zauberbalken beim Diktieren zeigen** | Schalte ihn aus, um stattdessen die Anzeige von TypeWhisper zu sehen. |
+| **Meine Nachrichten übersetzen in** | TypeWhisper übersetzt jedes Diktat mit dem Standard-LLM seiner Workflows. Ist kein LLM bereit, gehen Nachrichten unübersetzt raus. |
+
+Das Spiel speichert diese Einstellungen, wenn du `/reload` eingibst oder dich ausloggst. Erst danach nutzt TypeWhisper eine Änderung.
+
+## Weiteres Spiel hinzufügen
+
+1. Wähle auf der Seite **Games** das **+**.
+2. Starte das Spiel und wähle sein Programm unter **Programmname**. Du kannst den Namen auch eingeben, wie ihn der Task-Manager zeigt, ohne `.exe`.
+3. Wähle unter **Chat öffnen mit** die Taste, die den Chat öffnet, und speichere.
+
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| **In den Chat diktieren** | Aus behält das Spiel in der Liste, und TypeWhisper fügt dort ein wie in jede andere App. |
+| **Programmname** | Bis zu fünf Namen, getrennt durch Kommas. Zwei Spiele können sich keinen Namen teilen. |
+| **Chat öffnen mit** | Enter, T, Y, U oder **Nichts: Ich öffne den Chat selbst**. Bei Nichts bleibt Text, der mehr als eine Nachricht braucht, in der Zwischenablage. |
+| **Mit Enter senden** | Aus lässt den Text im Chat, damit du ihn prüfen kannst. |
+| **Längste Nachricht** | Längerer Text geht als mehrere Nachrichten raus. Gezählt wird in Bytes, Buchstaben wie ä oder é zählen also doppelt. |
+| **Meine Nachrichten übersetzen in** | Eine von zwölf Sprachen, übersetzt mit dem Standard-LLM. Ein eigener Workflow für das Spiel gilt stattdessen. |
+
+Hast du eine Taste gewählt, starte das Diktat mit geschlossenem Chat. TypeWhisper erkennt bei einem hinzugefügten Spiel nicht, ob der Chat offen ist, und die Taste würde ihn schließen. Bei **Nichts: Ich öffne den Chat selbst** öffnest du den Chat, bevor du diktierst.
+
+## Hinweise
+
+- Hast du in TypeWhisper 1.2.2 in World of Warcraft diktiert, installiere **Games** nach dem Update. Der Eintrag für World of Warcraft ist eingeschaltet, und das Add-on im Spiel bleibt installiert. Einen selbst gewählten Spielordner wählst du erneut.
+- Das TypeWhisper-Add-on für World of Warcraft hat keinen Zugriff auf Netzwerk, Dateien oder Zwischenablage. TypeWhisper steuert es nur über Tastendrücke.
+
+Siehe auch [Spielchat und World of Warcraft](/de/docs/windows/features/#world-of-warcraft) in der Windows-Dokumentation.

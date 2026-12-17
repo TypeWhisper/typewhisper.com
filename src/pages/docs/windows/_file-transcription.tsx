@@ -4,7 +4,7 @@ import {
   DocsSection,
   DocsSteps,
 } from "@/components/docs/prose";
-import { screenshotPath, t, type Locale } from "@/i18n/index";
+import { localePath, screenshotPath, t, type Locale } from "@/i18n/index";
 
 export function windowsFileTranscriptionHead(locale: Locale) {
   return locale === "de"
@@ -87,7 +87,9 @@ export default function DocsWindowsFileTranscription({ locale = "en" }: { locale
         <p>
           {isDe
             ? "Die Sprecher erkennt ein Plugin auf deinem PC: Installiere NVIDIA Nemotron Diarization unter Einstellungen > Plugins entdecken und lade sein Modell (etwa 400 MB) auf der Seite des Plugins herunter. Es erkennt bis zu 8 Sprecher in Aufnahmen bis 60 Minuten und läuft auf der CPU oder einer DirectML-Grafikkarte. Für die Sprechererkennung verlässt das Audio den PC nicht. Transkribierst du mit einem Cloud-Modell, geht das Audio dafür an dessen Anbieter. Nur mit einem lokalen Transkriptionsmodell bleibt alles auf dem PC."
-            : "A plugin on your PC detects the speakers: install NVIDIA Nemotron Diarization under Settings > Discover plugins and download its model (about 400 MB) on the plugin's page. It detects up to 8 speakers in recordings of up to 60 minutes and runs on the CPU or a DirectML graphics card. For speaker detection, the audio never leaves the PC. If you transcribe with a cloud model, the audio goes to its provider for that. Everything stays on the PC only with a local transcription model."}
+            : "A plugin on your PC detects the speakers: install NVIDIA Nemotron Diarization under Settings > Discover plugins and download its model (about 400 MB) on the plugin's page. It detects up to 8 speakers in recordings of up to 60 minutes and runs on the CPU or a DirectML graphics card. For speaker detection, the audio never leaves the PC. If you transcribe with a cloud model, the audio goes to its provider for that. Everything stays on the PC only with a local transcription model."}{" "}
+          {isDe ? "Mehr dazu steht auf der Add-on-Seite " : "For details, see the add-on page "}
+          <a href={localePath(locale, "/addons/nemotron-diarization")}>NVIDIA Nemotron Diarization</a>.
         </p>
         <p>
           {isDe
