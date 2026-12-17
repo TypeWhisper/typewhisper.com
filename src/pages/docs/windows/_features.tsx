@@ -133,6 +133,10 @@ export default function DocsWindowsFeatures({ locale = "en" }: { locale?: Locale
             ? "Für ein anderes Spiel wählst du +, startest das Spiel und stellst ein: „Programmname“, „Chat öffnen mit“ (die Taste, mit der das Spiel seinen Chat öffnet), „Mit Enter senden“, „Längste Nachricht“ und „Meine Nachrichten übersetzen in“. Ohne Add-on erkennt TypeWhisper nicht, ob der Chat offen ist, und die Taste würde einen offenen Chat schließen. Starte das Diktat dort also mit geschlossenem Chat. Jedes Spiel lässt sich ausschalten, ohne es zu entfernen; TypeWhisper fügt dann wie in jede andere App ein."
             : "For another game, select +, start the game, and set Program name, Open the chat with (the key the game opens its chat with), Send with Enter, Longest message, and Translate my messages into. Without an add-on, TypeWhisper cannot tell whether the chat is open, and the key would close an open chat, so start dictating there with the chat closed. Each game can be turned off without removing it; TypeWhisper then pastes into it as into any other app."}
         </p>
+        <p>
+          {isDe ? "Alle Einstellungen beschreibt die Add-on-Seite " : "For all settings, see the add-on page "}
+          <a href={localePath(locale, "/addons/games")}>Games</a>.
+        </p>
       </DocsSection>
 
       <DocsSection

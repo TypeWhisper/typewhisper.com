@@ -187,15 +187,16 @@ test("Windows screenshots cover every documented add-on that has a settings dial
   const windowsScreenshotIds = new Set(screenshotManifest.windows);
   const germanScreenshotIds = new Set(screenshotManifest.windowsLocalized.de);
 
-  assert.equal(windowsAddons.length, 39);
+  assert.equal(windowsAddons.length, 43);
   assert.equal(windowsScreenshotIds.size, 38);
   // Qwen3 ASR (Local) replaced the Qwen3 STT plugin of the old capture and has none yet.
+  // The four Windows-only plugins need a capture from a Windows PC.
   assert.deepEqual(
     windowsAddons
       .filter(({ id }) => !windowsScreenshotIds.has(id))
       .map(({ slug }) => slug)
       .sort(),
-    ["qwen3-asr"],
+    ["games", "github-copilot", "nemotron-diarization", "qwen3-asr", "voxtral-local"],
   );
   assert.equal(germanScreenshotIds.size, 38);
   assert.deepEqual(
@@ -203,7 +204,7 @@ test("Windows screenshots cover every documented add-on that has a settings dial
       .filter(({ id }) => !germanScreenshotIds.has(id))
       .map(({ slug }) => slug)
       .sort(),
-    ["qwen3-asr"],
+    ["games", "github-copilot", "nemotron-diarization", "qwen3-asr", "voxtral-local"],
   );
 
   for (const id of windowsScreenshotIds) {
