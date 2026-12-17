@@ -76,7 +76,7 @@
   "features.android.transcription.description": "Transcribe audio and video files with subtitles, watch folders for new recordings, and find every dictation again in the History.",
   "premiumFeatures.eyebrow": "Premium features",
   "premiumFeatures.title": "Cloud sync and a dictionary that learns.",
-  "premiumFeatures.subtitle": "Premium keeps your dictionary and snippets in sync, learns from your corrections, and adds Meeting Automation on macOS.",
+  "premiumFeatures.subtitle": "Premium keeps your dictionary and snippets in sync and learns from your corrections. It adds Meeting Automation on macOS, and Ask History and speaker transcripts on Windows.",
   "premiumFeatures.screenshotAlt": "TypeWhisper Premium settings with correction learning and Cloud Folder Sync",
   "premiumFeatures.mac.sync.caption": "Sync Dictionary & Snippets: Cloud Folder mode with Dropbox as provider, folder, last sync, and devices",
   "premiumFeatures.mac.dictionary.caption": "Learn from Corrections: switched on, with the latest activity and correction examples such as “teh”\u00a0→\u00a0“the”",

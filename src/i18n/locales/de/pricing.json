@@ -43,6 +43,8 @@
   "pricing.commercial.priceNote": "Für Premium-Sync, Lernen aus Korrekturen, Nicht-GPL-Bedingungen, Beschaffung und Support.",
   "pricing.commercial.feature.sameFeatures": "Wörterbuch & Snippets synchronisieren, auf all deinen Geräten",
   "pricing.commercial.feature.proprietary": "Aus Korrekturen lernen bei wiederkehrenden Bearbeitungen",
+  "pricing.commercial.feature.askHistory": "Fragen zum Verlauf für deine Diktate und Aufnahmen unter Windows und auf iPhone, iPad und Android",
+  "pricing.commercial.feature.speakers": "Sprechererkennung für Aufnahmen und Dateien unter Windows und auf Android",
   "pricing.commercial.feature.devices": "Bis zu {individual}, {team} oder {enterprise} Geräte, mehr auf Anfrage",
   "pricing.commercial.feature.priority": "Alternative Bedingungen und Priority-Support",
   "pricing.commercial.feature.payWhatYouWant": "Zahl was du willst, ab dem angegebenen Preis",
