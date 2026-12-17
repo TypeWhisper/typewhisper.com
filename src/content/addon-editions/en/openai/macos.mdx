@@ -1,7 +1,7 @@
 ---
 familySlug: "openai"
 platform: "mac"
-version: "1.5.0"
+version: "1.5.1"
 description: "OpenAI for transcription, ChatGPT workflows, and text-to-speech with an API key or ChatGPT login."
 id: "com.typewhisper.openai"
 minAppVersion: "1.8.3"
@@ -12,12 +12,15 @@ requirements:
 highlights:
   - "Cloud speech-to-text processing"
   - "LLM provider for workflow prompts"
+  - "Prompts run on GPT-6 Astra, Luna and Sol, GPT-6.1 Sol and Terra, GPT-6.2 Astra and Sol and their healthcare variants; before 1.5.1 they failed with HTTP 400"
+  - "Reasoning Effort offers the levels each GPT-6 model accepts: Low to Maximum on all of them, and also None on GPT-6 Luna, GPT-6 Sol and GPT-6.1 Terra; GPT-6 models use OpenAI's default temperature"
+  - "A prompt to GPT-5 or GPT-6 that stalls ends after the first 2-minute timeout, so the dictation falls back to the next LLM provider or inserts the unprocessed transcript sooner; a reply OpenAI stopped early reports an error instead of being inserted"
   - "Text-to-speech through OpenAI's Realtime API with gpt-realtime-2.1-mini and 10 voices, before OpenAI shuts down gpt-4o-mini-tts on January 6, 2027; the voice instructions change only how the text is spoken"
   - "Whisper 1, GPT-4o Transcribe and GPT-4o Mini Transcribe leave the model list on February 26, 2027, when OpenAI shuts them down; a saved one then uses GPT Transcribe"
   - "Real-time transcription while recording"
 configuration:
   - "Configure connection method, models, transcription context, live delay, reasoning, temperature, voice, and voice instructions"
 sourceUrl: "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/OpenAIPlugin"
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-openai-v1.5.0"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-openai-v1.5.1"
 processing: "cloud"
 ---

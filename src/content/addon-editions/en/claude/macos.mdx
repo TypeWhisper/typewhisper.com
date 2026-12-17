@@ -1,13 +1,13 @@
 ---
 familySlug: "claude"
 platform: "mac"
-version: "1.1.2"
+version: "1.2.0"
 description: "Anthropic Claude for workflows, with dynamic model selection, reasoning effort, prompt caching and temperature controls."
 id: "com.typewhisper.claude"
-minAppVersion: "1.7.0"
+minAppVersion: "1.8.1"
 minOsVersion: "14.0"
 requirements:
-  - "TypeWhisper 1.7.0 or newer"
+  - "TypeWhisper 1.8.1 or newer"
   - "macOS 14.0 or newer"
 highlights:
   - "LLM provider for workflow prompts"
@@ -16,6 +16,8 @@ highlights:
   - "Prompt caching of the system prompt for 5 minutes (default) or 1 hour, so repeated requests cost less"
   - "Optional retry on a fallback model when Anthropic's safety checks decline a request to Claude Opus 5.5, Opus 5, Sonnet 5.5 or Fable 5.1"
   - "A reply cut off at the output token limit or declined by Claude reports an error instead of inserting incomplete text"
+  - "An API key that belongs to no workspace shows the hint “This API key isn't assigned to a workspace. In the Claude Console, create a key in a workspace such as Default.” instead of “Claude rejected the request”"
+  - "Replies report their token usage, which the History details show"
   - "Provider-default or custom temperature controls"
   - "Support for parallel hedged LLM requests"
 configuration:
@@ -24,6 +26,6 @@ configuration:
   - "Under Advanced, choose the reasoning effort, prompt caching and the fallback model retry, and see the tokens of the last request"
   - "Use the provider default or set a custom temperature"
 sourceUrl: "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/ClaudePlugin"
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-claude-v1.1.2"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-claude-v1.2.0"
 processing: "cloud"
 ---

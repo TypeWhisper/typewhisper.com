@@ -135,9 +135,9 @@ test("Vercel AI Gateway has a source-checked macOS page in both locales", async 
   await expect(page.locator("body")).toContainText(
     "It does not stream partial text while you speak.",
   );
-  await expect(page.getByRole("link", { name: "Release 1.0.4" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Release 1.0.6" })).toHaveAttribute(
     "href",
-    "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-vercel-ai-gateway-v1.0.4",
+    "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-vercel-ai-gateway-v1.0.6",
   );
   await expect(page.getByRole("link", { name: "Source Code" })).toHaveAttribute(
     "href",

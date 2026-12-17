@@ -40,7 +40,7 @@ xAI / Grok adds Grok-powered cloud speech-to-text, prompt processing, and text-t
 | --- | --- | --- |
 | **API Key** | Stores and validates the xAI API key used by STT, LLM, and TTS features. | Paste an xAI API key, then wait for **Valid API Key** before using the provider. |
 | **Transcription model** | Uses xAI's Grok Speech to Text model. | TypeWhisper sends audio to `grok-stt`. |
-| **Language** | Comes from the TypeWhisper profile or request context. | Set a profile language such as `en` or `de` to pass a language hint. |
+| **Language** | Comes from the TypeWhisper profile or request context. From version 1.1.1 on Mac, the spoken language picker offers the 38 languages xAI documents, 13 more than before: Bosnian, Bulgarian, Cantonese, Catalan, Chinese, Croatian, Finnish, Greek, Hungarian, Norwegian Bokmål, Slovak, Ukrainian and Urdu. | Set a profile language such as `en` or `de` to pass a language hint. Select Urdu to send `language=ur`, which xAI documents as a bias toward that language when the audio is ambiguous. |
 
 The plugin supports streaming transcription and falls back to the REST endpoint if streaming fails. xAI takes streamed audio at real-time pace, so on Mac, recordings and files longer than five minutes go straight to the REST endpoint, which transcribes them much faster and returns word timings. Dictations and shorter files keep the stream and its live text. Translation is not supported by the xAI STT provider.
 

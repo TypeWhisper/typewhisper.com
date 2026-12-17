@@ -78,6 +78,11 @@ export const en: IosDocPage = {
       bullets: [
         "The close button next to the bubble cancels the recording.",
         "If the field changed or could not accept text, the dictation waits and the bubble shows a paste symbol. Tap the bubble in a text field to insert it, or tap the close button to discard it.",
+        "For 10 seconds after an insertion, a pencil next to the bubble opens Correct last dictation. Change a misheard word and tap Save and copy: the text in the field is replaced if the field is unchanged, History is updated, and a single replaced word is saved to the Dictionary as a correction.",
+        "While a model on your phone transcribes, the bubble shows the elapsed time. For a slow model it adds “Slow model on this device” with Models, which opens the speech recognition settings.",
+        "In phone fields, dictated number words become digits, as with the keyboard.",
+        "The bubble also appears on editors that Android does not report as text fields, such as the note body in Samsung Notes, while the keyboard is connected to them. On fields without a cursor it only appears while the keyboard is open.",
+        "The accessibility shortcut TypeWhisper dictation starts and stops a dictation into the field the bubble is on. See Quick dictation and Inbox.",
         "The bubble does not appear in TypeWhisper itself, in password and sensitive fields, on the lock screen, or while you dictate in the app or keyboard. The screen stays on while the bubble records. If it turns off anyway, the recording stops and is transcribed, and the bubble's paste button inserts it in a text field.",
       ],
       image: {
@@ -94,7 +99,7 @@ export const en: IosDocPage = {
         "Space after dictation: shared with the TypeWhisper keyboard.",
         "Appearance: Size Small, Medium or Large, Transparency up to 60% and Reset position. Transparency applies while idle; recording, processing and pending text stay fully visible.",
         "While recording: Left of the bubble and Right of the bubble each show Nothing, Time, Level, Profile or Engine. A preview shows the result.",
-        "Show live text shows what you say next to the bubble. Nemotron Live streams it; other engines on this device recognize the last seconds again every 3 seconds, which uses more battery. Cloud engines show no live text, so your audio is not uploaded more than once.",
+        "Show live text shows what you say next to the bubble. Nemotron Live and cloud engines with Live transcription stream it; other engines on this device recognize the last seconds again every 3 seconds, which uses more battery. Other cloud engines show no live text, so your audio is not uploaded more than once.",
         "Engine for live text: Same as for dictation, or another engine on this device that is already downloaded. Live text size: Small, Medium or Large.",
       ],
     },
@@ -201,6 +206,11 @@ export const de: IosDocPage = {
       bullets: [
         "Die Schließen-Taste neben der Bubble bricht die Aufnahme ab.",
         "Hat sich das Feld geändert oder konnte es keinen Text annehmen, wartet das Diktat, und die Bubble zeigt ein Einfügen-Symbol. Tippe in einem Textfeld auf die Bubble, um es einzufügen, oder auf die Schließen-Taste, um es zu verwerfen.",
+        "10 Sekunden lang nach dem Einfügen öffnet ein Stift neben der Bubble Letztes Diktat korrigieren. Ändere ein falsch verstandenes Wort und tippe auf Speichern und kopieren: Der Text im Feld wird ersetzt, wenn sich das Feld nicht geändert hat, der Verlauf wird aktualisiert, und ein einzelnes ersetztes Wort landet als Korrektur im Wörterbuch.",
+        "Solange ein Modell auf dem Handy transkribiert, zeigt die Bubble die bisherige Dauer. Bei einem langsamen Modell kommt „Langsames Modell auf diesem Gerät“ mit Modelle dazu; das öffnet die Einstellungen der Spracherkennung.",
+        "In Telefonfeldern werden diktierte Zahlwörter zu Ziffern, wie bei der Tastatur.",
+        "Die Bubble erscheint auch an Editoren, die Android nicht als Textfeld meldet, etwa am Notiztext in Samsung Notes, solange die Tastatur mit ihnen verbunden ist. An Feldern ohne Cursor erscheint sie nur, während die Tastatur offen ist.",
+        "Der Bedienungshilfen-Kurzbefehl TypeWhisper-Diktat startet und stoppt ein Diktat in das Feld, an dem die Bubble steht. Mehr dazu unter Schnelldiktat und Inbox.",
         "Die Bubble erscheint nicht in TypeWhisper selbst, in Passwortfeldern und als sensibel markierten Feldern, auf dem Sperrbildschirm und nicht, während du in der App oder mit der Tastatur diktierst. Während die Bubble aufnimmt, bleibt der Bildschirm an. Geht er trotzdem aus, endet die Aufnahme und wird transkribiert; mit der Einfügen-Schaltfläche der Bubble übernimmst du sie in ein Textfeld.",
       ],
       image: {
@@ -217,7 +227,7 @@ export const de: IosDocPage = {
         "Leerzeichen nach dem Diktat: gilt gemeinsam für Bubble und TypeWhisper-Tastatur.",
         "Darstellung: Größe Klein, Mittel oder Groß, Transparenz bis 60 % und Position zurücksetzen. Die Transparenz gilt im Ruhezustand; Aufnahme, Verarbeitung und ausstehender Text bleiben vollständig sichtbar.",
         "Während der Aufnahme: Links neben der Bubble und Rechts neben der Bubble zeigen jeweils Nichts, Zeit, Pegel, Profil oder Engine. Eine Vorschau zeigt das Ergebnis.",
-        "Live-Text anzeigen zeigt neben der Bubble, was du gerade sagst. Nemotron Live liefert den Text direkt; andere Engines auf diesem Gerät erkennen die letzten Sekunden alle 3 Sekunden neu, das braucht mehr Akku. Cloud-Engines zeigen keinen Live-Text, damit dein Audio nicht mehrfach hochgeladen wird.",
+        "Live-Text anzeigen zeigt neben der Bubble, was du gerade sagst. Nemotron Live und Cloud-Engines mit Live-Transkription liefern den Text direkt; andere Engines auf diesem Gerät erkennen die letzten Sekunden alle 3 Sekunden neu, das braucht mehr Akku. Andere Cloud-Engines zeigen keinen Live-Text, damit dein Audio nicht mehrfach hochgeladen wird.",
         "Engine für den Live-Text: Wie beim Diktat oder eine andere, bereits geladene Engine auf diesem Gerät. Größe des Live-Texts: Klein, Mittel oder Groß.",
       ],
     },
