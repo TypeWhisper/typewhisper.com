@@ -165,7 +165,7 @@ for (const locale of ["en", "de"]) {
     );
   });
 
-  test(`${locale}: pricing lists Ask History among the commercial features`, async ({
+  test(`${locale}: pricing lists Ask History and speaker detection among the commercial features`, async ({
     page,
   }) => {
     await page.goto(`/${locale}/pricing/`);
@@ -174,8 +174,13 @@ for (const locale of ["en", "de"]) {
     );
     await expect(features.nth(2)).toHaveText(
       locale === "de"
-        ? "Fragen zum Verlauf für deine Diktate und Aufnahmen auf Mac, iPhone, iPad und Android"
-        : "Ask History for questions about your dictations and recordings on Mac, iPhone, iPad, and Android",
+        ? "Fragen zum Verlauf für deine Diktate und Aufnahmen auf Mac, Windows, iPhone, iPad und Android"
+        : "Ask History for questions about your dictations and recordings on Mac, Windows, iPhone, iPad, and Android",
+    );
+    await expect(features.nth(3)).toHaveText(
+      locale === "de"
+        ? "Sprechererkennung für Aufnahmen und Dateien unter Windows und auf Android"
+        : "Speaker detection for recordings and files on Windows and Android",
     );
   });
 
