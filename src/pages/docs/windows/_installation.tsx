@@ -238,7 +238,14 @@ export default function DocsWindowsInstallation({
               : " folder starts with an empty profile. To take your existing profile along, quit TypeWhisper and copy the contents of "}
             <code>%LOCALAPPDATA%\TypeWhisper-WinUI</code>
             {isDe ? " nach " : " into "}
-            <code>Data</code>.
+            <code>Data</code>
+            {isDe
+              ? ". Kommst du von der Microsoft-Store-Version, kopiere stattdessen den Inhalt des "
+              : ". If you come from the Microsoft Store edition, copy the contents of the "}
+            <a href="#data-and-uninstall">
+              {isDe ? "Profilordners im Paketordner der App" : "profile folder inside the app's package folder"}
+            </a>
+            {isDe ? ", bevor du sie deinstallierst." : " instead, before you uninstall it."}
           </li>
           <li>
             {isDe

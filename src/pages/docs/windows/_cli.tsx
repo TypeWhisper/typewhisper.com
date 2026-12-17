@@ -223,7 +223,8 @@ source <(typewhisper completions bash)
 # zsh: add to ~/.zshrc after compinit
 source <(typewhisper completions zsh)
 # fish: save once
-typewhisper completions fish > ~/.config/fish/completions/typewhisper.fish`}
+mkdir -p $__fish_config_dir/completions
+typewhisper completions fish > $__fish_config_dir/completions/typewhisper.fish`}
         />
         <p>
           {withCode(

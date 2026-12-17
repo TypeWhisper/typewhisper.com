@@ -355,8 +355,17 @@ test.describe("Windows documentation", () => {
       );
       await expect(models).toContainText('--data-binary "@-"');
       await expect(models).toContainText(
-        '"http://localhost:8978/v1/models?engine=sherpa-onnx&model=canary-180m-flash"',
+        '"http://localhost:$($discovery.port)/v1/models?engine=sherpa-onnx&model=canary-180m-flash"',
       );
+      // From 1.3 the token is required by default, so every example sends it.
+      const examples = page.locator("pre", { hasText: "curl.exe" });
+      await expect(examples).toHaveCount(4);
+      for (const example of await examples.allTextContents()) {
+        if (example.includes("/v1/status")) continue;
+        expect(example.split('Authorization: Bearer $($discovery.token)').length).toBe(
+          example.split("curl.exe").length,
+        );
+      }
       await expect(models).toContainText('"status": "ready"');
       await expect(models).toContainText(text.managed);
       await expect(

@@ -116,8 +116,8 @@ export default function DocsWindowsAPI({ locale = "en" }: { locale?: Locale }) {
         <p>
           {withCode(
             isDe
-              ? "Ab TypeWhisper 1.3 ist „API-Token verlangen“ standardmäßig eingeschaltet. Ohne Token antworten nur `GET /v1/status` und die eingebaute Referenz unter `/docs`, die „Dokumentation öffnen“ im Browser zeigt. Sende das Token bei allen anderen API-Anfragen als Bearer-Token oder im Header `X-TypeWhisper-API-Token`; „API-Token kopieren“ in den Einstellungen kopiert es. Die CLI und die Raycast-Erweiterung lesen das Token selbst aus `api-discovery.json`. In der Browser-Erweiterung fügst du es in ihren Einstellungen ein."
-              : "From TypeWhisper 1.3, Require API token is on by default. Without the token, only `GET /v1/status` and the built-in reference at `/docs` answer, which Open documentation shows in your browser. Send the token with every other API request as a bearer token or in the `X-TypeWhisper-API-Token` header; Copy API token in the settings copies it. The CLI and the Raycast extension read the token from `api-discovery.json` by themselves. The browser extension needs it pasted into its settings.",
+              ? "Ab TypeWhisper 1.3 ist „API-Token verlangen“ standardmäßig eingeschaltet. Ohne Token antworten nur `GET /v1/status` und die eingebaute Referenz unter `/docs`, die „Dokumentation öffnen“ im Browser zeigt. Sende das Token bei allen anderen API-Anfragen als Bearer-Token oder im Header `X-TypeWhisper-API-Token`; „API-Token kopieren“ in den Einstellungen kopiert es. Die Beispiele auf dieser Seite lesen Token und Port aus `api-discovery.json` der Direktinstallation; bei der Store-Version passt du den Pfad an. Die CLI und die Raycast-Erweiterung lesen das Token selbst aus `api-discovery.json`. In der Browser-Erweiterung fügst du es in ihren Einstellungen ein."
+              : "From TypeWhisper 1.3, Require API token is on by default. Without the token, only `GET /v1/status` and the built-in reference at `/docs` answer, which Open documentation shows in your browser. Send the token with every other API request as a bearer token or in the `X-TypeWhisper-API-Token` header; Copy API token in the settings copies it. The examples on this page read the token and port from the `api-discovery.json` of the direct download; for the Store edition, change the path. The CLI and the Raycast extension read the token from `api-discovery.json` by themselves. The browser extension needs it pasted into its settings.",
           )}
         </p>
         <DocsCode
@@ -159,7 +159,9 @@ curl.exe -H "Authorization: Bearer $($discovery.token)" "http://localhost:$($dis
         <DocsCode
           locale={locale}
           lang="powershell"
-          code={`curl.exe -X POST http://localhost:8978/v1/transcribe \`
+          code={`$discovery = Get-Content "$env:LOCALAPPDATA\\TypeWhisper-WinUI\\api-discovery.json" | ConvertFrom-Json
+curl.exe -X POST "http://localhost:$($discovery.port)/v1/transcribe" \`
+  -H "Authorization: Bearer $($discovery.token)" \`
   -F "file=@recording.wav" \`
   -F "language_hint=de" \`
   -F "language_hint=en" \`
@@ -205,16 +207,21 @@ curl.exe -H "Authorization: Bearer $($discovery.token)" "http://localhost:$($dis
         <DocsCode
           locale={locale}
           lang="powershell"
-          code={`'{"engine":"sherpa-onnx","model":"parakeet-tdt-0.6b"}' |
-  curl.exe -X POST http://localhost:8978/v1/models/load \`
+          code={`$discovery = Get-Content "$env:LOCALAPPDATA\\TypeWhisper-WinUI\\api-discovery.json" | ConvertFrom-Json
+
+'{"engine":"sherpa-onnx","model":"parakeet-tdt-0.6b"}' |
+  curl.exe -X POST "http://localhost:$($discovery.port)/v1/models/load" \`
+    -H "Authorization: Bearer $($discovery.token)" \`
     -H "Content-Type: application/json" --data-binary "@-"
 
 '{"engine":"sherpa-onnx"}' |
-  curl.exe -X POST http://localhost:8978/v1/models/unload \`
+  curl.exe -X POST "http://localhost:$($discovery.port)/v1/models/unload" \`
+    -H "Authorization: Bearer $($discovery.token)" \`
     -H "Content-Type: application/json" --data-binary "@-"
 
 curl.exe -X DELETE \`
-  "http://localhost:8978/v1/models?engine=sherpa-onnx&model=canary-180m-flash"`}
+  -H "Authorization: Bearer $($discovery.token)" \`
+  "http://localhost:$($discovery.port)/v1/models?engine=sherpa-onnx&model=canary-180m-flash"`}
         />
         <DocsCode
           locale={locale}
