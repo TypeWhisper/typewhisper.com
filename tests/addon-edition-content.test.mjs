@@ -117,7 +117,7 @@ test("every cross-platform add-on has independent localized macOS and Windows ed
   );
 
   assert.deepEqual(deFamilies, enFamilies);
-  assert.equal(deFamilies.length, 36);
+  assert.equal(deFamilies.length, 37);
 
   for (const locale of LOCALES) {
     for (const slug of deFamilies) {
@@ -187,8 +187,8 @@ test("Windows screenshots cover every documented add-on that has a settings dial
   const windowsScreenshotIds = new Set(screenshotManifest.windows);
   const germanScreenshotIds = new Set(screenshotManifest.windowsLocalized.de);
 
-  assert.equal(windowsAddons.length, 43);
-  assert.equal(windowsScreenshotIds.size, 43);
+  assert.equal(windowsAddons.length, 44);
+  assert.equal(windowsScreenshotIds.size, 44);
   assert.deepEqual(
     windowsAddons
       .filter(({ id }) => !windowsScreenshotIds.has(id))
@@ -196,7 +196,7 @@ test("Windows screenshots cover every documented add-on that has a settings dial
       .sort(),
     [],
   );
-  assert.equal(germanScreenshotIds.size, 43);
+  assert.equal(germanScreenshotIds.size, 44);
   assert.deepEqual(
     windowsAddons
       .filter(({ id }) => !germanScreenshotIds.has(id))

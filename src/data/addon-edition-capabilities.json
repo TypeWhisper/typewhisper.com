@@ -123,6 +123,10 @@
     "mac": ["transcription", "tts"],
     "windows": ["transcription", "tts"]
   },
+  "speechify": {
+    "mac": ["transcription"],
+    "windows": ["transcription"]
+  },
   "speechmatics": {
     "mac": ["transcription"],
     "windows": ["transcription"]
