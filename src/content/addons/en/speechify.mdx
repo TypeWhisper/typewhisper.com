@@ -1,0 +1,78 @@
+---
+slug: "speechify"
+name: "Speechify"
+author: "TypeWhisper"
+icon: "AudioWaveform"
+iconUrl: "/brand-logos/speechify/logo-light.svg"
+iconUrlDark: "/brand-logos/speechify/logo-dark.svg"
+description: "Cloud dictation in English with Speechify Homer 1: finished text without filler words, ready right after you stop, with dictionary terms."
+categories:
+  - transcription
+platforms:
+  - mac
+source: "official"
+id: "com.typewhisper.speechify"
+homepage: "https://speechify.ai"
+apiDocsUrl: "https://docs.speechify.ai/build/guides/dictation"
+sourceUrl: "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/SpeechifyPlugin"
+sourceUrls:
+  mac: "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/SpeechifyPlugin"
+screenshotAlt: "Speechify settings in TypeWhisper for macOS: the API key field, the text styles Formal, Casual, Very casual and Word for word, and the option to send the text around the cursor"
+---
+
+## About
+
+Speechify connects TypeWhisper to **Homer 1**, the dictation model of [Speechify](https://speechify.ai). Homer understands English only and writes finished text: it removes filler words and false starts and formats numbers and lists. A word-for-word style keeps everything you said.
+
+In the [TypeWhisper benchmark](https://typewhisper.github.io/typewhisper-benchmark/), Homer 1 placed 25th of 121 models on the English core tests.
+
+This is a cloud engine. Your audio is sent to Speechify for transcription.
+
+## Requirements
+
+The add-on requires **TypeWhisper 1.9.0 or newer** on macOS 14 or later and an **API key from Speechify** for a workspace whose plan includes Dictation. **Send the text around the cursor** requires TypeWhisper 1.9.1 or newer.
+
+Speechify bills each second of audio it receives: $0.45 per hour of audio on the Free and Starter plans. The Free plan runs three dictations at the same time.
+
+## Setup
+
+1. Sign in at [platform.speechify.ai](https://platform.speechify.ai) and create a key under **API Keys** with the `audio:dictation` or `audio:all` scope.
+2. In TypeWhisper, open **Settings > Discover plugins** and install **Speechify**. The add-on then appears in the Settings sidebar, and its page opens.
+3. Paste the key and select **Save**. TypeWhisper checks the key by opening a dictation without audio, which Speechify does not bill, and stores it in the macOS Keychain.
+4. Select **Speechify** as your transcription engine in the dictation settings or in a profile, and set the language to English or to automatic detection.
+
+## Settings
+
+| Setting | What it controls |
+| --- | --- |
+| **API Key** | **Save** checks the key with Speechify and stores a valid one in the macOS Keychain. **Remove** deletes the stored key. |
+| **Text Style** | **Formal** (the default) punctuates and capitalizes fully. **Casual** and **Very casual** keep the text lighter. **Word for word** inserts the plain transcript, with filler words and without formatting. |
+| **Send the text around the cursor** | Off by default. When on, a dictation also sends the app's name, the kind of field and up to 2,000 characters before and after the cursor, so Homer can fit the text to the field. Not available in the Mac App Store edition. |
+
+## Language
+
+Homer 1 transcribes English only. Choose English or automatic detection as the language; with any other language, TypeWhisper shows an error and transcribes nothing. Translation is not supported.
+
+## Transcription
+
+A dictation streams to Speechify while you speak. When you stop, the final text was ready about 0.2 seconds later in our tests. Homer sends little text before the end, so the live preview stays empty in short dictations.
+
+Speechify ends a dictation after five minutes. A longer dictation therefore continues in a new one, at the first pause after four minutes or at the latest after four minutes and 40 seconds, and TypeWhisper joins the texts.
+
+Recordings, audio files and transcribing again from History use the same connection, in parts of up to four and a half minutes. They are sent faster than real time: a 5.5-minute file took about six seconds.
+
+The formatting changes some text on purpose. Formal turns dictated code into code, for example "const base URL equals https colon slash slash api dot example dot com slash v2" into `const baseURL = https://api.example.com/v2`, and writes numbers as digits. **Word for word** keeps the words as spoken.
+
+## Dictionary terms
+
+TypeWhisper sends up to 200 of your dictionary terms, each up to 100 characters, with every dictation. Dictionary corrections from TypeWhisper are applied to the text afterwards.
+
+## Cloud processing and privacy
+
+Audio and dictionary terms are sent to Speechify whenever Speechify is your transcription engine. With **Send the text around the cursor** on, dictations also send the app's name, the kind of field and the text around the cursor. Password fields are never read, and Recorder sessions, live subtitles and files never send this context. Managed settings that keep text away from cloud services turn this off as well.
+
+The API key is stored in the macOS Keychain. The text style and the cursor setting are stored as local plugin settings.
+
+Review Speechify's current privacy terms and pricing before you send confidential recordings.
+
+Sources: [Dictation API](https://docs.speechify.ai/build/guides/dictation), [Pricing](https://speechify.ai/pricing), [macOS plugin source](https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/SpeechifyPlugin)

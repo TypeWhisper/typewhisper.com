@@ -1,0 +1,27 @@
+---
+familySlug: "speechify"
+platform: "mac"
+version: "1.0.0"
+description: "Cloud-Diktat auf Englisch mit Speechify Homer 1: fertiger Text ohne Füllwörter, direkt nach dem Stopp, mit Wörterbuchbegriffen."
+id: "com.typewhisper.speechify"
+minAppVersion: "1.9.0"
+minOsVersion: "14.0"
+requirements:
+  - "TypeWhisper 1.9.0 oder neuer (1.9.1 für den Text um den Cursor)"
+  - "macOS 14.0 oder neuer"
+  - "Ein API-Schlüssel von Speechify mit dem Scope audio:dictation oder audio:all"
+highlights:
+  - "Homer 1 entfernt Füllwörter und Fehlstarts und formatiert Zahlen und Listen"
+  - "Der fertige Text war in unseren Tests etwa 0,2 Sekunden nach dem Stopp da"
+  - "Textstile Formell, Locker und Sehr locker oder Wortgetreu für das reine Transkript"
+  - "Bis zu 200 Wörterbuchbegriffe mit jedem Diktat"
+  - "Optional: der Text um den Cursor, damit Homer den Text an das Feld anpasst"
+  - "Aufnahmen und Dateien gehen über dieselbe Verbindung, in Teilen von bis zu viereinhalb Minuten"
+configuration:
+  - "Speichere, prüfe oder entferne den API-Schlüssel im macOS-Schlüsselbund"
+  - "Wähle einen Textstil"
+  - "Schalte „Text um den Cursor mitsenden“ ein, wenn Homer das Feld sehen soll, in das du diktierst"
+sourceUrl: "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/SpeechifyPlugin"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-speechify-v1.0.0"
+processing: "cloud"
+---
