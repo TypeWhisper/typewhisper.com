@@ -1,0 +1,63 @@
+---
+familySlug: "speechify"
+platform: "windows"
+version: "1.0.0"
+description: "Cloud-Diktat auf Englisch mit Speechify Homer 1: fertiger Text ohne Füllwörter, direkt nach dem Stopp, mit Wörterbuchbegriffen."
+id: "com.typewhisper.speechify"
+minAppVersion: "1.3.1"
+requirements:
+  - "TypeWhisper 1.3.1 oder neuer"
+  - "Windows 10 oder neuer"
+  - "Ein API-Schlüssel von Speechify mit dem Scope audio:dictation oder audio:all"
+  - "TypeWhisper 1.4.0 oder neuer für den Text um den Cursor, derzeit als Daily Build"
+highlights:
+  - "Homer 1 entfernt Füllwörter und Fehlstarts und formatiert Zahlen und Listen"
+  - "Diktate gehen schon beim Sprechen an Speechify, und der fertige Text war in unseren Tests 0,2 bis 0,4 Sekunden nach dem Stopp da"
+  - "Textstile Formell, Locker und Sehr locker oder Wortwörtlich für die Wörter, wie du sie gesagt hast"
+  - "Bis zu 200 Wörterbuchbegriffe mit jedem Diktat und jeder Aufnahme"
+  - "Optional: der Text um den Cursor, damit Homer den Text an das Feld anpasst"
+  - "Aufnahmen und Dateien gehen über dieselbe Verbindung in Teilen von bis zu 270 Sekunden und bekommen das wörtliche Transkript"
+configuration:
+  - "Trag deinen API-Schlüssel von Speechify ein und teste ihn mit „Verbindung prüfen“"
+  - "Wähle einen Textstil und ob der Text um den Cursor mitgehen soll"
+  - "Wähle „Einstellungen speichern“"
+sourceUrl: "https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.Speechify"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-speechify-v1.0.0"
+processing: "cloud"
+---
+
+## Einrichtung
+
+1. Melde dich auf [platform.speechify.ai](https://platform.speechify.ai) an und erstelle unter **API Keys** einen Schlüssel mit dem Scope `audio:dictation` oder `audio:all`.
+2. Öffne in TypeWhisper **Einstellungen > Plugins entdecken** und installiere **Speechify**. Das Add-on erscheint danach in der Seitenleiste der Einstellungen, und seine Seite öffnet sich.
+3. Füge den Schlüssel unter **API-Schlüssel** ein und wähle **Verbindung prüfen**. TypeWhisper öffnet ein Diktat ohne Audio, das Speechify nicht berechnet, und speichert nichts.
+4. Wähle einen **Textstil**, dann **Einstellungen speichern**. Der Schlüssel wird verschlüsselt für dein Windows-Konto gespeichert.
+5. Wähle **Speechify** in den Diktat-Einstellungen oder in einem Workflow als Transkriptions-Engine, und stelle als Sprache Englisch oder die automatische Erkennung ein.
+
+## Einstellungen
+
+| Einstellung | Was sie steuert |
+| --- | --- |
+| **API-Schlüssel** | Der Schlüssel von Speechify. **Verbindung prüfen** testet den eingegebenen Schlüssel, ohne ihn zu speichern. **Gespeicherten Schlüssel entfernen** löscht den gespeicherten Schlüssel. |
+| **Textstil** | **Formell** (Standard) setzt alle Satzzeichen und Großbuchstaben, entfernt Füllwörter und Fehlstarts und formatiert Zahlen und Listen. **Locker** und **Sehr locker** setzen weniger Satzzeichen und Großbuchstaben, wie in Chatnachrichten und kurzen Nachrichten. **Wortwörtlich** fügt die Wörter so ein, wie du sie gesagt hast, mit Satzzeichen und Füllwörtern. |
+| **Text um den Cursor** | **Nicht senden** (Standard) oder **Senden**. Mit **Senden** schickt ein Diktat auch den Namen der App, die Art des Felds und bis zu 2.000 Zeichen vor und nach dem Cursor mit, damit Homer den Text an das Feld anpassen kann. Funktioniert ab TypeWhisper 1.4.0, das es derzeit als Daily Build gibt; in früheren Versionen hat die Einstellung keine Wirkung. |
+
+## Sprache
+
+Homer 1 transkribiert nur Englisch. Eine Diktatsprache wie Englisch (UK) oder die automatische Erkennung funktioniert. Bei jeder anderen Sprache schlägt die Transkription sofort fehl, mit einer Meldung, die das sagt. Übersetzen wird nicht unterstützt.
+
+## Transkription
+
+Ein Diktat geht schon beim Sprechen an Speechify. Nach dem Stopp war der fertige Text in unseren Tests 0,2 bis 0,4 Sekunden später da. Speechify schickt Live-Text nur etwa alle neun Sekunden Sprache, deshalb zeigt ein kurzes Diktat seinen Text erst beim Stoppen.
+
+Speechify beendet ein Diktat nach fünf Minuten. Ein längeres Diktat geht deshalb in einem neuen weiter, in der ersten Pause nach vier Minuten oder spätestens nach vier Minuten und 40 Sekunden, und TypeWhisper fügt die Texte zusammen. Bricht die Live-Verbindung ab oder wird Speechify nicht innerhalb von 12 Sekunden nach dem Stopp fertig, transkribiert TypeWhisper stattdessen die ganze Aufnahme. Ein abgebrochenes Diktat schließt die Verbindung sofort, weil Speechify das empfangene Audio berechnet.
+
+Aufnahmen, Audiodateien, überwachte Ordner und die HTTP-API gehen über dieselbe Verbindung, wenn sie enden, in Teilen von bis zu 270 Sekunden. Sie bekommen immer das wörtliche Transkript, unabhängig vom Textstil. In unseren Tests kamen 270 Sekunden Audio 3,2 Sekunden nach dem letzten gesendeten Audio zurück.
+
+## Wörterbuchbegriffe
+
+TypeWhisper sendet bis zu 200 deiner Wörterbuchbegriffe mit jeweils bis zu 100 Zeichen mit jedem Diktat und jeder Aufnahme. Korrekturen aus dem Wörterbuch von TypeWhisper werden danach auf den Text angewendet.
+
+## Text um den Cursor
+
+Steht **Text um den Cursor** auf **Senden**, schickt ein Diktat, das in das fokussierte Feld schreibt, auch den Namen der App, die Art des Felds (E-Mail, Chat, Suche, Code oder Dokument) und bis zu 2.000 Zeichen vor und nach dem Cursor mit. In einem Passwortfeld gehen nur der Name der App und die Art des Felds mit, nie der Text des Felds. Aufnahmen, Dateien und Workflows, die ihren Text an eine andere App oder eine Aktion schicken, senden diesen Kontext nie. Kann TypeWhisper das Feld nicht innerhalb von zwei Sekunden lesen, geht das Diktat nur mit den Wörterbuchbegriffen hinaus. Der Text wird weder protokolliert noch gespeichert.
