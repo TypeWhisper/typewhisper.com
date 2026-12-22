@@ -58,9 +58,11 @@ All routes exist under both `/en/` and `/de/`.
 | `/{locale}/use-cases/{slug}` | Individual use case pages |
 | `/{locale}/tutorials` | Tutorial videos from the Demo Studio |
 | `/{locale}/tutorials/{slug}` | One tutorial: video, setup steps, link to the docs |
+| `/{locale}/apps` | Overview of all apps: TypeWhisper and SwipeCoach |
+| `/{locale}/apps/swipecoach` | SwipeCoach: product page and help (`#support`) |
 | `/{locale}/changelog` | Release notes |
 | `/{locale}/benchmark` | Speech engine performance comparison |
-| `/{locale}/privacy` | Privacy policy |
+| `/{locale}/privacy` | Privacy policy, including SwipeCoach (`#swipecoach`) |
 | `/{locale}/terms` | Terms of service |
 | `/{locale}/legal-notice` | Legal notice |
 | `/{locale}/support` | Support page |

@@ -1,0 +1,202 @@
+---
+import "@/styles/apps.css";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { ArrowRight, ArrowUpRight, Clock3, Plus } from "lucide-react";
+import { BarMark, PageHead, SectionHead, WaveRule } from "@/components/site";
+import { Screenshot } from "@/components/ui/screenshot";
+import { localePath, screenshotPath, t, type Locale } from "@/i18n/index";
+import { canonicalPath, getLocaleStaticPaths } from "@/lib/locale-routes";
+import { getIosAppStoreUrl, iosVersion } from "@/lib/platform-download";
+import { contactEmail } from "@/lib/pricing";
+import { getSwipeCoachAppStoreUrl } from "@/lib/swipecoach";
+
+interface Props {
+  locale: Locale;
+}
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const { locale } = Astro.props;
+const path = canonicalPath(locale, "/apps/swipecoach");
+const storeUrl = getSwipeCoachAppStoreUrl(locale);
+
+// Each step shows the capture of the same name.
+const steps = ["trace", "recall", "miss"];
+const inside = ["lessons", "languages", "readable", "private"];
+// The App Store entry links this section as #support.
+const help = ["swipe", "language", "introduction", "otherApps", "progress"];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "SwipeCoach",
+  applicationCategory: "EducationalApplication",
+  operatingSystem: "iOS 18+, iPadOS 18+",
+  description: t(locale, "swipecoach.meta.description"),
+  inLanguage: locale,
+  url: `https://www.typewhisper.com${path}`,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+};
+---
+
+<BaseLayout
+  title={t(locale, "swipecoach.meta.title")}
+  description={t(locale, "swipecoach.meta.description")}
+  canonicalPath={path}
+  locale={locale}
+  ogImage={`https://www.typewhisper.com/apps/swipecoach-share-${locale}.png`}
+  structuredData={structuredData}
+>
+  <div class="site-page">
+    <div class="apps-head">
+      <div class="site-wrap">
+        <img src="/apps/swipecoach-icon.webp" alt="" width="256" height="256" class="apps-icon" />
+      </div>
+      <PageHead
+        label="SwipeCoach"
+        title={t(locale, "swipecoach.title")}
+        lede={t(locale, "swipecoach.lede")}
+        meta={t(locale, "swipecoach.facts")}
+      >
+        {storeUrl ? (
+          <a href={storeUrl} class="site-button" target="_blank" rel="noopener noreferrer" data-testid="swipecoach-store">
+            {t(locale, "swipecoach.store")}
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+        ) : (
+          <p class="apps-soon" data-testid="swipecoach-soon">
+            <Clock3 className="size-4" aria-hidden="true" />
+            {t(locale, "swipecoach.soon")}
+          </p>
+        )}
+        <a href="#support" class="site-link">
+          {t(locale, "swipecoach.help.label")}
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </a>
+      </PageHead>
+    </div>
+
+    <section class="site-section site-section--tight-top" data-testid="swipecoach-steps">
+      <div class="site-wrap">
+        <SectionHead
+          label={t(locale, "swipecoach.steps.label")}
+          title={t(locale, "swipecoach.steps.title")}
+          seed={5}
+          reveal={false}
+        />
+        <ol class="site-grid apps-steps">
+          {steps.map((step) => (
+            <li class="site-grid__item">
+              <figure class="site-shot site-shot--phone">
+                <Screenshot
+                  src={screenshotPath(locale, `/screenshots/swipecoach/${step}.webp`)}
+                  alt={t(locale, `swipecoach.steps.${step}.alt`)}
+                  loading="lazy"
+                  sizes="280px"
+                />
+              </figure>
+              <h3 class="site-heading">{t(locale, `swipecoach.steps.${step}.title`)}</h3>
+              <p class="site-text">{t(locale, `swipecoach.steps.${step}.text`)}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="site-section site-section--band">
+      <div class="site-wrap">
+        <WaveRule label={t(locale, "swipecoach.inside.label")} seed={9} />
+        <div class="site-split">
+          <div class="site-split__head">
+            <h2 class="site-title site-title--start">{t(locale, "swipecoach.inside.title")}</h2>
+          </div>
+          <ul class="site-points">
+            {inside.map((item) => (
+              <li class="site-points__item">
+                <BarMark className="site-points__mark" />
+                <div>
+                  <h3 class="site-points__title">{t(locale, `swipecoach.inside.${item}.title`)}</h3>
+                  <p class="site-points__text">{t(locale, `swipecoach.inside.${item}.text`)}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section" data-testid="swipecoach-keyboard">
+      <div class="site-wrap">
+        <WaveRule label={t(locale, "swipecoach.keyboard.label")} seed={13} />
+        <div class="site-split">
+          <div class="site-split__head">
+            <h2 class="site-title site-title--start">{t(locale, "swipecoach.keyboard.title")}</h2>
+          </div>
+          <div>
+            <p class="site-text mt-0">{t(locale, "swipecoach.keyboard.p1")}</p>
+            <p class="site-text">{t(locale, "swipecoach.keyboard.p2")}</p>
+            <div class="site-actions site-actions--start">
+              <a
+                href={getIosAppStoreUrl(locale)}
+                class="site-button site-button--quiet"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-download-social-trigger
+                data-download-platform="ios"
+                data-download-target="ios_app_store"
+                data-download-version={iosVersion ?? undefined}
+                data-tracking-placement="apps"
+              >
+                {t(locale, "swipecoach.keyboard.store")}
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+              <a href={localePath(locale, "/docs/ios/dictation-and-keyboard")} class="site-link">
+                {t(locale, "swipecoach.keyboard.docs")}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="site-section site-section--rule apps-help" data-testid="swipecoach-help">
+      <div class="site-wrap">
+        <WaveRule label={t(locale, "swipecoach.help.label")} seed={17} />
+        <div class="site-split">
+          <div class="site-split__head">
+            <h2 class="site-title site-title--start">{t(locale, "swipecoach.help.title")}</h2>
+          </div>
+          <div>
+            <div>
+              {help.map((item) => (
+                <details class="site-disclosure">
+                  <summary>
+                    {t(locale, `swipecoach.help.${item}.title`)}
+                    <Plus className="size-5" aria-hidden="true" />
+                  </summary>
+                  <div class="site-disclosure__body">
+                    <p>{t(locale, `swipecoach.help.${item}.text`)}</p>
+                  </div>
+                </details>
+              ))}
+            </div>
+            <div class="apps-help__contact">
+              <h3 class="site-heading">{t(locale, "swipecoach.help.contactTitle")}</h3>
+              <p class="site-text">{t(locale, "swipecoach.help.contactText")}</p>
+              <div class="site-actions site-actions--start">
+                <a href={`mailto:${contactEmail}`} class="site-link">{contactEmail}</a>
+                <a href={localePath(locale, "/privacy#swipecoach")} class="site-link">
+                  {t(locale, "swipecoach.help.privacy")}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
