@@ -42,6 +42,8 @@ Nur passende Audiomodelle erscheinen im Transkriptionskatalog. Die macOS-Edition
 
 Ab Version 1.3.1 entfernt die macOS-Edition das Sprecher-Tag, das die Pro-Modelle von Fish Audio (`fish-audio/transcribe-2-pro`, `fish-audio/transcribe-1-pro`) an den Anfang eines Transkripts setzen, etwa `<|speaker:0|>`, und ihre Geräuschhinweise in eckigen Klammern, etwa `[typing sound]`. Text anderer Modelle bleibt so, wie das Modell ihn liefert, samt Klammern.
 
+Ab Version 1.4.0 hat die macOS-Edition unter der LLM-Modellauswahl das Feld **Eigene Modell-ID**. Damit fügst du ein Modell hinzu, das nicht in OpenRouters Liste steht, oder eine Routing-Variante wie `openai/gpt-oss-120b:nitro`, die OpenRouter an die schnellsten Anbieter leitet. Mit `:nitro` oder `:floor` kann OpenRouter einen Request zu einem anderen Preis abrechnen. Eingegebene IDs bleiben beim Aktualisieren der Liste erhalten, und Workflows, die LLM-Fallback-Liste und die HTTP-API bieten sie ebenfalls an. Für das Transkriptionsmodell gibt es dieses Feld nicht.
+
 Der Katalog und dein API-Zugang bestimmen die verfügbaren Modelle. Preis- und Guthabenanzeigen stammen von OpenRouter. Audio beziehungsweise Workflow-Text wird über OpenRouter an den ausgewählten Anbieter gesendet.
 
 ## Reasoning-Aufwand

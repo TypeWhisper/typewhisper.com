@@ -747,6 +747,23 @@ test.describe("premium section", () => {
     expect(Math.abs(second!.x - 176)).toBeLessThanOrEqual(1);
   });
 
+  for (const [locale, lede] of [
+    ["en", "It adds Meeting Automation and Ask History on macOS, and Ask History and speaker transcripts on Windows."],
+    ["de", "Auf macOS kommen die Meeting-Automation und „Fragen zum Verlauf“ dazu, unter Windows „Fragen zum Verlauf“ und Sprechertranskripte."],
+  ] as const) {
+    test(`${locale}: the Premium lede names Ask History for macOS and Windows`, async ({
+      page,
+    }) => {
+      for (const platform of ["mac", "windows"]) {
+        await page.goto(`/${locale}/?platform=${platform}`);
+        const premium = page.getByTestId("premium-features");
+        await premium.scrollIntoViewIfNeeded();
+        await expect(premium).toHaveAttribute("data-platform", platform);
+        await expect(premium.locator(".site-head")).toContainText(lede);
+      }
+    });
+  }
+
   test("macOS stacks text and window on small screens", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/en/?platform=mac");

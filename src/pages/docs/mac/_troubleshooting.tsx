@@ -20,13 +20,7 @@ export default function DocsMacTroubleshooting({
           </strong>{" "}
           {t(locale, "docs.mac.troubleshooting.textInsert.desc1b")}
         </p>
-        <p>
-          {t(locale, "docs.mac.troubleshooting.textInsert.desc2a")}{" "}
-          <strong>
-            {t(locale, "docs.mac.troubleshooting.textInsert.historyEmpty")}
-          </strong>{" "}
-          {t(locale, "docs.mac.troubleshooting.textInsert.desc2b")}
-        </p>
+        <p>{t(locale, "docs.mac.troubleshooting.textInsert.guide")}</p>
 
         <DocsSubheading id="text-not-inserted-fix">
           {t(locale, "docs.mac.troubleshooting.howToFix")}

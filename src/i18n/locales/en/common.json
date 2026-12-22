@@ -81,7 +81,7 @@
   "releaseStatus.ios.intro": "iOS {iosVersion} is available on the App Store.",
   "releaseStatus.ios.detail": "This is the stable release for iPhone and iPad, including the companion Apple Watch app.",
   "releaseStatus.mac.title": "macOS {macSeries}",
-  "releaseStatus.mac.description": "Stable 1.7 direct-download release with iCloud synchronization for History and Inbox, a redesigned History window, file transcription from Finder, spoken submit and Inline Commands for workflows, and expanded plugin capabilities.",
+  "releaseStatus.mac.description": "Stable 1.9 direct-download release with Ask History for Premium, an optional Accessibility permission, API key sync through iCloud Keychain, the Safari extension inside the app, and text and Markdown export in File Transcription.",
   "releaseStatus.mac.download": "Download latest release",
   "releaseStatus.mac.docs": "Read macOS docs",
   "releaseStatus.win.title": "Windows {windowsVersion}",

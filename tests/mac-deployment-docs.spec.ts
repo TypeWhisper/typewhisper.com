@@ -19,6 +19,8 @@ const policyKeys = [
   "AllowedPlugins",
   "AllowPluginDownloads",
   "AllowModelDownloads",
+  "AllowHistoryAsk",
+  "AllowAPIKeySync",
 ];
 
 // Keys the Mac App Store edition ignores and lists as policy problems.
@@ -109,7 +111,7 @@ test.describe("Mac deployment documentation", () => {
       page.getByRole("link", { name: "profile generator", exact: true }),
     ).toHaveAttribute(
       "href",
-      "https://github.com/TypeWhisper/typewhisper-mac/blob/v1.8.0/deployment/macos/make-typewhisper-profile.py",
+      "https://github.com/TypeWhisper/typewhisper-mac/blob/v1.9.0/deployment/macos/make-typewhisper-profile.py",
     );
   });
 

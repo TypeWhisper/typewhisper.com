@@ -174,8 +174,8 @@ for (const locale of ["en", "de"]) {
     );
     await expect(features.nth(2)).toHaveText(
       locale === "de"
-        ? "Fragen zum Verlauf für deine Diktate und Aufnahmen unter Windows und auf iPhone, iPad und Android"
-        : "Ask History for questions about your dictations and recordings on Windows, iPhone, iPad, and Android",
+        ? "Fragen zum Verlauf für deine Diktate und Aufnahmen auf Mac, Windows, iPhone, iPad und Android"
+        : "Ask History for questions about your dictations and recordings on Mac, Windows, iPhone, iPad, and Android",
     );
     await expect(features.nth(3)).toHaveText(
       locale === "de"

@@ -42,6 +42,8 @@ Only compatible audio models appear in the transcription catalog. The macOS edit
 
 From version 1.3.1, the macOS edition removes the speaker tag that Fish Audio's Pro models (`fish-audio/transcribe-2-pro`, `fish-audio/transcribe-1-pro`) put at the start of a transcript, such as `<|speaker:0|>`, and their sound cues in square brackets, such as `[typing sound]`. Text from other models stays as the model returned it, brackets included.
 
+From version 1.4.0, the macOS edition has a **Custom model ID** field below the LLM model picker. It adds a model that OpenRouter's list does not contain, or a routing variant such as `openai/gpt-oss-120b:nitro`, which OpenRouter sends to the fastest providers. With `:nitro` or `:floor`, OpenRouter can bill a request at a different rate. A refresh of the list keeps the IDs you typed, and workflows, the LLM fallback list, and the HTTP API offer them too. The transcription model has no such field.
+
 The catalog and your API access determine available models. Pricing and balance information comes from OpenRouter. Audio or workflow text is sent through OpenRouter to the selected provider.
 
 ## Reasoning effort
