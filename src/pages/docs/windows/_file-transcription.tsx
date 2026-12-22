@@ -4,7 +4,7 @@ import {
   DocsSection,
   DocsSteps,
 } from "@/components/docs/prose";
-import { screenshotPath, t, type Locale } from "@/i18n/index";
+import { localePath, screenshotPath, t, type Locale } from "@/i18n/index";
 
 export function windowsFileTranscriptionHead(locale: Locale) {
   return locale === "de"
@@ -72,6 +72,29 @@ export default function DocsWindowsFileTranscription({ locale = "en" }: { locale
           {isDe
             ? "Automatische Ausgaben unterstützen Markdown, TXT, SRT und VTT. Auch hier benötigen Untertitelformate Zeitstempel-Segmente."
             : "Automated output supports Markdown, TXT, SRT, and VTT. Subtitle formats still require timestamped segments."}
+        </p>
+      </DocsSection>
+
+      <DocsSection
+        id="speakers"
+        title={isDe ? "Sprechertranskripte · Premium" : "Speaker transcripts · Premium"}
+      >
+        <p>
+          {isDe
+            ? "Ab TypeWhisper 1.3 zeigt TypeWhisper, wer in einer transkribierten Datei was gesagt hat. Die Funktion braucht eine kommerzielle Lizenz oder ein Premium-Konto. Schalte in der Datei-Transkription „Sprecher erkennen“ ein und öffne danach „Sprecher…“ beim Ergebnis oder beim Eintrag im Verlauf. Im Fenster benennst du Sprecher, vereinst zwei Sprecher, die dieselbe Person sind, ordnest einzelne Beiträge neu zu, hörst jeden Sprecher an oder spielst nur die Beiträge eines Sprechers ab. Namen und Korrekturen bleiben beim Eintrag."
+            : "From TypeWhisper 1.3, TypeWhisper shows who said what in a transcribed file. The feature needs a commercial license or a Premium account. Turn on Detect speakers in file transcription, then open Speakers… on the result or on the entry in History. In the window, you name speakers, merge two speakers who are the same person, reassign single turns, replay each speaker, or play only one speaker's turns. Names and corrections are kept with the entry."}
+        </p>
+        <p>
+          {isDe
+            ? "Die Sprecher erkennt ein Plugin auf deinem PC: Installiere NVIDIA Nemotron Diarization unter Einstellungen > Plugins entdecken und lade sein Modell (etwa 400 MB) auf der Seite des Plugins herunter. Es erkennt bis zu 8 Sprecher in Aufnahmen bis 60 Minuten und läuft auf der CPU oder einer DirectML-Grafikkarte. Für die Sprechererkennung verlässt das Audio den PC nicht. Transkribierst du mit einem Cloud-Modell, geht das Audio dafür an dessen Anbieter. Nur mit einem lokalen Transkriptionsmodell bleibt alles auf dem PC."
+            : "A plugin on your PC detects the speakers: install NVIDIA Nemotron Diarization under Settings > Discover plugins and download its model (about 400 MB) on the plugin's page. It detects up to 8 speakers in recordings of up to 60 minutes and runs on the CPU or a DirectML graphics card. For speaker detection, the audio never leaves the PC. If you transcribe with a cloud model, the audio goes to its provider for that. Everything stays on the PC only with a local transcription model."}{" "}
+          {isDe ? "Mehr dazu steht auf der Add-on-Seite " : "For details, see the add-on page "}
+          <a href={localePath(locale, "/addons/nemotron-diarization")}>NVIDIA Nemotron Diarization</a>.
+        </p>
+        <p>
+          {isDe
+            ? "Damit sich der Text nach Sprechern aufteilen lässt, muss das Transkriptionsmodell Zeitmarken liefern, etwa Parakeet. Ohne Zeitmarken erkennt TypeWhisper die Sprecher trotzdem und spielt sie ab, teilt den Text aber nicht auf. Bei anderen Verlaufseinträgen erscheint „Sprecher…“, wenn der Verlauf das Audio des Eintrags behält (Einstellungen > Verlauf & Sync > Diktat-Audio behalten) und die Aufnahme höchstens 60 Minuten lang ist."
+            : "To split the text by speaker, the transcription model has to return timestamps, as Parakeet does. Without timestamps, TypeWhisper still detects and plays the speakers but does not split the text. On other History entries, Speakers… appears when History keeps the entry's audio (Settings > History & Sync > Keep dictation audio) and the recording is at most 60 minutes long."}
         </p>
       </DocsSection>
 

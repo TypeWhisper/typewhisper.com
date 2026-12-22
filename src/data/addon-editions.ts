@@ -79,7 +79,6 @@ export const retiredAddonEditions: ReadonlyArray<{
   // TypeWhisper for Windows 1.1 dropped these plugins with the WPF host (typewhisper-win #497).
   { familySlug: "google-cloud-stt", platform: "windows" },
   { familySlug: "live-transcript", platform: "windows" },
-  { familySlug: "microsoft-ai", platform: "windows" },
   { familySlug: "openai-vector-memory", platform: "windows" },
 ];
 

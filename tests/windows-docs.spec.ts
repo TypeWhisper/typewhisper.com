@@ -125,8 +125,11 @@ test.describe("Windows documentation", () => {
         }),
       });
     await expect(onboarding.locator("ol > li")).toHaveCount(4);
+    // The portable section names the same folder, so look in the data section.
     await expect(
-      page.getByText("%LOCALAPPDATA%\\TypeWhisper-WinUI", { exact: true }),
+      page
+        .locator("#data-and-uninstall")
+        .getByText("%LOCALAPPDATA%\\TypeWhisper-WinUI", { exact: true }),
     ).toBeVisible();
     await expect(
       page.getByText(
@@ -213,6 +216,7 @@ test.describe("Windows documentation", () => {
       "SuppressOptionalPrompts",
       "AllowCloudTranscription",
       "AllowCloudTextProcessing",
+      "AllowHistoryAsk",
       "AllowedTranscriptionProviders",
       "AllowedLlmProviders",
       "AllowedPlugins",
@@ -287,8 +291,14 @@ test.describe("Windows documentation", () => {
     ).toHaveCount(0);
 
     await page.goto("/en/docs/windows/cli/");
+    // From 1.3 the CLI no longer falls back to port 8978 without discovery.
     await expect(
-      page.getByText("fallback 8978", { exact: false }).first(),
+      page.getByText("finally uses port 8978", { exact: false }).first(),
+    ).toBeVisible();
+    await expect(
+      page.getByText("TypeWhisper is not running or API server is disabled.", {
+        exact: false,
+      }),
     ).toBeVisible();
     await expect(
       page.getByText("in the profile of the app that installed it", {
@@ -345,8 +355,17 @@ test.describe("Windows documentation", () => {
       );
       await expect(models).toContainText('--data-binary "@-"');
       await expect(models).toContainText(
-        '"http://localhost:8978/v1/models?engine=sherpa-onnx&model=canary-180m-flash"',
+        '"http://localhost:$($discovery.port)/v1/models?engine=sherpa-onnx&model=canary-180m-flash"',
       );
+      // From 1.3 the token is required by default, so every example sends it.
+      const examples = page.locator("pre", { hasText: "curl.exe" });
+      await expect(examples).toHaveCount(4);
+      for (const example of await examples.allTextContents()) {
+        if (example.includes("/v1/status")) continue;
+        expect(example.split('Authorization: Bearer $($discovery.token)').length).toBe(
+          example.split("curl.exe").length,
+        );
+      }
       await expect(models).toContainText('"status": "ready"');
       await expect(models).toContainText(text.managed);
       await expect(

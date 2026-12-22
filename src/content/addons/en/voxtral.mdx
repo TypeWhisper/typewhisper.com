@@ -14,15 +14,17 @@ sourceUrl: "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisper
 sourceUrls:
   mac: "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/VoxtralPlugin"
 id: "com.typewhisper.voxtral"
-version: "1.0.20"
+version: "1.0.21"
 minAppVersion: "1.8.0"
 minOsVersion: "14.0"
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-voxtral-v1.0.20"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-voxtral-v1.0.21"
 ---
 
 ## About
 
 Voxtral brings Mistral's speech recognition model to your Mac via Apple's MLX framework. All processing runs locally with no cloud connection required. Voxtral supports 15 languages and offers real-time streaming transcription.
+
+On Windows, [Voxtral (Local)](/en/addons/voxtral-local/) runs the Mini 4B model on your PC.
 
 For Mistral's cloud transcription with Voxtral Transcribe 3 and Voxtral Realtime, on Mac and Windows, use the [Mistral AI](/en/addons/mistral/) add-on.
 
@@ -37,8 +39,14 @@ For Mistral's cloud transcription with Voxtral Transcribe 3 and Voxtral Realtime
 
 | Model | ID | Size |
 | --- | --- | --- |
-| Voxtral Mini 4B 4-bit | `voxtral-mini-4b-2602-4bit` | ~2.5 GB |
-| Voxtral Mini 4B FP16 | `voxtral-mini-4b-2602-fp16` | ~8 GB |
+| Mini 4B (4-bit) | `voxtral-mini-4b-2602-4bit` | ~2.5 GB |
+| Mini 4B (fp16) | `voxtral-mini-4b-2602-fp16` | ~8 GB |
+
+## Import your own model
+
+Since version 1.0.15, **Import Model…** next to **Model** adds a Voxtral Realtime model that is not in the list. Under **Source**, choose **Hugging Face** and enter the Hugging Face model URL, or **Local Folder** and choose a folder with `config.json`, `tekken.json` and `.safetensors` weights. TypeWhisper keeps its own copy; your original files are not changed. A Hugging Face token is only needed for private or gated models; it is used for this import and is not saved.
+
+The model is checked and loaded before the import completes, and a model of another architecture is rejected. Imported models appear in the model list as **Imported model** with a **Load** button.
 
 ## Configuration
 
@@ -47,5 +55,5 @@ No API key required. Voxtral runs entirely on-device.
 ## Setup
 
 1. In TypeWhisper, open **Settings > Discover plugins** and install **Voxtral**. The add-on then appears in the Settings sidebar, and its page opens.
-2. The model will be downloaded on first use.
+2. The model will be downloaded on first use. If **Auto-unload model** is set to **Immediate**, a downloaded model shows **Loads on demand**: it is loaded for each transcription and unloaded right after.
 3. Select Voxtral as your transcription engine in Settings or in a profile.

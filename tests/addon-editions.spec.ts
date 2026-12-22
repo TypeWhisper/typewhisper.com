@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("add-on platform editions", () => {
-  test("Microsoft AI keeps its macOS guide and forwards the retired Windows edition", async ({
+  test("Microsoft AI has a macOS and a Windows guide", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -23,13 +23,18 @@ test.describe("add-on platform editions", () => {
       "src",
       "/brand-logos/microsoft-ai/logo.svg",
     );
-    await expect(
-      page.getByRole("heading", { level: 2, name: "Available platform" }),
-    ).toBeVisible();
-    await expect(page.getByText("This add-on is currently available for macOS only.", { exact: false })).toBeVisible();
     const cards = page.getByTestId("addon-edition-card");
-    await expect(cards).toHaveCount(1);
-    await expect(cards).toHaveAttribute("data-platform", "mac");
+    await expect(cards).toHaveCount(2);
+    await expect(
+      page
+        .locator('[data-testid="addon-edition-card"][data-platform="windows"]')
+        .getByText("v1.1.0", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page
+        .locator('[data-testid="addon-edition-card"][data-platform="mac"]')
+        .getByText("v1.2.0", { exact: true }),
+    ).toBeVisible();
     await expectNoHorizontalOverflow();
 
     await page.goto("/en/addons/microsoft-ai/macos/");
@@ -47,23 +52,42 @@ test.describe("add-on platform editions", () => {
         'source[srcset="/screenshots/en/plugins/microsoft-ai.webp"]',
       ),
     ).toHaveCount(1);
-    await expect(page.getByText("1.0.0", { exact: true })).toBeVisible();
+    await expect(page.getByText("1.2.0", { exact: true })).toBeVisible();
     await expect(page.locator("body")).toContainText(
-      "up to two hours and up to 300 MB",
+      "in parts of up to one hour",
     );
     await expect(page.locator("body")).toContainText(
       "does not stream partial text",
     );
     await expect(
       page.getByTestId("addon-edition-switcher").locator('a[data-platform="windows"]'),
-    ).toHaveCount(0);
+    ).toHaveCount(1);
     await expectNoHorizontalOverflow();
 
-    await page.goto("/de/addons/microsoft-ai/");
+    await page.goto("/en/addons/microsoft-ai/windows/");
     await expect(
-      page.getByRole("heading", { level: 2, name: "Verfügbare Plattform" }),
+      page.getByRole("heading", { level: 1, name: "Microsoft AI for Windows" }),
     ).toBeVisible();
-    await expect(page.getByText("Dieses Add-on gibt es derzeit nur für macOS.", { exact: false })).toBeVisible();
+    await expect(
+      page.locator(
+        'img[src="/screenshots/windows/plugins/com.typewhisper.microsoft-ai.png"]',
+      ),
+    ).toBeVisible();
+    await expect(page.getByText("1.1.0", { exact: true })).toBeVisible();
+    await expect(page.locator("body")).toContainText(
+      "up to 200 for MAI Transcribe 2",
+    );
+    await expectNoHorizontalOverflow();
+
+    await page.goto("/de/addons/microsoft-ai/windows/");
+    await expect(
+      page.locator(
+        'img[src="/screenshots/windows/plugins/com.typewhisper.microsoft-ai.de.png"]',
+      ),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Einrichtung" }),
+    ).toBeVisible();
 
     await page.goto("/de/addons/microsoft-ai/macos/");
     await expect(
@@ -79,7 +103,6 @@ test.describe("add-on platform editions", () => {
     for (const slug of [
       "google-cloud-stt",
       "live-transcript",
-      "microsoft-ai",
       "openai-vector-memory",
     ]) {
       for (const locale of ["en", "de"] as const) {
@@ -92,11 +115,9 @@ test.describe("add-on platform editions", () => {
       }
     }
 
-    await page.goto("/addons/microsoft-ai/windows/", { waitUntil: "commit" });
-    await expect(page).toHaveURL(/\/(en|de)\/addons\/microsoft-ai\/$/);
-    await expect(
-      page.getByRole("heading", { level: 1, name: "Microsoft AI" }),
-    ).toBeVisible();
+    await page.goto("/addons/live-transcript/windows/", { waitUntil: "commit" });
+    await expect(page).toHaveURL(/\/(en|de)\/addons\/live-transcript\/$/);
+    await expect(page.getByTestId("addon-edition-family")).toBeVisible();
   });
 
   test("the Windows Mistral edition moved from Voxtral to Mistral AI", async ({ page }) => {
@@ -154,7 +175,7 @@ test.describe("add-on platform editions", () => {
     const macCard = page.locator(
       '[data-testid="addon-edition-card"][data-platform="mac"]',
     );
-    await expect(macCard.getByText("v1.0.0", { exact: true })).toBeVisible();
+    await expect(macCard.getByText("v1.1.0", { exact: true })).toBeVisible();
 
     await expect(
       page.locator('[data-testid="addon-edition-card"][data-platform="ios"]'),
@@ -192,7 +213,7 @@ test.describe("add-on platform editions", () => {
     await expect(
       page.getByRole("heading", { level: 2, name: "Setup tutorial" }),
     ).toBeVisible();
-    await expect(page.getByText("1.0.0", { exact: true })).toBeVisible();
+    await expect(page.getByText("1.1.0", { exact: true })).toBeVisible();
 
     await page.goto("/de/addons/meta/macos/");
     await expect(
@@ -329,7 +350,7 @@ test.describe("add-on platform editions", () => {
     await expect(page.locator("body")).toContainText(
       "Safe variants reported for the selected model become its available effort levels on macOS.",
     );
-    await expect(page.getByText("1.1.0", { exact: true })).toBeVisible();
+    await expect(page.getByText("1.1.1", { exact: true })).toBeVisible();
     await expectNoHorizontalOverflow();
 
     await page.goto("/de/addons/authenticated-cli/macos/");
@@ -380,7 +401,7 @@ test.describe("add-on platform editions", () => {
       page.getByRole("heading", { level: 1, name: "Cohere für macOS" }),
     ).toBeVisible();
     await expect(page.getByText("Cloud-Transkription über Cohere Transcribe")).toBeVisible();
-    await expect(page.getByText("1.0.4", { exact: true })).toBeVisible();
+    await expect(page.getByText("1.2.0", { exact: true })).toBeVisible();
     await expect(
       page.locator('img[src="/screenshots/de/plugins/cohere.png"]'),
     ).toBeVisible();
@@ -395,8 +416,8 @@ test.describe("add-on platform editions", () => {
     await page.getByTestId("addon-edition-switcher").locator('a[data-platform="windows"]').click();
     await expect(page).toHaveURL(/\/de\/addons\/cohere\/windows\/$/);
     await expect(page.getByText("LLM-Anbieter für Workflow-Prompts")).toBeVisible();
-    await expect(page.getByText("Cohere Transcribe in 14 Sprachen")).toBeVisible();
-    await expect(page.getByText("1.1.4", { exact: true })).toBeVisible();
+    await expect(page.getByText("Cohere Transcribe 2 in 14 Sprachen")).toBeVisible();
+    await expect(page.getByText("1.2.0", { exact: true })).toBeVisible();
     await expect(
       page.locator(
         'img[src="/screenshots/windows/plugins/com.typewhisper.cohere.de.png"]',
@@ -467,7 +488,7 @@ test.describe("add-on platform editions", () => {
     ).toBeVisible();
     await expect(
       page.getByText(
-        "TypeWhisper 1.8.0 oder neuer · macOS 14.0 oder neuer",
+        "TypeWhisper 1.9.0 oder neuer · macOS 14.0 oder neuer",
         { exact: true },
       ),
     ).toBeVisible();

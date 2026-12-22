@@ -117,7 +117,7 @@ test("every cross-platform add-on has independent localized macOS and Windows ed
   );
 
   assert.deepEqual(deFamilies, enFamilies);
-  assert.equal(deFamilies.length, 33);
+  assert.equal(deFamilies.length, 37);
 
   for (const locale of LOCALES) {
     for (const slug of deFamilies) {
@@ -187,23 +187,22 @@ test("Windows screenshots cover every documented add-on that has a settings dial
   const windowsScreenshotIds = new Set(screenshotManifest.windows);
   const germanScreenshotIds = new Set(screenshotManifest.windowsLocalized.de);
 
-  assert.equal(windowsAddons.length, 36);
-  assert.equal(windowsScreenshotIds.size, 35);
-  // Qwen3 ASR (Local) replaced the Qwen3 STT plugin of the old capture and has none yet.
+  assert.equal(windowsAddons.length, 44);
+  assert.equal(windowsScreenshotIds.size, 44);
   assert.deepEqual(
     windowsAddons
       .filter(({ id }) => !windowsScreenshotIds.has(id))
       .map(({ slug }) => slug)
       .sort(),
-    ["qwen3-asr"],
+    [],
   );
-  assert.equal(germanScreenshotIds.size, 35);
+  assert.equal(germanScreenshotIds.size, 44);
   assert.deepEqual(
     windowsAddons
       .filter(({ id }) => !germanScreenshotIds.has(id))
       .map(({ slug }) => slug)
       .sort(),
-    ["qwen3-asr"],
+    [],
   );
 
   for (const id of windowsScreenshotIds) {
@@ -390,15 +389,15 @@ test("Meta docs link the published Windows and macOS editions on main", async ()
         assert.deepEqual(capabilityMap.meta[platform], ["transcription", "llm"]);
       } else {
         assert.equal(scalar(data, "status"), undefined);
-        assert.equal(scalar(data, "version"), "1.0.0");
+        assert.equal(scalar(data, "version"), "1.1.0");
         assert.equal(scalar(data, "id"), "com.typewhisper.meta");
-        assert.equal(scalar(data, "minAppVersion"), "1.7.0");
+        assert.equal(scalar(data, "minAppVersion"), "1.8.3");
         assert.equal(scalar(data, "minOsVersion"), "14.0");
         assert.equal(
           scalar(data, "sourceUrl"),
           "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/MetaPlugin",
         );
-        assert.match(scalar(data, "releaseUrl"), /plugin-meta-v1\.0\.0$/);
+        assert.match(scalar(data, "releaseUrl"), /plugin-meta-v1\.1\.0$/);
         assert.deepEqual(capabilityMap.meta[platform], ["transcription", "llm"]);
       }
     }
@@ -422,7 +421,7 @@ test("Meta docs link the published Windows and macOS editions on main", async ()
   }
 });
 
-test("Microsoft AI keeps its published macOS 1.0.0 edition", async () => {
+test("Microsoft AI documents macOS 1.2.0 and Windows 1.1.0", async () => {
   for (const locale of LOCALES) {
     const familyContent = await readFile(
       path.resolve(`src/content/addons/${locale}/microsoft-ai.mdx`),
@@ -432,7 +431,7 @@ test("Microsoft AI keeps its published macOS 1.0.0 edition", async () => {
 
     assert.equal(scalar(family, "slug"), "microsoft-ai");
     assert.equal(scalar(family, "name"), "Microsoft AI");
-    assert.deepEqual(list(family, "platforms"), ["mac"]);
+    assert.deepEqual(list(family, "platforms"), ["mac", "windows"]);
     assert.deepEqual(list(family, "categories"), ["transcription"]);
     assert.equal(scalar(family, "version"), undefined);
     assert.equal(scalar(family, "id"), undefined);
@@ -452,19 +451,43 @@ test("Microsoft AI keeps its published macOS 1.0.0 edition", async () => {
 
     assert.equal(scalar(data, "familySlug"), "microsoft-ai");
     assert.equal(scalar(data, "platform"), "mac");
-    assert.equal(scalar(data, "version"), "1.0.0");
+    assert.equal(scalar(data, "version"), "1.2.0");
     assert.equal(scalar(data, "id"), "com.typewhisper.microsoft-ai");
-    assert.equal(scalar(data, "minAppVersion"), "1.7.0");
+    assert.equal(scalar(data, "minAppVersion"), "1.8.3");
     assert.equal(scalar(data, "minOsVersion"), "14.0");
     assert.equal(
       scalar(data, "sourceUrl"),
       "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/MicrosoftAIPlugin",
     );
-    assert.match(scalar(data, "releaseUrl"), /plugin-microsoft-ai-v1\.0\.0$/);
+    assert.match(scalar(data, "releaseUrl"), /plugin-microsoft-ai-v1\.2\.0$/);
     assert.match(guide, /MAI Transcribe 2/);
     assert.match(
       guide,
       locale === "de" ? /^##\s+.*Einrichtung.*$/m : /^##\s+.*Setup.*$/m,
+    );
+
+    // Windows offers only the two documented models, from a fixed list.
+    const windowsContent = await readFile(
+      path.resolve(`src/content/addon-editions/${locale}/microsoft-ai/windows.mdx`),
+      "utf8",
+    );
+    const windows = frontmatter(windowsContent);
+    const windowsGuide = body(windowsContent);
+
+    assert.equal(scalar(windows, "platform"), "windows");
+    assert.equal(scalar(windows, "version"), "1.1.0");
+    assert.equal(scalar(windows, "id"), "com.typewhisper.microsoft-ai");
+    assert.equal(scalar(windows, "minAppVersion"), "1.3.0");
+    assert.equal(
+      scalar(windows, "sourceUrl"),
+      "https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.MicrosoftAi",
+    );
+    assert.match(scalar(windows, "releaseUrl"), /typewhisper-win\/releases\/tag\/plugin-microsoft-ai-v1\.1\.0$/);
+    assert.match(windowsGuide, /MAI Transcribe 2\.5/);
+    assert.match(windowsGuide, /\b200\b/);
+    assert.doesNotMatch(
+      windowsGuide,
+      /MAI Transcribe 1\.5 (?!gibt es nicht|is not offered|wird zu|becomes)/,
     );
   }
 
@@ -483,7 +506,7 @@ test("Microsoft AI keeps its published macOS 1.0.0 edition", async () => {
 
 test("editions that left the Windows catalog leave no Windows page, data, or capture behind", async () => {
   // TypeWhisper for Windows 1.1 dropped these plugins (typewhisper-win #497).
-  const retired = ["google-cloud-stt", "live-transcript", "microsoft-ai", "openai-vector-memory"];
+  const retired = ["google-cloud-stt", "live-transcript", "openai-vector-memory"];
   const editionsSource = await readFile(
     path.resolve("src/data/addon-editions.ts"),
     "utf8",
@@ -562,7 +585,7 @@ test("Authenticated Provider CLI docs cover the published OpenCode editions", as
       const data = frontmatter(content);
       const guide = body(content);
 
-      const version = platform === "mac" ? "1.1.0" : "1.3.5";
+      const version = platform === "mac" ? "1.1.1" : "1.3.5";
 
       assert.equal(scalar(data, "familySlug"), "authenticated-cli");
       assert.equal(scalar(data, "platform"), platform);

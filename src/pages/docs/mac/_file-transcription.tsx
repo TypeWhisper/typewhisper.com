@@ -1,4 +1,9 @@
-import { DocsCallout, DocsFigure, DocsSection } from "@/components/docs/prose";
+import {
+  DocsCallout,
+  DocsFigure,
+  DocsSection,
+  withCode,
+} from "@/components/docs/prose";
 import { screenshotPath, t, type Locale } from "@/i18n/index";
 
 export default function DocsMacFileTranscription({
@@ -22,14 +27,6 @@ export default function DocsMacFileTranscription({
       </DocsSection>
 
       <DocsSection
-        id="export"
-        title={t(locale, "docs.mac.fileTranscription.export.title")}
-      >
-        <p>{t(locale, "docs.mac.fileTranscription.export.desc1")}</p>
-        <p>{t(locale, "docs.mac.fileTranscription.export.desc2")}</p>
-      </DocsSection>
-
-      <DocsSection
         id="watch-folder"
         title={t(locale, "docs.mac.fileTranscription.watchFolder.title")}
       >
@@ -43,6 +40,7 @@ export default function DocsMacFileTranscription({
       >
         <p>{t(locale, "docs.mac.fileTranscription.output.desc1")}</p>
         <p>{t(locale, "docs.mac.fileTranscription.output.desc2")}</p>
+        <p>{withCode(t(locale, "docs.mac.fileTranscription.output.desc3"))}</p>
       </DocsSection>
 
       <DocsSection

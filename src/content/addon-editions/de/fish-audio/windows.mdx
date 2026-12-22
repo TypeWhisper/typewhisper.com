@@ -1,0 +1,55 @@
+---
+familySlug: "fish-audio"
+platform: "windows"
+version: "1.0.0"
+description: "Cloud-Transkription mit Fish Audio: Transcribe 2 Pro für Aufnahmen und Dateien, Transcribe Stream 2 für Live-Diktate, in 29 Sprachen mit Wörterbuchbegriffen."
+id: "com.typewhisper.fish-audio"
+minAppVersion: "1.3.0"
+requirements:
+  - "TypeWhisper 1.3.0 oder neuer"
+  - "Windows 10 oder neuer"
+  - "Ein API-Schlüssel von Fish Audio mit API-Guthaben"
+highlights:
+  - "Live: Diktate gehen beim Sprechen an Transcribe Stream 2, und in unseren Tests war der fertige Text etwa 0,35 Sekunden nach dem Stopp da"
+  - "Nach der Aufnahme: Jede Aufnahme geht beim Stoppen an Transcribe 2 Pro, ohne Vorschau von Fish Audio"
+  - "Aufnahmen, Dateitranskriptionen, überwachte Ordner und die HTTP-API gehen an Transcribe 2 Pro, wenn sie enden, in Teilen von bis zu zehn Minuten"
+  - "29 Sprachen, mit Spracherkennung, wenn keine Sprache eingestellt ist"
+  - "Wörterbuchbegriffe gehen an beide Modelle, und ein Wörterbuch, das für eine Live-Sitzung zu groß ist, erreicht für den fertigen Text trotzdem Transcribe 2 Pro"
+  - "„Verbindung prüfen“ fragt mit dem Schlüssel dein API-Guthaben ab, ohne Audio, und transkribiert nichts"
+configuration:
+  - "Trag deinen API-Schlüssel von Fish Audio ein und teste ihn mit „Verbindung prüfen“"
+  - "Wähle unter „Transkription“ Live oder Nach der Aufnahme"
+  - "Wähle „Einstellungen speichern“"
+sourceUrl: "https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.FishAudio"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-fish-audio-v1.0.0"
+processing: "cloud"
+---
+
+## Einrichtung
+
+1. Melde dich auf [fish.audio](https://fish.audio) an und erstelle unter [API Keys](https://fish.audio/app/api-keys/) einen Schlüssel. Fish Audio zeigt den Schlüssel nur einmal an, kopiere ihn also sofort.
+2. Öffne in TypeWhisper **Einstellungen > Plugins entdecken** und installiere **Fish Audio**. Das Add-on erscheint danach in der Seitenleiste der Einstellungen, und seine Seite öffnet sich.
+3. Füge den Schlüssel unter **API-Schlüssel** ein und wähle **Verbindung prüfen**. TypeWhisper fragt mit dem Schlüssel dein API-Guthaben ab, ohne Audio: Transkribiert und abgerechnet wird nichts.
+4. Wähle unter **Transkription** **Live** oder **Nach der Aufnahme**, dann **Einstellungen speichern**. Der Schlüssel wird verschlüsselt für dein Windows-Konto gespeichert.
+5. Wähle **Fish Audio** in den Diktat-Einstellungen oder in einem Workflow als Transkriptions-Engine.
+
+## Einstellungen
+
+| Einstellung | Was sie steuert |
+| --- | --- |
+| **API-Schlüssel** | Der Schlüssel von Fish Audio. **Verbindung prüfen** testet den eingegebenen Schlüssel, ohne ihn zu speichern. **Gespeicherten Schlüssel entfernen** löscht den gespeicherten Schlüssel. |
+| **Transkription** | **Live** (Standard) streamt Diktate schon während des Sprechens an Transcribe Stream 2 und zeigt die Live-Vorschau von Fish Audio. **Nach der Aufnahme** sendet jede Aufnahme erst nach dem Stoppen an Transcribe 2 Pro, ohne Vorschau von Fish Audio. |
+
+## Transkription
+
+Im Modus **Live** geht ein Diktat in kleinen Stücken an Transcribe Stream 2, während du sprichst, und die Vorschau zeigt den Text, den Fish Audio bis dahin gehört hat. TypeWhisper wartet, bis Fish Audio die Sitzung mit Sprache und Wörterbuchbegriffen gestartet hat, bevor Audio gesendet wird. Nach dem Stoppen war der fertige Text in unseren Tests etwa 0,35 Sekunden später da. Bricht die Live-Verbindung ab oder wird Fish Audio nicht innerhalb von zehn Sekunden fertig, sendet TypeWhisper stattdessen die ganze Aufnahme an Transcribe 2 Pro. Ein abgebrochenes Diktat schließt die Verbindung sofort, weil Fish Audio die Zeit berechnet, in der eine Sitzung offen ist.
+
+Aufnahmen, Audiodateien, überwachte Ordner, die HTTP-API und Diktate ohne Live-Vorschau gehen an Transcribe 2 Pro, wenn sie enden, im Modus **Nach der Aufnahme** auch jedes Diktat. Ein Diktat von 7,5 Sekunden dauerte in unseren Tests etwa zwei Sekunden. Windows sendet das Audio unkomprimiert, deshalb teilt TypeWhisper Aufnahmen über zehn Minuten an Pausen auf.
+
+Chinesischer und japanischer Text wird ohne Leerzeichen verbunden, so wie Fish Audio ihn schreibt.
+
+In unseren Tests schrieb Transcribe 2 Pro deutsche Füllwörter wie „äh“ so, wie sie gesprochen wurden. Das Add-on [Filler Words](/de/addons/filler-words/) entfernt sie.
+
+## Wörterbuchbegriffe
+
+Eine Live-Sitzung nimmt bis zu 100 Begriffe mit bis zu 32 Zeichen an. Hat dein Wörterbuch mehr Begriffe oder einen längeren, zeigt das Diktat trotzdem eine Live-Vorschau aus einer Sitzung ohne Begriffe, und TypeWhisper transkribiert für den fertigen Text danach die ganze Aufnahme mit Transcribe 2 Pro, das bis zu 128 Begriffe annimmt. Der fertige Text braucht dann so lange wie im Modus **Nach der Aufnahme**.

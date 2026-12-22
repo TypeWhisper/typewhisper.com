@@ -997,8 +997,8 @@
   margin-inline: 0;
 }
 
+/* Android and iPhone captures differ in shape; width and height on the image set it. */
 .docs-figure--phone img {
-  aspect-ratio: 1320 / 2868;
   border: 1px solid var(--hairline);
   border-radius: 18px;
 }

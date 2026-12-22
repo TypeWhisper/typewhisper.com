@@ -25,6 +25,10 @@ const phoneScreenshots = [
       en: "TypeWhisper voice keyboard in an iPhone text field",
       de: "TypeWhisper-Diktier-Tastatur in einem iPhone-Textfeld",
     },
+    caption: {
+      en: "TypeWhisper voice keyboard before version 1.3.2. Since 1.3.2, the microphone is at the top right.",
+      de: "TypeWhisper-Diktier-Tastatur vor Version 1.3.2. Seit 1.3.2 sitzt das Mikrofon oben rechts.",
+    },
   },
   {
     filename: "04-history.png",
@@ -66,6 +70,259 @@ const watchScreenshots = [
   },
 ] as const;
 
+// What the App Store release notes of 1.3.2 name, with the guide that explains it.
+// Keep Ready for up to 12 hours, dictation after Send, the Delete key, the two
+// greeting options and Claude are in 1.3.2 without a line in the release notes.
+const newIn132 = [
+  {
+    en: "Cohere Transcribe 2 Nano is the recommended speech recognition for new installations. With Premium it also runs inside the keyboard, so these dictations no longer open the app",
+    de: "Cohere Transcribe 2 Nano ist die empfohlene Spracherkennung für neue Installationen. Mit Premium läuft es auch in der Tastatur, sodass diese Diktate die App nicht mehr öffnen",
+    path: "/docs/ios/dictation-and-keyboard#section-4",
+  },
+  {
+    en: "Transcribe 2 Nano writes your Dictionary terms as you saved them, including rare names it hears differently and your email address",
+    de: "Transcribe 2 Nano schreibt die Begriffe aus deinem Wörterbuch so, wie du sie gespeichert hast, auch seltene Namen, die es anders hört, und deine E-Mail-Adresse",
+    path: "/docs/ios/dictionary-and-snippets#section-1",
+  },
+  {
+    en: "The bottom row has 123, emoji, the space bar, period, and return, and the microphone sits at the top right. Hold the period key for marks such as ? or @",
+    de: "In der unteren Reihe liegen 123, Emoji, Leertaste, Punkt und Zeilenumbruch, das Mikrofon sitzt oben rechts. Halte die Punkttaste für Zeichen wie ? oder @",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
+  },
+  {
+    en: "Hold the space bar to dictate and lift your finger to insert the text",
+    de: "Halte die Leertaste zum Diktieren und heb den Finger, um den Text einzufügen",
+    path: "/docs/ios/dictation-and-keyboard#section-3",
+  },
+  {
+    en: "Tools, the button with four squares, opens Quick Fix, Snippets, Speech Recognition, all formats, and Reply to copied mail. Formats Only in Tools keeps the bar short",
+    de: "„Werkzeuge“, die Taste mit den vier Quadraten, öffnet Schnellkorrektur, Textbausteine, Spracherkennung, alle Formate und „Auf kopierte Mail antworten“. „Formate nur unter Werkzeuge“ hält die Leiste kurz",
+    path: "/docs/ios/dictation-and-keyboard#section-6",
+  },
+  {
+    en: "Dictation follows the keyboard language: with two layouts, it uses the language on the space bar",
+    de: "Das Diktat folgt der Tastatursprache: Mit zwei Layouts nutzt es die Sprache, die auf der Leertaste steht",
+    path: "/docs/ios/dictation-and-keyboard#section-3",
+  },
+  {
+    en: "Keep Ready for Next Dictation lasts up to 12 hours or until you turn it off",
+    de: "„Für nächstes Diktat bereit halten“ gilt bis zu 12 Stunden oder bis zum Ausschalten",
+    path: "/docs/ios/dictation-and-keyboard#section-5",
+  },
+  {
+    en: "Dictation continues after you tap Send in a messenger, and your next words start a new message (Premium)",
+    de: "Das Diktat läuft weiter, wenn du in einem Messenger auf Senden tippst, und deine nächsten Wörter beginnen eine neue Nachricht (Premium)",
+    path: "/docs/ios/dictation-and-keyboard#section-4",
+  },
+  {
+    en: "An emoji key with Recently Used and skin tones, and text replacements from iOS Settings that expand while you type",
+    de: "Eine Emoji-Taste mit „Zuletzt verwendet“ und Hautfarben, und Textersetzungen aus den iOS-Einstellungen, die beim Tippen eingesetzt werden",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
+  },
+  {
+    en: "Swipe and Auto-Correction in Dutch. In Spanish, French, and Italian, missing accents are added and words typed together are split",
+    de: "Wischen und Autokorrektur auf Niederländisch. Auf Spanisch, Französisch und Italienisch ergänzt die Tastatur fehlende Akzente und trennt zusammengetippte Wörter",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
+  },
+  {
+    en: "Capitals while another finger holds Shift, and a Delete key that acts as soon as your finger lands and removes whole words when you hold it",
+    de: "Großbuchstaben, während ein anderer Finger die Umschalttaste hält, und eine Löschtaste, die sofort beim Berühren löscht und beim Halten ganze Wörter entfernt",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
+  },
+  {
+    en: "Settings > Keyboard shows whether the keyboard is on and has Full Access, without opening it",
+    de: "Einstellungen > Tastatur zeigt, ob die Tastatur eingeschaltet ist und vollen Zugriff hat, ohne sie zu öffnen",
+    path: "/docs/ios/dictation-and-keyboard#section-2",
+  },
+  {
+    en: "Remove Comma Between Greeting and Name writes “Hi, Anna” as “Hi Anna”, and Put Greeting and Sign-Off on Their Own Lines lays out a dictation like an email",
+    de: "„Komma zwischen Gruß und Namen entfernen“ schreibt „Hallo, Anna“ als „Hallo Anna“, und „Anrede und Grußformel in eigene Zeilen“ gestaltet ein Diktat wie eine E-Mail",
+    path: "/docs/ios/profiles-and-processing#section-7",
+  },
+  {
+    en: "Claude as a writing service with your own API key",
+    de: "Claude als Schreibdienst mit deinem eigenen API-Schlüssel",
+    path: "/docs/ios/profiles-and-processing#section-4",
+  },
+] as const;
+
+// What the App Store release notes of 1.3.1 name, with the guide that explains it.
+// Live Local in the keyboard, the keyboard setup check, the format chips,
+// Spoken Punctuation, spoken email addresses, Premium
+// without sign-in, Recording Time and full-quality AirPods recording are in
+// 1.3.1 without a line in the release notes.
+const newIn131 = [
+  {
+    en: "Type as You Speak: when the keyboard records by itself, your words appear in the text field while you speak (Premium)",
+    de: "Beim Sprechen schreiben: Nimmt die Tastatur selbst auf, erscheinen deine Wörter schon beim Sprechen im Textfeld (Premium)",
+    path: "/docs/ios/dictation-and-keyboard#section-4",
+  },
+  {
+    en: "Live Local runs inside the keyboard, so these dictations no longer open the app (Premium)",
+    de: "„Live lokal“ läuft in der Tastatur, sodass diese Diktate die App nicht mehr öffnen (Premium)",
+    path: "/docs/ios/dictation-and-keyboard#section-4",
+  },
+  {
+    en: "A keyboard dictation is kept when the keyboard hides or the screen locks: it continues, or waits in History for you to insert it",
+    de: "Ein Diktat in der Tastatur bleibt erhalten, wenn die Tastatur ausgeblendet oder der Bildschirm gesperrt wird: Es läuft weiter oder wartet im Verlauf, bis du es einfügst",
+    path: "/docs/ios/dictation-and-keyboard#section-4",
+  },
+  {
+    en: "The keyboard matches the iOS keyboard, with Classic for the earlier grey look, a number row, symbols on the letter keys, and Dutch and Russian layouts",
+    de: "Die Tastatur passt zur iOS-Tastatur, mit „Klassisch“ für das bisherige graue Aussehen, einer Zahlenreihe, Symbolen auf den Buchstabentasten und Layouts für Niederländisch und Russisch",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
+  },
+  {
+    en: "Typing: Auto-Correction for clear typos, a keyboard that learns where you tap, and Delete that brings back what you typed right after a correction",
+    de: "Tippen: Autokorrektur für eindeutige Tippfehler, eine Tastatur, die lernt, wo du tippst, und Löschen, das direkt nach einer Korrektur zurückbringt, was du getippt hast",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
+  },
+  {
+    en: "Pick the speech recognition for the next dictations right in the keyboard",
+    de: "Die Spracherkennung für die nächsten Diktate direkt in der Tastatur wählen",
+    path: "/docs/ios/dictation-and-keyboard#section-6",
+  },
+  {
+    en: "Formats in the keyboard turn on with a tap and off with a second tap, and apply to one dictation",
+    de: "Formate in der Tastatur schaltest du mit einem Tippen ein und mit einem zweiten wieder aus, und sie gelten für ein Diktat",
+    path: "/docs/ios/dictation-and-keyboard#section-6",
+  },
+  {
+    en: "The keyboard confirms its own setup: Settings > Keyboard shows whether it is waiting, Full Access is off, or the keyboard is ready",
+    de: "Die Tastatur bestätigt ihre Einrichtung selbst: Einstellungen > Tastatur zeigt, ob sie noch wartet, der Vollzugriff deaktiviert oder die Tastatur bereit ist",
+    path: "/docs/ios/dictation-and-keyboard#section-2",
+  },
+  {
+    en: "Cohere Transcribe 2 and Transcribe 2 Nano on the device: more accurate than the earlier Cohere models, with detection of the spoken language, and Nano also dictates from the keyboard",
+    de: "Cohere Transcribe 2 und Transcribe 2 Nano auf dem Gerät: genauer als die früheren Cohere-Modelle, mit Erkennung der gesprochenen Sprache, und mit Nano diktierst du auch über die Tastatur",
+    path: "/docs/ios/profiles-and-processing#section-1",
+  },
+  {
+    en: "AssemblyAI, Deepgram, and Cohere in cloud speech recognition, and the Europe region for OpenAI projects with European data residency",
+    de: "AssemblyAI, Deepgram und Cohere in der Spracherkennung in der Cloud und die Region „Europa“ für OpenAI-Projekte mit europäischer Datenresidenz",
+    path: "/docs/ios/profiles-and-processing#section-1",
+  },
+  {
+    en: "New paragraphs where you pause for two seconds or more, and Share with Timecodes for subtitles as .srt or .vtt",
+    de: "Neue Absätze, wo du zwei Sekunden oder länger pausierst, und „Mit Zeitmarken teilen“ für Untertitel als .srt oder .vtt",
+    path: "/docs/ios/files-history-and-inbox#section-3",
+  },
+  {
+    en: "Spoken Punctuation as an option, and formats that keep the language you dictate in",
+    de: "„Gesprochene Satzzeichen“ als Option und Formate, die bei der Sprache bleiben, in der du diktierst",
+    path: "/docs/ios/profiles-and-processing#section-7",
+  },
+  {
+    en: "Names from Contacts in the Dictionary, spoken email addresses written as addresses, and a Dictionary that no longer learns ordinary words or typos",
+    de: "„Namen aus Kontakten“ im Wörterbuch, gesprochene E-Mail-Adressen als Adressen geschrieben und ein Wörterbuch, das keine gewöhnlichen Wörter oder Tippfehler mehr lernt",
+    path: "/docs/ios/dictionary-and-snippets#section-1",
+  },
+  {
+    en: "Sync with iCloud Keychain brings the API keys of the built-in providers to your other devices",
+    de: "„Mit iCloud-Schlüsselbund synchronisieren“ bringt die API-Schlüssel der integrierten Anbieter auf deine anderen Geräte",
+    path: "/docs/ios/privacy-and-premium#section-2",
+  },
+  {
+    en: "Buy Premium without signing in. Sign in with Apple is now an optional step to connect your devices",
+    de: "Premium ohne Anmeldung kaufen. Die Anmeldung mit Apple ist jetzt ein optionaler Schritt, um deine Geräte zu verbinden",
+    path: "/docs/ios/privacy-and-premium#section-5",
+  },
+  {
+    en: "A new setup step explains Dictation, Note, Email, Translation, and Quick Fix and lets you choose which appear above the keys",
+    de: "Ein neuer Schritt in der Einrichtung erklärt Diktat, Notiz, E-Mail, Übersetzung und Schnellkorrektur und lässt dich wählen, was über den Tasten erscheint",
+    path: "/docs/ios/installation#section-2",
+  },
+  {
+    en: "Recording Time in Statistics, and the time from stop to transcript in History",
+    de: "Aufnahmezeit in den Statistiken und die Zeit vom Stoppen bis zum Transkript im Verlauf",
+    path: "/docs/ios/installation#section-4",
+  },
+  {
+    en: "Apple Speech transcribes long files in full, keyboard dictation works again after a call or Siri without opening TypeWhisper, Transcribe Again shows the new result first, speaker detection shows its progress on the recording's page, and supported AirPods record in full quality on iOS 26 and later",
+    de: "Apple Speech transkribiert lange Dateien vollständig, das Diktieren über die Tastatur funktioniert nach einem Anruf oder Siri wieder, ohne TypeWhisper zu öffnen, „Erneut transkribieren“ zeigt das neue Ergebnis zuerst, die Sprechererkennung zeigt ihren Fortschritt auf der Seite der Aufnahme, und unterstützte AirPods nehmen ab iOS 26 in voller Qualität auf",
+  },
+] as const;
+
+// What the App Store release notes of 1.3 name, with the guide that explains it.
+// Local Only, Siri on a locked iPhone and QR pairing shipped in 1.3 without a
+// line in the release notes.
+const newIn13 = [
+  {
+    en: "Ask History: ask about all your recordings, typed or spoken, and get answers with their sources (Premium)",
+    de: "Fragen zum Verlauf: Fragen zu all deinen Aufnahmen stellen, getippt oder gesprochen, und Antworten mit ihren Quellen bekommen (Premium)",
+    path: "/docs/ios/files-history-and-inbox#section-5",
+  },
+  {
+    en: "Record in the Keyboard: dictate with the TypeWhisper keyboard without switching to the app (Premium)",
+    de: "In der Tastatur aufnehmen: mit der TypeWhisper-Tastatur diktieren, ohne zur App zu wechseln (Premium)",
+    path: "/docs/ios/dictation-and-keyboard#section-4",
+  },
+  {
+    en: "Siri answers questions about your recordings and saves them in Ask History (Premium)",
+    de: "Siri beantwortet Fragen zu deinen Aufnahmen und speichert sie in „Fragen zum Verlauf“ (Premium)",
+    path: "/docs/ios/watch-and-shortcuts#section-5",
+  },
+  {
+    en: "Ask About Transcript with the same layout and questions by voice",
+    de: "„Fragen zum Transkript“ mit demselben Layout und Fragen per Sprache",
+    path: "/docs/ios/files-history-and-inbox#section-6",
+  },
+  {
+    en: "Transcribe Again: run a saved recording with other speech recognition, another language, or another format, compare, and keep the result you prefer",
+    de: "Erneut transkribieren: eine gespeicherte Aufnahme mit einer anderen Spracherkennung, Sprache oder einem anderen Format verarbeiten, vergleichen und das bessere Ergebnis übernehmen",
+    path: "/docs/ios/files-history-and-inbox#section-4",
+  },
+  {
+    en: "Fluid Speech Pro by FluidVoice: more accurate English than Fast Local Ultra and faster on long recordings",
+    de: "Fluid Speech Pro von FluidVoice: genaueres Englisch als „Schnell und lokal Ultra“ und schneller bei langen Aufnahmen",
+    path: "/docs/ios/profiles-and-processing#section-1",
+  },
+  {
+    en: "Emoji by name: say “thumbs up emoji” while dictating, in English and German",
+    de: "Emoji per Namen: beim Diktieren „Daumen hoch Emoji“ sagen, auf Deutsch und Englisch",
+    path: "/docs/ios/dictionary-and-snippets#section-5",
+  },
+  {
+    en: "Recording starts right away while speech recognition is still loading, and loading shows its current step",
+    de: "Die Aufnahme startet sofort, auch wenn die Spracherkennung noch lädt, und das Laden zeigt den aktuellen Schritt",
+    path: "/docs/ios/dictation-and-keyboard#section-1",
+  },
+  {
+    en: "The keyboard records as soon as you tap the microphone, even while speech recognition is still loading",
+    de: "Die Tastatur nimmt auf, sobald du auf das Mikrofon tippst, auch wenn die Spracherkennung noch lädt",
+    path: "/docs/ios/dictation-and-keyboard#section-3",
+  },
+  {
+    en: "Between keyboard dictations, TypeWhisper mutes the microphone and records nothing",
+    de: "Zwischen zwei Diktaten mit der Tastatur schaltet TypeWhisper das Mikrofon stumm und nimmt nichts auf",
+    path: "/docs/ios/dictation-and-keyboard#section-5",
+  },
+  {
+    en: "Apple Watch: the status symbol pulses while your iPhone receives or transcribes a recording",
+    de: "Apple Watch: Das Statussymbol pulsiert, während dein iPhone eine Aufnahme empfängt oder transkribiert",
+    path: "/docs/ios/watch-and-shortcuts#section-1",
+  },
+  {
+    en: "Local Only: one switch turns off cloud speech recognition and writing services that send text to a server",
+    de: "Nur lokal: Ein Schalter schaltet die Spracherkennung in der Cloud und Schreibdienste aus, die Text an einen Server senden",
+    path: "/docs/ios/privacy-and-premium#section-1",
+  },
+  {
+    en: "While your iPhone is locked, Siri and Shortcuts no longer read, copy, or answer questions about your recordings, unless you turn on Allow Siri While Locked",
+    de: "Solange dein iPhone gesperrt ist, lesen Siri und Kurzbefehle deine Aufnahmen nicht mehr vor, kopieren sie nicht und beantworten keine Fragen dazu, außer du schaltest „Siri im Sperrzustand erlauben“ ein",
+    path: "/docs/ios/watch-and-shortcuts#section-5",
+  },
+  {
+    en: "Pair with your Mac by scanning a QR code (TypeWhisper for Mac 1.9 or later)",
+    de: "Mit deinem Mac per QR-Code koppeln (TypeWhisper für Mac ab 1.9)",
+    path: "/docs/ios/profiles-and-processing#section-6",
+  },
+  {
+    en: "Faster keyboard dictation with Apple Speech and Parakeet models on iOS 27, no more timeouts with Whisper models, long Apple Watch recordings transcribed in full with Apple Speech, and no more “unk” markers from Parakeet models",
+    de: "Schnelleres Diktieren über die Tastatur mit Apple Speech und Parakeet-Modellen unter iOS 27, keine Zeitüberschreitung mehr mit Whisper-Modellen, vollständig transkribierte lange Apple-Watch-Aufnahmen mit Apple Speech und keine „unk“-Platzhalter mehr von Parakeet-Modellen",
+  },
+] as const;
+
 // What the App Store release notes of 1.2.1 to 1.2.4 name, with the guide that explains it.
 const newIn12Updates = [
   {
@@ -76,7 +333,7 @@ const newIn12Updates = [
   {
     en: "Tools Only keyboard mode, also next to a hardware keyboard, and a hide-keyboard key on iPad",
     de: "Tastaturmodus „Nur Werkzeuge“, auch neben einer Hardware-Tastatur, und eine Taste zum Ausblenden der Tastatur auf dem iPad",
-    path: "/docs/ios/dictation-and-keyboard#section-6",
+    path: "/docs/ios/dictation-and-keyboard#section-7",
   },
   {
     en: "Result and original side by side on iPad, with highlighted word changes",
@@ -86,12 +343,12 @@ const newIn12Updates = [
   {
     en: "Quick Fix and snippets in the keyboard's top bar",
     de: "Schnellkorrektur und Textbausteine in der oberen Leiste der Tastatur",
-    path: "/docs/ios/dictation-and-keyboard#section-5",
+    path: "/docs/ios/dictation-and-keyboard#section-6",
   },
   {
     en: "Chinese Pinyin in the keyboard, with all keyboard options under Settings > Keyboard",
     de: "Chinesisches Pinyin in der Tastatur, dazu alle Tastatur-Optionen unter Einstellungen > Tastatur",
-    path: "/docs/ios/dictation-and-keyboard#section-7",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
   },
   {
     en: "Apple Speech with SpeechAnalyzer on iOS and iPadOS 26 and later",
@@ -197,8 +454,8 @@ export function iosOverviewHead(locale: Locale) {
       isDe ? "Version {iosSeries} stabil" : "Version {iosSeries} stable",
     ),
     lede: isDe
-      ? "Private Sprache-zu-Text für iPhone, iPad und Apple Watch mit lokalen Engines, Diktier-Tastatur, Live-Text, Capture Inbox, Formaten, Dateien, Wörterbuch, Snippets, Kurzbefehlen und optionalem Premium-Sync."
-      : "Private speech-to-text for iPhone, iPad, and Apple Watch with on-device engines, a voice keyboard, live text, Capture Inbox, formats, files, dictionary, snippets, Shortcuts, and optional Premium sync.",
+      ? "Private Sprache-zu-Text für iPhone, iPad und Apple Watch mit lokalen Engines, Diktier-Tastatur, Live-Text, Capture Inbox, Fragen zum Verlauf, Formaten, Dateien, Wörterbuch, Snippets, Kurzbefehlen und optionalem Premium-Sync."
+      : "Private speech-to-text for iPhone, iPad, and Apple Watch with on-device engines, a voice keyboard, live text, Capture Inbox, Ask History, formats, files, dictionary, snippets, Shortcuts, and optional Premium sync.",
     download: isDe ? "Im App Store laden" : "Download on the App Store",
   };
 }
@@ -293,13 +550,13 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
           </li>
           <li>
             {isDe
-              ? "Gehe in TypeWhisper auf dem iPhone zu Einstellungen > Premium > Mac und wähle deinen Mac unter „Macs in diesem Netzwerk“."
-              : "In TypeWhisper on the iPhone, go to Settings > Premium > Mac and choose your Mac under Macs on This Network."}
+              ? "Gehe in TypeWhisper auf dem iPhone zu Einstellungen > Premium > Mac. Zeigt dein Mac einen QR-Code, tippe auf „QR-Code scannen“ und richte die Kamera darauf. Die Kopplung ist damit abgeschlossen. Den QR-Code zeigt TypeWhisper für Mac ab Version 1.9."
+              : "In TypeWhisper on the iPhone, go to Settings > Premium > Mac. If your Mac shows a QR code, tap Scan QR Code and point the camera at it. That completes the pairing. TypeWhisper for Mac 1.9 or later shows the QR code."}
           </li>
           <li>
             {isDe
-              ? "Prüfe, ob beide Geräte denselben sechsstelligen Code zeigen. Tippe auf „Die Codes stimmen überein“ und bestätige auf dem Mac."
-              : "Check that both devices show the same six-digit code. Tap The Codes Match and approve on the Mac."}
+              ? "Ohne QR-Code wählst du deinen Mac unter „Macs in diesem Netzwerk“. Prüfe, ob beide Geräte denselben sechsstelligen Code zeigen. Bestätige auf dem Mac und tippe dann auf dem iPhone auf „Kopplung bestätigen“."
+              : "Without a QR code, choose your Mac under Macs on This Network. Check that both devices show the same six-digit code. Approve on the Mac, then tap Confirm Pairing on the iPhone."}
           </li>
           <li>
             {isDe
@@ -365,8 +622,8 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
         headingId="ios-screens-title"
         title={
           isDe
-            ? "iPhone und iPad, aktuell abgebildet."
-            : "iPhone and iPad, shown as they are now."
+            ? "iPhone und iPad im Bild."
+            : "iPhone and iPad in pictures."
         }
       >
         <p>
@@ -384,6 +641,9 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
                 `/screenshots/ios/${screenshot.filename}`,
               )}
               alt={screenshot.alt[locale]}
+              caption={
+                "caption" in screenshot ? screenshot.caption[locale] : undefined
+              }
             />
           ))}
         </div>
@@ -449,6 +709,47 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
           {isDe ? "App Store öffnen" : "Open the App Store"}
           <ArrowRight className="size-4" aria-hidden="true" />
         </a>
+
+        <DocsSubheading id="new-in-1-3-2">
+          {isDe ? "Neu in 1.3.2" : "What's new in 1.3.2"}
+        </DocsSubheading>
+        <ul>
+          {newIn132.map((entry) => (
+            <li key={entry.en}>
+              <a href={localePath(locale, entry.path)}>{entry[locale]}</a>
+            </li>
+          ))}
+        </ul>
+
+        <DocsSubheading id="new-in-1-3-1">
+          {isDe ? "Neu in 1.3.1" : "What's new in 1.3.1"}
+        </DocsSubheading>
+        <ul>
+          {newIn131.map((entry) => (
+            <li key={entry.en}>
+              {"path" in entry ? (
+                <a href={localePath(locale, entry.path)}>{entry[locale]}</a>
+              ) : (
+                entry[locale]
+              )}
+            </li>
+          ))}
+        </ul>
+
+        <DocsSubheading id="new-in-1-3">
+          {isDe ? "Neu in 1.3" : "What's new in 1.3"}
+        </DocsSubheading>
+        <ul>
+          {newIn13.map((entry) => (
+            <li key={entry.en}>
+              {"path" in entry ? (
+                <a href={localePath(locale, entry.path)}>{entry[locale]}</a>
+              ) : (
+                entry[locale]
+              )}
+            </li>
+          ))}
+        </ul>
 
         <DocsSubheading id="new-in-1-2-updates">
           {isDe ? "Ergänzt in 1.2.1 bis 1.2.4" : "Added in 1.2.1 to 1.2.4"}

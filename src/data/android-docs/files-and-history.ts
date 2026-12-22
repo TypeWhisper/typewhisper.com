@@ -4,9 +4,9 @@ export const en: IosDocPage = {
   eyebrow: "Files and review",
   title: "Files, History and your data",
   description:
-    "Transcribe audio and video files, watch folders for new recordings, search and play back History, recover failed dictations and back up your data.",
+    "Transcribe audio and video files, watch folders for new recordings, search History and ask questions about it, play back and re-transcribe entries, recover failed dictations and back up your data.",
   intro:
-    "File transcription turns existing recordings into text, also automatically from watched folders. History keeps your results, with playback, speakers and exports.",
+    "File transcription turns existing recordings into text, also automatically from watched folders. History keeps your results, with playback, speakers, questions and exports.",
   sections: [
     {
       title: "Transcribe an audio or video file",
@@ -100,7 +100,9 @@ export const en: IosDocPage = {
         "The line above the text shows the date, the engine, the length and the profile.",
         "If TypeWhisper changed the engine's text, for example with the dictionary or a profile, the original appears below as Before corrections: ….",
         "Copy and Share sit at the top. Emails written by a profile get an Email draft button, calendar drafts get Add to calendar.",
-        "The ⋮ menu has Edit text, Add correction, Move to Inbox and Delete. After you edit the text, TypeWhisper offers to add the changed words as corrections.",
+        "For text written by a profile, a line reads “Written with …” and names the writing service, the model and the tokens used.",
+        "Read aloud reads the entry with your phone's text-to-speech voice, speaker names included. Stop reading ends it. Without a text-to-speech engine or a voice for the language, TypeWhisper says so and links to the text-to-speech settings.",
+        "The ⋮ menu has Edit text, Add correction, Ask about transcript, Move to Inbox and Delete. After you edit the text, TypeWhisper offers to add the changed words as corrections.",
         "Export subtitles shares the transcript as SubRip (.srt) or WebVTT (.vtt). It is available for file transcriptions and for dictations whose recording was kept.",
         "For text written by a profile, Report AI text prepares an email to the TypeWhisper team with the profile, your dictation and the written text. You see it in your mail app before sending.",
       ],
@@ -112,16 +114,60 @@ export const en: IosDocPage = {
       ],
       bullets: [
         "With audio, the entry shows a player: play and pause, 10 seconds back or forward, and a speed button that switches between 1×, 1.25×, 1.5×, 2× and 0.75×.",
-        "Transcribe again in the ⋮ menu runs the kept audio through an engine you choose. It replaces the text and the engine; the profile is not applied again, and detected speakers are reset.",
+        "Transcribe again in the ⋮ menu opens a page of its own. Choose Speech recognition, Language and Format, then tap Transcribe again. The page tells you when a run sends the audio to a cloud engine or the text to your AI writing service.",
+        "The new result appears on the same page. Under Compare with you switch between First transcription and the saved versions. Use this result makes a version the entry's text; the previous text stays as a version, so you can switch back. Delete version removes one. The first transcription and the text in use cannot be deleted.",
+        "Saved versions stay on your phone until you delete them or the entry. Only the text in use is searched and exported. Word timings and speakers stay with the text they belong to.",
         "Detect speakers in the ⋮ menu needs Premium. Choose the Number of speakers or leave it on Automatic, then tap Detect. Detection runs on the phone.",
         "The Speakers tab shows who spoke when; the Text tab shows the plain transcript. Tap a turn to play it, or touch and hold it to assign it to another speaker.",
         "Name speakers saves names with the recording. Recognize this voice in future recordings creates a voice profile that stays on this phone. Save a voice only with the person's consent.",
+        "If the entry was written with a Meeting Notes profile, Update notes with names in the ⋮ menu writes the notes again with the speaker names.",
       ],
       callout: {
         title: "Choose a Keep recordings period first",
         description:
-          "Speaker detection and Transcribe again need the recording. TypeWhisper cannot add audio to an entry afterwards, so choose a Keep recordings period other than Delete after transcription before you dictate.",
+          "Speaker detection and a new run of Transcribe again need the recording. TypeWhisper cannot add audio to an entry afterwards, so choose a Keep recordings period other than Delete after transcription before you dictate.",
       },
+    },
+    {
+      title: "Ask about a transcript",
+      paragraphs: [
+        "Ask about transcript in the ⋮ menu of an entry opens a chat about that one recording. It needs Premium and an AI writing service.",
+      ],
+      bullets: [
+        "Type a question or tap a suggestion: Summarize the key points, List the action items or What was decided?",
+        "Your questions and the transcript go to your writing service when you send a question. The page names the service.",
+        "The chat is not saved. New conversation clears it.",
+        "For a very long transcript, answers use the parts that fit the writing service.",
+      ],
+    },
+    {
+      title: "Ask History",
+      paragraphs: [
+        "Ask History answers questions across all your dictations and recordings, for example “Which tasks did I mention in the last 7 days?”. It needs Premium. TypeWhisper searches for the matching passages on your phone; your AI writing service writes the answer from them.",
+      ],
+      steps: [
+        {
+          title: "Open Ask History",
+          description:
+            "Tap the Ask History button next to the search field in History. When a search looks like a question, the row Ask History: “…” appears above the results. To ask about certain entries only, select them and tap Ask about the selection.",
+        },
+        {
+          title: "Decide what is sent",
+          description:
+            "The first time, Send excerpts to …? asks for your consent. Allow sends your question and the matching excerpts to your writing service for each question. Search only keeps everything on the phone and shows the matching passages without an answer.",
+        },
+        {
+          title: "Ask",
+          description:
+            "Type a question or tap a suggestion. The answer lists its Sources; tap a source to open the entry. Choose what is searched: All History, Last 7 days, Last 30 days or This year.",
+        },
+      ],
+      bullets: [
+        "Audio, the rest of your History, your dictionary and statistics are not sent.",
+        "Answered questions are saved on your phone under Conversations. New conversation starts a fresh one; Delete conversation and Delete all conversations remove them. Your History stays.",
+        "Without a writing service, or with Local Only turned on, Ask History shows the matching passages without an answer. An own server on your local network can still answer under Local Only.",
+        "The search works with the words of your question. Use words that appear in the entries you are looking for.",
+      ],
     },
     {
       title: "Recover failed or interrupted recordings",
@@ -155,7 +201,7 @@ export const en: IosDocPage = {
         "Back up settings saves settings, profiles, snippets and the dictionary as a JSON file. API keys are never included.",
         "Restore a backup reads that JSON file. It adds missing profiles, snippets and dictionary entries, keeps existing ones and applies the saved settings. Enter your API keys again afterwards.",
         "Export all data saves the backup plus History, speaker transcripts, kept recordings and statistics as a ZIP file.",
-        "Delete all data removes History, recordings, dictionary, snippets, profiles, voice profiles, watched folders, statistics, settings and API keys from this phone, signs you out of your TypeWhisper account here and restarts the app. Downloaded models stay. This cannot be undone.",
+        "Delete all data removes History with its saved versions, recordings, Ask History conversations, dictionary, snippets, profiles, voice profiles, watched folders, statistics, settings, API keys and what the keyboard learned from this phone. It also unpairs your Mac, signs you out of your TypeWhisper account here and restarts the app. Downloaded models stay. This cannot be undone.",
         "Voice profiles are biometric data and stay out of every export and backup.",
         "In Settings under Tools, Statistics shows words, streaks, words per minute, time saved, sources, engines and usage by time of day for a week, a month or all time. It stays on this phone, and Clear statistics leaves History and recordings untouched.",
       ],
@@ -167,9 +213,9 @@ export const de: IosDocPage = {
   eyebrow: "Dateien und Verlauf",
   title: "Dateien, Verlauf und deine Daten",
   description:
-    "Audio- und Videodateien transkribieren, Ordner auf neue Aufnahmen überwachen, den Verlauf durchsuchen und abspielen, Diktate retten und Daten sichern.",
+    "Audio- und Videodateien transkribieren, Ordner auf neue Aufnahmen überwachen, den Verlauf durchsuchen und Fragen dazu stellen, Einträge abspielen und neu transkribieren, Diktate retten und Daten sichern.",
   intro:
-    "Mit „Dateien transkribieren“ wird aus vorhandenen Aufnahmen Text, auf Wunsch automatisch aus überwachten Ordnern. Der Verlauf hebt deine Ergebnisse auf, mit Wiedergabe, Sprechern und Export.",
+    "Mit „Dateien transkribieren“ wird aus vorhandenen Aufnahmen Text, auf Wunsch automatisch aus überwachten Ordnern. Der Verlauf hebt deine Ergebnisse auf, mit Wiedergabe, Sprechern, Fragen und Export.",
   sections: [
     {
       title: "Audio- oder Videodatei transkribieren",
@@ -263,7 +309,9 @@ export const de: IosDocPage = {
         "Die Zeile über dem Text zeigt Datum, Engine, Länge und Profil.",
         "Hat TypeWhisper den Text der Engine verändert, etwa durch das Wörterbuch oder ein Profil, steht das Original darunter als „Vor den Korrekturen: …“.",
         "„Kopieren“ und „Teilen“ findest du oben. E-Mails aus einem Profil bekommen die Schaltfläche „E-Mail-Entwurf“, Kalender-Entwürfe „Zum Kalender hinzufügen“.",
-        "Im ⋮-Menü stehen „Text bearbeiten“, „Korrektur hinzufügen“, „In die Inbox legen“ und „Löschen“. Nach dem Bearbeiten bietet TypeWhisper an, die geänderten Wörter als Korrekturen zu übernehmen.",
+        "Bei Text aus einem Profil nennt die Zeile „Geschrieben mit …“ den Schreibdienst, das Modell und die verbrauchten Tokens.",
+        "„Vorlesen“ liest den Eintrag mit der Sprachausgabe deines Handys vor, samt Sprechernamen. „Vorlesen beenden“ stoppt. Fehlt eine Sprachausgabe oder eine Stimme für die Sprache, sagt TypeWhisper das und verlinkt die Einstellungen der Sprachausgabe.",
+        "Im ⋮-Menü stehen „Text bearbeiten“, „Korrektur hinzufügen“, „Fragen zum Transkript“, „In die Inbox legen“ und „Löschen“. Nach dem Bearbeiten bietet TypeWhisper an, die geänderten Wörter als Korrekturen zu übernehmen.",
         "„Untertitel exportieren“ teilt das Transkript als „SubRip (.srt)“ oder „WebVTT (.vtt)“. Das geht bei transkribierten Dateien und bei Diktaten, deren Aufnahme behalten wurde.",
         "Bei Text aus einem Profil bereitet „KI-Text melden“ eine E-Mail mit Profil, deinem Diktat und dem geschriebenen Text an das TypeWhisper-Team vor. Du siehst sie vor dem Senden in deiner Mail-App.",
       ],
@@ -275,16 +323,60 @@ export const de: IosDocPage = {
       ],
       bullets: [
         "Mit Audio zeigt der Eintrag einen Player: Abspielen und Pause, 10 Sekunden zurück oder vor und eine Tempo-Taste, die zwischen 1×, 1,25×, 1,5×, 2× und 0,75× wechselt.",
-        "„Neu transkribieren“ im ⋮-Menü schickt das behaltene Audio durch eine Engine deiner Wahl. Text und Engine werden ersetzt; das Profil wird nicht erneut angewendet, erkannte Sprecher werden zurückgesetzt.",
+        "„Neu transkribieren“ im ⋮-Menü öffnet eine eigene Seite. Wähle „Spracherkennung“, „Sprache“ und „Format“ und tippe auf „Neu transkribieren“. Die Seite sagt dir, wenn ein Durchlauf die Aufnahme an eine Cloud-Engine oder den Text an deinen KI-Schreibdienst sendet.",
+        "Das neue Ergebnis erscheint auf derselben Seite. Unter „Vergleichen mit“ wechselst du zwischen „Erste Transkription“ und den gespeicherten Versionen. „Dieses Ergebnis verwenden“ macht eine Version zum Text des Eintrags; der bisherige Text bleibt als Version erhalten, du kannst also zurückwechseln. „Version löschen“ entfernt eine. Die erste Transkription und der verwendete Text lassen sich nicht löschen.",
+        "Gespeicherte Versionen bleiben auf deinem Handy, bis du sie oder den Eintrag löschst. Gesucht und exportiert wird nur der verwendete Text. Wortzeiten und Sprecher bleiben beim Text, zu dem sie gehören.",
         "„Sprecher erkennen“ im ⋮-Menü braucht Premium. Wähle die „Anzahl der Sprecher“ oder lass „Automatisch“ stehen und tippe auf „Erkennen“. Die Erkennung läuft auf dem Handy.",
         "Der Tab „Sprecher“ zeigt, wer wann gesprochen hat; der Tab „Text“ zeigt das reine Transkript. Tippe auf einen Abschnitt, um ihn abzuspielen, oder halte ihn gedrückt, um ihn einem anderen Sprecher zuzuordnen.",
         "„Sprecher benennen“ speichert Namen mit der Aufnahme. „Diese Stimme künftig erkennen“ legt ein Stimmprofil an, das auf diesem Handy bleibt. Speichere eine Stimme nur mit Einverständnis der Person.",
+        "Wurde der Eintrag mit einem Profil „Besprechungsnotizen“ geschrieben, schreibt „Notizen mit Namen aktualisieren“ im ⋮-Menü die Notizen mit den Sprechernamen neu.",
       ],
       callout: {
         title: "Erst bei „Aufnahmen behalten“ eine Dauer wählen",
         description:
-          "Sprechererkennung und „Neu transkribieren“ brauchen die Aufnahme. TypeWhisper kann einem Eintrag nachträglich kein Audio hinzufügen. Wähle bei „Aufnahmen behalten“ also vor dem Diktieren eine andere Einstellung als „Nach der Transkription löschen“.",
+          "Sprechererkennung und ein neuer Durchlauf von „Neu transkribieren“ brauchen die Aufnahme. TypeWhisper kann einem Eintrag nachträglich kein Audio hinzufügen. Wähle bei „Aufnahmen behalten“ also vor dem Diktieren eine andere Einstellung als „Nach der Transkription löschen“.",
       },
+    },
+    {
+      title: "Fragen zu einem Transkript",
+      paragraphs: [
+        "„Fragen zum Transkript“ im ⋮-Menü eines Eintrags öffnet einen Chat zu genau dieser Aufnahme. Das braucht Premium und einen KI-Schreibdienst.",
+      ],
+      bullets: [
+        "Tippe eine Frage ein oder wähle einen Vorschlag: „Fasse die wichtigsten Punkte zusammen“, „Liste die Aufgaben auf“ oder „Was wurde entschieden?“",
+        "Deine Fragen und das Transkript gehen an deinen Schreibdienst, sobald du eine Frage sendest. Die Seite nennt den Dienst.",
+        "Der Chat wird nicht gespeichert. „Neue Unterhaltung“ leert ihn.",
+        "Bei einem sehr langen Transkript nutzen die Antworten die Teile, die in den Schreibdienst passen.",
+      ],
+    },
+    {
+      title: "Fragen zum Verlauf",
+      paragraphs: [
+        "„Fragen zum Verlauf“ beantwortet Fragen zu allen deinen Diktaten und Aufnahmen, zum Beispiel „Welche Aufgaben habe ich in den letzten 7 Tagen erwähnt?“. Das braucht Premium. TypeWhisper sucht die passenden Stellen auf deinem Handy; dein KI-Schreibdienst schreibt daraus die Antwort.",
+      ],
+      steps: [
+        {
+          title: "„Fragen zum Verlauf“ öffnen",
+          description:
+            "Tippe im Verlauf auf die Schaltfläche „Fragen zum Verlauf“ neben dem Suchfeld. Sieht eine Suche wie eine Frage aus, erscheint über den Treffern die Zeile „Fragen zum Verlauf: „…““. Willst du nur zu bestimmten Einträgen fragen, wähle sie aus und tippe auf „Zur Auswahl fragen“.",
+        },
+        {
+          title: "Entscheiden, was gesendet wird",
+          description:
+            "Beim ersten Mal fragt „Auszüge an … senden?“ nach deiner Zustimmung. „Erlauben“ sendet bei jeder Frage deine Frage und die passenden Auszüge an deinen Schreibdienst. „Nur suchen“ lässt alles auf dem Handy und zeigt die passenden Stellen ohne Antwort.",
+        },
+        {
+          title: "Fragen",
+          description:
+            "Tippe eine Frage ein oder wähle einen Vorschlag. Die Antwort nennt ihre „Quellen“; tippe auf eine Quelle, um den Eintrag zu öffnen. Du legst fest, was durchsucht wird: „Ganzer Verlauf“, „Letzte 7 Tage“, „Letzte 30 Tage“ oder „Dieses Jahr“.",
+        },
+      ],
+      bullets: [
+        "Audio, der Rest deines Verlaufs, dein Wörterbuch und deine Statistik werden nicht gesendet.",
+        "Beantwortete Fragen werden auf deinem Handy unter „Unterhaltungen“ gespeichert. „Neue Unterhaltung“ beginnt eine neue; „Unterhaltung löschen“ und „Alle Unterhaltungen löschen“ entfernen sie. Dein Verlauf bleibt.",
+        "Ohne Schreibdienst oder mit eingeschaltetem „Nur lokal“ zeigt „Fragen zum Verlauf“ die passenden Stellen ohne Antwort. Ein eigener Server im lokalen Netzwerk kann auch mit „Nur lokal“ antworten.",
+        "Die Suche arbeitet mit den Wörtern deiner Frage. Nutze Wörter, die in den gesuchten Einträgen vorkommen.",
+      ],
     },
     {
       title: "Fehlgeschlagene oder unterbrochene Aufnahmen retten",
@@ -318,7 +410,7 @@ export const de: IosDocPage = {
         "„Einstellungen sichern“ speichert Einstellungen, Profile, Textbausteine und Wörterbuch als JSON-Datei. API-Schlüssel sind nie enthalten.",
         "„Sicherung wiederherstellen“ liest diese JSON-Datei. Fehlende Profile, Textbausteine und Wörterbuch-Einträge kommen dazu, vorhandene bleiben, und die gesicherten Einstellungen werden übernommen. Deine API-Schlüssel trägst du danach neu ein.",
         "„Alle Daten exportieren“ speichert die Sicherung plus Verlauf, Sprecher-Transkripte, behaltene Aufnahmen und Statistik als ZIP-Datei.",
-        "„Alle Daten löschen“ entfernt Verlauf, Aufnahmen, Wörterbuch, Textbausteine, Profile, Stimmprofile, überwachte Ordner, Statistik, Einstellungen und API-Schlüssel von diesem Handy, meldet dich hier von deinem TypeWhisper-Konto ab und startet die App neu. Heruntergeladene Modelle bleiben. Das lässt sich nicht rückgängig machen.",
+        "„Alle Daten löschen“ entfernt Verlauf samt gespeicherten Versionen, Aufnahmen, Unterhaltungen aus „Fragen zum Verlauf“, Wörterbuch, Textbausteine, Profile, Stimmprofile, überwachte Ordner, Statistik, Einstellungen, API-Schlüssel und das, was die Tastatur gelernt hat, von diesem Handy. Außerdem entkoppelt es deinen Mac, meldet dich hier von deinem TypeWhisper-Konto ab und startet die App neu. Heruntergeladene Modelle bleiben. Das lässt sich nicht rückgängig machen.",
         "Stimmprofile sind biometrische Daten und bleiben aus jedem Export und jeder Sicherung draußen.",
         "In den Einstellungen unter „Werkzeuge“ zeigt „Statistik“ Wörter, Serien, Wörter pro Minute, gesparte Zeit, Quellen, genutzte Spracherkennung und Nutzung nach Tageszeit für eine Woche, einen Monat oder gesamt. Sie bleibt auf diesem Handy, und „Statistik löschen“ lässt Verlauf und Aufnahmen unberührt.",
       ],

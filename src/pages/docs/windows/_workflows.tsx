@@ -87,8 +87,8 @@ export default function DocsWindowsWorkflows({ locale = "en" }: { locale?: Local
             {
               title: isDe ? "Ausgabe" : "Output",
               description: isDe
-                ? "Füge den Text ein oder sende ihn an ein Action-Plugin; steuere Formatvorgabe, Zahlenformatierung und optionales Enter nach dem Einfügen."
-                : "Insert the text or send it to an action plugin; control the format instruction, number formatting, and optional Enter after insertion.",
+                ? "Füge den Text ein, sende ihn an eine andere App oder an ein Action-Plugin; steuere Formatvorgabe, Zahlenformatierung und optionales Enter nach dem Einfügen."
+                : "Insert the text, send it to another app or to an action plugin; control the format instruction, number formatting, and optional Enter after insertion.",
             },
           ]}
         />
@@ -196,6 +196,22 @@ export default function DocsWindowsWorkflows({ locale = "en" }: { locale?: Local
       </DocsSection>
 
       <DocsSection
+        id="send-to-app"
+        title={isDe ? "An App senden" : "Send to app"}
+      >
+        <p>
+          {isDe
+            ? "Ab TypeWhisper 1.3 sendet „An App senden“ unter „Verhalten“ den Text eines Workflows an eine andere App als die im Vordergrund, zum Beispiel Chatnachrichten an Discord, während ein Spiel im Vordergrund bleibt. Gib den Prozessnamen der App ohne Pfad und ohne .exe ein, etwa discord; das Feld schlägt die Apps vor, die gerade ein Fenster geöffnet haben. Bleibt das Feld leer, fügt TypeWhisper dort ein, wo du diktierst. Die Einstellung gibt es für Workflows mit der Aktivierung „App“, „Website“, „Globaler Fallback“ oder „Tastenkürzel · Diktat“, die kein Aktionsziel haben."
+            : "From TypeWhisper 1.3, Send to app under Behavior sends a workflow's text to another app than the one in front, for example chat messages to Discord while a game stays in front. Enter the app's process name without a path or .exe, such as discord; the field suggests the apps that have a window open. If the field stays empty, TypeWhisper inserts where you dictate. The setting is available for workflows with the activation App, Website, Global fallback, or Shortcut · dictation that have no action target."}
+        </p>
+        <p>
+          {isDe
+            ? "TypeWhisper holt das Fenster der App nach vorne, fügt den Text ein, drückt Enter, wenn der Workflow das vorsieht, und wechselt zurück in das Fenster, aus dem du kommst. Eine App, die in den Infobereich geschlossen ist, wird dafür geöffnet und danach wieder ausgeblendet. Läuft die App nicht, wird nichts eingefügt: Der Text liegt dann in der Zwischenablage oder, wenn sie nicht verfügbar ist, im Prüffenster, und im Verlauf, sofern der Verlauf Diktate speichert. „An App senden“ erreicht nur Apps deiner eigenen Windows-Sitzung. Ältere TypeWhisper-Versionen können einen Workflow mit dieser Einstellung nicht lesen."
+            : "TypeWhisper brings the app's window to the front, inserts the text, presses Enter if the workflow says so, and returns to the window you came from. An app that is closed to the notification area is opened for this and hidden again afterward. If the app is not running, nothing is inserted: the text goes to the clipboard, or to the review window when the clipboard is unavailable, and into History when History saves dictations. Send to app only reaches apps of your own Windows session. Older versions of TypeWhisper cannot read a workflow that uses this setting."}
+        </p>
+      </DocsSection>
+
+      <DocsSection
         id="hints-actions-output"
         title={isDe ? "Sprachhinweise, Aktionen und Ausgabe" : "Language hints, actions, and output"}
       >
@@ -215,8 +231,8 @@ export default function DocsWindowsWorkflows({ locale = "en" }: { locale?: Local
           <li>
             <strong>{isDe ? "Einfügen:" : "Insertion:"}</strong>{" "}
             {isDe
-              ? "Ohne Action-Plugin wird Text normal eingefügt. Optional kann TypeWhisper anschließend Enter drücken."
-              : "Without an action plugin, text is inserted normally. TypeWhisper can optionally press Enter afterward."}
+              ? "Ohne Action-Plugin wird Text normal eingefügt. Unter „Nach dem Einfügen Enter drücken“ legst du fest, ob TypeWhisper anschließend Enter drückt: „Nie“, „Wenn ich „press enter“ sage“, „Immer“ oder „Wenn ich während des Diktats Enter drücke“. Ab TypeWhisper 1.3 drücken „Immer“ und „Wenn ich „press enter“ sage“ Enter nur, wenn TypeWhisper das fokussierte Textfeld bestätigen kann. In vielen Spielen und anderen Apps ohne Bedienungshilfen-Unterstützung geht das nicht. Schalte dort im Workflow „Auch ohne bestätigtes Textfeld“ ein, um das Verhalten von 1.2 zu behalten; TypeWhisper drückt Enter dann 100 ms nach dem Einfügen."
+              : "Without an action plugin, text is inserted normally. Under Press Enter after inserting, choose whether TypeWhisper presses Enter afterward: Never, When I say “press enter”, Always, or When I press Enter during dictation. From TypeWhisper 1.3, Always and When I say “press enter” press Enter only when TypeWhisper can confirm the focused text field. In many games and other apps without accessibility support, it cannot. Turn on Also without a confirmed text field in the workflow there to keep the behavior of 1.2; TypeWhisper then presses Enter 100 ms after pasting."}
           </li>
           <li>
             <strong>{isDe ? "Zahlen:" : "Numbers:"}</strong>{" "}

@@ -23,7 +23,7 @@
   "extensions.browser.chrome": "Chrome Web Store",
   "extensions.browser.chromeText": "Edge, Brave und andere Chromium-Browser installieren die Erweiterung auch von hier.",
   "extensions.browser.firefox": "Firefox Add-ons",
-  "extensions.browser.setup": "Benötigt TypeWhisper für Mac oder Windows mit aktivem API-Server. Am Mac öffne Einstellungen › Erweitert, aktiviere den API-Server, klicke auf API-Token kopieren und füge das Token in der Erweiterung ein. Unter Windows öffne Einstellungen › Erweitert und schalte HTTP-API aktivieren ein. Ist API-Token verlangen eingeschaltet, klicke auf API-Token kopieren und füge das Token in der Erweiterung ein.",
+  "extensions.browser.setup": "Benötigt TypeWhisper für Mac oder Windows mit aktivem API-Server. Am Mac öffne Einstellungen › Erweitert, aktiviere den API-Server, klicke auf API-Token kopieren und füge das Token in der Erweiterung ein. Unter Windows öffne Einstellungen › Erweitert und schalte HTTP-API aktivieren ein. Ab TypeWhisper 1.3 funktioniert die Erweiterung nur mit Token: Lass API-Token verlangen eingeschaltet, klicke auf API-Token kopieren und füge das Token in der Erweiterung ein. In TypeWhisper 1.2 brauchst du das Token nur, wenn API-Token verlangen eingeschaltet ist.",
   "extensions.raycast.label": "Raycast",
   "extensions.raycast.title": "TypeWhisper für Raycast",
   "extensions.raycast.lede": "Steuere TypeWhisper aus Raycast, ohne die Tastatur zu verlassen.",

@@ -1,0 +1,73 @@
+---
+slug: github-copilot
+name: GitHub Copilot
+author: TypeWhisper
+version: "1.1.7"
+icon: Sparkles
+description: "Workflow-Texte unter Windows mit deiner eigenen GitHub-Copilot-Anmeldung bereinigen, übersetzen und umformulieren, ohne API-Schlüssel."
+categories:
+  - llm
+platforms:
+  - windows
+source: official
+id: "com.typewhisper.github-copilot"
+minAppVersion: "1.1.0"
+releaseUrl: https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-github-copilot-v1.1.7
+sourceUrl: https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.GitHubCopilot
+sourceUrls:
+  windows: https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.GitHubCopilot
+---
+
+## Über
+
+GitHub Copilot macht die Modelle deines Copilot-Tarifs als LLM-Anbieter für Workflows in TypeWhisper für Windows verfügbar. Ein Workflow kann diktierten Text damit bereinigen, übersetzen oder umformulieren.
+
+Das Add-on nutzt deine vorhandene Anmeldung in der offiziellen GitHub Copilot CLI. Es verarbeitet nur Text und ist keine Spracherkennungs-Engine.
+
+## Voraussetzungen
+
+- **TypeWhisper 1.1.0 oder neuer** unter Windows 10 oder neuer, x64
+- Ein GitHub-Konto mit Zugang zu Copilot
+- Eine Anmeldung dieses Kontos in der offiziellen GitHub Copilot CLI
+
+Es gelten die Limits und die Modellverfügbarkeit deines Tarifs und die Richtlinien deiner Organisation. Eine Anmeldung mit dem Befehlszeilentool `gh` oder ein Token in einer Umgebungsvariable reicht nicht aus.
+
+## Features
+
+- Copilot-Modelle in der Anbieterauswahl der Workflows
+- Bis zu 16 Profile, jedes mit eigenem GitHub-Konto und eigenem Modell
+- Kein API-Schlüssel, und TypeWhisper speichert dein GitHub-Token nicht
+- Reine Textanfragen: Copilot erhält keine Werkzeuge, Dateien oder Angaben zur aktiven App
+
+## Einrichtung
+
+1. Melde dich in der offiziellen GitHub Copilot CLI mit deinem GitHub-Konto an.
+2. Öffne in TypeWhisper **Einstellungen > Plugins entdecken** und installiere **GitHub Copilot**. Es erscheint danach in der Seitenleiste der Einstellungen, und seine Seite öffnet sich.
+3. Wähle **GitHub-Konten aktualisieren** und dann unter **GitHub-Konto** dein Konto.
+4. Wähle **Modelle aktualisieren**, dann ein **Textmodell** und **Profil speichern**.
+5. Öffne einen Workflow und wähle unter **Erweitert** das Profil als **Anbieter**. Soll Copilot für alle Workflows gelten, die dem Standard folgen, wähle es stattdessen unter **Standard-LLM**.
+
+Für ein weiteres Konto meldest du auch dieses in der Copilot CLI an, fügst mit **+** ein Profil hinzu und aktualisierst die Konten.
+
+## Einstellungen
+
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| **Profilname** | Der Name in der Anbieterauswahl der Workflows. |
+| **GitHub-Konto** | Das angemeldete Konto, das dieses Profil nutzt. |
+| **Textmodell** | Das Modell dieses Profils. Die Liste stammt aus deinem Copilot-Tarif. |
+| **Konto- und Modellcache** | Wie lange TypeWhisper Konto- und Modellabfragen wiederverwendet: 10 Minuten (Standard), 30 Minuten, 1 Stunde oder 2 Stunden. Gilt für alle Profile. |
+| **Profil trennen** | Schaltet das Profil aus. Du bleibst bei GitHub angemeldet. |
+| **Profil entfernen** | Löscht das Profil in TypeWhisper. Du bleibst bei GitHub angemeldet. |
+
+## Cloud-Verarbeitung und Datenschutz
+
+Die Anweisungen des Workflows und sein Text werden unter deinem Konto an GitHub Copilot gesendet. Jede Anfrage läuft in einer neuen Sitzung, die das Add-on danach zu löschen versucht. Werkzeuge, Dateizugriff, Speicherfunktion und Sitzungstelemetrie sind für diese Sitzungen ausgeschaltet.
+
+TypeWhisper speichert den Kontonamen und deine Profileinstellungen. Die Tokens bleiben im Anmeldespeicher der Copilot CLI.
+
+## Hinweise
+
+- Ist das Konto eines Profils abgemeldet, brechen Anfragen mit einer Meldung ab. Das Add-on wechselt nie von selbst zu einem anderen Konto oder Modell.
+- Eine Anfrage bricht nach zwei Minuten ab.
+- Für Codex oder Claude über ihre Befehlszeilentools siehe [Authentifizierte Provider-CLIs](/de/addons/authenticated-cli/).

@@ -47,6 +47,10 @@
     "mac": ["transcription", "llm"],
     "windows": ["transcription", "llm"]
   },
+  "fish-audio": {
+    "mac": ["transcription"],
+    "windows": ["transcription"]
+  },
   "gemini": {
     "mac": ["transcription", "llm"],
     "windows": ["transcription", "llm"]
@@ -74,6 +78,10 @@
   "meta": {
     "mac": ["transcription", "llm"],
     "windows": ["transcription", "llm"]
+  },
+  "microsoft-ai": {
+    "mac": ["transcription"],
+    "windows": ["transcription"]
   },
   "mistral": {
     "mac": ["transcription", "llm"],
@@ -115,6 +123,10 @@
     "mac": ["transcription", "tts"],
     "windows": ["transcription", "tts"]
   },
+  "speechify": {
+    "mac": ["transcription"],
+    "windows": ["transcription"]
+  },
   "speechmatics": {
     "mac": ["transcription"],
     "windows": ["transcription"]
@@ -130,5 +142,9 @@
   "xai-grok": {
     "mac": ["transcription", "llm", "tts"],
     "windows": ["transcription", "llm", "tts"]
+  },
+  "zoom": {
+    "mac": ["transcription"],
+    "windows": ["transcription"]
   }
 }
