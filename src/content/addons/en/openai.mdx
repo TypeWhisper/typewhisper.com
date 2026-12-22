@@ -23,7 +23,7 @@ featured: true
 
 ## About
 
-OpenAI / ChatGPT connects TypeWhisper to OpenAI for speech-to-text, prompt processing, and text-to-speech. Version `1.3.0` added the context-aware `gpt-transcribe` and `gpt-live-transcribe` models shown above, plus account-specific ChatGPT/Codex model discovery. Version `1.3.3` keeps incremental previews for file-based transcription and reliably finalizes the complete buffered recording when dictation stops. Version `1.5.0` on Mac and `1.2.0` on Windows read text aloud through OpenAI's Realtime API with `gpt-realtime-2.1-mini`, because OpenAI shuts down `gpt-4o-mini-tts` and its other speech models on January 6, 2027. Version `1.5.1` on Mac and `1.2.1` on Windows run prompts on OpenAI's GPT-6 models.
+OpenAI / ChatGPT connects TypeWhisper to OpenAI for speech-to-text, prompt processing, and text-to-speech. Version `1.3.0` added the context-aware `gpt-transcribe` and `gpt-live-transcribe` models shown above, plus account-specific ChatGPT/Codex model discovery. Version `1.3.3` keeps incremental previews for file-based transcription and reliably finalizes the complete buffered recording when dictation stops. Version `1.5.0` on Mac and `1.2.0` on Windows read text aloud through OpenAI's Realtime API with `gpt-realtime-2.1-mini`, because OpenAI shuts down `gpt-4o-mini-tts` and its other speech models on January 6, 2027. Version `1.5.1` on Mac and `1.2.1` on Windows run prompts on OpenAI's GPT-6 models. Version `1.3.0` on Windows moves the ChatGPT login to Sign in with ChatGPT, OpenAI's sign-in for open-source apps.
 
 The published release is the source of truth for the public version. The plugin release workflow can patch the bundle manifest during release, so a local checkout may show an older manifest version until it is synced.
 
@@ -163,7 +163,7 @@ First install **OpenAI / ChatGPT** under **Settings > Discover plugins**. The ad
 
 ## Notes
 
-- ChatGPT Login is documented here for macOS.
+- ChatGPT Login is documented here for macOS. On Windows, version `1.3.0` uses Sign in with ChatGPT instead: set **Connection method** to **ChatGPT plan**, select **Save settings**, then **Continue with ChatGPT**. Windows users of the earlier login sign in once more after the update, and Windows no longer imports a Codex login.
 - Transcription and text-to-speech require an OpenAI API key.
 - Browser login and Codex import are for prompt processing and do not replace API authentication for STT/TTS.
 - Version `1.5.0` requires TypeWhisper `1.8.3` or newer on Mac; version `1.2.0` requires TypeWhisper `1.3.0` or newer on Windows.

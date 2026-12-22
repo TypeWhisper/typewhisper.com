@@ -97,8 +97,8 @@ const pluginHosts: Array<[plugin: string, en: string, de: string]> = [
   ],
   [
     "OpenAI",
-    "`api.openai.com`; `auth.openai.com` and `chatgpt.com` for ChatGPT sign-in",
-    "`api.openai.com`; `auth.openai.com` und `chatgpt.com` für die Anmeldung mit ChatGPT",
+    "`api.openai.com`; `auth.openai.com` for ChatGPT sign-in, which also opens `auth.openai.com` and `chatgpt.com` in the browser",
+    "`api.openai.com`; `auth.openai.com` für die Anmeldung mit ChatGPT, die zusätzlich `auth.openai.com` und `chatgpt.com` im Browser öffnet",
   ],
   ["OpenAI Compatible", "The configured endpoint", "Der konfigurierte Endpunkt"],
   ["OpenRouter", "`openrouter.ai`", ""],
