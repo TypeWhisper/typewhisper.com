@@ -1,0 +1,63 @@
+---
+familySlug: "speechify"
+platform: "windows"
+version: "1.0.0"
+description: "Cloud dictation in English with Speechify Homer 1: finished text without filler words, ready right after you stop, with dictionary terms."
+id: "com.typewhisper.speechify"
+minAppVersion: "1.3.0"
+requirements:
+  - "TypeWhisper 1.3.0 or newer"
+  - "Windows 10 or newer"
+  - "An API key from Speechify with the audio:dictation or audio:all scope"
+  - "TypeWhisper 1.4.0 or newer for the text around the cursor, currently in the Daily builds"
+highlights:
+  - "Homer 1 removes filler words and false starts and formats numbers and lists"
+  - "Dictations stream to Speechify while you speak, and the final text arrived 0.2 to 0.4 seconds after the stop in our tests"
+  - "Text styles Formal, Casual and Very casual, or Word for word for the words as you said them"
+  - "Up to 200 dictionary terms with every dictation and recording"
+  - "Optional: the text around the cursor, so Homer fits the text to the field"
+  - "Recordings and files go over the same connection in pieces of up to 270 seconds and get the verbatim transcript"
+configuration:
+  - "Enter your Speechify API key and select Check connection"
+  - "Choose a text style and whether to send the text around the cursor"
+  - "Select Save settings"
+sourceUrl: "https://github.com/TypeWhisper/typewhisper-win/tree/main/plugins/TypeWhisper.Plugin.Speechify"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-win/releases/tag/plugin-speechify-v1.0.0"
+processing: "cloud"
+---
+
+## Setup
+
+1. Sign in at [platform.speechify.ai](https://platform.speechify.ai) and create a key under **API Keys** with the `audio:dictation` or `audio:all` scope.
+2. In TypeWhisper, open **Settings > Discover plugins** and install **Speechify**. The add-on then appears in the Settings sidebar, and its page opens.
+3. Paste the key under **API key** and select **Check connection**. TypeWhisper opens a dictation without audio, which Speechify does not bill, and saves nothing.
+4. Choose a **Text style**, then select **Save settings**. The key is stored encrypted for your Windows account.
+5. Select **Speechify** as your transcription engine in the dictation settings or in a workflow, and set the language to English or to automatic detection.
+
+## Settings
+
+| Setting | What it controls |
+| --- | --- |
+| **API key** | The key from Speechify. **Check connection** tests the key you entered without saving it. **Remove saved key** deletes the stored key. |
+| **Text style** | **Formal** (the default) punctuates and capitalizes fully, removes filler words and false starts and formats numbers and lists. **Casual** and **Very casual** use lighter punctuation and capitalization, as in chat messages and quick texts. **Word for word** inserts the words as you said them, with punctuation and filler words. |
+| **Text around the cursor** | **Don't send** (the default) or **Send**. With **Send**, a dictation also sends the app's name, the kind of field and up to 2,000 characters before and after the cursor, so Homer can fit the text to the field. Works from TypeWhisper 1.4.0, currently in the Daily builds; on earlier versions the setting has no effect. |
+
+## Language
+
+Homer 1 transcribes English only. A dictation language such as English (UK) or automatic detection works. With any other language, the transcription fails at once with a message that says so. Translation is not supported.
+
+## Transcription
+
+A dictation streams to Speechify while you speak. When you stop, the final text arrived 0.2 to 0.4 seconds later in our tests. Speechify sends live text only about every nine seconds of speech, so a short dictation shows its text only when you stop.
+
+Speechify ends a dictation after five minutes. A longer dictation therefore moves on to a new one at the first pause after four minutes, or after four minutes and 40 seconds at the latest, and TypeWhisper joins the texts. If the live connection fails or Speechify does not finish within 12 seconds of the stop, TypeWhisper transcribes the whole recording instead. A cancelled dictation closes the connection at once, because Speechify bills the audio it received.
+
+Recordings, audio files, watch folders and the HTTP API go through the same connection when they end, in pieces of up to 270 seconds. They always get the verbatim transcript, whatever the text style. In our tests, 270 seconds of audio was back 3.2 seconds after the last audio was sent.
+
+## Dictionary terms
+
+TypeWhisper sends up to 200 of your dictionary terms, each up to 100 characters, with every dictation and recording. Dictionary corrections from TypeWhisper are applied to the text afterwards.
+
+## Text around the cursor
+
+With **Text around the cursor** set to **Send**, a dictation that inserts into the focused field also sends the app's name, the kind of field (email, chat, search, code or document) and up to 2,000 characters before and after the cursor. In a password field, it sends only the app's name and the kind of field, never the field's text. Recordings, files, and workflows that send their text to another app or an action never send this context. If TypeWhisper cannot read the field within two seconds, the dictation goes out with the dictionary terms alone. The text is neither logged nor stored.
