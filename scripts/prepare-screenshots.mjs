@@ -26,10 +26,10 @@ for (const directory of macSources) {
   }
 }
 
-// Phone captures of the docs. The overviews build their paths from file
-// names, so the folders are the inventory.
+// Phone captures of the docs and the SwipeCoach page. The pages build their
+// paths from file names, so the folders are the inventory.
 const phonePaths = [];
-for (const platform of ["android", "ios"]) {
+for (const platform of ["android", "ios", "swipecoach"]) {
   const base = new URL(`../public/screenshots/en/${platform}/`, import.meta.url);
   for (const entry of await readdir(base, { withFileTypes: true })) {
     if (entry.isFile() && entry.name.endsWith(".webp"))

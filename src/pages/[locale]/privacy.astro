@@ -18,14 +18,18 @@ const { locale } = Astro.props;
 const securityReviewHref = localePath(locale, "/business/legal-security-review");
 const deleteAccountHref = localePath(locale, "/delete-account");
 
-// The Android app gets one section with a short heading per topic.
-const androidTopics = ["speech", "writing", "keyboard", "bubble", "storage", "premium", "tracking"] as const;
+// The Android app and SwipeCoach get one section each, with a short heading per
+// topic. The App Store entry of SwipeCoach links #swipecoach.
+const topics = {
+  android: ["speech", "writing", "keyboard", "bubble", "storage", "premium", "tracking"],
+  swipecoach: ["storage", "swipes", "transmission", "appStore", "messages"],
+} as const;
 const browserExtensionParagraphs = ["p1", "p2", "p3", "p4"] as const;
 
 type PrivacySection =
   | { id: "overview" | "dataCollection" | "analytics" | "premiumSync" | "contributions" | "network" | "thirdParty" | "openSource" | "contact"; kind: "simple" }
   | { id: "localStorage"; kind: "list" }
-  | { id: "android"; kind: "topics" }
+  | { id: "android" | "swipecoach"; kind: "topics" }
   | { id: "browserExtension"; kind: "paragraphs" }
   | { id: "deleteAccount" | "securityReview"; kind: "link" };
 
@@ -37,6 +41,7 @@ const sections: PrivacySection[] = [
   { id: "browserExtension", kind: "paragraphs" },
   { id: "premiumSync", kind: "simple" },
   { id: "android", kind: "topics" },
+  { id: "swipecoach", kind: "topics" },
   { id: "deleteAccount", kind: "link" },
   { id: "contributions", kind: "simple" },
   { id: "network", kind: "simple" },
@@ -102,11 +107,11 @@ const sections: PrivacySection[] = [
 
               {section.kind === "topics" && (
                 <>
-                  <p>{t(locale, "privacy.section.android.p1")}</p>
-                  {androidTopics.map((topic) => (
+                  <p>{t(locale, `privacy.section.${section.id}.p1`)}</p>
+                  {topics[section.id].map((topic) => (
                     <>
-                      <h3>{t(locale, `privacy.section.android.${topic}.title`)}</h3>
-                      <p>{t(locale, `privacy.section.android.${topic}.p1`)}</p>
+                      <h3>{t(locale, `privacy.section.${section.id}.${topic}.title`)}</h3>
+                      <p>{t(locale, `privacy.section.${section.id}.${topic}.p1`)}</p>
                     </>
                   ))}
                 </>

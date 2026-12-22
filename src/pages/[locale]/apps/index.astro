@@ -1,0 +1,125 @@
+---
+import "@/styles/utility.css";
+import "@/styles/apps.css";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
+import { PageHead, WaveRule } from "@/components/site";
+import { Screenshot } from "@/components/ui/screenshot";
+import { localePath, screenshotPath, t, type Locale } from "@/i18n/index";
+import { canonicalPath, getLocaleStaticPaths } from "@/lib/locale-routes";
+import { getPlatformDownloadTarget } from "@/lib/platform-download";
+import { getSwipeCoachAppStoreUrl } from "@/lib/swipecoach";
+
+interface Props {
+  locale: Locale;
+}
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const { locale } = Astro.props;
+
+const editions = (["mac", "windows", "ios", "android"] as const).map((platform) => ({
+  name: t(locale, `hero.platformTabs.${platform}`),
+  target: getPlatformDownloadTarget(platform, locale, "landing"),
+}));
+const swipeCoachHref = localePath(locale, "/apps/swipecoach");
+const swipeCoachStoreUrl = getSwipeCoachAppStoreUrl(locale);
+---
+
+<BaseLayout
+  title={t(locale, "apps.meta.title")}
+  description={t(locale, "apps.meta.description")}
+  canonicalPath={canonicalPath(locale, "/apps")}
+  locale={locale}
+>
+  <div class="site-page">
+    <PageHead
+      label={t(locale, "apps.label")}
+      title={t(locale, "apps.title")}
+      lede={t(locale, "apps.lede")}
+    />
+
+    <section class="site-section site-section--tight-top" data-testid="apps-typewhisper">
+      <div class="site-wrap">
+        <WaveRule seed={5} />
+        <div class="site-split">
+          <div class="site-split__head">
+            <img src="/apps/typewhisper-icon.webp" alt="" width="240" height="240" class="apps-icon" />
+            <h2 class="site-title site-title--start">TypeWhisper</h2>
+            <p class="site-lede site-lede--start">{t(locale, "apps.typewhisper.lede")}</p>
+            <p class="site-meta apps-meta">{t(locale, "apps.typewhisper.platforms")}</p>
+            <div class="site-actions site-actions--start">
+              <a href={localePath(locale, "/")} class="site-link">
+                {t(locale, "apps.typewhisper.link")}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+          <ul class="utility-rows" aria-label={t(locale, "apps.typewhisper.editions")}>
+            {editions.map(({ name, target }) => target.available && (
+              <li>
+                <a
+                  href={target.href}
+                  class="utility-rows__link"
+                  target={target.opensNewTab ? "_blank" : undefined}
+                  rel={target.opensNewTab ? "noopener noreferrer" : undefined}
+                  data-download-social-trigger
+                  data-download-platform={target.platform}
+                  data-download-target={target.target}
+                  data-download-version={target.version}
+                  data-tracking-placement="apps"
+                >
+                  <span class="utility-rows__name">{name}</span>
+                  <span class="utility-rows__text">{target.label}</span>
+                  {target.opensNewTab
+                    ? <ArrowUpRight className="size-5" aria-hidden="true" />
+                    : <Download className="size-5" aria-hidden="true" />}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section site-section--band" data-testid="apps-swipecoach">
+      <div class="site-wrap">
+        <WaveRule seed={9} />
+        <div class="site-split">
+          <div class="site-split__head">
+            <img src="/apps/swipecoach-icon.webp" alt="" width="256" height="256" class="apps-icon" loading="lazy" />
+            <h2 class="site-title site-title--start">SwipeCoach</h2>
+            <p class="site-lede site-lede--start">{t(locale, "apps.swipecoach.lede")}</p>
+            <p class="site-meta apps-meta">
+              <span>{t(locale, "apps.swipecoach.platforms")}</span>
+              {!swipeCoachStoreUrl && (
+                <span class="site-meta__accent" data-testid="apps-swipecoach-soon">{t(locale, "swipecoach.soon")}</span>
+              )}
+            </p>
+            <div class="site-actions site-actions--start">
+              <a href={swipeCoachHref} class="site-button" data-testid="apps-swipecoach-link">
+                {t(locale, "apps.swipecoach.link")}
+              </a>
+              {swipeCoachStoreUrl && (
+                <a href={swipeCoachStoreUrl} class="site-link" target="_blank" rel="noopener noreferrer">
+                  {t(locale, "swipecoach.store")}
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </div>
+          <figure class="site-shot site-shot--phone">
+            <Screenshot
+              src={screenshotPath(locale, "/screenshots/swipecoach/trace.webp")}
+              alt={t(locale, "swipecoach.steps.trace.alt")}
+              loading="lazy"
+              sizes="280px"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

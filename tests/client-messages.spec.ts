@@ -208,6 +208,8 @@ for (const locale of ["en", "de"]) {
         "/android/",
         "/delete-account/",
         "/extensions/",
+        "/apps/",
+        "/apps/swipecoach/",
         "/no-such-page/",
       ])
         await check(page, `/${locale}${path}`, found);

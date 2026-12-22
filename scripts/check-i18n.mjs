@@ -19,6 +19,7 @@ const requiredChunks = [
   "delete-account.json",
   "extensions.json",
   "tutorials.json",
+  "apps.json",
   "docs/common.json",
   "docs/mac.json",
 ];

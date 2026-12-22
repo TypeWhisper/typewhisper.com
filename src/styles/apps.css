@@ -1,0 +1,79 @@
+/*
+ * App pages, prefix `apps-`: the overview and SwipeCoach. Built from the
+ * `site-` primitives; this file holds only what they do not cover. Outside of
+ * a layer, so these rules win over primitives on the same element.
+ */
+
+/* App icon in the shape of the home screen. */
+.apps-icon {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1px solid var(--hairline);
+  border-radius: 1rem;
+}
+
+.apps-icon + .site-title {
+  margin-top: 1.5rem;
+}
+
+.apps-meta {
+  margin-top: 1.25rem;
+}
+
+/* The icon opens the page head, so the head starts closer below it. */
+.apps-head {
+  padding-top: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.apps-head .site-page-head {
+  padding-top: 1.75rem;
+}
+
+/* A store that is not live yet: same place as the button, but not one. */
+.apps-soon {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  padding: 0 1.625rem;
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* Three phones side by side, each with its step below. The columns are as
+   wide as a phone, so picture and text share their left edge. */
+.apps-steps {
+  grid-template-columns: repeat(3, minmax(0, 17.5rem));
+  justify-content: center;
+}
+
+.apps-steps .site-grid__item {
+  border-top: 0;
+  padding-block: 0;
+}
+
+.apps-steps .site-heading {
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 859px) {
+  .apps-steps {
+    grid-template-columns: minmax(0, 17.5rem);
+    gap: 3.5rem;
+  }
+}
+
+/* The App Store links the help by anchor; keep it clear of the header. */
+.apps-help {
+  scroll-margin-top: var(--header-height);
+}
+
+.apps-help__contact {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
