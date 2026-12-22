@@ -223,7 +223,7 @@
   "docs.mac.rules.creating.effort.label": "Effort",
   "docs.mac.rules.creating.effort.desc": "Erscheint neben Provider und Modell, wenn der Provider für dieses Modell Effort-Stufen meldet. Provider-Standard nutzt den Effort, der für den Provider eingestellt ist",
   "docs.mac.rules.creating.manualShortcut.label": "Hotkey",
-  "docs.mac.rules.creating.manualShortcut.desc": "Weise einen oder mehrere Shortcuts zu, um diesen Workflow bei Bedarf direkt zu starten, entweder als Diktat oder als direkte Verarbeitung der aktuellen Auswahl. Ist nichts markiert, zeigt der Shortcut den Text aus der Zwischenablage und wartet auf Return. Ab TypeWhisper 1.9 legt der Aufnahmemodus fest, wie ein Shortcut mit Diktat starten aufnimmt: Hybrid, Push-to-Talk oder Umschalten",
+  "docs.mac.rules.creating.manualShortcut.desc": "Weise einen oder mehrere Shortcuts zu, um diesen Workflow bei Bedarf direkt zu starten, entweder als Diktat oder als direkte Verarbeitung der aktuellen Auswahl. Ist nichts markiert, zeigt ein Shortcut mit Markierten Text verarbeiten den Text aus der Zwischenablage und wartet auf Return. Ab TypeWhisper 1.9 legt der Aufnahmemodus fest, wie ein Shortcut mit Diktat starten aufnimmt: Hybrid, Push-to-Talk oder Umschalten",
   "docs.mac.rules.creating.autoSubmit.label": "Nach dem Einfügen Enter drücken",
   "docs.mac.rules.creating.autoSubmit.desc": "Lege fest, wann TypeWhisper nach dem Einfügen Enter drückt: nie, immer, wenn du während des Diktats Enter drückst, oder wenn das Diktat mit „press enter“ oder „press return“ endet",
   "docs.mac.rules.creating.inlineCommands.label": "Inline-Befehle",

@@ -223,7 +223,7 @@
   "docs.mac.rules.creating.effort.label": "Effort",
   "docs.mac.rules.creating.effort.desc": "Shown next to the provider and model when the provider reports effort levels for that model. Provider Default uses the effort set for the provider",
   "docs.mac.rules.creating.manualShortcut.label": "Hotkey",
-  "docs.mac.rules.creating.manualShortcut.desc": "Assign one or more shortcuts to run this workflow on demand, either by starting dictation or by processing the current selection. With nothing selected, the shortcut shows the text from the clipboard and waits for Return. From TypeWhisper 1.9, Recording Mode sets how a Start Dictation shortcut records: Hybrid, Push-to-Talk, or Toggle",
+  "docs.mac.rules.creating.manualShortcut.desc": "Assign one or more shortcuts to run this workflow on demand, either by starting dictation or by processing the current selection. With nothing selected, a Process Selected Text shortcut shows the text from the clipboard and waits for Return. From TypeWhisper 1.9, Recording Mode sets how a Start Dictation shortcut records: Hybrid, Push-to-Talk, or Toggle",
   "docs.mac.rules.creating.autoSubmit.label": "Press Enter after inserting",
   "docs.mac.rules.creating.autoSubmit.desc": "Choose when TypeWhisper presses Enter after inserting the text: never, always, when you press Enter during dictation, or when the dictation ends with “press enter” or “press return”",
   "docs.mac.rules.creating.inlineCommands.label": "Inline Commands",
