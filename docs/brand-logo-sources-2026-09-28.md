@@ -26,7 +26,7 @@ Downloaded on 2026-09-28 unless noted otherwise. Add-ons name the file in `iconU
 | --- | --- | --- | --- | --- | --- |
 | AssemblyAI | AssemblyAI | `https://www.assemblyai.com/media/logos/secondary-light.svg`, `https://www.assemblyai.com/media/logos/secondary-dark.svg` | `assemblyai/logo-light.svg`, `assemblyai/logo-dark.svg` | `7672bf72df15`, `681b44cca2e4` | https://www.assemblyai.com/media |
 | Cartesia | Cartesia | `https://www.cartesia.ai/Cartesia-brand-assets.zip`, files `Archie/svg/black-archie.svg` and `Archie/svg/white-archie.svg` | `cartesia/logo-light.svg`, `cartesia/logo-dark.svg` | `03c0671ee3cc`, `05af884f8714` | https://www.cartesia.ai/brand |
-| Deepgram | Deepgram | `https://deepgram.com/icon.svg`, downloaded on 2026-12-24 after the rebrand. The wordmarks are from the brand files provided by the owner on 2026-09-28 (archive `Deepgram/`: `Deepgram_Logo_0.svg`, `Deepgram_Logo_3.svg`) | `deepgram/logo.svg`, `deepgram/wordmark-light.svg`, `deepgram/wordmark-dark.svg` | `8f9a91c4590f` | Media kit at https://deepgram.com/company/newsroom |
+| Deepgram | Deepgram | `https://deepgram.com/icon.svg`, downloaded on 2026-12-24 after the rebrand | `deepgram/logo.svg` | `8f9a91c4590f` | Media kit at https://deepgram.com/company/newsroom |
 | ElevenLabs | ElevenLabs | `https://elevenlabs.io/icon.svg` | `elevenlabs/logo.svg` | `a8ccade64d9d` | https://elevenlabs.io/brand |
 | Fireworks AI | Fireworks AI | `https://fireworks.ai/icon0.svg` | `fireworks/logo.svg` | `86b7f4b33ca4` | None found on fireworks.ai |
 | Gladia | Gladia | `https://www.gladia.io/favicon.svg` | `gladia/logo.svg` | `443aaed6d55d` | None found on gladia.io |
@@ -41,7 +41,7 @@ The same files exist in the owner's repositories, which confirms the choice:
 
 ## Notes on single variants
 
-- **Deepgram**: the icon is the site icon with the serif D that Deepgram introduced with its rebrand. It replaces a 400 pixel JPEG of the former mark. The two wordmarks still show the former brand. They are not shown anywhere and must be replaced from the media kit before use.
+- **Deepgram**: the icon is the site icon with the serif D that Deepgram introduced with its rebrand. It replaces a 400 pixel JPEG of the former mark.
 - **Fireworks AI** has one variant in `#6720FF`. On the dark tile it reaches 3.0:1, on the light tile 6.0:1.
 - **IBM** has one variant in `#1F70C1`. On the dark tile it reaches 3.8:1, on the light tile 4.7:1.
 - **ElevenLabs**, **Gladia**, **Soniox**, **Speechmatics**, and **Deepgram** bring their own ground, so they read the same in both themes.
