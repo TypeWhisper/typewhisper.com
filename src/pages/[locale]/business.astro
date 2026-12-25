@@ -39,6 +39,36 @@ const features = [
 }));
 
 const trust = ["local", "gpl", "noTelemetry"];
+
+// What each app stores and where to change it, read from the released apps.
+// Check every entry and `business.confidential.asOf` when a release changes them.
+const storage = [
+  { platform: "mac", kinds: ["history", "audio", "recovery"] },
+  { platform: "windows", kinds: ["history", "audio", "recovery", "files"] },
+  { platform: "ios", kinds: ["history", "audio", "recovery"] },
+  { platform: "android", kinds: ["history", "audio", "recovery"] },
+];
+// Stored without a setting that changes it.
+const withoutSetting = new Set(["ios.recovery", "android.recovery"]);
+
+const adminTopics = [
+  {
+    key: "desktop",
+    links: [
+      { key: "mac", path: "/docs/mac/managed-settings" },
+      { key: "windows", path: "/docs/windows/managed-settings" },
+    ],
+  },
+  { key: "mobile", links: [] },
+  { key: "open", links: [] },
+  {
+    key: "network",
+    links: [
+      { key: "mac", path: "/docs/mac/deployment" },
+      { key: "windows", path: "/docs/windows/deployment" },
+    ],
+  },
+];
 ---
 
 <BaseLayout
@@ -121,7 +151,72 @@ const trust = ["local", "gpl", "noTelemetry"];
       </div>
     </section>
 
-    <section class="site-section">
+    <section class="site-section commercial-anchor" id="confidential">
+      <div class="site-wrap">
+        <SectionHead
+          label={t(locale, "business.confidential.label")}
+          title={t(locale, "business.confidential.title")}
+          lede={t(locale, "business.confidential.subtitle")}
+          seed={19}
+        />
+        <ul class="site-grid site-grid--2 reveal-hidden">
+          {storage.map(({ platform, kinds }) => (
+            <li class="site-grid__item" data-storage-platform={platform}>
+              <h3 class="site-heading">{t(locale, `business.confidential.${platform}.name`)}</h3>
+              <dl class="commercial-storage">
+                {kinds.map((kind) => (
+                  <div>
+                    <dt>{t(locale, `business.confidential.${kind}`)}</dt>
+                    <dd>{t(locale, `business.confidential.${platform}.${kind}.text`)}</dd>
+                    {!withoutSetting.has(`${platform}.${kind}`) && (
+                      <dd class="commercial-storage__path">
+                        {t(locale, `business.confidential.${platform}.${kind}.path`)}
+                      </dd>
+                    )}
+                  </div>
+                ))}
+              </dl>
+            </li>
+          ))}
+        </ul>
+        <div class="site-callout">
+          <p>{t(locale, "business.confidential.note")}</p>
+          <p>{t(locale, "business.confidential.classified")}</p>
+          <p>{t(locale, "business.confidential.asOf")}</p>
+        </div>
+
+        <div class="site-split commercial-admin">
+          <div class="site-split__head">
+            <h3 class="site-title site-title--start">
+              {t(locale, "business.confidential.admin.title")}
+            </h3>
+          </div>
+          <ul class="site-points">
+            {adminTopics.map(({ key, links }) => (
+              <li class="site-points__item">
+                <BarMark className="site-points__mark" />
+                <div>
+                  <h4 class="site-points__title">
+                    {t(locale, `business.confidential.admin.${key}.title`)}
+                  </h4>
+                  <p class="site-points__text">
+                    {t(locale, `business.confidential.admin.${key}.text`)}
+                  </p>
+                  {links.map((link) => (
+                    <a href={localePath(locale, link.path)} class="site-link commercial-admin__link">
+                      {t(locale, `business.confidential.admin.${key}.${link.key}`)}
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section site-section--rule">
       <div class="site-wrap">
         <SectionHead
           label={t(locale, "business.pricing.label")}

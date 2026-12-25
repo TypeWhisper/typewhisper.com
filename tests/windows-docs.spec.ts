@@ -253,7 +253,7 @@ test.describe("Windows documentation", () => {
   }) => {
     await page.goto("/en/business/");
     await expect(
-      page.locator('a[href="/en/docs/windows/deployment/"]'),
+      page.locator('a[href="/en/docs/windows/deployment/"]').first(),
     ).toBeVisible();
   });
 

@@ -148,7 +148,9 @@ test.describe("Mac deployment documentation", () => {
     ).toBeVisible();
 
     await page.goto("/en/business/");
-    await expect(page.locator('a[href="/en/docs/mac/deployment/"]')).toBeVisible();
+    await expect(
+      page.locator('a[href="/en/docs/mac/deployment/"]').first(),
+    ).toBeVisible();
   });
 
   test("Mac deployment docs remain within a narrow viewport", async ({ page }) => {

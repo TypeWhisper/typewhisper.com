@@ -314,6 +314,44 @@
   margin-top: 0.25rem;
 }
 
+/* What an app stores: name, state, and the path to the setting. */
+.commercial-storage {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1.25rem 0 0;
+}
+
+.commercial-storage dt {
+  color: var(--foreground);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.commercial-storage dd {
+  margin: 0.25rem 0 0;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.commercial-storage .commercial-storage__path {
+  margin-top: 0.5rem;
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.commercial-admin {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+.commercial-admin__link {
+  display: flex;
+  width: fit-content;
+  margin-top: 0.75rem;
+}
+
 /* ---------- Security review: a document to read ---------- */
 
 /* Way back above the page head. */
