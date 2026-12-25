@@ -31,7 +31,7 @@
   "business.trust.gpl.title": "Open source under GPLv3",
   "business.trust.gpl.description": "Every line of code that ships is inspectable on GitHub.",
   "business.trust.noTelemetry.title": "No mandatory telemetry",
-  "business.trust.noTelemetry.description": "No account wall, no required cloud check-in, no analytics we don't disclose.",
+  "business.trust.noTelemetry.description": "No account wall and no analytics we don't disclose.",
   "business.trust.review.description": "For firm IT, privacy reviewers, and partners, there is a dedicated checklist covering data flow, storage locations, optional cloud building blocks, and approval boundaries.",
   "business.trust.review.cta": "Open law-firm security review",
   "business.legalSecurityReview.back": "Back to business page",
