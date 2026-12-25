@@ -43,13 +43,13 @@ const trust = ["local", "gpl", "noTelemetry"];
 // What each app stores and where to change it, read from the released apps.
 // Check every entry and `business.confidential.asOf` when a release changes them.
 const storage = [
-  { platform: "mac", kinds: ["history", "audio", "recovery"] },
+  { platform: "mac", kinds: ["history", "audio", "recovery", "speakers", "clipboard"] },
   { platform: "windows", kinds: ["history", "audio", "recovery", "files"] },
   { platform: "ios", kinds: ["history", "audio", "recovery"] },
   { platform: "android", kinds: ["history", "audio", "recovery"] },
 ];
 // Stored without a setting that changes it.
-const withoutSetting = new Set(["ios.recovery", "android.recovery"]);
+const withoutSetting = new Set(["mac.speakers", "ios.recovery", "android.recovery"]);
 
 const adminTopics = [
   {
@@ -63,6 +63,8 @@ const adminTopics = [
   { key: "open", links: [] },
   {
     key: "network",
+    // The daily request for the plugin list, a paragraph of its own.
+    more: "catalog",
     links: [
       { key: "mac", path: "/docs/mac/deployment" },
       { key: "windows", path: "/docs/windows/deployment" },
@@ -192,7 +194,7 @@ const adminTopics = [
             </h3>
           </div>
           <ul class="site-points">
-            {adminTopics.map(({ key, links }) => (
+            {adminTopics.map(({ key, more, links }) => (
               <li class="site-points__item">
                 <BarMark className="site-points__mark" />
                 <div>
@@ -202,6 +204,11 @@ const adminTopics = [
                   <p class="site-points__text">
                     {t(locale, `business.confidential.admin.${key}.text`)}
                   </p>
+                  {more && (
+                    <p class="site-points__text">
+                      {t(locale, `business.confidential.admin.${key}.${more}`)}
+                    </p>
+                  )}
                   {links.map((link) => (
                     <a href={localePath(locale, link.path)} class="site-link commercial-admin__link">
                       {t(locale, `business.confidential.admin.${key}.${link.key}`)}
