@@ -98,7 +98,7 @@
   "releaseStatus.android.title": "Android {androidVersion}",
   "releaseStatus.android.intro": "Android {androidVersion} is available on Google Play.",
   "releaseStatus.android.detail": "This is the stable release for Android phones and tablets. New versions go to the beta program on Google Play first.",
-  "releaseStatus.android.description": "Private speech-to-text with on-device engines, its own keyboard, a dictation bubble for any app, writing profiles, quick dictation with the Inbox, files, dictionary, and snippets. Requires Android 10 or later.",
+  "releaseStatus.android.description": "Private speech-to-text with on-device engines, its own keyboard, a dictation bubble for other apps, writing profiles, quick dictation with the Inbox, files, dictionary, and snippets. Requires Android 10 or later.",
   "releaseStatus.android.download": "Get it on Google Play",
   "releaseStatus.android.docs": "Read the Android docs",
   "notFound.title": "404",

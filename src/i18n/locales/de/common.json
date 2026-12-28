@@ -98,7 +98,7 @@
   "releaseStatus.android.title": "Android {androidVersion}",
   "releaseStatus.android.intro": "Android {androidVersion} ist bei Google Play verfügbar.",
   "releaseStatus.android.detail": "Das ist das stabile Release für Android-Smartphones und -Tablets. Neue Versionen kommen zuerst ins Betaprogramm bei Google Play.",
-  "releaseStatus.android.description": "Private Spracherkennung mit lokalen Engines, eigener Tastatur, einer Diktier-Bubble für jede App, Schreibprofilen, Schnelldiktat mit Inbox, Dateien, Wörterbuch und Snippets. Benötigt Android 10 oder neuer.",
+  "releaseStatus.android.description": "Private Spracherkennung mit lokalen Engines, eigener Tastatur, einer Diktier-Bubble für andere Apps, Schreibprofilen, Schnelldiktat mit Inbox, Dateien, Wörterbuch und Snippets. Benötigt Android 10 oder neuer.",
   "releaseStatus.android.download": "Bei Google Play laden",
   "releaseStatus.android.docs": "Android-Dokumentation lesen",
   "notFound.title": "404",

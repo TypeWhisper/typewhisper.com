@@ -1,9 +1,9 @@
 {
   "android.meta.title": "TypeWhisper für Android",
-  "android.meta.description": "TypeWhisper für Android: private Spracherkennung mit lokalen Engines, eigener Tastatur mit Wischen zum Tippen, einer Diktier-Bubble für jede App und Schreibprofilen.",
+  "android.meta.description": "TypeWhisper für Android: private Spracherkennung mit lokalen Engines, eigener Tastatur mit Wischen zum Tippen, einer Diktier-Bubble für andere Apps und Schreibprofilen.",
   "android.label": "Android",
   "android.title": "TypeWhisper für Android",
-  "android.lede": "Private Spracherkennung für Android mit lokalen Engines, eigener Tastatur mit Wischen zum Tippen, einer Diktier-Bubble für jede App und Schreibprofilen.",
+  "android.lede": "Private Spracherkennung für Android mit lokalen Engines, eigener Tastatur mit Wischen zum Tippen, einer Diktier-Bubble für andere Apps und Schreibprofilen.",
   "android.requirement": "Android 10 oder neuer",
   "android.get.label": "Download",
   "android.get.title": "Bei Google Play laden",
