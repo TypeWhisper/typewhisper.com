@@ -201,8 +201,8 @@ export function androidOverviewHead(locale: Locale) {
         : "Version {androidSeries} stable",
     ),
     lede: isDe
-      ? "Private Spracherkennung für Android mit lokalen Engines, eigener Tastatur, Diktier-Bubble für jede App, Profilen, Schnelldiktat, Dateien, Wörterbuch und Textbausteinen."
-      : "Private speech-to-text for Android with on-device engines, its own keyboard, a dictation bubble for any app, profiles, quick dictation, files, dictionary, and snippets.",
+      ? "Private Spracherkennung für Android mit lokalen Engines, eigener Tastatur, Diktier-Bubble für andere Apps, Profilen, Schnelldiktat, Dateien, Wörterbuch und Textbausteinen."
+      : "Private speech-to-text for Android with on-device engines, its own keyboard, a dictation bubble for other apps, profiles, quick dictation, files, dictionary, and snippets.",
     download: isDe ? "Bei Google Play laden" : "Get it on Google Play",
   };
 }

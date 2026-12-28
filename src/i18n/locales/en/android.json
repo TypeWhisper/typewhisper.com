@@ -1,9 +1,9 @@
 {
   "android.meta.title": "TypeWhisper for Android",
-  "android.meta.description": "TypeWhisper for Android: private speech-to-text with on-device engines, its own keyboard with swipe typing, a dictation bubble for any app, and writing profiles.",
+  "android.meta.description": "TypeWhisper for Android: private speech-to-text with on-device engines, its own keyboard with swipe typing, a dictation bubble for other apps, and writing profiles.",
   "android.label": "Android",
   "android.title": "TypeWhisper for Android",
-  "android.lede": "Private speech-to-text for Android with on-device engines, its own keyboard with swipe typing, a dictation bubble for any app, and writing profiles.",
+  "android.lede": "Private speech-to-text for Android with on-device engines, its own keyboard with swipe typing, a dictation bubble for other apps, and writing profiles.",
   "android.requirement": "Android 10 or later",
   "android.get.label": "Download",
   "android.get.title": "Get it on Google Play",

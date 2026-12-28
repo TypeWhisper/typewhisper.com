@@ -10,7 +10,7 @@
   "hero.subtitle.mac": "Dictate into your apps and turn spoken thoughts into finished text. On your Mac or with providers you choose.",
   "hero.subtitle.windows": "Dictate into your apps, transcribe files, and format your text automatically. On your PC or with providers you choose.",
   "hero.subtitle.ios": "Capture your thoughts, dictate with the keyboard, and record on the go with Apple Watch. With local engines on your device.",
-  "hero.subtitle.android": "Dictate into any app with the TypeWhisper keyboard or the dictation bubble, or start a quick dictation from anywhere. With on-device engines on your phone.",
+  "hero.subtitle.android": "Dictate into other apps with the TypeWhisper keyboard or the dictation bubble, or start a quick dictation from anywhere. With on-device engines on your phone.",
   "hero.platformNotice.mac": "Version {version} for macOS 14 or later.",
   "hero.platformNotice.windows": "Version {version} for Windows 10 and 11.",
   "hero.platformNotice.ios": "Version {version} for iPhone and iPad, with an Apple Watch app.",

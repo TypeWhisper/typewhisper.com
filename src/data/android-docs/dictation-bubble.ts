@@ -85,6 +85,11 @@ export const en: IosDocPage = {
         "The accessibility shortcut TypeWhisper dictation starts and stops a dictation into the field the bubble is on. See Quick dictation and Inbox.",
         "The bubble does not appear in TypeWhisper itself, in password and sensitive fields, on the lock screen, or while you dictate in the app or keyboard. The screen stays on while the bubble records. If it turns off anyway, the recording stops and is transcribed, and the bubble's paste button inserts it in a text field.",
       ],
+      callout: {
+        title: "Gmail",
+        description:
+          "On Android 14 and newer, current Gmail versions block the bubble in their compose window. Use the TypeWhisper keyboard there.",
+      },
       image: {
         path: "/screenshots/android/bubble.png",
         alt: "TypeWhisper dictation bubble next to a text field in another app",
@@ -213,6 +218,11 @@ export const de: IosDocPage = {
         "Der Bedienungshilfen-Kurzbefehl TypeWhisper-Diktat startet und stoppt ein Diktat in das Feld, an dem die Bubble steht. Mehr dazu unter Schnelldiktat und Inbox.",
         "Die Bubble erscheint nicht in TypeWhisper selbst, in Passwortfeldern und als sensibel markierten Feldern, auf dem Sperrbildschirm und nicht, während du in der App oder mit der Tastatur diktierst. Während die Bubble aufnimmt, bleibt der Bildschirm an. Geht er trotzdem aus, endet die Aufnahme und wird transkribiert; mit der Einfügen-Schaltfläche der Bubble übernimmst du sie in ein Textfeld.",
       ],
+      callout: {
+        title: "Gmail",
+        description:
+          "Ab Android 14 sperren aktuelle Gmail-Versionen ihr Schreibfenster für die Bubble. Nimm dort die TypeWhisper-Tastatur.",
+      },
       image: {
         path: "/screenshots/android/bubble.png",
         alt: "Diktier-Bubble von TypeWhisper neben einem Textfeld in einer anderen App",
