@@ -1,0 +1,14 @@
+---
+import { t, type Locale } from "@/i18n/index";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<p class="compare-legend" aria-hidden="true">
+  <span><i data-place="default"></i>{t(locale, "compare.path.default")}</span>
+  <span><i data-place="option"></i>{t(locale, "compare.path.option")}</span>
+</p>

@@ -1,0 +1,171 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import "@/styles/compare.css";
+import { ArrowRight } from "lucide-react";
+import { BarMark, PageHead, SectionHead } from "@/components/site";
+import Claim from "@/components/compare/claim.astro";
+import DictationPath from "@/components/compare/dictation-path.astro";
+import PathLegend from "@/components/compare/path-legend.astro";
+import SourceList from "@/components/compare/source-list.astro";
+import { fill } from "@/components/pricing/format";
+import {
+  checkedOn,
+  citedSources,
+  comparisonRows,
+  comparisons,
+  dictationPaths,
+  formatCheckedOn,
+  getComparison,
+  type ComparedProductId,
+} from "@/data/comparisons";
+import { localePath, locales, t, type Locale } from "@/i18n/index";
+import { canonicalPath } from "@/lib/locale-routes";
+
+interface Props {
+  locale: Locale;
+  id: ComparedProductId;
+}
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    comparisons.map(({ id }) => ({ params: { locale, slug: id }, props: { locale, id } })),
+  );
+}
+
+const { locale, id } = Astro.props;
+const comparison = getComparison(id);
+const { name } = comparison;
+const sources = citedSources(comparison);
+const date = formatCheckedOn(checkedOn(sources), locale);
+const products = [
+  { id, name, reasons: comparison.choose.them },
+  { id: "typewhisper" as const, name: "TypeWhisper", reasons: comparison.choose.us },
+];
+---
+
+<BaseLayout
+  title={comparison.meta.title[locale]}
+  description={comparison.meta.description[locale]}
+  canonicalPath={canonicalPath(locale, `/compare/${id}`)}
+  locale={locale}
+>
+  <div class="site-page compare-page">
+    <PageHead
+      label={t(locale, "compare.label")}
+      title={comparison.title[locale]}
+      lede={comparison.lede[locale]}
+      meta={`${fill(t(locale, "compare.asOf"), { date })} · ${t(locale, "compare.weBuild")}`}
+    />
+
+    <section class="site-section site-section--tight-top">
+      <div class="site-wrap">
+        <SectionHead
+          label={t(locale, "compare.path.label")}
+          title={t(locale, "compare.path.title")}
+          lede={t(locale, "compare.path.lede")}
+          align="start"
+          reveal={false}
+          seed={11}
+        />
+        <PathLegend locale={locale} />
+        <div class="compare-pair">
+          {products.map((product) => (
+            <div>
+              <h3 class="site-heading">{product.name}</h3>
+              <DictationPath locale={locale} product={product.id} name={product.name} />
+              <p class="site-text"><Claim locale={locale} claim={dictationPaths[product.id].note} sources={sources} /></p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section site-section--band">
+      <div class="site-wrap">
+        <SectionHead
+          label={t(locale, "compare.choose.label")}
+          title={t(locale, "compare.choose.title")}
+          align="start"
+          reveal={false}
+          seed={17}
+        />
+        <div class="compare-pair">
+          {products.map((product) => (
+            <div data-choose={product.id}>
+              <h3 class="site-heading">{fill(t(locale, "compare.choose.app"), { name: product.name })}</h3>
+              <ul class="site-list compare-reasons">
+                {product.reasons.map((reason) => (
+                  <li>
+                    <BarMark />
+                    <span><Claim locale={locale} claim={reason} sources={sources} /></span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section">
+      <div class="site-wrap">
+        <SectionHead
+          label={t(locale, "compare.points.label")}
+          title={t(locale, "compare.points.title")}
+          align="start"
+          reveal={false}
+          seed={23}
+        />
+        <div class="compare-rows">
+          {comparisonRows(comparison).map((row) => (
+            <div class="compare-row" data-topic={row.topic}>
+              <h3 class="compare-row__question">{t(locale, `compare.topic.${row.topic}`)}</h3>
+              <dl class="compare-row__answers">
+                <div>
+                  <dt>{name}</dt>
+                  <dd>
+                    {row.them ? (
+                      <Claim locale={locale} claim={row.them} sources={sources} />
+                    ) : (
+                      t(locale, "compare.noStatement")
+                    )}
+                  </dd>
+                </div>
+                <div>
+                  <dt>TypeWhisper</dt>
+                  <dd><Claim locale={locale} claim={row.us} sources={sources} /></dd>
+                </div>
+              </dl>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <SourceList locale={locale} name={name} sources={sources} />
+
+    <section class="site-section site-section--tight-top">
+      <nav class="site-wrap" aria-labelledby="compare-more">
+        <h2 id="compare-more" class="site-heading">{t(locale, "compare.more.title")}</h2>
+        <ul class="compare-more">
+          {comparisons.filter((other) => other.id !== id).map((other) => (
+            <li>
+              <a class="site-link" href={localePath(locale, `/compare/${other.id}`)}>
+                {fill(t(locale, "compare.index.link"), { name: other.name })}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+          {(["overview", "pricing", "business"] as const).map((key) => (
+            <li>
+              <a class="site-link" href={localePath(locale, key === "overview" ? "/compare" : `/${key}`)}>
+                {t(locale, `compare.more.${key}`)}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </section>
+  </div>
+</BaseLayout>

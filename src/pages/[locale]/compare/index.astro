@@ -1,0 +1,129 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import "@/styles/compare.css";
+import { ArrowRight } from "lucide-react";
+import { BarMark, PageHead, SectionHead } from "@/components/site";
+import DictationPath from "@/components/compare/dictation-path.astro";
+import PathLegend from "@/components/compare/path-legend.astro";
+import { commercialTier, fill, formatPrice } from "@/components/pricing/format";
+import { checkedOn, citedSources, comparisons, comparisonText, formatCheckedOn } from "@/data/comparisons";
+import { localePath, t, type Locale } from "@/i18n/index";
+import { canonicalPath, getLocaleStaticPaths } from "@/lib/locale-routes";
+import { contactEmail } from "@/lib/pricing";
+
+interface Props {
+  locale: Locale;
+}
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const { locale } = Astro.props;
+const date = formatCheckedOn(checkedOn(comparisons.flatMap(citedSources)), locale);
+const individual = commercialTier("individual");
+
+const apps = [
+  ...comparisons.map((comparison) => ({
+    id: comparison.id,
+    name: comparison.name,
+    summary: comparison.summary[locale],
+    platforms: comparison.platforms[locale],
+    price: comparisonText(comparison.price, locale),
+    href: `/compare/${comparison.id}`,
+    link: fill(t(locale, "compare.index.link"), { name: comparison.name }),
+  })),
+  {
+    id: "typewhisper" as const,
+    name: "TypeWhisper",
+    summary: t(locale, "compare.index.own.summary"),
+    platforms: t(locale, "compare.index.own.platforms"),
+    price: fill(t(locale, "compare.index.own.price"), {
+      monthly: formatPrice(locale, individual.price.monthly),
+      lifetime: formatPrice(locale, individual.price.lifetime ?? 0),
+    }),
+    href: "/pricing",
+    link: t(locale, "compare.index.own.link"),
+  },
+];
+const method = ["sources", "date", "test", "errors"];
+---
+
+<BaseLayout
+  title={t(locale, "compare.meta.title")}
+  description={t(locale, "compare.meta.description")}
+  canonicalPath={canonicalPath(locale, "/compare")}
+  locale={locale}
+>
+  <div class="site-page compare-page">
+    <PageHead
+      label={t(locale, "compare.label")}
+      title={t(locale, "compare.title")}
+      lede={t(locale, "compare.lede")}
+      meta={`${fill(t(locale, "compare.asOf"), { date })} · ${t(locale, "compare.weBuild")}`}
+    />
+
+    <section class="site-section site-section--tight-top">
+      <div class="site-wrap">
+        <SectionHead
+          label={t(locale, "compare.index.apps.label")}
+          title={t(locale, "compare.index.apps.title")}
+          lede={t(locale, "compare.path.lede")}
+          align="start"
+          reveal={false}
+          seed={11}
+        />
+        <PathLegend locale={locale} />
+        <ul class="compare-apps">
+          {apps.map((app) => (
+            <li data-app={app.id}>
+              <div>
+                <h3 class="site-heading">{app.name}</h3>
+                <p class="site-text">{app.summary}</p>
+                <dl class="compare-facts">
+                  <div><dt>{t(locale, "compare.index.platforms")}</dt><dd>{app.platforms}</dd></div>
+                  <div><dt>{t(locale, "compare.index.price")}</dt><dd>{app.price}</dd></div>
+                </dl>
+                <a class="site-link" href={localePath(locale, app.href)}>
+                  {app.link}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </a>
+              </div>
+              <DictationPath locale={locale} product={app.id} name={app.name} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="site-section site-section--band">
+      <div class="site-wrap">
+        <div class="site-split site-split--aside compare-flush">
+          <SectionHead
+            label={t(locale, "compare.index.method.label")}
+            title={t(locale, "compare.index.method.title")}
+            align="start"
+            reveal={false}
+            seed={19}
+          />
+          <ul class="site-points">
+            {method.map((key) => {
+              const [before, after] = t(locale, `compare.index.method.${key}.text`).split("{email}");
+              return (
+                <li class="site-points__item">
+                  <BarMark className="site-points__mark" />
+                  <div>
+                    <h3 class="site-points__title">{t(locale, `compare.index.method.${key}.title`)}</h3>
+                    <p class="site-points__text">
+                      {before}{after !== undefined && <><a class="compare-mail" href={`mailto:${contactEmail}`}>{contactEmail}</a>{after}</>}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

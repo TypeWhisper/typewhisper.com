@@ -1,0 +1,11 @@
+---
+import LocalizedRedirect from "@/components/LocalizedRedirect.astro";
+import { comparisons } from "@/data/comparisons";
+
+export function getStaticPaths() {
+  return comparisons.map(({ id }) => ({ params: { slug: id } }));
+}
+
+const { slug } = Astro.params;
+---
+<LocalizedRedirect path={`/compare/${slug}`} />

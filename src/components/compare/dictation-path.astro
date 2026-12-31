@@ -1,0 +1,73 @@
+---
+import { t, type Locale } from "@/i18n/index";
+import { fill } from "@/components/pricing/format";
+import { dictationPaths, pathSteps, type PathPlace } from "@/data/comparisons";
+import type { ProductId } from "@/data/comparison-sources";
+
+interface Props {
+  locale: Locale;
+  product: ProductId;
+  name: string;
+}
+
+const { locale, product, name } = Astro.props;
+const { steps } = dictationPaths[product];
+
+const lanes = ["device", "server"] as const;
+type Lane = (typeof lanes)[number];
+
+// The dots of both lanes sit near the border between them, the lane names at
+// the outer edges, so a line that changes lanes crosses no text.
+const laneHeight = 84;
+const dotY: Record<Lane, number> = { device: laneHeight - 30, server: laneHeight + 30 };
+const stepX = (index: number) => `${((index + 0.5) / pathSteps.length) * 100}%`;
+
+const dots = pathSteps.flatMap((step, index) =>
+  lanes.flatMap((lane) => {
+    const place: PathPlace = steps[step][lane];
+    return place ? [{ x: stepX(index), y: dotY[lane], place }] : [];
+  }),
+);
+
+// The line follows what happens by default. A step that is only an option is
+// passed by.
+const defaults = pathSteps
+  .map((step, index) => ({
+    x: stepX(index),
+    lanes: lanes.filter((lane) => steps[step][lane] === "default"),
+  }))
+  .filter((step) => step.lanes.length > 0);
+const lines = defaults.slice(1).flatMap((to, index) => {
+  const from = defaults[index];
+  return from.lanes.flatMap((fromLane) =>
+    to.lanes.map((toLane) => ({ x1: from.x, y1: dotY[fromLane], x2: to.x, y2: dotY[toLane] })),
+  );
+});
+---
+
+<div class="compare-path" data-path={product}>
+  <div class="compare-path__chart" aria-hidden="true">
+    <ol class="compare-path__steps">
+      {pathSteps.map((step) => <li>{t(locale, `compare.path.step.${step}`)}</li>)}
+    </ol>
+    <div class="compare-path__lanes">
+      <span class="compare-path__lane">{t(locale, "compare.path.device")}</span>
+      <span class="compare-path__lane compare-path__lane--server">{t(locale, "compare.path.server")}</span>
+      <svg width="100%" height={laneHeight * 2} focusable="false">
+        {lines.map((line) => <line {...line} />)}
+        {dots.map((dot) => <circle cx={dot.x} cy={dot.y} r="6" data-place={dot.place} />)}
+      </svg>
+    </div>
+  </div>
+  <ol class="sr-only" aria-label={fill(t(locale, "compare.path.listLabel"), { name })}>
+    {pathSteps.map((step) => (
+      <li>
+        {t(locale, `compare.path.step.${step}`)}:{" "}
+        {lanes
+          .filter((lane) => steps[step][lane])
+          .map((lane) => `${t(locale, `compare.path.${lane}`)} (${t(locale, `compare.path.${steps[step][lane]}`)})`)
+          .join(", ")}
+      </li>
+    ))}
+  </ol>
+</div>

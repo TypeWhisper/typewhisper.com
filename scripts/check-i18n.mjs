@@ -11,6 +11,7 @@ const requiredChunks = [
   "use-cases.json",
   "pricing.json",
   "business.json",
+  "compare.json",
   "support.json",
   "sponsors.json",
   "open-source-accessibility.json",
