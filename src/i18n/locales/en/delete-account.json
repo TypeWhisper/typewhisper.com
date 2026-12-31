@@ -25,7 +25,8 @@
   "deleteAccount.section.kept.item2": "Google Play, Apple, and Polar keep their own purchase records. Your purchases stay with your Google or Apple account, so you can restore them later by signing in again.",
   "deleteAccount.section.kept.item3": "Deleting the account does not cancel a subscription. Cancel it separately in Google Play or the App Store, or billing continues.",
   "deleteAccount.section.kept.item4": "Details about the supporter role on Discord are not part of the Premium account and stay stored. Write to hello@typewhisper.com if you want us to delete them.",
-  "deleteAccount.section.kept.item5": "The recovery points of the database at Cloudflare can still contain deleted data for up to 30 days.",
+  "deleteAccount.section.kept.item5": "Text corrections that you submitted with Improve TypeWhisper stay stored under the rules in the privacy policy. Their link to your account is removed.",
+  "deleteAccount.section.kept.item6": "The recovery points of the database at Cloudflare can still contain deleted data for up to 30 days.",
   "deleteAccount.section.privacy.title": "More details",
   "deleteAccount.section.privacy.beforeLink": "What the Premium service stores while your account exists is described in the ",
   "deleteAccount.section.privacy.linkText": "privacy policy"

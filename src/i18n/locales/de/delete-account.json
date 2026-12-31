@@ -25,7 +25,8 @@
   "deleteAccount.section.kept.item2": "Google Play, Apple und Polar behalten ihre eigenen Kaufbelege. Deine Käufe bleiben bei deinem Google- oder Apple-Konto, du kannst sie also später nach einer neuen Anmeldung wiederherstellen.",
   "deleteAccount.section.kept.item3": "Das Löschen des Kontos kündigt kein Abo. Kündige es separat in Google Play oder im App Store, sonst wird es weiter abgerechnet.",
   "deleteAccount.section.kept.item4": "Angaben zur Supporter-Rolle auf Discord gehören nicht zum Premium-Konto und bleiben gespeichert. Schreib an hello@typewhisper.com, wenn wir sie löschen sollen.",
-  "deleteAccount.section.kept.item5": "In den Wiederherstellungspunkten der Datenbank bei Cloudflare können gelöschte Daten noch bis zu 30 Tage vorhanden sein.",
+  "deleteAccount.section.kept.item5": "Textkorrekturen, die du mit „Improve TypeWhisper“ eingesendet hast, bleiben nach den Regeln in der Datenschutzerklärung gespeichert. Die Verbindung zu deinem Konto wird gelöst.",
+  "deleteAccount.section.kept.item6": "In den Wiederherstellungspunkten der Datenbank bei Cloudflare können gelöschte Daten noch bis zu 30 Tage vorhanden sein.",
   "deleteAccount.section.privacy.title": "Mehr Details",
   "deleteAccount.section.privacy.beforeLink": "Was der Premium-Dienst speichert, solange dein Konto besteht, steht in der ",
   "deleteAccount.section.privacy.linkText": "Datenschutzerklärung"
