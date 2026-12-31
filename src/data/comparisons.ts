@@ -247,8 +247,8 @@ const typewhisper: Record<ComparisonTopic, Claim> = {
   // only exception is the add-on named here.
   agreement: {
     text: {
-      en: "We currently do not offer one. The audio and text of your dictations do not reach us, with local or with cloud recognition. The exception is text corrections that you send yourself with the optional Mac add-on Improve TypeWhisper. If you use a cloud provider with your own key, your contract with that provider applies. For licenses and Premium accounts, we process account, license, and device identifiers.",
-      de: "Derzeit bieten wir keinen an. Audio und Text deiner Diktate kommen nicht zu uns, weder mit lokaler noch mit Cloud-Erkennung. Ausgenommen sind Textkorrekturen, die du mit dem freiwilligen Mac-Add-on „Improve TypeWhisper“ selbst abschickst. Nutzt du einen Cloud-Anbieter mit eigenem Schlüssel, gilt dein Vertrag mit diesem Anbieter. Für Lizenzen und Premium-Konten verarbeiten wir Konto-, Lizenz- und Gerätekennungen.",
+      en: "We currently do not offer one. The audio and text of your dictations do not reach us, with local or with cloud recognition. The exception is text corrections that you send yourself with the optional Mac add-on Improve TypeWhisper. If you use a cloud provider with your own key, your contract with that provider applies. For licenses and Premium accounts, we and our payment provider Polar process account and license data and device identifiers, and for the Mac and Windows apps also the device name.",
+      de: "Derzeit bieten wir keinen an. Audio und Text deiner Diktate kommen nicht zu uns, weder mit lokaler noch mit Cloud-Erkennung. Ausgenommen sind Textkorrekturen, die du mit dem freiwilligen Mac-Add-on „Improve TypeWhisper“ selbst abschickst. Nutzt du einen Cloud-Anbieter mit eigenem Schlüssel, gilt dein Vertrag mit diesem Anbieter. Für Lizenzen und Premium-Konten verarbeiten wir und unser Zahlungsdienst Polar Konto- und Lizenzdaten sowie Gerätekennungen, bei der Mac- und der Windows-App auch den Gerätenamen.",
     },
     sources: ["twPrivacy"],
   },
