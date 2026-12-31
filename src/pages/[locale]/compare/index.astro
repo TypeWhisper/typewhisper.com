@@ -3,10 +3,20 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import "@/styles/compare.css";
 import { ArrowRight } from "lucide-react";
 import { BarMark, PageHead, SectionHead } from "@/components/site";
+import Claim from "@/components/compare/claim.astro";
 import DictationPath from "@/components/compare/dictation-path.astro";
 import PathLegend from "@/components/compare/path-legend.astro";
-import { commercialTier, fill, formatPrice } from "@/components/pricing/format";
-import { checkedOn, citedSources, comparisons, comparisonText, formatCheckedOn } from "@/data/comparisons";
+import SourceList from "@/components/compare/source-list.astro";
+import { fill } from "@/components/pricing/format";
+import {
+  checkedOn,
+  comparisons,
+  dictationPaths,
+  formatCheckedOn,
+  overviewSources,
+  typewhisperOverview,
+} from "@/data/comparisons";
+import type { ProductId } from "@/data/comparison-sources";
 import { localePath, t, type Locale } from "@/i18n/index";
 import { canonicalPath, getLocaleStaticPaths } from "@/lib/locale-routes";
 import { contactEmail } from "@/lib/pricing";
@@ -20,28 +30,20 @@ export function getStaticPaths() {
 }
 
 const { locale } = Astro.props;
-const date = formatCheckedOn(checkedOn(comparisons.flatMap(citedSources)), locale);
-const individual = commercialTier("individual");
+const date = formatCheckedOn(checkedOn(overviewSources), locale);
 
 const apps = [
-  ...comparisons.map((comparison) => ({
-    id: comparison.id,
-    name: comparison.name,
-    summary: comparison.summary[locale],
-    platforms: comparison.platforms[locale],
-    price: comparisonText(comparison.price, locale),
-    href: `/compare/${comparison.id}`,
-    link: fill(t(locale, "compare.index.link"), { name: comparison.name }),
+  ...comparisons.map(({ id, name, overview }) => ({
+    id: id as ProductId,
+    name,
+    ...overview,
+    href: `/compare/${id}`,
+    link: fill(t(locale, "compare.index.link"), { name }),
   })),
   {
     id: "typewhisper" as const,
     name: "TypeWhisper",
-    summary: t(locale, "compare.index.own.summary"),
-    platforms: t(locale, "compare.index.own.platforms"),
-    price: fill(t(locale, "compare.index.own.price"), {
-      monthly: formatPrice(locale, individual.price.monthly),
-      lifetime: formatPrice(locale, individual.price.lifetime ?? 0),
-    }),
+    ...typewhisperOverview,
     href: "/pricing",
     link: t(locale, "compare.index.own.link"),
   },
@@ -73,23 +75,26 @@ const method = ["sources", "date", "test", "errors"];
           reveal={false}
           seed={11}
         />
-        <PathLegend locale={locale} />
+        <PathLegend locale={locale} products={apps.map((app) => app.id)} />
         <ul class="compare-apps">
           {apps.map((app) => (
             <li data-app={app.id}>
               <div>
                 <h3 class="site-heading">{app.name}</h3>
-                <p class="site-text">{app.summary}</p>
+                <p class="site-text"><Claim locale={locale} claim={app.summary} sources={overviewSources} /></p>
                 <dl class="compare-facts">
-                  <div><dt>{t(locale, "compare.index.platforms")}</dt><dd>{app.platforms}</dd></div>
-                  <div><dt>{t(locale, "compare.index.price")}</dt><dd>{app.price}</dd></div>
+                  <div><dt>{t(locale, "compare.index.platforms")}</dt><dd><Claim locale={locale} claim={app.platforms} sources={overviewSources} /></dd></div>
+                  <div><dt>{t(locale, "compare.index.price")}</dt><dd><Claim locale={locale} claim={app.price} sources={overviewSources} /></dd></div>
                 </dl>
                 <a class="site-link" href={localePath(locale, app.href)}>
                   {app.link}
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </a>
               </div>
-              <DictationPath locale={locale} product={app.id} name={app.name} />
+              <div>
+                <DictationPath locale={locale} product={app.id} name={app.name} />
+                <p class="compare-small"><Claim locale={locale} claim={dictationPaths[app.id].note} sources={overviewSources} /></p>
+              </div>
             </li>
           ))}
         </ul>
@@ -125,5 +130,7 @@ const method = ["sources", "date", "test", "errors"];
         </div>
       </div>
     </section>
+
+    <SourceList locale={locale} sources={overviewSources} />
   </div>
 </BaseLayout>

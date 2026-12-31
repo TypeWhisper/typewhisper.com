@@ -8,7 +8,7 @@
   "compare.weBuild": "We build TypeWhisper",
   "compare.path.label": "Data flow",
   "compare.path.title": "The path of your dictation",
-  "compare.path.lede": "The diagram shows where each step happens after installation, and what you can change.",
+  "compare.path.lede": "The diagram shows where each step runs and what you can change.",
   "compare.path.device": "On your device",
   "compare.path.server": "On servers",
   "compare.path.step.record": "Record",
@@ -32,7 +32,7 @@
   "compare.topic.files": "What about files and meetings?",
   "compare.topic.companies": "What is there for companies?",
   "compare.topic.code": "Can you read the source code?",
-  "compare.noStatement": "We found no statement by the vendor on this.",
+  "compare.noStatement": "No statement on the pages we checked.",
   "compare.sources.label": "Evidence",
   "compare.sources.title": "Sources",
   "compare.sources.lede": "We used only the vendors' own pages. Prices and features change, so the vendor's page is what counts.",
@@ -49,9 +49,6 @@
   "compare.index.platforms": "Runs on",
   "compare.index.price": "Price",
   "compare.index.link": "Compare TypeWhisper and {name}",
-  "compare.index.own.summary": "Recognizes speech locally by default. You choose the engine and the language model yourself.",
-  "compare.index.own.platforms": "Mac, Windows, iPhone, iPad, Android",
-  "compare.index.own.price": "Free, Premium {monthly} a month or {lifetime} once",
   "compare.index.own.link": "TypeWhisper pricing",
   "compare.index.method.label": "Method",
   "compare.index.method.title": "How we compare",
@@ -62,5 +59,8 @@
   "compare.index.method.test.title": "No test of quality",
   "compare.index.method.test.text": "We compare data flow, prices, and features. We did not measure how accurate or fast the apps are. Try them with your own voice, all four have a free version.",
   "compare.index.method.errors.title": "Corrections are welcome",
-  "compare.index.method.errors.text": "If something is out of date or wrong, write to {email}. That goes for the vendors too."
+  "compare.index.method.errors.text": "If something is out of date or wrong, write to {email}. That goes for the vendors too.",
+  "compare.path.model": "Depends on the model",
+  "compare.topic.agreement": "Is there a data processing agreement?",
+  "compare.sources.noteAll": "The names of the other apps belong to their vendors. We have no connection to them. This page is not legal advice, and it does not say whether an app meets the rules of your organization."
 }

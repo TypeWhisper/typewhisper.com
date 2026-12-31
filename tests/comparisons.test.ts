@@ -7,6 +7,9 @@ import {
   comparisons,
   comparisonText,
   dictationPaths,
+  overviewClaims,
+  overviewSources,
+  typewhisperOverview,
   vendorPrices,
   type Claim,
   type Localized,
@@ -30,11 +33,13 @@ function claimsOf(comparison: (typeof comparisons)[number]) {
   const rows = comparisonRows(comparison);
   const them: Claim[] = [
     dictationPaths[comparison.id].note,
+    ...Object.values(comparison.overview),
     ...comparison.choose.them,
     ...rows.flatMap((row) => (row.them ? [row.them] : [])),
   ];
   const us: Claim[] = [
     dictationPaths.typewhisper.note,
+    ...Object.values(typewhisperOverview),
     ...comparison.choose.us,
     ...rows.map((row) => row.us),
   ];
@@ -78,6 +83,14 @@ test("every source and every vendor price is used", () => {
   for (const key of Object.keys(vendorPrices)) assert.ok(texts.includes(`{${key}}`), key);
 });
 
+test("the overview cites a source for everything it says", () => {
+  assert.equal(overviewClaims.length, (comparisons.length + 1) * 4);
+  for (const claim of overviewClaims) {
+    assert.ok(claim.sources.length > 0, claim.text.en);
+    for (const id of claim.sources) assert.ok(overviewSources.includes(id), id);
+  }
+});
+
 test("a price is cited where it is named", () => {
   for (const comparison of comparisons) {
     for (const claim of claimsOf(comparison).them) {
@@ -95,9 +108,6 @@ test("texts are complete in both languages, with prices and without dashes", () 
     return [
       comparison.title,
       comparison.lede,
-      comparison.summary,
-      comparison.platforms,
-      comparison.price,
       comparison.meta.title,
       comparison.meta.description,
       ...[...them, ...us].map((claim) => claim.text),

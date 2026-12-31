@@ -42,8 +42,8 @@ for (const locale of ["en", "de"] as const) {
   }
 
   test(`${locale}: every source number leads to a source`, async ({ page }) => {
-    for (const slug of slugs) {
-      await page.goto(`/${locale}/compare/${slug}/`);
+    for (const path of paths) {
+      await page.goto(`/${locale}/${path}/`);
       const missing = await page.locator(".compare-refs a").evaluateAll((links) =>
         links
           .map((link) => link.getAttribute("href") ?? "")
@@ -52,6 +52,11 @@ for (const locale of ["en", "de"] as const) {
       expect(missing).toEqual([]);
       expect(await page.locator(".compare-refs a").count()).toBeGreaterThan(20);
     }
+  });
+
+  test(`${locale}: the footer links to the overview`, async ({ page }) => {
+    await page.goto(`/${locale}/compare/`);
+    await expect(page.locator(`footer a[href="/${locale}/compare/"]`)).toHaveCount(1);
   });
 
   test(`${locale}: the other app comes first when it is the better choice`, async ({ page }) => {

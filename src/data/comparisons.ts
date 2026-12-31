@@ -38,7 +38,8 @@ export const vendorPrices = {
   superMonthly: { amount: 8.49, currency: "USD", source: "superPlans" },
   superYearly: { amount: 84.99, currency: "USD", source: "superPlans" },
   superLifetime: { amount: 249.99, currency: "USD", source: "superPlans" },
-  // Checkout price. The vendor's website names 64 EUR for the same license.
+  // The website and the checkout name different prices for the same license.
+  macwProWebsite: { amount: 64, currency: "EUR", source: "macwHome" },
   macwPro: { amount: 69, currency: "EUR", source: "macwGumroad" },
   macwPack5: { amount: 295, currency: "EUR", source: "macwGumroad" },
   macwPack50: { amount: 2350, currency: "EUR", source: "macwGumroad" },
@@ -92,8 +93,11 @@ export function comparisonText(text: Localized, locale: Locale): string {
 export const pathSteps = ["record", "recognize", "edit", "keep"] as const;
 export type PathStep = (typeof pathSteps)[number];
 
-/** `default`: happens there out of the box. `option`: only if you choose it. */
-export type PathPlace = "default" | "option" | null;
+/**
+ * `default`: happens there out of the box. `option`: only if you choose it.
+ * `model`: depends on the chosen model, and the vendor names no single default.
+ */
+export type PathPlace = "default" | "option" | "model" | null;
 
 export interface DictationPath {
   steps: Record<PathStep, { device: PathPlace; server: PathPlace }>;
@@ -112,8 +116,8 @@ export const dictationPaths: Record<ProductId, DictationPath> = {
     },
     note: {
       text: {
-        en: "Speech is always recognized in the cloud. Depending on where you are, that happens in the US, Europe, or the Asia-Pacific region. Wispr stores customer data in the US. Two settings decide how much of it: dictation cloud storage and “Improve the model for everyone”. Both can be turned off.",
-        de: "Die Spracherkennung läuft immer in der Cloud, je nach Standort in den USA, in Europa oder im asiatisch-pazifischen Raum. Kundendaten speichert Wispr in den USA. Wie viel davon, regeln zwei Einstellungen: der Cloud-Speicher für Diktate und „Improve the model for everyone“. Beide lassen sich ausschalten.",
+        en: "Speech is always recognized in the cloud. According to Wispr, that happens in the US, Europe, or the Asia-Pacific region, depending on where you are, and customer data is stored in the US. On desktop and iPhone, you can turn off dictation cloud storage and “Improve the model for everyone” separately. On Android, the second setting covers both.",
+        de: "Die Spracherkennung läuft immer in der Cloud. Laut Wispr geschieht das je nach Standort in den USA, in Europa oder im asiatisch-pazifischen Raum, und Kundendaten werden in den USA gespeichert. Den Cloud-Speicher für Diktate und „Improve the model for everyone“ kannst du auf Desktop und iPhone getrennt ausschalten. Auf Android gilt die zweite Einstellung für beides.",
       },
       sources: ["wisprDataControls", "wisprEnterprisePrivacy", "wisprStorage"],
     },
@@ -121,16 +125,16 @@ export const dictationPaths: Record<ProductId, DictationPath> = {
   superwhisper: {
     steps: {
       record: onDevice,
-      recognize: { device: "option", server: "default" },
-      edit: { device: "option", server: "default" },
+      recognize: { device: "model", server: "model" },
+      edit: { device: "model", server: "model" },
       keep: onDevice,
     },
     note: {
       text: {
-        en: "According to the vendor, Superwhisper starts with its own cloud models. You can switch to a local model at any time, and once the 3,000 free Pro words are used up, the free plan continues with local models. With local models for speech and text, neither leaves the device.",
-        de: "Superwhisper startet laut Anbieter mit den eigenen Cloud-Modellen. Auf ein lokales Modell kannst du jederzeit wechseln, und wenn die 3.000 kostenlosen Pro-Wörter verbraucht sind, geht es im kostenlosen Tarif mit lokalen Modellen weiter. Mit lokalen Modellen für Sprache und Text verlässt beides das Gerät nicht.",
+        en: "Superwhisper has local models and cloud models. On the default, the vendor's security page says: “By default the app uses our cloud models”. Its models page says: “On-device by default, cloud by choice”. You can switch models at any time. With local models for speech and text, neither leaves the device.",
+        de: "Superwhisper hat lokale Modelle und Cloud-Modelle. Zur Voreinstellung steht auf der Sicherheitsseite des Anbieters: „By default the app uses our cloud models“. Auf seiner Modellseite steht: „On-device by default, cloud by choice“. Das Modell kannst du jederzeit wechseln. Mit lokalen Modellen für Sprache und Text verlässt beides das Gerät nicht.",
       },
-      sources: ["superSafe", "superPlans", "superSensitive"],
+      sources: ["superSafe", "superModels", "superSensitive"],
     },
   },
   macwhisper: {
@@ -176,6 +180,7 @@ export const comparisonTopics = [
   "languages",
   "files",
   "companies",
+  "agreement",
   "code",
 ] as const;
 export type ComparisonTopic = (typeof comparisonTopics)[number];
@@ -237,12 +242,53 @@ const typewhisper: Record<ComparisonTopic, Claim> = {
     },
     sources: ["twBusiness", "twPricing"],
   },
+  // Checked in the code of all four published apps on 2026-12-31: our servers
+  // receive account and license requests, never audio or dictated text. The
+  // only exception is the add-on named here.
+  agreement: {
+    text: {
+      en: "We currently do not offer one. The audio and text of your dictations do not reach us, with local or with cloud recognition. The exception is text corrections that you send yourself with the optional Mac add-on Improve TypeWhisper. If you use a cloud provider with your own key, your contract with that provider applies. For licenses and Premium accounts, we process account, license, and device identifiers.",
+      de: "Derzeit bieten wir keinen an. Audio und Text deiner Diktate kommen nicht zu uns, weder mit lokaler noch mit Cloud-Erkennung. Ausgenommen sind Textkorrekturen, die du mit dem freiwilligen Mac-Add-on „Improve TypeWhisper“ selbst abschickst. Nutzt du einen Cloud-Anbieter mit eigenem Schlüssel, gilt dein Vertrag mit diesem Anbieter. Für Lizenzen und Premium-Konten verarbeiten wir Konto-, Lizenz- und Gerätekennungen.",
+    },
+    sources: ["twPrivacy"],
+  },
   code: {
     text: {
       en: "The code of the Mac and Windows apps is on GitHub under GPLv3. The code of the iPhone, iPad, and Android apps is not public yet.",
       de: "Der Code der Mac- und der Windows-App steht unter GPLv3 auf GitHub. Der Code der Apps für iPhone, iPad und Android ist noch nicht öffentlich.",
     },
     sources: ["twPrivacy", "twGithub"],
+  },
+};
+
+/** What the overview says about an app. */
+export interface OverviewEntry {
+  summary: Claim;
+  platforms: Claim;
+  price: Claim;
+}
+
+export const typewhisperOverview: OverviewEntry = {
+  summary: {
+    text: {
+      en: "Recognizes speech locally by default. You choose the engine and the language model yourself.",
+      de: "Erkennt Sprache ab Werk lokal. Engine und Sprachmodell wählst du selbst.",
+    },
+    sources: ["twPrivacy"],
+  },
+  platforms: {
+    text: {
+      en: "Mac, Windows, iPhone, iPad, Android",
+      de: "Mac, Windows, iPhone, iPad, Android",
+    },
+    sources: ["twHome"],
+  },
+  price: {
+    text: {
+      en: "Free, Premium {twIndividual} a month or {twIndividualLifetime} once",
+      de: "Kostenlos, Premium {twIndividual} im Monat oder einmalig {twIndividualLifetime}",
+    },
+    sources: ["twPricing"],
   },
 };
 
@@ -255,14 +301,10 @@ export interface Comparison {
   title: Localized;
   /** The main difference in two or three sentences. */
   lede: Localized;
-  /** One sentence for the overview. */
-  summary: Localized;
-  /** Shown on the overview. */
-  platforms: Localized;
-  price: Localized;
+  overview: OverviewEntry;
   /** When the other product is the better choice, then when TypeWhisper is. */
   choose: { them: Claim[]; us: Claim[] };
-  /** `code` is left out where the vendor says nothing about it. */
+  /** A topic is left out where the pages we checked say nothing about it. */
   topics: Partial<Record<ComparisonTopic, Claim>>;
 }
 
@@ -285,29 +327,37 @@ export const comparisons: Comparison[] = [
       de: "TypeWhisper und Wispr Flow.",
     },
     lede: {
-      en: "Wispr Flow always recognizes speech in the cloud and includes text editing in its subscription. TypeWhisper can recognize speech on your device, and you choose the engine and the language model yourself.",
-      de: "Wispr Flow erkennt Sprache immer in der Cloud und bringt die Textbearbeitung im Abo gleich mit. TypeWhisper kann Sprache auf deinem Gerät erkennen, und du wählst Engine und Sprachmodell selbst.",
+      en: "Wispr Flow always recognizes speech in the cloud and edits the text automatically. TypeWhisper can recognize speech on your device, and you choose the engine and the language model yourself.",
+      de: "Wispr Flow erkennt Sprache immer in der Cloud und bearbeitet den Text automatisch. TypeWhisper kann Sprache auf deinem Gerät erkennen, und du wählst Engine und Sprachmodell selbst.",
     },
-    summary: {
-      en: "Recognizes speech in the cloud. Little to set up, with meeting notes and Linux.",
-      de: "Erkennt Sprache in der Cloud. Wenig einzurichten, mit Besprechungsnotizen und Linux.",
-    },
-    platforms: {
-      en: "Mac, Windows, Linux, iPhone, iPad, Android",
-      de: "Mac, Windows, Linux, iPhone, iPad, Android",
-    },
-    price: {
-      en: "Free with a weekly word limit, Pro {wisprPro} a month",
-      de: "Kostenlos mit Wochenlimit, Pro {wisprPro} im Monat",
+    overview: {
+      summary: {
+        text: {
+          en: "Recognizes speech in the cloud. Removes filler words and formats the text automatically, and takes notes in meetings.",
+          de: "Erkennt Sprache in der Cloud. Entfernt Füllwörter und formatiert den Text automatisch, schreibt außerdem Besprechungsnotizen.",
+        },
+        sources: ["wisprDataControls", "wisprHome"],
+      },
+      platforms: {
+        text: { en: "Mac, Windows, Linux, iPhone, iPad, Android", de: "Mac, Windows, Linux, iPhone, iPad, Android" },
+        sources: ["wisprPricing", "wisprDevices"],
+      },
+      price: {
+        text: {
+          en: "Free with a weekly word limit, Pro {wisprPro} a month",
+          de: "Kostenlos mit Wochenlimit, Pro {wisprPro} im Monat",
+        },
+        sources: ["wisprPricing"],
+      },
     },
     choose: {
       them: [
         {
           text: {
-            en: "You do not want to choose models. Wispr Flow handles recognition and text editing for you, without extra keys.",
-            de: "Du willst keine Modelle auswählen. Wispr Flow übernimmt Spracherkennung und Textbearbeitung, ohne weitere Schlüssel.",
+            en: "You want filler words, punctuation, and formatting taken care of without connecting a language model. Flow does that automatically.",
+            de: "Füllwörter, Satzzeichen und Formatierung sollen erledigt sein, ohne dass du ein Sprachmodell verbindest. Flow macht das automatisch.",
           },
-          sources: ["wisprHome", "wisprDataControls"],
+          sources: ["wisprHome"],
         },
         {
           text: {
@@ -369,8 +419,8 @@ export const comparisons: Comparison[] = [
       },
       storage: {
         text: {
-          en: "With dictation cloud storage on, transcripts and audio are stored on servers in the US. With it off, audio is discarded after transcription. Use for model improvement is on by default in Free and Pro and can be turned off. In Growth and Enterprise it is always off.",
-          de: "Ist der Cloud-Speicher für Diktate an, liegen Transkripte und Audio auf Servern in den USA. Ist er aus, wird das Audio nach der Transkription verworfen. Die Nutzung zur Modellverbesserung ist in Free und Pro ab Werk an und abschaltbar, in Growth und Enterprise immer aus.",
+          en: "With dictation cloud storage on, transcripts and audio are stored on Wispr servers. With it off, audio is discarded after transcription. “Improve the model for everyone” is on by default in Free and Pro and can be turned off. In Growth and Enterprise it is always off.",
+          de: "Ist der Cloud-Speicher für Diktate an, liegen Transkripte und Audio auf Servern von Wispr. Ist er aus, wird das Audio nach der Transkription verworfen. „Improve the model for everyone“ ist in Free und Pro ab Werk an und abschaltbar, in Growth und Enterprise immer aus.",
         },
         sources: ["wisprEnterprisePrivacy", "wisprStorage", "wisprSecurity"],
       },
@@ -390,8 +440,8 @@ export const comparisons: Comparison[] = [
       },
       price: {
         text: {
-          en: "Free with a weekly limit, on Mac and Windows 2,000 words by default until Flow slows down and 5,000 until it stops. Pro costs {wisprPro} per person and month, or {wisprProYearly} when billed yearly. These are US list prices without tax, and other currencies differ.",
-          de: "Kostenlos mit Wochenlimit, auf Mac und Windows standardmäßig 2.000 Wörter bis zur Drosselung und 5.000 bis zur Sperre. Pro kostet {wisprPro} pro Person und Monat, bei jährlicher Zahlung {wisprProYearly}. Das sind US-Listenpreise ohne Steuer, andere Währungen weichen ab.",
+          en: "Free with a weekly limit. On Mac and Windows, Flow shows a notice after 2,000 words by default, and new dictations are blocked after 5,000 until the limit resets. Pro costs {wisprPro} per person and month, or {wisprProYearly} when billed yearly. These are US list prices without tax, and other currencies differ.",
+          de: "Kostenlos mit Wochenlimit. Auf Mac und Windows kommt standardmäßig nach 2.000 Wörtern ein Hinweis, nach 5.000 sind neue Diktate gesperrt, bis das Limit zurückgesetzt wird. Pro kostet {wisprPro} pro Person und Monat, bei jährlicher Zahlung {wisprProYearly}. Das sind US-Listenpreise ohne Steuer, andere Währungen weichen ab.",
         },
         sources: ["wisprPricing", "wisprPlans", "wisprFreeLimit"],
       },
@@ -408,10 +458,17 @@ export const comparisons: Comparison[] = [
       },
       companies: {
         text: {
-          en: "Central policies for storage, model training, and context awareness. SAML from Growth ({wisprGrowth} or {wisprGrowthFull} per person and month), SCIM and audit logs with Enterprise. SOC 2 Type II, ISO 27001, and a data processing agreement with EU standard contractual clauses.",
-          de: "Zentrale Vorgaben für Speicherung, Modelltraining und Kontexterkennung. SAML ab Growth ({wisprGrowth} oder {wisprGrowthFull} pro Person und Monat), SCIM und Audit-Logs mit Enterprise. SOC 2 Type II, ISO 27001 und ein Auftragsverarbeitungsvertrag mit EU-Standardvertragsklauseln.",
+          en: "Central policies for storage, model training, and context awareness. SAML from Growth ({wisprGrowth} or {wisprGrowthFull} per person and month), SCIM and audit logs with Enterprise. SOC 2 Type II and ISO 27001.",
+          de: "Zentrale Vorgaben für Speicherung, Modelltraining und Kontexterkennung. SAML ab Growth ({wisprGrowth} oder {wisprGrowthFull} pro Person und Monat), SCIM und Audit-Logs mit Enterprise. SOC 2 Type II und ISO 27001.",
         },
         sources: ["wisprPricing", "wisprEnterprisePrivacy"],
+      },
+      agreement: {
+        text: {
+          en: "Yes. Wispr names a data processing agreement for customers in the EU and the UK.",
+          de: "Ja. Wispr nennt einen Auftragsverarbeitungsvertrag für Kunden in der EU und in Großbritannien.",
+        },
+        sources: ["wisprEnterprisePrivacy"],
       },
     },
   },
@@ -424,8 +481,8 @@ export const comparisons: Comparison[] = [
         de: "TypeWhisper und Superwhisper im Vergleich",
       },
       description: {
-        en: "Both can recognize speech on the device. The differences: default setting, Android, price, source code, and company features, with sources and date.",
-        de: "Beide können Sprache auf dem Gerät erkennen. Die Unterschiede: Voreinstellung, Android, Preis, Quellcode und Firmenfunktionen, mit Quellen und Datum.",
+        en: "Both can recognize speech on the device. The differences: Android, price, source code, and company features, with sources and date.",
+        de: "Beide können Sprache auf dem Gerät erkennen. Die Unterschiede: Android, Preis, Quellcode und Firmenfunktionen, mit Quellen und Datum.",
       },
     },
     title: {
@@ -433,20 +490,28 @@ export const comparisons: Comparison[] = [
       de: "TypeWhisper und Superwhisper.",
     },
     lede: {
-      en: "Both apps can recognize speech on your device. Superwhisper starts with its own cloud models, which Pro includes. TypeWhisper leaves the choice of engine to you, also runs locally on Android, and publishes the code of its desktop apps.",
-      de: "Beide Apps können Sprache auf deinem Gerät erkennen. Superwhisper startet mit eigenen Cloud-Modellen, die in Pro enthalten sind. TypeWhisper überlässt dir die Wahl der Engine, läuft auch auf Android lokal und legt den Code der Desktop-Apps offen.",
+      en: "Both apps can recognize speech on your device or in the cloud. With Superwhisper, Pro includes the cloud models. With TypeWhisper, you use cloud engines with your own key. It also recognizes speech locally on Android, and the code of its desktop apps is public.",
+      de: "Beide Apps können Sprache auf deinem Gerät oder in der Cloud erkennen. Bei Superwhisper sind die Cloud-Modelle in Pro enthalten. Bei TypeWhisper nutzt du Cloud-Engines mit eigenem Schlüssel. Es erkennt Sprache auch auf Android lokal, und der Code der Desktop-Apps ist öffentlich.",
     },
-    summary: {
-      en: "Cloud or local, as you choose. Cloud models are included in Pro, and meetings can be summarized offline on the Mac.",
-      de: "Cloud oder lokal, je nach Einstellung. Cloud-Modelle sind in Pro enthalten, Besprechungen lassen sich auf dem Mac offline zusammenfassen.",
-    },
-    platforms: {
-      en: "Mac, Windows, Linux, iPhone, iPad, Android",
-      de: "Mac, Windows, Linux, iPhone, iPad, Android",
-    },
-    price: {
-      en: "Free with local Whisper models, Pro {superMonthly} a month or {superLifetime} once",
-      de: "Kostenlos mit lokalen Whisper-Modellen, Pro {superMonthly} im Monat oder einmalig {superLifetime}",
+    overview: {
+      summary: {
+        text: {
+          en: "Recognizes speech locally or in the cloud, depending on the model. Pro includes the cloud models.",
+          de: "Erkennt Sprache lokal oder in der Cloud, je nach Modell. Die Cloud-Modelle sind in Pro enthalten.",
+        },
+        sources: ["superSafe", "superModels", "superPlans"],
+      },
+      platforms: {
+        text: { en: "Mac, Windows, Linux, iPhone, iPad, Android", de: "Mac, Windows, Linux, iPhone, iPad, Android" },
+        sources: ["superPlans", "superLinux", "superIos"],
+      },
+      price: {
+        text: {
+          en: "Free with local Whisper models, Pro {superMonthly} a month or {superLifetime} once",
+          de: "Kostenlos mit lokalen Whisper-Modellen, Pro {superMonthly} im Monat oder einmalig {superLifetime}",
+        },
+        sources: ["superPlans"],
+      },
     },
     choose: {
       them: [
@@ -498,20 +563,13 @@ export const comparisons: Comparison[] = [
           },
           sources: ["twGithub"],
         },
-        {
-          text: {
-            en: "You want to see team prices without asking for a quote.",
-            de: "Du willst Teampreise sehen, ohne ein Angebot anzufragen.",
-          },
-          sources: ["twPricing"],
-        },
       ],
     },
     topics: {
       recognition: {
         text: {
-          en: "In the cloud by default, or on the device with a local model on Mac, Windows, Linux, and iPhone. On Android, only in the cloud so far.",
-          de: "Ab Werk in der Cloud, mit einem lokalen Modell auf dem Gerät: auf Mac, Windows, Linux und iPhone. Auf Android bisher nur in der Cloud.",
+          en: "Depends on the model: on the device on Mac, Windows, Linux, and iPhone, or in the cloud. On Android, in the cloud only.",
+          de: "Je nach Modell auf dem Gerät, und zwar auf Mac, Windows, Linux und iPhone, oder in der Cloud. Auf Android nur in der Cloud.",
         },
         sources: ["superSafe", "superLinux"],
       },
@@ -559,10 +617,17 @@ export const comparisons: Comparison[] = [
       },
       companies: {
         text: {
-          en: "Admins can block cloud models and set a retention period for recordings. SAML, SCIM, a SOC 2 Type II report, and a data processing agreement are available. Prices on request.",
-          de: "Admins können Cloud-Modelle sperren und eine Löschfrist für Aufnahmen setzen. Es gibt SAML, SCIM, einen SOC-2-Type-II-Bericht und einen Auftragsverarbeitungsvertrag. Preise auf Anfrage.",
+          en: "Admins can block cloud models and set a retention period for recordings. SAML, SCIM, and a SOC 2 Type II report are available. Prices on request.",
+          de: "Admins können Cloud-Modelle sperren und eine Löschfrist für Aufnahmen setzen. Es gibt SAML, SCIM und einen SOC-2-Type-II-Bericht. Preise auf Anfrage.",
         },
         sources: ["superEnterprise", "superConfiguration"],
+      },
+      agreement: {
+        text: {
+          en: "Yes. According to the vendor, a data processing agreement is available.",
+          de: "Ja. Laut Anbieter ist ein Auftragsverarbeitungsvertrag verfügbar.",
+        },
+        sources: ["superSafe"],
       },
     },
   },
@@ -584,17 +649,28 @@ export const comparisons: Comparison[] = [
       de: "TypeWhisper und MacWhisper.",
     },
     lede: {
-      en: "Both apps transcribe locally, so data flow is not what separates them. MacWhisper is built around recordings and files on the Mac. TypeWhisper is built around dictation, on Mac, Windows, iPhone, iPad, and Android.",
-      de: "Beide Apps transkribieren lokal, der Datenfluss trennt sie also kaum. MacWhisper dreht sich um Aufnahmen und Dateien auf dem Mac. TypeWhisper dreht sich ums Diktieren, auf Mac, Windows, iPhone, iPad und Android.",
+      en: "Both apps transcribe locally by default, so their data flow differs little. MacWhisper is built around recordings and files on the Mac. TypeWhisper is built around dictation, on Mac, Windows, iPhone, iPad, and Android.",
+      de: "Beide Apps transkribieren ab Werk lokal, im Datenfluss unterscheiden sie sich also wenig. MacWhisper dreht sich um Aufnahmen und Dateien auf dem Mac. TypeWhisper dreht sich ums Diktieren, auf Mac, Windows, iPhone, iPad und Android.",
     },
-    summary: {
-      en: "Transcribes locally. Made for recordings, subtitles, and long files on the Mac.",
-      de: "Transkribiert lokal. Gemacht für Aufnahmen, Untertitel und lange Dateien auf dem Mac.",
-    },
-    platforms: { en: "Mac, iPhone, iPad", de: "Mac, iPhone, iPad" },
-    price: {
-      en: "Free, Pro {macwPro} once",
-      de: "Kostenlos, Pro einmalig {macwPro}",
+    overview: {
+      summary: {
+        text: {
+          en: "Transcribes locally by default. Built for recordings, files, and subtitles on the Mac.",
+          de: "Transkribiert ab Werk lokal. Ausgelegt auf Aufnahmen, Dateien und Untertitel am Mac.",
+        },
+        sources: ["macwGumroad", "macwHome"],
+      },
+      platforms: {
+        text: { en: "Mac, iPhone, iPad", de: "Mac, iPhone, iPad" },
+        sources: ["macwVersions"],
+      },
+      price: {
+        text: {
+          en: "Free, Pro {macwProWebsite} on the website and {macwPro} at the Gumroad checkout, once",
+          de: "Kostenlos, Pro einmalig {macwProWebsite} laut Website und {macwPro} im Gumroad-Checkout",
+        },
+        sources: ["macwHome", "macwGumroad"],
+      },
     },
     choose: {
       them: [
@@ -614,8 +690,8 @@ export const comparisons: Comparison[] = [
         },
         {
           text: {
-            en: "You work only on the Mac and want to pay once. Pro costs {macwPro} and includes later updates.",
-            de: "Du arbeitest nur am Mac und willst einmal zahlen. Pro kostet {macwPro} und enthält spätere Updates.",
+            en: "You work only on the Mac and want to pay once, with later updates included.",
+            de: "Du arbeitest nur am Mac und willst einmal zahlen, spätere Updates inbegriffen.",
           },
           sources: ["macwGumroad", "macwHome"],
         },
@@ -675,10 +751,10 @@ export const comparisons: Comparison[] = [
       },
       price: {
         text: {
-          en: "The basic version is free. Pro costs {macwPro} once at the Gumroad checkout, for your own devices. The App Store version has its own subscriptions.",
-          de: "Die Grundversion ist kostenlos. Pro kostet im Gumroad-Checkout einmalig {macwPro}, für deine eigenen Geräte. Für die App-Store-Version gibt es eigene Abos.",
+          en: "The basic version is free. Pro is a one-time purchase for your own devices. The website names {macwProWebsite}, the Gumroad checkout {macwPro}. The App Store version has its own subscriptions.",
+          de: "Die Grundversion ist kostenlos. Pro kaufst du einmalig für deine eigenen Geräte. Die Website nennt {macwProWebsite}, der Gumroad-Checkout {macwPro}. Für die App-Store-Version gibt es eigene Abos.",
         },
-        sources: ["macwGumroad", "macwLicense", "macwVersions"],
+        sources: ["macwHome", "macwGumroad", "macwLicense", "macwVersions"],
       },
       languages: {
         text: { en: "100 languages.", de: "100 Sprachen." },
@@ -723,17 +799,34 @@ export function comparisonRows(comparison: Comparison): ComparisonRow[] {
   }));
 }
 
+function sourcesOf(claims: Claim[]): SourceId[] {
+  return [...new Set(claims.flatMap((claim) => claim.sources))];
+}
+
 /** Sources of a page in the order they are first cited; the index is the number. */
 export function citedSources(comparison: Comparison): SourceId[] {
-  const claims = [
+  return sourcesOf([
     dictationPaths[comparison.id].note,
     dictationPaths.typewhisper.note,
     ...comparison.choose.them,
     ...comparison.choose.us,
     ...comparisonRows(comparison).flatMap((row) => (row.them ? [row.them, row.us] : [row.us])),
-  ];
-  return [...new Set(claims.flatMap((claim) => claim.sources))];
+  ]);
 }
+
+/** Everything the overview says, in the order it is shown. */
+export const overviewClaims: Claim[] = [
+  ...comparisons.map(({ id, overview }) => ({ id: id as ProductId, overview })),
+  { id: "typewhisper" as const, overview: typewhisperOverview },
+].flatMap(({ id, overview }) => [
+  overview.summary,
+  dictationPaths[id].note,
+  overview.platforms,
+  overview.price,
+]);
+
+/** Sources of the overview, numbered like those of a comparison. */
+export const overviewSources = sourcesOf(overviewClaims);
 
 /** The oldest check among the sources, as an ISO date. */
 export function checkedOn(ids: SourceId[]): string {

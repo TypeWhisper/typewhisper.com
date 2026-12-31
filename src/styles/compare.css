@@ -82,7 +82,11 @@
   stroke-width: 2;
 }
 
-.compare-path circle[data-place="option"] {
+.compare-path line[data-place="model"] {
+  stroke-dasharray: 5 5;
+}
+
+.compare-path circle:not([data-place="default"]) {
   fill: var(--background);
 }
 
@@ -110,6 +114,14 @@
 
 .compare-legend i[data-place="default"] {
   background: var(--compare-dot);
+}
+
+.compare-legend i[data-place="model"] {
+  width: 1.625rem;
+  height: 0;
+  border-width: 2px 0 0;
+  border-top-style: dashed;
+  border-radius: 0;
 }
 
 /* ---------- Source numbers ---------- */
@@ -270,7 +282,7 @@
 .compare-apps > li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(2rem, 6vw, 5rem);
   border-top: 1px solid var(--hairline);
   padding-block: clamp(2rem, 4vw, 3rem);

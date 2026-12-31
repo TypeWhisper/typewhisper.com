@@ -2,17 +2,25 @@
 import { localePath, t, type Locale } from "@/i18n/index";
 import { fill } from "@/components/pricing/format";
 import { SectionHead } from "@/components/site";
-import { formatCheckedOn } from "@/data/comparisons";
+import { comparisons, formatCheckedOn } from "@/data/comparisons";
 import { comparisonSources, type ComparisonSource, type SourceId } from "@/data/comparison-sources";
 import { contactEmail } from "@/lib/pricing";
 
 interface Props {
   locale: Locale;
-  name: string;
+  /** Name of the compared app; left out on the overview. */
+  name?: string;
   sources: SourceId[];
 }
 
 const { locale, name, sources } = Astro.props;
+const names: Record<string, string> = {
+  typewhisper: "TypeWhisper",
+  ...Object.fromEntries(comparisons.map((comparison) => [comparison.id, comparison.name])),
+};
+const note = name
+  ? fill(t(locale, "compare.sources.note"), { name })
+  : t(locale, "compare.sources.noteAll");
 const entries: ComparisonSource[] = sources.map((id) => comparisonSources[id]);
 const [beforeEmail, afterEmail] = t(locale, "compare.sources.correction").split("{email}");
 ---
@@ -40,13 +48,13 @@ const [beforeEmail, afterEmail] = t(locale, "compare.sources.correction").split(
                 )}
               </a>
               <span class="compare-sources__meta">
-                {entry.product === "typewhisper" ? "TypeWhisper" : name},{" "}
+                {names[entry.product]},{" "}
                 {fill(t(locale, "compare.sources.checked"), { date: formatCheckedOn(entry.checked, locale) })}
               </span>
             </li>
           ))}
         </ol>
-        <p class="compare-small">{fill(t(locale, "compare.sources.note"), { name })}</p>
+        <p class="compare-small">{note}</p>
         <p class="compare-small">
           {beforeEmail}<a href={`mailto:${contactEmail}`}>{contactEmail}</a>{afterEmail}
         </p>

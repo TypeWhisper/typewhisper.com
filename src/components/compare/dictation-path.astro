@@ -30,17 +30,27 @@ const dots = pathSteps.flatMap((step, index) =>
 );
 
 // The line follows what happens by default. A step that is only an option is
-// passed by.
-const defaults = pathSteps
+// passed by. Where it depends on the model, dashed lines show both ways, each
+// in its own lane.
+const stops = pathSteps
   .map((step, index) => ({
     x: stepX(index),
-    lanes: lanes.filter((lane) => steps[step][lane] === "default"),
+    model: lanes.some((lane) => steps[step][lane] === "model"),
+    lanes: lanes.filter((lane) => ["default", "model"].includes(steps[step][lane] ?? "")),
   }))
-  .filter((step) => step.lanes.length > 0);
-const lines = defaults.slice(1).flatMap((to, index) => {
-  const from = defaults[index];
+  .filter((stop) => stop.lanes.length > 0);
+const lines = stops.slice(1).flatMap((to, index) => {
+  const from = stops[index];
   return from.lanes.flatMap((fromLane) =>
-    to.lanes.map((toLane) => ({ x1: from.x, y1: dotY[fromLane], x2: to.x, y2: dotY[toLane] })),
+    to.lanes
+      .filter((toLane) => !(from.model && to.model) || fromLane === toLane)
+      .map((toLane) => ({
+        x1: from.x,
+        y1: dotY[fromLane],
+        x2: to.x,
+        y2: dotY[toLane],
+        "data-place": from.model || to.model ? "model" : "default",
+      })),
   );
 });
 ---

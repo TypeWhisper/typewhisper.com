@@ -4,6 +4,7 @@
  * Upkeep: open the URL, compare it with the claims and prices that use the
  * source in `comparisons.ts`, correct them, then set `checked` to today. The
  * date a page shows is the oldest date among the sources it uses.
+ * `npm run check:sources` lists sources older than 60 days and dead links.
  *
  * Claims about another product rest on pages of its own vendor only.
  */
