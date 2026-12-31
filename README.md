@@ -56,6 +56,8 @@ All routes exist under both `/en/` and `/de/`.
 | `/{locale}/addons/{slug}` | Individual add-on documentation |
 | `/{locale}/use-cases` | Use cases overview |
 | `/{locale}/use-cases/{slug}` | Individual use case pages |
+| `/{locale}/compare` | Comparisons with other dictation apps; facts and prices in `src/data/comparisons.ts`, sources and check dates in `src/data/comparison-sources.ts` |
+| `/{locale}/compare/{slug}` | One comparison: `wispr-flow`, `superwhisper`, `macwhisper` |
 | `/{locale}/tutorials` | Tutorial videos from the Demo Studio |
 | `/{locale}/tutorials/{slug}` | One tutorial: video, setup steps, link to the docs |
 | `/{locale}/apps` | Overview of all apps: TypeWhisper and SwipeCoach |

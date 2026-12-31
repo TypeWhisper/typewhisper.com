@@ -1,0 +1,21 @@
+---
+import { dictationPaths } from "@/data/comparisons";
+import type { ProductId } from "@/data/comparison-sources";
+import { t, type Locale } from "@/i18n/index";
+
+interface Props {
+  locale: Locale;
+  products: ProductId[];
+}
+
+const { locale, products } = Astro.props;
+const places = products.flatMap((product) =>
+  Object.values(dictationPaths[product].steps).flatMap((step) => [step.device, step.server]),
+);
+---
+
+<p class="compare-legend" aria-hidden="true">
+  {(["default", "option", "model"] as const)
+    .filter((place) => places.includes(place))
+    .map((place) => <span><i data-place={place}></i>{t(locale, `compare.path.${place}`)}</span>)}
+</p>

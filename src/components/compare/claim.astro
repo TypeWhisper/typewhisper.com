@@ -1,0 +1,20 @@
+---
+import { t, type Locale } from "@/i18n/index";
+import { fill } from "@/components/pricing/format";
+import { comparisonText, type Claim } from "@/data/comparisons";
+import type { SourceId } from "@/data/comparison-sources";
+
+interface Props {
+  locale: Locale;
+  claim: Claim;
+  /** Sources of the page in the order of their numbers. */
+  sources: SourceId[];
+}
+
+const { locale, claim, sources } = Astro.props;
+const numbers = claim.sources.map((id) => sources.indexOf(id) + 1).sort((a, b) => a - b);
+---
+
+{comparisonText(claim.text, locale)}<span class="compare-refs">{numbers.map((number) => (
+  <a href={`#source-${number}`} aria-label={fill(t(locale, "compare.sources.ref"), { number })}>{number}</a>
+))}</span>

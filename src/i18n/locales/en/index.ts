@@ -4,6 +4,7 @@ import addons from "./addons.json";
 import useCases from "./use-cases.json";
 import pricing from "./pricing.json";
 import business from "./business.json";
+import compare from "./compare.json";
 import support from "./support.json";
 import sponsors from "./sponsors.json";
 import openSourceAccessibility from "./open-source-accessibility.json";
@@ -24,6 +25,7 @@ const translations = {
   ...useCases,
   ...pricing,
   ...business,
+  ...compare,
   ...support,
   ...sponsors,
   ...openSourceAccessibility,

@@ -1,0 +1,332 @@
+/*
+ * Comparison pages, prefix `compare-`.
+ * Built from the `site-` primitives; this file holds only what they do not
+ * cover. Outside of a layer, so these rules win over primitives and utilities.
+ * Colors, type, and spacing come from the tokens in `src/index.css`.
+ */
+
+.compare-page {
+  --compare-dot: var(--wave);
+}
+
+/* The other app and TypeWhisper side by side. */
+.compare-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 6vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.compare-flush {
+  margin-top: 0;
+}
+
+/* ---------- The path of a dictation: two lanes, four steps ---------- */
+
+.compare-path {
+  margin-top: 1.5rem;
+}
+
+.compare-path__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 0.75rem;
+  padding: 0;
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  list-style: none;
+  text-align: center;
+}
+
+.compare-path__lanes {
+  position: relative;
+  border-block: 1px solid var(--hairline-strong);
+}
+
+.compare-path__lanes svg {
+  position: relative;
+  display: block;
+  overflow: visible;
+}
+
+.compare-path__lane {
+  position: absolute;
+  inset: 0 0 50%;
+  padding: 0.625rem 0.875rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+/* Off the device: a ground of its own behind a hairline. */
+.compare-path__lane--server {
+  inset: 50% 0 0;
+  display: flex;
+  align-items: flex-end;
+  border-top: 1px solid var(--hairline-strong);
+  background: var(--surface);
+}
+
+.compare-path line {
+  stroke: var(--compare-dot);
+  stroke-width: 2;
+}
+
+.compare-path circle {
+  fill: var(--compare-dot);
+  stroke: var(--compare-dot);
+  stroke-width: 2;
+}
+
+.compare-path line[data-place="model"] {
+  stroke-dasharray: 5 5;
+}
+
+.compare-path circle:not([data-place="default"]) {
+  fill: var(--background);
+}
+
+.compare-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 2rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.compare-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.compare-legend i {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid var(--compare-dot);
+  border-radius: 50%;
+}
+
+.compare-legend i[data-place="default"] {
+  background: var(--compare-dot);
+}
+
+.compare-legend i[data-place="model"] {
+  width: 1.625rem;
+  height: 0;
+  border-width: 2px 0 0;
+  border-top-style: dashed;
+  border-radius: 0;
+}
+
+/* ---------- Source numbers ---------- */
+
+.compare-refs {
+  margin-left: 0.25em;
+  white-space: nowrap;
+}
+
+.compare-refs a {
+  padding: 0.25em 0.2em;
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: 0.4em;
+}
+
+.compare-refs a:hover {
+  color: var(--accent-text-hover);
+  text-decoration: underline;
+}
+
+.compare-reasons {
+  gap: 1rem;
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ---------- Point by point ---------- */
+
+.compare-rows {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.compare-row {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 10fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--hairline);
+  padding-block: 1.875rem;
+}
+
+.compare-row__question {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.compare-row__answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin: 0;
+}
+
+.compare-row dt,
+.compare-facts dt {
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+.compare-row dd,
+.compare-facts dd {
+  margin: 0.25rem 0 0;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* ---------- Sources ---------- */
+
+.compare-sources {
+  margin: 0;
+  padding: 0;
+  counter-reset: compare-source;
+  list-style: none;
+}
+
+.compare-sources li {
+  position: relative;
+  counter-increment: compare-source;
+  border-top: 1px solid var(--hairline);
+  padding: 0.75rem 0 0.75rem 2.5rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  scroll-margin-top: calc(var(--header-height) + 2rem);
+}
+
+.compare-sources li::before {
+  position: absolute;
+  left: 0;
+  color: var(--muted-foreground);
+  content: counter(compare-source);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+}
+
+.compare-sources li:target {
+  background: var(--fill);
+}
+
+.compare-sources a,
+.compare-small a,
+.compare-mail {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-underline-offset: 0.25em;
+}
+
+.compare-sources a:hover,
+.compare-small a:hover,
+.compare-mail:hover {
+  color: var(--accent-text-hover);
+}
+
+.compare-sources__meta {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.compare-small {
+  margin: 1.5rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.compare-more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Overview ---------- */
+
+.compare-apps {
+  margin: 1.5rem 0 0;
+  border-bottom: 1px solid var(--hairline);
+  padding: 0;
+  list-style: none;
+}
+
+.compare-apps > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 5rem);
+  border-top: 1px solid var(--hairline);
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+
+.compare-apps .compare-path {
+  margin-top: 0;
+}
+
+.compare-facts {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0.75rem;
+}
+
+.compare-facts > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.compare-facts dd {
+  margin: 0;
+}
+
+@media (max-width: 899px) {
+  .compare-pair,
+  .compare-row,
+  .compare-apps > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .compare-row {
+    gap: 1.25rem;
+  }
+
+  .compare-apps > li {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .compare-row__answers,
+  .compare-more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
