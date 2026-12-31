@@ -26,14 +26,16 @@ const topics = {
 } as const;
 const paragraphs = {
   browserExtension: ["p1", "p2", "p3", "p4"],
-  license: ["p1", "p2", "p3", "p4", "p5", "p6", "p7"],
+  license: ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"],
+  premiumSync: ["p1", "p2", "p3", "p4"],
+  supporterRole: ["p1", "p2", "p3", "p4"],
 } as const;
 
 type PrivacySection =
-  | { id: "overview" | "dataCollection" | "analytics" | "premiumSync" | "contributions" | "network" | "thirdParty" | "openSource" | "contact"; kind: "simple" }
+  | { id: "overview" | "dataCollection" | "analytics" | "contributions" | "network" | "thirdParty" | "openSource" | "contact"; kind: "simple" }
   | { id: "localStorage"; kind: "list" }
   | { id: "android" | "swipecoach"; kind: "topics" }
-  | { id: "browserExtension" | "license"; kind: "paragraphs" }
+  | { id: "browserExtension" | "premiumSync" | "license" | "supporterRole"; kind: "paragraphs" }
   | { id: "deleteAccount" | "securityReview"; kind: "link" };
 
 const sections: PrivacySection[] = [
@@ -42,8 +44,9 @@ const sections: PrivacySection[] = [
   { id: "analytics", kind: "simple" },
   { id: "localStorage", kind: "list" },
   { id: "browserExtension", kind: "paragraphs" },
-  { id: "premiumSync", kind: "simple" },
+  { id: "premiumSync", kind: "paragraphs" },
   { id: "license", kind: "paragraphs" },
+  { id: "supporterRole", kind: "paragraphs" },
   { id: "android", kind: "topics" },
   { id: "swipecoach", kind: "topics" },
   { id: "deleteAccount", kind: "link" },
