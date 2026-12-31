@@ -1,0 +1,135 @@
+---
+slug: "tinyasr"
+name: "TinyASR"
+author: "TypeWhisper"
+version: "1.0.0"
+icon: "Mic"
+description: "Lokale Transkription schon beim Sprechen, mit kleinen Modellen von 30 bis 40 MB für 75 Sprachen. Erkennt, welche deiner Sprachen du sprichst."
+categories:
+  - transcription
+platforms:
+  - mac
+source: "official"
+id: "com.typewhisper.tinyasr"
+minAppVersion: "1.8.0"
+minOsVersion: "14.0"
+sourceUrl: "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/TinyASRPlugin"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-tinyasr-v1.0.0"
+screenshotAlt: "Einstellungen von TinyASR in TypeWhisper für macOS: Deutsch und Englisch sind bereit, darunter die Schaltfläche Sprache hinzufügen und der belegte Speicherplatz auf dem Mac"
+---
+
+## Über
+
+TinyASR transkribiert auf deinem Mac, während du sprichst. Die Modelle sind klein: Für eine Sprache werden 30 bis 40 MB geladen, und die Modelle laufen auf dem Prozessor. Du fügst die Sprachen hinzu, die du sprichst, und TinyASR erkennt, welche davon du gerade sprichst.
+
+Das ist eine lokale Engine. Dein Audio wird auf deinem Mac transkribiert. Das Add-on nutzt das Netzwerk, um die Sprachen herunterzuladen, die du hinzufügst.
+
+Größere Modelle sind genauer. Ist dir Genauigkeit wichtiger als ein kleiner Download, macht [Parakeet](/de/addons/parakeet/) in den verglichenen Sprachen weniger Fehler, siehe [Genauigkeit](#genauigkeit).
+
+## Voraussetzungen
+
+Diese Version braucht **TypeWhisper 1.8.0 oder neuer** ab macOS 14 und einen Mac mit **Apple Silicon**. Es gibt das Add-on für die direkt heruntergeladene TypeWhisper-Version; die Mac-App-Store-Edition enthält es nicht.
+
+Das Add-on ist kostenlos. Du brauchst keinen API-Schlüssel und kein Konto.
+
+## Einrichtung
+
+1. Öffne in TypeWhisper **Einstellungen > Plugins entdecken** und installiere **TinyASR**. Das Add-on erscheint danach in der Seitenleiste der Einstellungen, und seine Seite öffnet sich.
+2. Wähle **Sprache hinzufügen** und dann eine Sprache, die du sprichst. Der Download beginnt sofort. Wiederhole das für jede Sprache, in der du diktierst.
+3. Steht neben der Sprache **Bereit**, wähle **TinyASR** in den Diktat-Einstellungen oder in einem Profil als Transkriptions-Engine.
+
+## Einstellungen
+
+| Einstellung | Was sie steuert |
+| --- | --- |
+| **Sprache hinzufügen** | Öffnet eine Liste mit Suchfeld. Die Sprachen deines Macs stehen oben. Mit der Auswahl werden die Dateien der Sprache geladen. |
+| **Bereit**, **Lädt …** | Der Stand jeder hinzugefügten Sprache. Schlägt ein Download fehl, steht hier die Meldung mit **Erneut versuchen**. |
+| **×** | Entfernt die Sprache. Ihre Dateien werden gelöscht, wenn keine andere hinzugefügte Sprache sie braucht. |
+| **Lizenz und Quellcode** | Zeigt die Lizenzen und verlinkt die Modelle und den Quellcode. |
+
+## Sprachen
+
+TinyASR transkribiert 75 Sprachen. Serbisch, Chinesisch und Usbekisch gibt es in je zwei Schriften, deshalb hat die Liste in den Einstellungen 78 Einträge. Sprachen in derselben Zeile teilen sich eine Datei. Nach Deutsch ist zum Beispiel Französisch ohne weiteren Download bereit.
+
+| Sprachen | Download |
+| --- | --- |
+| Deutsch, Französisch | 32 MB |
+| Englisch, Russisch, Ukrainisch | 33 MB |
+| Spanisch, Italienisch, Portugiesisch | 32 MB |
+| Niederländisch, Schwedisch, Norwegisch (Bokmål und Nynorsk), Dänisch, Isländisch, Afrikaans | 38 MB |
+| Polnisch, Tschechisch, Slowakisch | 32 MB |
+| Türkisch, Aserbaidschanisch | 31 MB |
+| Griechisch | 36 MB |
+| Rumänisch, Albanisch | 37 MB |
+| Ungarisch, Finnisch, Estnisch | 38 MB |
+| Bulgarisch, Serbisch (kyrillisch und lateinisch), Kroatisch, Bosnisch, Slowenisch, Mazedonisch | 37 MB |
+| Litauisch, Lettisch | 37 MB |
+| Belarussisch | 37 MB |
+| Chinesisch (vereinfacht und traditionell) | 37 MB |
+| Kantonesisch | 40 MB |
+| Japanisch | 39 MB |
+| Koreanisch | 38 MB |
+| Arabisch | 31 MB |
+| Hebräisch | 38 MB |
+| Persisch | 36 MB |
+| Hindi, Marathi, Urdu | 32 MB |
+| Bengalisch | 36 MB |
+| Gujarati, Punjabi, Singhalesisch, Oriya, Assamesisch | 38 MB |
+| Tamil, Telugu, Kannada, Malayalam | 39 MB |
+| Indonesisch, Malaiisch | 31 MB |
+| Vietnamesisch | 37 MB |
+| Thailändisch, Laotisch | 37 MB |
+| Birmanisch | 36 MB |
+| Khmer | 30 MB |
+| Usbekisch (lateinisch und kyrillisch) | 34 MB |
+| Kasachisch, Kirgisisch | 38 MB |
+| Tadschikisch | 37 MB |
+| Turkmenisch | 37 MB |
+| Tatarisch, Baschkirisch | 38 MB |
+| Mongolisch | 37 MB |
+| Georgisch, Armenisch | 37 MB |
+| Kurdisch (Kurmandschi und Sorani) | 37 MB |
+| Amharisch | 37 MB |
+
+Mit der ersten Sprache kommen zwei kleine Dateien von zusammen etwa 6 MB, die alle Sprachen nutzen. Sie finden Gesprochenes im Audio und unterscheiden die Sprachen voneinander. Die Dateien sind komprimiert und belegen auf deinem Mac bis zu ein Fünftel mehr Platz.
+
+## Transkription
+
+Der Text erscheint, während du sprichst. Mit nur einer Sprache oder mit einer festen Sprache für das Diktat beginnt TinyASR sofort.
+
+Bei mehreren Sprachen hört es erst zu, bis die Sprache klar ist, meist nach 1,5 bis 4 Sekunden Sprache, und transkribiert dann von Anfang an. Es wählt nur unter den Sprachen, die du hinzugefügt oder in TypeWhisper ausgewählt hast. Es entscheidet einmal pro Diktat. Ein Diktat, das zwischen Sprachen wechselt, wird deshalb in einer davon transkribiert.
+
+TinyASR transkribiert auch Aufnahmen und Audiodateien. Übersetzen wird nicht unterstützt.
+
+In seltenen Fällen bleibt ein kurzer Satz ohne Text, wenn er mit einem Wort beginnt, das TinyASR nicht erkennt.
+
+## Wörterbuchbegriffe
+
+TinyASR bevorzugt die Begriffe aus deinem TypeWhisper-Wörterbuch, wo das Audio mehrere Deutungen zulässt. Es nimmt bis zu 1.000 Begriffe. Bei mehr als 64 sucht es laufend die 64 heraus, die dem Gehörten ähneln. Danach stellt es die Schreibweise von Begriffen wie „TypeWhisper“ wieder her. Wörterbuch-Korrekturen werden weiterhin nach der Transkription angewendet.
+
+## Genauigkeit
+
+Der [TypeWhisper-Benchmark](https://typewhisper.github.io/typewhisper-benchmark/) hat TinyASR außerhalb des Add-ons gemessen, mit einer früheren Version der Bibliothek, auf fertigen Aufnahmen und mit eingestellter Sprache. Wortfehlerrate in den Kerntests, verglichen mit Parakeet TDT 0.6B v3, einem Download von etwa 600 MB:
+
+| Sprache (Aufnahmen) | TinyASR | Parakeet TDT 0.6B v3 |
+| --- | --- | --- |
+| Deutsch (155) | 7,3 % | 5,5 % |
+| Englisch (255) | 9,6 % | 6,0 % |
+| Französisch (350) | 10,6 % | 7,0 % |
+| Spanisch (350) | 7,1 % | 4,8 % |
+| Italienisch (350) | 10,3 % | 7,4 % |
+| Portugiesisch (350) | 10,0 % | 6,0 % |
+| Niederländisch (350) | 10,6 % | 8,9 % |
+| Russisch (350) | 8,5 % | 7,7 % |
+
+Das [Benchmark-Repository](https://github.com/TypeWhisper/typewhisper-benchmark) beschreibt die Testsätze und die Methode.
+
+## Lokale Verarbeitung und Datenschutz
+
+Die Erkennung läuft auf deinem Mac. Das Add-on sendet weder Audio noch Text an einen Cloud-Dienst.
+
+Das Add-on kontaktiert Hugging Face nur, wenn du eine Sprache hinzufügst oder **Erneut versuchen** oder **Laden** wählst. Es lädt die Dateien in einer festen Revision aus [`TelegramMessenger/TinyASR`](https://huggingface.co/TelegramMessenger/TinyASR) und prüft Größe und SHA-256-Prüfsumme, bevor es sie verwendet. TypeWhisper speichert sie unter `~/Library/Application Support/TypeWhisper/PluginData/com.typewhisper.tinyasr/Models`.
+
+Die Erkennung läuft in einem eigenen Hilfsprogramm, das keine Netzwerkverbindungen öffnet. Stürzt es ab, läuft TypeWhisper weiter und startet es neu.
+
+[TinyASR](https://github.com/dkaraush/tinyasr) und seine Modelle stehen unter Apache 2.0. Das [Hilfsprogramm](https://github.com/TypeWhisper/typewhisper-mac/tree/main/Vendor/TinyASRHelper) stammt von TypeWhisper und steht unter der GNU GPL 3.0 oder neuer.
