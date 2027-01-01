@@ -2,7 +2,7 @@
 slug: whisperkit
 name: WhisperKit
 author: TypeWhisper
-version: "1.2.2"
+version: "1.4.0"
 icon: AudioWaveform
 description: Lokale Transkription auf dem Gerät mit WhisperKit und CoreML, optimiert für Apple Silicon.
 categories:
@@ -13,9 +13,9 @@ source: official
 sourceUrl: https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/WhisperKitPlugin
 featured: false
 id: "com.typewhisper.whisperkit"
-minAppVersion: "1.8.0"
+minAppVersion: "1.9.1"
 minOsVersion: "14.0"
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-whisperkit-v1.2.2"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-whisperkit-v1.4.0"
 ---
 
 ## Über
@@ -46,6 +46,16 @@ WhisperKit führt OpenAIs Whisper-Modelle lokal auf deinem Mac mit Apples CoreML
 | Distil Large V3 Turbo | `distil-whisper_distil-large-v3_turbo` |
 | Distil Large V3 | `distil-whisper_distil-large-v3` |
 
+Die beiden Distil-Modelle transkribieren nur Englisch.
+
+## Eigenes Modell importieren
+
+Seit Version 1.4.0 lädt WhisperKit auch Whisper-Modelle, die du selbst mitbringst, zum Beispiel NB-Whisper für Norwegisch. Sie müssen für WhisperKit konvertiert sein. Dafür brauchst du TypeWhisper 1.9.1 oder neuer.
+
+1. Wähle in den WhisperKit-Einstellungen **Modell importieren …**.
+2. Wähle **Hugging Face** und füge die Modell-URL ein, oder wähle **Lokaler Ordner** und einen Ordner mit `MelSpectrogram`, `AudioEncoder` und `TextDecoder` als `.mlmodelc` oder `.mlpackage`.
+3. Wähle **Importieren**. TypeWhisper legt eine eigene Kopie an und lädt das Modell, bevor der Import abgeschlossen ist.
+
 ## Konfiguration
 
 Kein API-Schlüssel erforderlich. WhisperKit läuft vollständig auf dem Gerät.
@@ -66,6 +76,6 @@ Wenn WhisperKit auf einem Mac bereits funktioniert, kannst du die lokalen Modell
 4. Kopiere diese Modellordner auf dem Ziel-Mac in exakt denselben Pfad: `~/Library/Application Support/TypeWhisper/PluginData/com.typewhisper.whisperkit/models/`.
 5. Öffne TypeWhisper erneut und prüfe, ob das Modell erkannt wird und sich laden lässt.
 
-`Install from file` ist für Plugin-Bundles gedacht. WhisperKit-Modellordner werden darüber nicht importiert.
+`Install from file` ist für Plugin-Bundles gedacht. WhisperKit-Modellordner werden darüber nicht importiert. Ein eigenes Modell fügst du über **Modell importieren …** hinzu.
 
 Das ist ein Workaround und nicht der offizielle Standard-Flow. Wenn der Ziel-Mac den Zugriff auf `~/Library/Application Support` oder die Nutzung des CoreML-Cache blockiert, kann das Modell trotz kopierter Dateien trotzdem nicht laden.

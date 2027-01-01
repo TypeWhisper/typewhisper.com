@@ -39,9 +39,9 @@ The model and runtime are downloaded when you configure the add-on. After the re
   <tbody>
     <tr>
       <td>macOS</td>
-      <td><code>1.2.0</code></td>
+      <td><code>1.3.5</code></td>
       <td>TypeWhisper <code>1.8.1</code> or newer, macOS <code>14.0</code> or newer, Apple Silicon (<code>arm64</code>)</td>
-      <td><a href="https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-cohere-transcribe-v1.2.0">macOS 1.2.0 release</a></td>
+      <td><a href="https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-cohere-transcribe-v1.3.5">macOS 1.3.5 release</a></td>
     </tr>
     <tr>
       <td>Windows</td>
@@ -139,7 +139,8 @@ On Windows, version 1.3.0 and later need TypeWhisper 1.3.0 or newer. A model you
 - 03-2026 runs mandatory Silero voice activity detection before transcription to suppress silence and low-noise hallucinations. Transcribe 2 runs without it: in TypeWhisper's tests, it returned no text for silence, hum, and room noise, and the voice activity detection of 03-2026 made its results worse
 - Batch transcription for dictation and file transcription
 - No cloud API key required; an optional Hugging Face token can increase model download rate limits
-- No streaming, translation, speaker diarization, or dictionary term boosting; on Windows, a local live preview transcribes the growing recording while you speak
+- On macOS, Transcribe 2 and Transcribe 2 Nano recognize your dictionary terms once you enable them in **Settings > Dictionary**. Parakeet's vocabulary model (about 100 MB download) checks the terms against the audio. 03-2026 ignores dictionary terms, and so does the Windows add-on
+- No streaming, translation, or speaker diarization; on Windows, a local live preview transcribes the growing recording while you speak
 - Model, runtime, and VAD assets are pinned and checksum-verified
 - The model weights of Cohere Transcribe 2 (`CohereLabs/cohere-transcribe-2.0`), Transcribe 2 Nano (`CohereLabs/cohere-transcribe-2.0-nano`), and 03-2026 are Apache-2.0 licensed. The add-on downloads GGUF conversions from `cstr/cohere-transcribe-2.0-GGUF`, `cstr/cohere-transcribe-2.0-nano-GGUF`, and `cstr/cohere-transcribe-03-2026-GGUF` on Hugging Face. CrispASR and the VAD model are MIT licensed
 
@@ -316,5 +317,5 @@ That comparison in [macOS issue #1031](https://github.com/TypeWhisper/typewhispe
 
 - The add-on downloads model and runtime assets separately; they are not embedded in the add-on bundle.
 - Only one Cohere model is loaded at a time.
-- Dictionary corrections can still run after transcription, but Cohere does not support dictionary term boosting during inference.
+- Dictionary corrections run after the transcription with every model.
 - Use the existing [Cohere](/en/addons/cohere/) add-on when you specifically want Cohere's cloud Transcribe API.

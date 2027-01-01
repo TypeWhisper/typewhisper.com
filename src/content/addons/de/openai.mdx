@@ -23,7 +23,7 @@ featured: true
 
 ## Über
 
-OpenAI / ChatGPT verbindet TypeWhisper mit OpenAI für Sprache-zu-Text, Prompt-Verarbeitung und Text-to-Speech. Version `1.3.0` brachte die oben gezeigten kontextbezogenen Modelle `gpt-transcribe` und `gpt-live-transcribe` sowie die kontospezifische ChatGPT-/Codex-Modellsuche. Version `1.3.3` behält schrittweise Vorschauen bei dateibasierten Transkriptionen bei und finalisiert beim Diktatende zuverlässig die vollständige gepufferte Aufnahme. Version `1.5.0` auf dem Mac und `1.2.0` unter Windows lesen Text über OpenAIs Realtime API mit `gpt-realtime-2.1-mini` vor, weil OpenAI `gpt-4o-mini-tts` und seine anderen Sprachmodelle am 6. Januar 2027 abschaltet. Version `1.5.1` auf dem Mac und `1.2.1` unter Windows führen Prompts mit OpenAIs GPT-6-Modellen aus. Version `1.3.0` unter Windows stellt den ChatGPT-Login auf „Sign in with ChatGPT“ um, OpenAIs Anmeldung für Open-Source-Apps.
+OpenAI / ChatGPT verbindet TypeWhisper mit OpenAI für Sprache-zu-Text, Prompt-Verarbeitung und Text-to-Speech. Version `1.3.0` brachte die oben gezeigten kontextbezogenen Modelle `gpt-transcribe` und `gpt-live-transcribe` sowie die kontospezifische ChatGPT-/Codex-Modellsuche. Version `1.3.3` behält schrittweise Vorschauen bei dateibasierten Transkriptionen bei und finalisiert beim Diktatende zuverlässig die vollständige gepufferte Aufnahme. Version `1.5.0` auf dem Mac und `1.2.0` unter Windows lesen Text über OpenAIs Realtime API mit `gpt-realtime-2.1-mini` vor, weil OpenAI `gpt-4o-mini-tts` und seine anderen Sprachmodelle am 6. Januar 2027 abschaltet. Version `1.5.1` auf dem Mac und `1.2.1` unter Windows führen Prompts mit OpenAIs GPT-6-Modellen aus. Version `1.6.1` auf dem Mac und `1.3.0` unter Windows stellen den ChatGPT-Login auf „Sign in with ChatGPT“ um, OpenAIs Anmeldung für Open-Source-Apps.
 
 Das veröffentlichte Release ist die Quelle der Wahrheit für die öffentliche Version. Der Plugin-Release-Workflow kann das Bundle-Manifest während der Veröffentlichung patchen; ein lokaler Checkout kann daher noch eine ältere Manifest-Version zeigen.
 
@@ -44,9 +44,9 @@ Dieses Add-on kann in TypeWhisper drei getrennte Rollen übernehmen. Du kannst O
 | **Transkriptionsmodell** | Das konkrete Sprachmodell der Engine. Die Modelle unterscheiden sich bei Echtzeitverhalten, Kontextunterstützung und Übersetzung. | GPT Transcribe für kontextbezogene Dateitranskription, GPT Live Transcribe für Echtzeitausgabe oder Whisper 1 wählen, wenn die Transkriptionsaufgabe Sprache ins Englische übersetzen soll. |
 | **Transkriptionskontext** | Hintergrundwissen für die Spracherkennung, keine Anweisung zum Umschreiben des Ergebnisses. Es hilft dem Modell bei Namen und mehrdeutigen Wörtern. | Thema oder Umgebung beschreiben, etwa ein medizinisches Gespräch oder eine Software-Demo. TypeWhisper ergänzt ausgewählte Sprachhinweise und Wörterbucheinträge getrennt und automatisch. |
 | **LLM-Anbieter / Workflow-Anbieter** | Das Sprachmodell, das Text nach der Transkription verarbeitet oder markierten Text beziehungsweise die Zwischenablage ganz ohne Aufnahme bearbeitet. | Grammatik bereinigen, Text als höfliche E-Mail umschreiben, Stichpunkte erstellen, Notizen zusammenfassen, Text übersetzen oder eigene Anweisungen ausführen. Ein Workflow kann die globale LLM-Fallback-Liste übernehmen oder OpenAI ausdrücklich auswählen. |
-| **LLM-Modell** | Das OpenAI- oder ChatGPT-/Codex-Modell, das die Workflow-Anweisung ausführt. Es steuert nicht die Spracherkennung. | Ein größeres Modell für komplexe Umstrukturierungen oder ein kleineres Modell für mehr Geschwindigkeit wählen. **Denkaufwand** bestimmt bei unterstützten Modellen, wie viel Denkzeit sie verwenden. |
+| **LLM-Modell** | Das OpenAI- oder ChatGPT-Modell, das die Workflow-Anweisung ausführt. Es steuert nicht die Spracherkennung. | Ein größeres Modell für komplexe Umstrukturierungen oder ein kleineres Modell für mehr Geschwindigkeit wählen. **Denkaufwand** bestimmt bei unterstützten Modellen, wie viel Denkzeit sie verwenden. |
 | **Text-to-Speech-Anbieter (TTS)** | Der Dienst, der vorhandenen Text wieder in Audio umwandelt. Er ist von der Transkription unabhängig. | Text vorlesen, gesprochenes Feedback oder manuelles Vorlesen nutzen, eine Stimme wählen und der Stimme optional Sprechanweisungen geben. |
-| **Verbindungsmethode** | Die Zugangsdaten, die eine Funktion verwendet. | Ein **API-Schlüssel** aktiviert Transkription, LLM-Verarbeitung und TTS. **ChatGPT-Login** aktiviert Prompt-/Workflow-Verarbeitung über ein ChatGPT-/Codex-Konto, schaltet aber weder Transkription noch TTS frei. |
+| **Verbindungsmethode** | Die Zugangsdaten, die eine Funktion verwendet. | Ein **API-Schlüssel** aktiviert Transkription, LLM-Verarbeitung und TTS. **ChatGPT-Login** aktiviert Prompt-/Workflow-Verarbeitung über dein ChatGPT-Abo, schaltet aber weder Transkription noch TTS frei. |
 
 ### Typische Einsatzmöglichkeiten
 
@@ -63,21 +63,14 @@ Im [Workflows-Leitfaden](/de/docs/mac/workflows/) findest du Automationen für A
 
 | Feld | Was es steuert | Beispiel |
 | --- | --- | --- |
-| **Connection Method / Verbindungsmethode** | Legt fest, wie sich der LLM-Anbieter authentifiziert. **API-Schlüssel** nutzt die OpenAI API direkt. **ChatGPT-Login** nutzt einen ChatGPT-/Codex-Login für Prompt-Verarbeitung. | Nutze API-Schlüssel, wenn du Transkription, TTS und den vollen API-Modellkatalog willst. Nutze ChatGPT-Login, wenn Prompts über dein bestehendes ChatGPT-/Codex-Konto laufen sollen. |
+| **Connection Method / Verbindungsmethode** | Legt fest, wie sich der LLM-Anbieter authentifiziert. **API-Schlüssel** nutzt die OpenAI API direkt. **ChatGPT-Login** nutzt für Prompts das Kontingent deines ChatGPT-Abos. | Nutze API-Schlüssel, wenn du Transkription, TTS und den vollen API-Modellkatalog willst. Nutze ChatGPT-Login, wenn Prompts über dein ChatGPT-Abo laufen sollen. |
 | **API-Schlüssel** | Speichert einen OpenAI-API-Schlüssel im macOS-Schlüsselbund und validiert ihn, bevor Cloud-Transkription, TTS und API-basierte Prompt-Verarbeitung aktiv werden. | Füge einen `sk-...`-Schlüssel ein, speichere ihn und warte auf **Gültiger API-Schlüssel**. |
 | **API-Schlüssel anzeigen/verbergen** | Maskiert oder zeigt den gespeicherten Schlüssel beim Bearbeiten. | Nutze das Augen-Symbol, um einen eingefügten Schlüssel vor dem Speichern zu prüfen. |
-| **Entfernen** | Löscht den gespeicherten API-Schlüssel oder die ChatGPT-Login-Tokens. | Entferne den Schlüssel, bevor du das OpenAI-Projekt wechselst oder den Mac weitergibst. |
-| **Im Browser anmelden** | Startet unter macOS den ChatGPT-Browser-Login. TypeWhisper beendet den lokalen Callback automatisch. | Klicke darauf, schließe den OpenAI-Login im Browser ab und kehre zu TypeWhisper zurück. |
-| **Codex-Login importieren** | Importiert einen vorhandenen Codex-Login aus `~/.codex/auth.json` auf demselben Mac. | Nutze diese Option, wenn Codex bereits angemeldet ist und du den Browser-Login nicht wiederholen willst. |
-| **Verbundener Plan** | Zeigt den ChatGPT-Plantyp an, wenn OpenAI ihn im Login-Token mitliefert. | `Verbundener Plan: pro` oder `Verbundener Plan: prolite`. |
-
-<figure>
-  <picture>
-    <source srcSet="/screenshots/de/plugins/openai-chatgpt-login.webp" type="image/webp" />
-    <img src="/screenshots/de/plugins/openai-chatgpt-login.png" width={1344} height={1542} loading="lazy" decoding="async" alt="OpenAI / ChatGPT Einstellungen im ChatGPT-Login-Modus" className="rounded-2xl border shadow-lg" />
-  </picture>
-  <figcaption>Der ChatGPT-Login-Modus nutzt Browser- oder Codex-Authentifizierung für Prompt-Verarbeitung. Transkription und Text-to-Speech benötigen weiterhin einen API-Schlüssel.</figcaption>
-</figure>
+| **Entfernen** | Löscht den gespeicherten API-Schlüssel. | Entferne den Schlüssel, bevor du das OpenAI-Projekt wechselst oder den Mac weitergibst. |
+| **Mit ChatGPT fortfahren** | Öffnet „Sign in with ChatGPT“, OpenAIs Anmeldung für Open-Source-Apps, im Browser. Danach verbindet sich TypeWhisper automatisch. | Klicke darauf, erlaube TypeWhisper im Browser und kehre zu TypeWhisper zurück. |
+| **Anderes Konto** | Meldet ein anderes ChatGPT-Konto an oder fügt eines hinzu. Erscheint nach der ersten Anmeldung. | Nutze es, wenn dein Abo zu einem anderen Konto gehört. |
+| **Nutzung verwalten** | Öffnet die Einstellungen von ChatGPT mit den Limits deines Abos. Erscheint, solange **ChatGPT-Abo wird genutzt** angezeigt wird. | Sieh dort nach, wenn TypeWhisper meldet, dass das Nutzungslimit erreicht ist. |
+| **Abmelden** | Beendet die ChatGPT-Verbindung auf diesem Mac. | Nutze es, bevor du den Mac weitergibst. |
 
 Quellen: [OpenAI API-Dokumentation](https://platform.openai.com/docs), [OpenAI Plugin-Quellcode](https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/OpenAIPlugin)
 
@@ -123,17 +116,17 @@ Quellen: [OpenAI Realtime API](https://platform.openai.com/docs/guides/realtime)
 
 ## LLM-Modelle
 
-Der LLM-Bereich ist verfügbar, sobald die ausgewählte Verbindungsmethode gültige Zugangsdaten hat. Im API-Schlüssel-Modus kann TypeWhisper den OpenAI-API-Modellkatalog abrufen. Im ChatGPT-Login-Modus lädt das Plugin den kontospezifischen ChatGPT-/Codex-Modellkatalog, speichert ihn pro Konto zwischen und behält das ausgewählte Modell, solange es weiter verfügbar ist.
+Der LLM-Bereich ist verfügbar, sobald die ausgewählte Verbindungsmethode gültige Zugangsdaten hat. Im API-Schlüssel-Modus kann TypeWhisper den OpenAI-API-Modellkatalog abrufen. Im ChatGPT-Login-Modus lädt das Plugin die Modelle, die dein ChatGPT-Abo für Apps anbietet, speichert sie pro Konto zwischen und behält das ausgewählte Modell, solange es weiter verfügbar ist.
 
 | Feld | Was es steuert | Beispiel |
 | --- | --- | --- |
 | **LLM-Modell** | Wählt das Modell für Prompt-Verarbeitung und Workflows. | Nutze `gpt-5.5` für hochwertige Prompt-Verarbeitung oder ein kleineres Modell, wenn Latenz wichtiger ist. |
-| **Aktualisieren** | Im API-Schlüssel-Modus ruft TypeWhisper OpenAIs `/v1/models`-Endpunkt ab und behält chat-fähige Modelle. Im ChatGPT-Login-Modus fragt TypeWhisper den für das verbundene Konto sichtbaren Codex-Modellkatalog ab. Schlägt die Anfrage fehl, bleiben der bisherige Cache oder die Offline-Auswahl erhalten. | Klicke **Aktualisieren**, nachdem dein OpenAI-Projekt oder ChatGPT-/Codex-Konto Zugriff auf ein neues Modell erhalten hat. |
+| **Aktualisieren** | Im API-Schlüssel-Modus ruft TypeWhisper OpenAIs `/v1/models`-Endpunkt ab und behält chat-fähige Modelle. Im ChatGPT-Login-Modus fragt TypeWhisper die Modelle ab, die dein ChatGPT-Abo für Apps anbietet. Schlägt die Anfrage fehl, bleiben der bisherige Cache oder die Offline-Auswahl erhalten. | Klicke **Aktualisieren**, nachdem dein OpenAI-Projekt oder ChatGPT-Konto Zugriff auf ein neues Modell erhalten hat. |
 | **Denkaufwand** | Erscheint bei GPT-5-, GPT-6-, o-Series- und Codex-artigen Modellen. Steuert, wie viel Denkzeit sich das Modell vor der Antwort nimmt. | Nutze **Niedrig** für schnelle Korrektur-Prompts, **Hoch** oder **Sehr hoch** für schwierigere Rewrite- oder Coding-Workflows. |
 | **Temperature Mode** | Nur im API-Schlüssel-Modus. **Provider Default** nutzt TypeWhispers Standard-Temperaturverhalten. **Custom** aktiviert einen 0,0-2,0-Slider, wenn das gewählte Modell benutzerdefinierte Temperatur unterstützt. | Nutze `0.2` für deterministische Bereinigung oder einen höheren Wert für variablere Formulierungen. |
 | **Hinweis bei ignorierter Temperatur** | Wird gezeigt, wenn das gewählte Modell mit dem gewählten Denkaufwand keine benutzerdefinierte Temperatur akzeptiert. Das gilt für jedes GPT-6-Modell. | Wenn du GPT-5 mit Denkaufwand nutzt, bleibe bei Provider Default oder ignoriere den Custom-Slider. |
 
-Die Fallback-Modelle im API-Schlüssel-Modus enthalten `gpt-5.5`, `gpt-4.1-mini`, `gpt-4.1`, `gpt-4o` und `gpt-4o-mini`; `gpt-4.1-nano` und `o4-mini` sind nicht mehr dabei, weil OpenAI beide am 23. Oktober 2026 abgeschaltet hat. Das Offline-Fallback für ChatGPT/Codex enthält aktuelle Optionen wie `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gpt-5.5`, `gpt-5.4` und `gpt-5.4-mini`; nach einer erfolgreichen Aktualisierung ersetzt die für das Konto sichtbare Modellliste dieses Fallback.
+Die Fallback-Modelle im API-Schlüssel-Modus enthalten `gpt-5.5`, `gpt-4.1-mini`, `gpt-4.1`, `gpt-4o` und `gpt-4o-mini`; `gpt-4.1-nano` und `o4-mini` sind nicht mehr dabei, weil OpenAI beide am 23. Oktober 2026 abgeschaltet hat. Das Offline-Fallback für ChatGPT enthält `gpt-6.2-sol`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-sol`, `gpt-6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra` und `gpt-5.6-luna`; nach einer erfolgreichen Aktualisierung ersetzt die für das Konto sichtbare Modellliste dieses Fallback.
 
 Version `1.5.1` auf dem Mac und `1.2.1` unter Windows führen Prompts mit den GPT-6-Modellen aus: GPT-6 Astra, Luna und Sol, GPT-6.1 Sol und Terra, GPT-6.2 Astra und Sol und ihren Healthcare-Varianten. Frühere Versionen sendeten `max_tokens`, das diese Modelle ablehnen, sodass Prompts mit HTTP 400 scheiterten; unter Windows funktionierte nur GPT-6 Astra. Der **Denkaufwand** bietet die Stufen, die das jeweilige Modell annimmt: Niedrig bis Maximum bei allen, dazu Keine bei GPT-6 Luna, GPT-6 Sol und GPT-6.1 Terra. Bei den anderen GPT-6-Modellen wird ein gespeichertes Keine zu Mittel. GPT-6-Modelle nutzen OpenAIs Standardtemperatur, eine benutzerdefinierte Temperatur gilt für sie nicht. Chat-Modelle einer Familie, die das Add-on noch nicht kennt, erhalten `max_completion_tokens` statt `max_tokens`.
 
@@ -153,17 +146,19 @@ Installiere zuerst **OpenAI / ChatGPT** unter **Einstellungen > Plugins entdecke
 4. Wähle **Transkriptionsmodell**, **Text-to-Speech Voice** und **LLM-Modell**.
 5. Klicke **Aktualisieren**, wenn TypeWhisper die für dein OpenAI-Projekt verfügbaren Modelle abrufen soll.
 
-### ChatGPT- oder Codex-Login für Prompts
+### ChatGPT-Login für Prompts
 
 1. Wähle **OpenAI / ChatGPT** in der Seitenleiste der Einstellungen.
 2. Wähle **ChatGPT-Login**.
-3. Klicke **Im Browser anmelden** oder **Codex-Login importieren**.
-4. Wähle ein ChatGPT-/Codex-**LLM-Modell** und den **Denkaufwand**.
+3. Klicke auf **Mit ChatGPT fortfahren** und erlaube TypeWhisper im Browser.
+4. Wähle ein ChatGPT-**LLM-Modell** und den **Denkaufwand**.
 5. Hinterlege zusätzlich einen OpenAI-API-Schlüssel, wenn du auch Transkription oder Text-to-Speech nutzen willst.
 
 ## Hinweise
 
-- ChatGPT-Login ist hier für macOS dokumentiert. Die [Windows-Edition](/de/addons/openai/windows/) nutzt seit Version `1.3.0` „Sign in with ChatGPT“.
+- Die Schaltflächen für den ChatGPT-Login sind hier für macOS beschrieben. Die [Windows-Edition](/de/addons/openai/windows/) hat eigene Schritte.
+- Hast du ChatGPT auf dem Mac vor Version `1.6.1` verbunden, melde dich noch einmal an. Ein Codex-Login lässt sich nicht mehr importieren.
+- OpenAI erlaubt Apps nicht, dein Abo an andere Programme weiterzugeben. Die HTTP-API von TypeWhisper lässt den ChatGPT-Login deshalb bei `/v1/llm/process` und `/v1/llm/models` weg.
 - Transkription und Text-to-Speech benötigen einen OpenAI-API-Schlüssel.
-- Browser-Login und Codex-Import sind für Prompt-Verarbeitung gedacht und ersetzen keine API-Authentifizierung für STT/TTS.
-- Version `1.5.0` benötigt auf dem Mac TypeWhisper `1.8.3` oder neuer, Version `1.2.0` unter Windows TypeWhisper `1.3.0` oder neuer.
+- Der ChatGPT-Login ist für Prompt-Verarbeitung gedacht und ersetzt keine API-Authentifizierung für STT/TTS.
+- Version `1.6.1` benötigt auf dem Mac TypeWhisper `1.9.1` oder neuer, Version `1.2.0` unter Windows TypeWhisper `1.3.0` oder neuer.

@@ -2,7 +2,7 @@
 slug: parakeet
 name: Parakeet
 author: TypeWhisper
-version: "1.8.0"
+version: "1.8.2"
 icon: Bird
 brandLogo: nvidia
 description: Lokale Transkription auf Apple Silicon mit NVIDIA Parakeet TDT, Parakeet Ultra, Fluid Speech und Nemotron 3.5 ASR Streaming für Live-Text beim Sprechen.
@@ -16,7 +16,7 @@ featured: true
 id: "com.typewhisper.parakeet"
 minAppVersion: "1.8.2"
 minOsVersion: "14.0"
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-parakeet-v1.8.0"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-parakeet-v1.8.2"
 screenshotAlt: "Einstellungen von Parakeet in TypeWhisper für macOS: das optionale Hugging-Face-Token, die Schaltfläche „Modell importieren …“ und die eingebauten Modelle mit der Schaltfläche „Laden & Aktivieren“"
 ---
 
@@ -60,7 +60,7 @@ Kein API-Schlüssel erforderlich. Parakeet läuft vollständig auf dem Gerät.
 
 Schalte in den Parakeet-Einstellungen **Vokabel-Boosting aktivieren** ein, damit Parakeet deine TypeWhisper-Wörterbuchbegriffe lokal während der Transkription nutzt. Dafür braucht es ein CTC-Modell mit etwa 100 MB, das beim ersten Einsatz oder über **Jetzt herunterladen** geladen wird. Fügst du einen Begriff zum Wörterbuch hinzu, während Parakeet ausgewählt und Vokabel-Boosting aus ist, bietet dir die Wörterbuch-Seite an, es einzuschalten.
 
-Vokabel-Boosting macht aus gewöhnlichen Wörtern keine Wörterbuchbegriffe mehr. Eine Änderung bleibt, wenn sie nur Wörter zusammenzieht oder ihre Groß- und Kleinschreibung ändert, oder wenn sie ein Wort ersetzt, das die Rechtschreibprüfung von macOS nicht kennt, etwa „PostGur SQL“ zu „PostgreSQL“. Begriffe mit Sonderzeichen wie C++, C# und .NET funktionieren nach wie vor. Wörterbuch-Korrekturen werden weiterhin automatisch nach der Transkription angewendet, sodass das Wörterbuch sowohl während als auch nach dem Transkriptionsschritt hilft.
+Vokabel-Boosting macht aus gewöhnlichen Wörtern keine Wörterbuchbegriffe mehr. Eine Änderung bleibt, wenn sie nur Wörter zusammenzieht oder ihre Groß- und Kleinschreibung ändert, oder wenn sie ein Wort ersetzt, das die Rechtschreibprüfung von macOS nicht kennt, etwa „PostGur SQL“ zu „PostgreSQL“. Auch einen seltenen Namen, den macOS kennt, kann es korrigieren. Vokabel-Boosting prüft bis zu 256 Begriffe. Begriffe mit Sonderzeichen wie C++, C# und .NET funktionieren nach wie vor. Wörterbuch-Korrekturen werden weiterhin automatisch nach der Transkription angewendet, sodass das Wörterbuch sowohl während als auch nach dem Transkriptionsschritt hilft.
 
 ## Einrichtung
 

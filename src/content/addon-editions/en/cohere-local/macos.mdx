@@ -1,7 +1,7 @@
 ---
 familySlug: "cohere-local"
 platform: "mac"
-version: "1.2.0"
+version: "1.3.5"
 description: "Local Cohere Transcribe 2 and 03-2026 models through GGUF, CrispASR, and Metal on Apple silicon."
 id: "com.typewhisper.cohere-transcribe"
 minAppVersion: "1.8.1"
@@ -16,6 +16,7 @@ highlights:
   - "Cohere Transcribe 2 Q5_K (1.52 GB, default for new installs), Transcribe 2 Q8_0 (2.31 GB), and Transcribe 2 Nano Q8_0 (505 MB)"
   - "Transcribe 2 recommended for German, French, Spanish, Italian, Portuguese, and Dutch"
   - "Transcribe 2 detects the spoken language itself, returns word timestamps, and leaves out fillers such as “um”"
+  - "Transcribe 2 and Nano recognize your dictionary terms with Parakeet's vocabulary model (about 100 MB download) once you enable them in Settings > Dictionary"
   - "The four 03-2026 quantizations from Q4_K through Q8_0 stay available; an update from 1.1.0 keeps the selected 03-2026 model"
   - "Model or runtime downloads managed by TypeWhisper"
   - "The models are listed one below another, each with its own Download & Load, Unload and Remove Model buttons and a download progress bar"
@@ -26,6 +27,6 @@ configuration:
   - "Choose Transcribe 2 (Q5_K · Recommended) or another model and select Download & Load"
   - "Unload or remove downloaded models"
 sourceUrl: "https://github.com/TypeWhisper/typewhisper-mac/tree/main/TypeWhisperPluginSDK/Plugins/CohereLocalPlugin"
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-cohere-transcribe-v1.2.0"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-cohere-transcribe-v1.3.5"
 processing: "local"
 ---

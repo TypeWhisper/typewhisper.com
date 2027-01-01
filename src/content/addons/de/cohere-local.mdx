@@ -39,9 +39,9 @@ Modell und Laufzeit werden beim Einrichten des Add-ons heruntergeladen. Sobald d
   <tbody>
     <tr>
       <td>macOS</td>
-      <td><code>1.2.0</code></td>
+      <td><code>1.3.5</code></td>
       <td>TypeWhisper <code>1.8.1</code> oder neuer, macOS <code>14.0</code> oder neuer, Apple Silicon (<code>arm64</code>)</td>
-      <td><a href="https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-cohere-transcribe-v1.2.0">macOS-Release 1.2.0</a></td>
+      <td><a href="https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-cohere-transcribe-v1.3.5">macOS-Release 1.3.5</a></td>
     </tr>
     <tr>
       <td>Windows</td>
@@ -139,7 +139,8 @@ Unter Windows brauchen Version 1.3.0 und neuer TypeWhisper 1.3.0 oder neuer. Ein
 - 03-2026 nutzt vor jeder Transkription eine obligatorische Silero-Sprachaktivitätserkennung, um Halluzinationen bei Stille und leisem Rauschen zu unterdrücken. Transcribe 2 läuft ohne sie: In den Tests von TypeWhisper lieferte es bei Stille, Brummen und Raumgeräuschen keinen Text, und die Sprachaktivitätserkennung von 03-2026 verschlechterte seine Ergebnisse
 - Batch-Transkription für Diktate und Dateitranskription
 - Kein Cloud-API-Schlüssel erforderlich; ein optionales Hugging-Face-Token kann die Download-Limits erhöhen
-- Kein Streaming, keine Übersetzung, Sprechertrennung oder Verstärkung von Wörterbuchbegriffen; unter Windows transkribiert eine lokale Live-Vorschau die wachsende Aufnahme beim Sprechen
+- Unter macOS erkennen Transcribe 2 und Transcribe 2 Nano deine Wörterbuchbegriffe, sobald du sie unter **Einstellungen > Wörterbuch** aktivierst. Das Vokabelmodell von Parakeet (etwa 100 MB Download) vergleicht die Begriffe mit dem Audio. 03-2026 ignoriert Wörterbuchbegriffe, das Windows-Add-on ebenfalls
+- Kein Streaming, keine Übersetzung oder Sprechertrennung; unter Windows transkribiert eine lokale Live-Vorschau die wachsende Aufnahme beim Sprechen
 - Modell-, Laufzeit- und VAD-Dateien sind festgeschrieben und werden per Prüfsumme verifiziert
 - Die Modellgewichte von Cohere Transcribe 2 (`CohereLabs/cohere-transcribe-2.0`), Transcribe 2 Nano (`CohereLabs/cohere-transcribe-2.0-nano`) und 03-2026 stehen unter Apache 2.0. Das Add-on lädt GGUF-Umwandlungen aus `cstr/cohere-transcribe-2.0-GGUF`, `cstr/cohere-transcribe-2.0-nano-GGUF` und `cstr/cohere-transcribe-03-2026-GGUF` auf Hugging Face. CrispASR und das VAD-Modell stehen unter der MIT-Lizenz
 
@@ -316,5 +317,5 @@ Dieser Vergleich in [macOS-Issue #1031](https://github.com/TypeWhisper/typewhisp
 
 - Das Add-on lädt Modell- und Laufzeitdateien separat herunter; sie sind nicht im Add-on-Bundle enthalten.
 - Es wird immer nur ein Cohere-Modell gleichzeitig geladen.
-- Wörterbuchkorrekturen können nach der Transkription weiterhin angewendet werden, aber Cohere unterstützt keine Verstärkung von Wörterbuchbegriffen während der Inferenz.
+- Wörterbuchkorrekturen laufen bei jedem Modell nach der Transkription.
 - Verwende das bestehende Add-on [Cohere](/de/addons/cohere/), wenn du ausdrücklich die Cohere-Cloud-Transcribe-API nutzen möchtest.
