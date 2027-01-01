@@ -2,7 +2,7 @@
 slug: parakeet
 name: Parakeet
 author: TypeWhisper
-version: "1.8.0"
+version: "1.8.2"
 icon: Bird
 brandLogo: nvidia
 description: Local transcription on Apple Silicon with NVIDIA Parakeet TDT, Parakeet Ultra, Fluid Speech and Nemotron 3.5 ASR Streaming for live text while you speak.
@@ -16,7 +16,7 @@ featured: true
 id: "com.typewhisper.parakeet"
 minAppVersion: "1.8.2"
 minOsVersion: "14.0"
-releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-parakeet-v1.8.0"
+releaseUrl: "https://github.com/TypeWhisper/typewhisper-mac/releases/tag/plugin-parakeet-v1.8.2"
 screenshotAlt: "Parakeet settings in TypeWhisper for macOS: the optional Hugging Face token, the Import Model button and the built-in models with Download & Load buttons"
 ---
 
@@ -60,7 +60,7 @@ No API key required. Parakeet runs entirely on-device.
 
 Turn on **Enable Vocabulary Boosting** in the Parakeet settings to use your TypeWhisper dictionary terms locally during transcription. It needs a CTC model of about 100 MB, which downloads on first use or with **Download Now**. When you add a term to the dictionary while Parakeet is selected and Vocabulary Boosting is off, the Dictionary page offers to turn it on.
 
-Vocabulary Boosting no longer turns ordinary words into dictionary terms. A change is kept when it only joins words or changes their case, or when it replaces a word the macOS spell checker does not know, such as "PostGur SQL" to "PostgreSQL". Terms with symbols such as C++, C# and .NET still work. Dictionary corrections are still applied automatically after transcription, so the dictionary helps both during and after the transcription step.
+Vocabulary Boosting no longer turns ordinary words into dictionary terms. A change is kept when it only joins words or changes their case, or when it replaces a word the macOS spell checker does not know, such as "PostGur SQL" to "PostgreSQL". It can also correct a rare name that macOS knows. Vocabulary Boosting checks up to 256 terms. Terms with symbols such as C++, C# and .NET still work. Dictionary corrections are still applied automatically after transcription, so the dictionary helps both during and after the transcription step.
 
 ## Setup
 

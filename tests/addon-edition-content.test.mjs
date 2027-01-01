@@ -585,7 +585,7 @@ test("Authenticated Provider CLI docs cover the published OpenCode editions", as
       const data = frontmatter(content);
       const guide = body(content);
 
-      const version = platform === "mac" ? "1.1.1" : "1.3.5";
+      const version = platform === "mac" ? "1.1.3" : "1.3.5";
 
       assert.equal(scalar(data, "familySlug"), "authenticated-cli");
       assert.equal(scalar(data, "platform"), platform);

@@ -350,7 +350,7 @@ test.describe("add-on platform editions", () => {
     await expect(page.locator("body")).toContainText(
       "Safe variants reported for the selected model become its available effort levels on macOS.",
     );
-    await expect(page.getByText("1.1.1", { exact: true })).toBeVisible();
+    await expect(page.getByText("1.1.3", { exact: true })).toBeVisible();
     await expectNoHorizontalOverflow();
 
     await page.goto("/de/addons/authenticated-cli/macos/");
