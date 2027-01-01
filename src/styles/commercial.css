@@ -185,6 +185,16 @@
   margin-top: 0.4em;
 }
 
+.commercial-compare__rows strong {
+  font-weight: 600;
+}
+
+.commercial-compare__detail {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+}
+
 .commercial-compare__action {
   /* The shorter column keeps its action right below its last row. */
   grid-row: calc(var(--plan-rows) + 2) / -1;

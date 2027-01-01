@@ -27,17 +27,20 @@ const commercialFeatures = [
   "sameFeatures",
   "proprietary",
   "askHistory",
+  // Level with the support row of the free column.
+  "support",
   "speakers",
   "devices",
-  "priority",
+  "terms",
   "payWhatYouWant",
-].map((key) =>
-  fill(t(locale, `pricing.commercial.feature.${key}`), {
+].map((key) => ({
+  text: fill(t(locale, `pricing.commercial.feature.${key}`), {
     individual: individual.devices,
     team: team.devices,
     enterprise: enterprise.devices,
   }),
-);
+  detail: key === "support" ? t(locale, "pricing.commercial.feature.supportDetail") : undefined,
+}));
 ---
 
 <section class="site-section site-section--rule">
@@ -104,10 +107,17 @@ const commercialFeatures = [
           <p class="site-text">{t(locale, "pricing.commercial.priceNote")}</p>
         </div>
         <ul class="commercial-compare__rows">
-          {commercialFeatures.map((feature) => (
+          {commercialFeatures.map(({ text, detail }) => (
             <li>
               <BarMark />
-              <span>{feature}</span>
+              {detail ? (
+                <span>
+                  <strong>{text}</strong>
+                  <span class="commercial-compare__detail">{detail}</span>
+                </span>
+              ) : (
+                <span>{text}</span>
+              )}
             </li>
           ))}
         </ul>
