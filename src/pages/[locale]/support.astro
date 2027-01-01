@@ -226,6 +226,10 @@ const emails = [
           <div class="site-split__head">
             <h2 class="site-title site-title--start">{t(locale, "support.email.title")}</h2>
             <p class="site-lede site-lede--start">{t(locale, "support.email.description")}</p>
+            <div class="site-callout" data-testid="support-premium">
+              <p class="site-callout__title">{t(locale, "support.email.premium.title")}</p>
+              <p>{t(locale, "support.email.premium.description")}</p>
+            </div>
           </div>
           <ul class="utility-rows">
             {emails.map((email) => (

@@ -144,7 +144,8 @@
 .commercial-compare__plan {
   display: grid;
   grid-template-rows: subgrid;
-  grid-row: span 7;
+  /* Head, the rows of the longer column, and the action. */
+  grid-row: span calc(var(--compare-rows) + 2);
   min-width: 0;
 }
 
@@ -164,7 +165,7 @@
 .commercial-compare__rows {
   display: grid;
   grid-template-rows: subgrid;
-  grid-row: span 5;
+  grid-row: span var(--plan-rows);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -184,7 +185,19 @@
   margin-top: 0.4em;
 }
 
+.commercial-compare__rows strong {
+  font-weight: 600;
+}
+
+.commercial-compare__detail {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+}
+
 .commercial-compare__action {
+  /* The shorter column keeps its action right below its last row. */
+  grid-row: calc(var(--plan-rows) + 2) / -1;
   border-top: 1px solid var(--hairline);
   padding-top: 1.5rem;
 }

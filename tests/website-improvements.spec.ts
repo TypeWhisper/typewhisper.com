@@ -177,11 +177,35 @@ for (const locale of ["en", "de"]) {
         ? "Fragen zum Verlauf für deine Diktate und Aufnahmen auf Mac, Windows, iPhone, iPad und Android"
         : "Ask History for questions about your dictations and recordings on Mac, Windows, iPhone, iPad, and Android",
     );
-    await expect(features.nth(3)).toHaveText(
+    await expect(features.nth(3)).toContainText(
+      locale === "de"
+        ? "Persönlicher Support direkt vom Entwickler"
+        : "Personal support from the developer",
+    );
+    await expect(features.nth(4)).toHaveText(
       locale === "de"
         ? "Sprechererkennung für Aufnahmen und Dateien unter Windows und auf Android"
         : "Speaker detection for recordings and files on Windows and Android",
     );
+  });
+
+  test(`${locale}: rows of the pricing comparison do not overlap`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}/pricing/`);
+    for (const plan of ["#personal-plan", "#commercial-plans"]) {
+      const overlaps = await page
+        .locator(
+          `${plan} .commercial-compare__rows li, ${plan} .commercial-compare__action`,
+        )
+        .evaluateAll((rows) => {
+          const boxes = rows.map((row) => row.getBoundingClientRect());
+          return boxes.filter(
+            (box, index) => index > 0 && box.top < boxes[index - 1].bottom - 1,
+          ).length;
+        });
+      expect(overlaps, plan).toBe(0);
+    }
   });
 
   test(`${locale}: license questions go to licensing@ and support to hello@`, async ({
@@ -211,6 +235,11 @@ for (const locale of ["en", "de"]) {
       locale === "de"
         ? "Lizenzen, Abrechnung, Erstattungen und Vertrieb"
         : "Licenses, billing, refunds, and sales",
+    );
+    await expect(email.getByTestId("support-premium")).toContainText(
+      locale === "de"
+        ? "Ohne Premium kannst du an dieselbe Adresse schreiben."
+        : "Without Premium, you can write to the same address.",
     );
   });
 

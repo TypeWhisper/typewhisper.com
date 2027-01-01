@@ -27,17 +27,20 @@ const commercialFeatures = [
   "sameFeatures",
   "proprietary",
   "askHistory",
+  // Level with the support row of the free column.
+  "support",
   "speakers",
   "devices",
-  "priority",
+  "terms",
   "payWhatYouWant",
-].map((key) =>
-  fill(t(locale, `pricing.commercial.feature.${key}`), {
+].map((key) => ({
+  text: fill(t(locale, `pricing.commercial.feature.${key}`), {
     individual: individual.devices,
     team: team.devices,
     enterprise: enterprise.devices,
   }),
-);
+  detail: key === "support" ? t(locale, "pricing.commercial.feature.supportDetail") : undefined,
+}));
 ---
 
 <section class="site-section site-section--rule">
@@ -49,8 +52,15 @@ const commercialFeatures = [
       seed={19}
     />
 
-    <div class="commercial-compare reveal-hidden">
-      <div id="personal-plan" class="commercial-compare__plan commercial-anchor">
+    <div
+      class="commercial-compare reveal-hidden"
+      style={`--compare-rows: ${Math.max(freeFeatures.length, commercialFeatures.length)}`}
+    >
+      <div
+        id="personal-plan"
+        class="commercial-compare__plan commercial-anchor"
+        style={`--plan-rows: ${freeFeatures.length}`}
+      >
         <div class="commercial-compare__head">
           <p class="site-label">
             <BarMark />
@@ -77,7 +87,11 @@ const commercialFeatures = [
         </div>
       </div>
 
-      <div id="commercial-plans" class="commercial-compare__plan commercial-anchor">
+      <div
+        id="commercial-plans"
+        class="commercial-compare__plan commercial-anchor"
+        style={`--plan-rows: ${commercialFeatures.length}`}
+      >
         <div class="commercial-compare__head">
           <p class="site-label site-label--muted">
             <BarMark />
@@ -93,10 +107,17 @@ const commercialFeatures = [
           <p class="site-text">{t(locale, "pricing.commercial.priceNote")}</p>
         </div>
         <ul class="commercial-compare__rows">
-          {commercialFeatures.map((feature) => (
+          {commercialFeatures.map(({ text, detail }) => (
             <li>
               <BarMark />
-              <span>{feature}</span>
+              {detail ? (
+                <span>
+                  <strong>{text}</strong>
+                  <span class="commercial-compare__detail">{detail}</span>
+                </span>
+              ) : (
+                <span>{text}</span>
+              )}
             </li>
           ))}
         </ul>

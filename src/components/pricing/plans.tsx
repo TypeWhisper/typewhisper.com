@@ -27,7 +27,7 @@ const suffixKeys: Record<BillingPeriod, string> = {
 const extras: Record<CommercialTierId, string[]> = {
   individual: [],
   team: [],
-  enterprise: ["response", "rollout"],
+  enterprise: ["rollout", "reviews"],
 };
 
 /** Billing switch and the three commercial tiers; prices and links follow the period. */
