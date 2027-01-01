@@ -53,6 +53,22 @@ for (const locale of ["en", "de"] as const) {
     await expect(page.locator("#main-content")).not.toContainText(/\{\w+\}/);
   });
 
+  test(`${locale}: benchmark page shows figures when no script file loads`, async ({ page }) => {
+    await page.route("**/*", (route) =>
+      route.request().resourceType() === "script" ? route.abort() : route.continue(),
+    );
+    await page.clock.install();
+    await page.goto(`/${locale}/benchmark/?view=about`);
+    await expect(page.getByTestId("benchmark-best")).toBeHidden();
+    await page.clock.fastForward(15_000);
+    await expect(page.getByRole("alert")).toBeVisible();
+    await expect(page.getByTestId("benchmark-best")).toBeVisible();
+    await expect(page.locator("[data-benchmark-original]")).toHaveAttribute(
+      "href",
+      `${benchmarkUrl}?view=about`,
+    );
+  });
+
   // The Windows download label is the longest one beside the navigation.
   test(`${locale}: navigation stays on one line at 1280px`, async ({ page }) => {
     await page.route(entry, (route) => route.abort());

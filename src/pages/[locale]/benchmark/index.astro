@@ -64,6 +64,17 @@ const modelUrl = (model: BestModel) => `${page}?view=model&model=${encodeURIComp
     document.documentElement.classList.add(
       ...(location.search ? ["benchmark-loading", "benchmark-view"] : ["benchmark-loading"]),
     );
+    // Here and not in the module below, so the figures also appear when that file does not load.
+    const showFigures = () => {
+      const placeholder = document.getElementById("benchmark-static");
+      if (!placeholder) return;
+      document.documentElement.classList.remove("benchmark-loading", "benchmark-view");
+      placeholder.querySelector("[role=alert]").hidden = false;
+      const original = placeholder.querySelector("[data-benchmark-original]");
+      original.href = new URL(location.search, original.href).href;
+    };
+    window.addEventListener("typewhisper:benchmark-failed", showFigures);
+    window.setTimeout(showFigures, 15_000);
   </script>
 
   <div id="benchmark" data-url={benchmarkUrl} data-locale={locale} data-testid="benchmark-app"></div>
@@ -134,25 +145,16 @@ const modelUrl = (model: BestModel) => `${page}?view=model&model=${encodeURIComp
         // The language link in the header keeps the view.
         onUrlChange: () => window.dispatchEvent(new Event("typewhisper:url-change")),
       });
-      window.clearTimeout(timeout);
       placeholder.remove();
       state.remove("benchmark-loading", "benchmark-view");
     };
-
-    const showFigures = () => {
-      state.remove("benchmark-loading", "benchmark-view");
-      placeholder.querySelector<HTMLElement>("[role=alert]")!.hidden = false;
-      placeholder.querySelector<HTMLAnchorElement>("[data-benchmark-original]")!.href = url + location.search;
-    };
-    const timeout = window.setTimeout(showFigures, 15_000);
 
     mount()
       // Right after a deploy the browser can still hold an entry file that names files of the previous one.
       .catch(() => mount(`?${Date.now()}`))
       .catch((error: unknown) => {
         console.error(error);
-        window.clearTimeout(timeout);
-        showFigures();
+        window.dispatchEvent(new Event("typewhisper:benchmark-failed"));
       });
   </script>
 </BaseLayout>
