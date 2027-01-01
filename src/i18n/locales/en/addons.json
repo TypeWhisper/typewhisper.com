@@ -23,6 +23,7 @@
   "addons.heading": "Add-ons",
   "addons.subtitle": "Extend TypeWhisper with cloud transcription, LLM providers, automations, and more.",
   "addons.buildPlugin": "Build your own plugin",
+  "addons.benchmark": "Compare speech engines",
   "addons.noResults": "No add-ons found for this filter combination.",
   "addons.allCategories": "All",
   "addons.allPlatforms": "All Platforms",

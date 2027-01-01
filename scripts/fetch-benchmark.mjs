@@ -1,44 +1,30 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { readFileSync, writeFileSync } from "node:fs";
+import { buildHeadline, SUMMARY_URL } from "./fetch-benchmark-lib.mjs";
 
-const resultsDir =
-  process.env.BENCHMARK_RESULTS_DIR ||
-  join(
-    fileURLToPath(import.meta.url),
-    "..",
-    "..",
-    "..",
-    "typewhisper-benchmark",
-    "visualizer",
-    "public",
-    "data",
-    "results"
-  );
+const file = (name) => new URL(`../src/data/${name}`, import.meta.url);
+const readJson = (name) => JSON.parse(readFileSync(file(name), "utf8"));
 
-const files = readdirSync(resultsDir).filter((f) => f.endsWith(".json"));
+// The summary has no display names yet; a name in the summary wins over this list.
+const names = readJson("benchmark-model-names.json");
 
-const rankings = files
-  .map((file) => {
-    const content = JSON.parse(readFileSync(join(resultsDir, file), "utf-8"));
-    return content.ranking;
-  })
-  .filter(Boolean)
-  .sort((a, b) => a.avgWerNormalized - b.avgWerNormalized);
+// `--update-fallback` also refreshes the checked-in figures used when the benchmark is down.
+const updateFallback = process.argv.includes("--update-fallback");
 
-const output = {
-  rankings,
-  metadata: {
-    timestamp: new Date().toISOString(),
-    totalModels: rankings.length,
-    totalTests: rankings.reduce((sum, r) => sum + r.totalTests, 0),
-  },
-};
+let headline;
+try {
+  const response = await fetch(SUMMARY_URL, { signal: AbortSignal.timeout(20_000) });
+  if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+  headline = buildHeadline(await response.json(), names);
+  if (updateFallback) {
+    writeFileSync(file("benchmark-fallback.json"), JSON.stringify(headline, null, 2) + "\n");
+  }
+} catch (error) {
+  if (updateFallback) throw error;
+  console.warn(`Benchmark: using the checked-in figures, ${error.message}`);
+  headline = readJson("benchmark-fallback.json");
+}
 
-const outPath = fileURLToPath(
-  new URL("../src/data/benchmark-results.json", import.meta.url)
-);
-writeFileSync(outPath, JSON.stringify(output, null, 2) + "\n");
+writeFileSync(file("benchmark.json"), JSON.stringify(headline, null, 2) + "\n");
 console.log(
-  `Wrote ${rankings.length} model rankings to src/data/benchmark-results.json`
+  `Wrote benchmark figures: ${headline.models} models, latest run ${headline.latestRun}, to src/data/benchmark.json`,
 );

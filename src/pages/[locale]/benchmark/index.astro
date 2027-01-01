@@ -1,9 +1,17 @@
 ---
 import "@/styles/utility.css";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { t, type Locale } from "@/i18n/index";
+import {
+  benchmarkUrl,
+  bestByLanguage,
+  clipCount,
+  languageCount,
+  latestRun,
+  modelCount,
+  type BestModel,
+} from "@/data/benchmark";
+import { localePath, t, type Locale } from "@/i18n/index";
 import { canonicalPath, getLocaleStaticPaths } from "@/lib/locale-routes";
-import BenchmarkPage from "@/pages/benchmark/_index.tsx";
 
 interface Props {
   locale: Locale;
@@ -14,13 +22,139 @@ export function getStaticPaths() {
 }
 
 const { locale } = Astro.props;
+const language = locale === "de" ? "de-DE" : "en-US";
+const number = new Intl.NumberFormat(language);
+const percent = new Intl.NumberFormat(language, {
+  style: "percent",
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+const date = new Intl.DateTimeFormat(language, { dateStyle: "long", timeZone: "UTC" });
+const languageNames = new Intl.DisplayNames(language, { type: "language" });
+// British punctuation in English: "a, b and c", as in the benchmark.
+const list = new Intl.ListFormat(locale === "de" ? "de" : "en-GB");
+
+const fill = (key: string, values: Record<string, string>) =>
+  t(locale, key).replace(/\{(\w+)\}/g, (match, name: string) => values[name] ?? match);
+const values = {
+  models: number.format(modelCount),
+  clips: number.format(clipCount),
+  languages: number.format(languageCount),
+  languageNames: list.format(bestByLanguage.map((row) => languageNames.of(row.language) ?? row.language)),
+  date: date.format(new Date(latestRun)),
+};
+
+const columns: { key: "local" | "cloud"; label: string }[] = [
+  { key: "local", label: t(locale, "benchmark.best.local") },
+  { key: "cloud", label: t(locale, "benchmark.best.cloud") },
+];
+const page = localePath(locale, "/benchmark/");
+const modelUrl = (model: BestModel) => `${page}?view=model&model=${encodeURIComponent(model.id)}`;
 ---
 
 <BaseLayout
   title={t(locale, "benchmark.title")}
-  description={t(locale, "benchmark.description")}
+  description={fill("benchmark.description", values)}
   canonicalPath={canonicalPath(locale, "/benchmark")}
   locale={locale}
 >
-  <BenchmarkPage locale={locale} />
+  <link rel="modulepreload" href={`${benchmarkUrl}embed/benchmark.js`} crossorigin="anonymous" />
+  <!-- Without scripts the figures below stay. With a query the visitor wants another view than this heading. -->
+  <script is:inline>
+    document.documentElement.classList.add(
+      ...(location.search ? ["benchmark-loading", "benchmark-view"] : ["benchmark-loading"]),
+    );
+    // Here and not in the module below, so the figures also appear when that file does not load.
+    const showFigures = () => {
+      const placeholder = document.getElementById("benchmark-static");
+      if (!placeholder) return;
+      document.documentElement.classList.remove("benchmark-loading", "benchmark-view");
+      placeholder.querySelector("[role=alert]").hidden = false;
+      const original = placeholder.querySelector("[data-benchmark-original]");
+      original.href = new URL(location.search, original.href).href;
+    };
+    window.addEventListener("typewhisper:benchmark-failed", showFigures);
+    window.setTimeout(showFigures, 15_000);
+  </script>
+
+  <div id="benchmark" data-url={benchmarkUrl} data-locale={locale} data-testid="benchmark-app"></div>
+
+  <div id="benchmark-static" class="utility-benchmark">
+    <div class="utility-benchmark__bar"></div>
+    <div class="site-wrap">
+      <div class="utility-benchmark__head">
+        <p class="utility-benchmark__label">{t(locale, "benchmark.label")}</p>
+        <h1>{t(locale, "benchmark.heading")}</h1>
+        <p class="utility-benchmark__lede">{fill("benchmark.lede", values)}</p>
+      </div>
+      <p class="utility-benchmark__loading" role="status">{t(locale, "benchmark.loading")}</p>
+      <div class="utility-benchmark__figures">
+        <p class="utility-benchmark__failed" role="alert" hidden>{t(locale, "benchmark.failed")}</p>
+        <h2>{t(locale, "benchmark.best.title")}</h2>
+        <p>{t(locale, "benchmark.best.lede")}</p>
+        <div class="site-table" data-testid="benchmark-best">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{t(locale, "benchmark.best.language")}</th>
+                {columns.map((column) => <th scope="col">{column.label}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {bestByLanguage.map((row) => (
+                <tr>
+                  <th scope="row">
+                    <a href={`${page}?lang=${row.language}`}>{languageNames.of(row.language)}</a>
+                  </th>
+                  {columns.map(({ key }) => {
+                    const model = row[key];
+                    return (
+                      <td>
+                        {model ? (
+                          <>
+                            <span class="utility-benchmark__value">{percent.format(model.wer)}</span>
+                            <a href={modelUrl(model)}>{model.name}</a>
+                          </>
+                        ) : (
+                          "–"
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>{fill("benchmark.best.note", values)}</p>
+        <p><a href={benchmarkUrl} data-benchmark-original>{t(locale, "benchmark.open")}</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const element = document.getElementById("benchmark")!;
+    const placeholder = document.getElementById("benchmark-static")!;
+    const { url, locale } = element.dataset;
+    const state = document.documentElement.classList;
+
+    const mount = async (query = "") => {
+      const app = await import(/* @vite-ignore */ `${url}embed/benchmark.js${query}`);
+      await app.mount(element, {
+        locale,
+        // The language link in the header keeps the view.
+        onUrlChange: () => window.dispatchEvent(new Event("typewhisper:url-change")),
+      });
+      placeholder.remove();
+      state.remove("benchmark-loading", "benchmark-view");
+    };
+
+    mount()
+      // Right after a deploy the browser can still hold an entry file that names files of the previous one.
+      .catch(() => mount(`?${Date.now()}`))
+      .catch((error: unknown) => {
+        console.error(error);
+        window.dispatchEvent(new Event("typewhisper:benchmark-failed"));
+      });
+  </script>
 </BaseLayout>

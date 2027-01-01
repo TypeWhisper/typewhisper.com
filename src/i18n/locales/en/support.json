@@ -73,6 +73,16 @@
   "notFound.label": "Error 404",
   "notFound.docs": "Read the docs",
   "notFound.support": "Get support",
-  "benchmark.heading": "Benchmark",
-  "benchmark.label": "Model comparison"
+  "benchmark.heading": "Speech models, measured for dictation.",
+  "benchmark.label": "Speech-to-text benchmark",
+  "benchmark.lede": "{models} models on the same {clips} clips in {languageNames}: word errors, punctuation, numbers, speed and the price of the cloud APIs. Open any model or suite to read the transcripts behind the scores.",
+  "benchmark.open": "Open the benchmark on GitHub Pages",
+  "benchmark.best.lede": "The word error rate (WER) is the share of words a model gets wrong, leaves out, or adds. Lower is better.",
+  "benchmark.best.language": "Language",
+  "benchmark.best.local": "On your device",
+  "benchmark.best.cloud": "In the cloud",
+  "benchmark.best.note": "Lowest WER on the core suites of each language, without accented speech. Latest run {date}.",
+  "benchmark.loading": "Loading the benchmark…",
+  "benchmark.failed": "The interactive view did not load. These are the main results.",
+  "benchmark.best.title": "Lowest word error rate per language"
 }

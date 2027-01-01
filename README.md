@@ -63,7 +63,7 @@ All routes exist under both `/en/` and `/de/`.
 | `/{locale}/apps` | Overview of all apps: TypeWhisper and SwipeCoach |
 | `/{locale}/apps/swipecoach` | SwipeCoach: product page and help (`#support`) |
 | `/{locale}/changelog` | Release notes |
-| `/{locale}/benchmark` | Speech engine performance comparison |
+| `/{locale}/benchmark` | The [speech-to-text benchmark](https://github.com/TypeWhisper/typewhisper-benchmark). The browser loads the app and its data from there (`PUBLIC_BENCHMARK_URL` overrides the address, for a local build of it). The key figures come from its published data on every build and stand in when the app does not load; `node scripts/fetch-benchmark.mjs --update-fallback` refreshes the figures used when that data is down |
 | `/{locale}/privacy` | Privacy policy, including SwipeCoach (`#swipecoach`) |
 | `/{locale}/terms` | Terms of service |
 | `/{locale}/legal-notice` | Legal notice |

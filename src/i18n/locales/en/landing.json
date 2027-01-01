@@ -139,6 +139,7 @@
   "howItWorks.android.caption": "Dictation in the app, the dictation bubble and the TypeWhisper keyboard in Google Messages, and an email written from a short note. Speech recognition runs with Parakeet on the device.",
   "howItWorks.videoFallback": "Your browser does not support the video tag.",
   "engineComparison.title": "Choose your engine",
+  "engineComparison.benchmark": "Compare error rates and speed in the benchmark",
   "engineComparison.subtitle.mac": "Three local engines compared. Apple Speech is built in; WhisperKit, Parakeet, and further engines are installed as add-ons.",
   "engineComparison.subtitle.other": "Two local models compared. Like further local and cloud engines, such as whisper.cpp and Qwen3, they are installed as add-ons.",
   "engineComparison.subtitle.ios": "Three of the on-device engines for iPhone and iPad. Optional cloud providers remain a deliberate choice.",

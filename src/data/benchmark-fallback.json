@@ -1,0 +1,111 @@
+{
+  "models": 144,
+  "clips": 5361,
+  "latestRun": "2026-12-29",
+  "best": [
+    {
+      "language": "en",
+      "local": {
+        "id": "mlx-audio:granite-speech-4.1-2b-nar",
+        "name": "Granite 4.1 2B NAR",
+        "wer": 0.0340621568627451
+      },
+      "cloud": {
+        "id": "reson8:rumble-2-realtime",
+        "name": "Rumble-2 RT",
+        "wer": 0.030660196078431373
+      }
+    },
+    {
+      "language": "de",
+      "local": {
+        "id": "crispasr:cohere-transcribe-2.0-q8_0",
+        "name": "Cohere Transcribe 2 Q8_0",
+        "wer": 0.037698709677419354
+      },
+      "cloud": {
+        "id": "fish-audio:transcribe-2-pro",
+        "name": "Fish Transcribe 2 Pro",
+        "wer": 0.033361290322580645
+      }
+    },
+    {
+      "language": "fr",
+      "local": {
+        "id": "crispasr:cohere-transcribe-2.0-q8_0",
+        "name": "Cohere Transcribe 2 Q8_0",
+        "wer": 0.03895857142857143
+      },
+      "cloud": {
+        "id": "microsoft-ai:mai-transcribe-2",
+        "name": "MAI-Transcribe-2",
+        "wer": 0.03664571428571429
+      }
+    },
+    {
+      "language": "es",
+      "local": {
+        "id": "crispasr:cohere-transcribe-2.0-q5_k",
+        "name": "Cohere Transcribe 2 Q5_K",
+        "wer": 0.021608571428571425
+      },
+      "cloud": {
+        "id": "microsoft-ai:mai-transcribe-2.5",
+        "name": "MAI-Transcribe-2.5",
+        "wer": 0.01886857142857143
+      }
+    },
+    {
+      "language": "it",
+      "local": {
+        "id": "crispasr:cohere-transcribe-2.0-q5_k",
+        "name": "Cohere Transcribe 2 Q5_K",
+        "wer": 0.03341285714285715
+      },
+      "cloud": {
+        "id": "elevenlabs:scribe_v3",
+        "name": "ElevenLabs Scribe v3",
+        "wer": 0.027807142857142857
+      }
+    },
+    {
+      "language": "pt",
+      "local": {
+        "id": "crispasr:cohere-transcribe-2.0-q8_0",
+        "name": "Cohere Transcribe 2 Q8_0",
+        "wer": 0.02825571428571429
+      },
+      "cloud": {
+        "id": "elevenlabs:scribe_v3",
+        "name": "ElevenLabs Scribe v3",
+        "wer": 0.02672
+      }
+    },
+    {
+      "language": "nl",
+      "local": {
+        "id": "crispasr:cohere-transcribe-2.0-q8_0",
+        "name": "Cohere Transcribe 2 Q8_0",
+        "wer": 0.04823714285714285
+      },
+      "cloud": {
+        "id": "microsoft-ai:mai-transcribe-2.5",
+        "name": "MAI-Transcribe-2.5",
+        "wer": 0.04098
+      }
+    },
+    {
+      "language": "ru",
+      "local": {
+        "id": "gigaam-onnx:multilingual-v2-rnnt-auto",
+        "name": "GigaAM Multilingual v2 auto",
+        "wer": 0.02474428571428571
+      },
+      "cloud": {
+        "id": "elevenlabs:scribe_v3",
+        "name": "ElevenLabs Scribe v3",
+        "wer": 0.024392857142857143
+      }
+    }
+  ]
+}

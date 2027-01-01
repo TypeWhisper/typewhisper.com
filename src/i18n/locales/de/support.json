@@ -73,6 +73,16 @@
   "notFound.label": "Fehler 404",
   "notFound.docs": "Zur Dokumentation",
   "notFound.support": "Zum Support",
-  "benchmark.heading": "Benchmark",
-  "benchmark.label": "Modellvergleich"
+  "benchmark.heading": "Speech-to-Text-Modelle, fürs Diktieren gemessen.",
+  "benchmark.label": "Speech-to-Text-Benchmark",
+  "benchmark.lede": "{models} Modelle mit denselben {clips} Clips auf {languageNames}: Wortfehler, Satzzeichen, Zahlen, Tempo und der Preis der Cloud-APIs. Öffne ein Modell oder eine Testreihe, um die Transkripte hinter den Werten zu lesen.",
+  "benchmark.open": "Benchmark auf GitHub Pages öffnen (Englisch)",
+  "benchmark.best.lede": "Die Wortfehlerrate (WER) ist der Anteil der Wörter, die ein Modell falsch schreibt, auslässt oder hinzufügt. Niedriger ist besser.",
+  "benchmark.best.language": "Sprache",
+  "benchmark.best.local": "Auf deinem Gerät",
+  "benchmark.best.cloud": "In der Cloud",
+  "benchmark.best.note": "Niedrigste WER in den Haupttestreihen der jeweiligen Sprache, ohne Sprache mit Akzent. Letzter Durchlauf {date}.",
+  "benchmark.loading": "Der Benchmark wird geladen …",
+  "benchmark.failed": "Die interaktive Ansicht konnte nicht geladen werden. Hier stehen die wichtigsten Ergebnisse.",
+  "benchmark.best.title": "Niedrigste Wortfehlerrate je Sprache"
 }

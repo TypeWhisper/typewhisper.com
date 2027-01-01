@@ -23,6 +23,7 @@
   "addons.heading": "Add-ons",
   "addons.subtitle": "Erweitere TypeWhisper mit Cloud-Transkription, LLM-Anbietern, Automatisierungen und mehr.",
   "addons.buildPlugin": "Eigenes Plugin erstellen",
+  "addons.benchmark": "Speech-Engines vergleichen",
   "addons.noResults": "Keine Add-ons für diese Filterkombination gefunden.",
   "addons.allCategories": "Alle",
   "addons.allPlatforms": "Alle Plattformen",

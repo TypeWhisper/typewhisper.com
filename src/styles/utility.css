@@ -818,16 +818,145 @@
   }
 }
 
-/* ---------- Reading pages: benchmark and legal texts ---------- */
+/* ---------- Benchmark ---------- */
+
+/* Stands in for the benchmark until it has loaded, with the same measures as its heading, so nothing jumps. */
+.utility-benchmark {
+  min-height: 100svh;
+  padding-bottom: 4rem;
+}
+
+.utility-benchmark__bar {
+  height: 3.25rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.utility-benchmark__head {
+  padding-block: 2.5rem 2rem;
+}
+
+.utility-benchmark__label {
+  color: var(--accent-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.6125rem;
+  text-indent: 1.25rem;
+  text-transform: uppercase;
+}
+
+.utility-benchmark h1 {
+  max-width: 56rem;
+  margin-top: 1rem;
+  font-size: clamp(2rem, 4.6vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.utility-benchmark__lede {
+  max-width: 48rem;
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.625;
+}
+
+.utility-benchmark__loading {
+  display: none;
+  padding-block: 1.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.benchmark-loading .utility-benchmark__loading {
+  display: block;
+}
+
+.benchmark-loading .utility-benchmark__figures,
+.benchmark-view .utility-benchmark__head {
+  display: none;
+}
+
+.utility-benchmark__figures {
+  display: grid;
+  gap: 1rem;
+}
+
+.utility-benchmark__figures p {
+  max-width: 46rem;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+}
+
+.utility-benchmark h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 640px) {
+  .utility-benchmark__head {
+    padding-top: 3.5rem;
+  }
+}
+
+.utility-benchmark table {
+  table-layout: fixed;
+}
+
+.utility-benchmark th:first-child {
+  width: 24%;
+}
+
+.utility-benchmark a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-underline-offset: 0.25em;
+}
+
+.utility-benchmark a:hover {
+  color: var(--accent-text);
+  text-decoration-color: currentColor;
+}
+
+.utility-benchmark__value {
+  display: block;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+@media (max-width: 639px) {
+  .utility-benchmark table {
+    font-size: 0.875rem;
+  }
+
+  .utility-benchmark :is(th, td) {
+    padding-right: 0.75rem;
+  }
+
+  .utility-benchmark th:first-child {
+    width: 7.25rem;
+  }
+
+  .utility-benchmark thead th {
+    letter-spacing: 0.02em;
+  }
+}
+
+/* ---------- Reading pages: legal texts ---------- */
 
 /* Below the table of contents the first heading needs no second line. */
 .utility-reading > h2:first-child {
   border-top: 0;
   padding-top: 0;
-}
-
-.utility-reading__actions {
-  margin-top: 1.5rem;
 }
 
 /* Table of contents of a long text. */

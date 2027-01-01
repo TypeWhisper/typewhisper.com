@@ -54,7 +54,7 @@ Modell und Laufzeit werden beim Einrichten des Add-ons heruntergeladen. Sobald d
 
 ## Welches Modell?
 
-**Transcribe 2 ist das empfohlene Modell, und wir empfehlen es besonders für Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch und Niederländisch.** Unter den Open-Weights-Modellen im [TypeWhisper-Benchmark](https://typewhisper.github.io/typewhisper-benchmark/?view=model&model=cohere:cohere-transcribe-2.0) hat es in diesen sechs Sprachen die niedrigste Wortfehlerrate auf den Kern-Suites.
+**Transcribe 2 ist das empfohlene Modell, und wir empfehlen es besonders für Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch und Niederländisch.** Im [TypeWhisper-Benchmark](/de/benchmark/?view=model&model=crispasr:cohere-transcribe-2.0-q5_k) liegt seine Wortfehlerrate auf den Kern-Suites in diesen sechs Sprachen zwischen 2,2 % (Spanisch) und 4,8 % (Niederländisch), Stand Januar 2027.
 
 - **Transcribe 2 (Q5_K)** ist der Standard für neue Installationen. In den Messungen von TypeWhisper war diese 1,52 GB große Datei so genau wie das vollständige Modell.
 - **Transcribe 2 Nano (Q8_0)** ist mit 505 MB die kleinste und schnellste Datei. Sie ist weniger genau als Transcribe 2.
@@ -181,7 +181,7 @@ Unter Windows brauchen Version 1.3.0 und neuer TypeWhisper 1.3.0 oder neuer. Ein
 
 ### Transcribe 2 auf dem Mac
 
-TypeWhisper hat die GGUF-Dateien über CrispASR mit Metal auf den 4.985 Aufnahmen des [TypeWhisper-Benchmarks](https://typewhisper.github.io/typewhisper-benchmark/?view=model&model=cohere:cohere-transcribe-2.0) in Englisch, Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch und Niederländisch ausgeführt, mit der Sprache der jeweiligen Aufnahme und den Server-Optionen des Add-ons. Wortfehlerrate über alle Aufnahmen, niedriger ist besser:
+TypeWhisper hat die GGUF-Dateien über CrispASR mit Metal auf den 4.985 Aufnahmen des [TypeWhisper-Benchmarks](/de/benchmark/?view=compare&models=crispasr:cohere-transcribe-2.0-q5_k,crispasr:cohere-transcribe-2.0-q8_0,crispasr:cohere-transcribe-2.0-nano-q8_0,crispasr:cohere-transcribe-q5_0,crispasr:cohere-transcribe-q8_0) in Englisch, Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch und Niederländisch ausgeführt, mit der Sprache der jeweiligen Aufnahme und den Server-Optionen des Add-ons. Wortfehlerrate über alle Aufnahmen, niedriger ist besser:
 
 | Modell | Wortfehlerrate |
 | --- | --- |

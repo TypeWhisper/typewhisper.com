@@ -63,18 +63,18 @@ From TypeWhisper 1.3, the app runs GigaAM in its separate transcription worker, 
 
 ## Accuracy
 
-In the [TypeWhisper benchmark](https://typewhisper.github.io/typewhisper-benchmark/) on 300 Russian recordings, GigaAM v3 made fewer errors than the other engines TypeWhisper offers for Russian:
+In the [TypeWhisper benchmark](/en/benchmark/), these models reached the following word error rates on 350 Russian recordings (as of January 2027). Lower is better:
 
 | Engine | Word error rate |
 | --- | --- |
 | GigaAM v3 with punctuation (sherpa-onnx export) | 4.3% |
-| OpenAI gpt-4o-transcribe (cloud) | 4.8% |
-| Whisper large-v3 | 5.2% |
-| Whisper large-v3 turbo | 5.9% |
+| OpenAI gpt-4o-transcribe (cloud) | 4.7% |
+| Whisper large-v3 | 5.3% |
+| Whisper large-v3 turbo | 6.0% |
 | Qwen3-ASR 1.7B | 8.9% |
-| Parakeet TDT 0.6B v3 | 10.1% |
+| Parakeet TDT 0.6B v3 | 10.7% |
 
-The benchmark ran GigaAM through the sherpa-onnx export of the model. On the same 300 recordings, the Windows add-on wrote the same words as the onnx-asr reference implementation with the same feature extractor. The recordings come from FLEURS, Russian LibriSpeech and Common Voice. The [benchmark repository](https://github.com/TypeWhisper/typewhisper-benchmark) describes the test sets and the method.
+The benchmark ran GigaAM through the sherpa-onnx export of the model. On 300 of these recordings, the ones without background noise, the Windows add-on wrote the same words as the onnx-asr reference implementation with the same feature extractor. Those 300 come from FLEURS, Russian LibriSpeech and Common Voice. The [benchmark repository](https://github.com/TypeWhisper/typewhisper-benchmark) describes the test sets and the method.
 
 ## Local processing and privacy
 
