@@ -24,22 +24,30 @@ const topics = {
   android: ["speech", "writing", "keyboard", "bubble", "storage", "premium", "tracking"],
   swipecoach: ["storage", "swipes", "transmission", "appStore", "messages"],
 } as const;
-const browserExtensionParagraphs = ["p1", "p2", "p3", "p4"] as const;
+const paragraphs = {
+  browserExtension: ["p1", "p2", "p3", "p4"],
+  license: ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"],
+  premiumSync: ["p1", "p2", "p3", "p4", "p5", "p6"],
+  supporterRole: ["p1", "p2", "p3"],
+} as const;
 
 type PrivacySection =
-  | { id: "overview" | "dataCollection" | "analytics" | "premiumSync" | "contributions" | "network" | "thirdParty" | "openSource" | "contact"; kind: "simple" }
+  | { id: "overview" | "dataCollection" | "analytics" | "visits" | "contributions" | "network" | "thirdParty" | "openSource" | "contact"; kind: "simple" }
   | { id: "localStorage"; kind: "list" }
   | { id: "android" | "swipecoach"; kind: "topics" }
-  | { id: "browserExtension"; kind: "paragraphs" }
+  | { id: "browserExtension" | "premiumSync" | "license" | "supporterRole"; kind: "paragraphs" }
   | { id: "deleteAccount" | "securityReview"; kind: "link" };
 
 const sections: PrivacySection[] = [
   { id: "overview", kind: "simple" },
   { id: "dataCollection", kind: "simple" },
   { id: "analytics", kind: "simple" },
+  { id: "visits", kind: "simple" },
   { id: "localStorage", kind: "list" },
   { id: "browserExtension", kind: "paragraphs" },
-  { id: "premiumSync", kind: "simple" },
+  { id: "premiumSync", kind: "paragraphs" },
+  { id: "license", kind: "paragraphs" },
+  { id: "supporterRole", kind: "paragraphs" },
   { id: "android", kind: "topics" },
   { id: "swipecoach", kind: "topics" },
   { id: "deleteAccount", kind: "link" },
@@ -101,8 +109,8 @@ const sections: PrivacySection[] = [
               )}
 
               {section.kind === "paragraphs" &&
-                browserExtensionParagraphs.map((paragraph) => (
-                  <p>{t(locale, `privacy.section.browserExtension.${paragraph}`)}</p>
+                paragraphs[section.id].map((paragraph) => (
+                  <p set:html={t(locale, `privacy.section.${section.id}.${paragraph}`)} />
                 ))}
 
               {section.kind === "topics" && (
@@ -111,7 +119,7 @@ const sections: PrivacySection[] = [
                   {topics[section.id].map((topic) => (
                     <>
                       <h3>{t(locale, `privacy.section.${section.id}.${topic}.title`)}</h3>
-                      <p>{t(locale, `privacy.section.${section.id}.${topic}.p1`)}</p>
+                      <p set:html={t(locale, `privacy.section.${section.id}.${topic}.p1`)} />
                     </>
                   ))}
                 </>
