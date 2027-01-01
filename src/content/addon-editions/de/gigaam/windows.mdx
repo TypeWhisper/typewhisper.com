@@ -63,18 +63,18 @@ Ab TypeWhisper 1.3 führt die App GigaAM in ihrem separaten Transkriptionsprozes
 
 ## Genauigkeit
 
-Im [TypeWhisper-Benchmark](https://typewhisper.github.io/typewhisper-benchmark/) mit 300 russischen Aufnahmen machte GigaAM v3 weniger Fehler als die anderen Engines, die TypeWhisper für Russisch anbietet:
+Im [TypeWhisper-Benchmark](/de/benchmark/) kamen diese Modelle auf 350 russischen Aufnahmen auf die folgenden Wortfehlerraten (Stand Januar 2027). Niedriger ist besser:
 
 | Engine | Wortfehlerrate |
 | --- | --- |
 | GigaAM v3 mit Satzzeichen (sherpa-onnx-Export) | 4,3 % |
-| OpenAI gpt-4o-transcribe (Cloud) | 4,8 % |
-| Whisper large-v3 | 5,2 % |
-| Whisper large-v3 turbo | 5,9 % |
+| OpenAI gpt-4o-transcribe (Cloud) | 4,7 % |
+| Whisper large-v3 | 5,3 % |
+| Whisper large-v3 turbo | 6,0 % |
 | Qwen3-ASR 1.7B | 8,9 % |
-| Parakeet TDT 0.6B v3 | 10,1 % |
+| Parakeet TDT 0.6B v3 | 10,7 % |
 
-Der Benchmark lief mit dem sherpa-onnx-Export des Modells. Auf denselben 300 Aufnahmen schrieb das Windows-Add-on dieselben Wörter wie die Referenzimplementierung onnx-asr mit derselben Merkmalsextraktion. Die Aufnahmen stammen aus FLEURS, Russian LibriSpeech und Common Voice. Das [Benchmark-Repository](https://github.com/TypeWhisper/typewhisper-benchmark) beschreibt die Testdaten und die Methode.
+Der Benchmark lief mit dem sherpa-onnx-Export des Modells. Auf 300 dieser Aufnahmen, denen ohne Hintergrundgeräusche, schrieb das Windows-Add-on dieselben Wörter wie die Referenzimplementierung onnx-asr mit derselben Merkmalsextraktion. Diese 300 stammen aus FLEURS, Russian LibriSpeech und Common Voice. Das [Benchmark-Repository](https://github.com/TypeWhisper/typewhisper-benchmark) beschreibt die Testdaten und die Methode.
 
 ## Lokale Verarbeitung und Datenschutz
 

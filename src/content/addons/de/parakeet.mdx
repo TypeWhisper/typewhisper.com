@@ -28,7 +28,7 @@ Parakeet erkennt Sprache direkt auf deinem Mac mit Apple Silicon, ohne Cloud-Ver
 
 - Parakeet-TDT-Modelle laufen lokal auf Apple Silicon
 - Parakeet Ultra als Standardmodell, mit 25 europäischen Sprachen
-- Fluid Speech Pro für die höchste Genauigkeit auf Englisch und Fluid Speech Mini als englisches Modell mit 250 MB Download
+- Fluid Speech Pro, das auf Englisch weniger Fehler macht als Parakeet Ultra, und Fluid Speech Mini als englisches Modell mit 250 MB Download
 - Nemotron 3.5 ASR Streaming: Der Text erscheint beim Sprechen und ist fertig, wenn du stoppst, in 28 Sprachen
 - Zeitstempel auf Wortebene
 - Kein API-Schlüssel oder Cloud-Konto nötig
@@ -49,7 +49,7 @@ Parakeet erkennt Sprache direkt auf deinem Mac mit Apple Silicon, ohne Cloud-Ver
 Jedes Modell braucht 8 GB Arbeitsspeicher oder mehr.
 
 - **Parakeet Ultra** ist Moondreams weitertrainiertes Parakeet TDT v3 mit höherer Genauigkeit. Es ist ausgewählt, solange du noch kein Modell gewählt hast; ein Modell, das du schon gewählt hast, bleibt ausgewählt.
-- **Fluid Speech Pro** und **Fluid Speech Mini** stammen von FluidVoice und basieren auf NVIDIA Parakeet TDT 0.6B v3 und Moondream Parakeet Ultra. Fluid Speech Pro ist auf Englisch das genaueste Modell und in anderen Sprachen etwas ungenauer als Ultra. Es erkennt die Sprache selbst. Fluid Speech Mini ist der kleinste Download und transkribiert nur Englisch.
+- **Fluid Speech Pro** und **Fluid Speech Mini** stammen von FluidVoice und basieren auf NVIDIA Parakeet TDT 0.6B v3 und Moondream Parakeet Ultra. Im [TypeWhisper-Benchmark](/de/benchmark/) kam Fluid Speech Pro auf dem Mac auf eine Wortfehlerrate von 4,9 % auf Englisch und 5,6 % auf Deutsch, Ultra auf 5,5 % und 5,1 % (Kerntests, Stand Januar 2027). Fluid Speech Pro erkennt die Sprache selbst. Fluid Speech Mini ist der kleinste Download und transkribiert nur Englisch.
 - **Nemotron 3.5 ASR Streaming** von NVIDIA transkribiert schon beim Sprechen, damit der Text fertig ist, wenn du stoppst. Es ist ungenauer als die Parakeet-TDT-Modelle. Es deckt Arabisch, Bulgarisch, Chinesisch, Dänisch, Deutsch, Englisch, Estnisch, Finnisch, Französisch, Hindi, Italienisch, Japanisch, Koreanisch, Kroatisch, Niederländisch, Norwegisch, Polnisch, Portugiesisch, Rumänisch, Russisch, Schwedisch, Slowakisch, Spanisch, Tschechisch, Türkisch, Ukrainisch, Ungarisch und Vietnamesisch ab. Nemotron nutzt keine Wörterbuchbegriffe, Vokabel-Boosting gilt für dieses Modell also nicht.
 
 Die Parakeet-TDT-Modelle zeigen eine Live-Vorschau, indem sie die wachsende Aufnahme transkribieren, und transkribieren sie beim Stoppen noch einmal.
