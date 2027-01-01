@@ -2,14 +2,43 @@ import { expect, test } from "@playwright/test";
 
 const benchmarkUrl = "https://typewhisper.github.io/typewhisper-benchmark/";
 
+const entry = `${benchmarkUrl}embed/benchmark.js*`;
+
 for (const locale of ["en", "de"] as const) {
-  test(`${locale}: benchmark page shows figures and links to the full benchmark`, async ({
+  test(`${locale}: benchmark page loads the app and keeps its links in the header`, async ({
     page,
   }) => {
-    await page.goto(`/${locale}/benchmark/`);
+    await page.route(entry, (route) =>
+      route.fulfill({
+        contentType: "text/javascript",
+        headers: { "access-control-allow-origin": "*" },
+        body: `export async function mount(element, { locale, onUrlChange }) {
+          element.innerHTML = "<h1>App " + locale + "</h1>";
+          history.replaceState(null, "", "?view=about");
+          onUrlChange();
+        }`,
+      }),
+    );
+    await page.goto(`/${locale}/benchmark/?view=compare`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(`App ${locale}`);
+    await expect(page.locator("#benchmark-static")).toHaveCount(0);
+    const other = locale === "de" ? "en" : "de";
     await expect(
-      page.locator(`#main-content a.site-button[href="${benchmarkUrl}"]`),
+      page.getByTestId("site-header").locator(`a[href^="/${other}/benchmark/?"][href*="view=about"]`).first(),
+    ).toBeAttached();
+    await expect(
+      page.locator(`footer a[href="/${locale}/benchmark/"]`),
     ).toBeVisible();
+  });
+
+  test(`${locale}: benchmark page shows figures when the app does not load`, async ({ page }) => {
+    await page.route(entry, (route) => route.abort());
+    await page.goto(`/${locale}/benchmark/?view=about`);
+    await expect(page.getByRole("alert")).toBeVisible();
+    await expect(page.locator("[data-benchmark-original]")).toHaveAttribute(
+      "href",
+      `${benchmarkUrl}?view=about`,
+    );
 
     const rows = page.getByTestId("benchmark-best").locator("tbody tr");
     expect(await rows.count()).toBeGreaterThan(1);
@@ -22,13 +51,11 @@ for (const locale of ["en", "de"] as const) {
     );
     // No placeholder is left in the text.
     await expect(page.locator("#main-content")).not.toContainText(/\{\w+\}/);
-    await expect(
-      page.locator(`footer a[href="/${locale}/benchmark/"]`),
-    ).toBeVisible();
   });
 
   // The Windows download label is the longest one beside the navigation.
   test(`${locale}: navigation stays on one line at 1280px`, async ({ page }) => {
+    await page.route(entry, (route) => route.abort());
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(`/${locale}/benchmark/?platform=windows`);
     const header = page.getByTestId("site-header");

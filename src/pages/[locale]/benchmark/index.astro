@@ -1,8 +1,6 @@
 ---
 import "@/styles/utility.css";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { PageHead, SectionHead } from "@/components/site";
 import {
   benchmarkUrl,
   bestByLanguage,
@@ -33,6 +31,8 @@ const percent = new Intl.NumberFormat(language, {
 });
 const date = new Intl.DateTimeFormat(language, { dateStyle: "long", timeZone: "UTC" });
 const languageNames = new Intl.DisplayNames(language, { type: "language" });
+// British punctuation in English: "a, b and c", as in the benchmark.
+const list = new Intl.ListFormat(locale === "de" ? "de" : "en-GB");
 
 const fill = (key: string, values: Record<string, string>) =>
   t(locale, key).replace(/\{(\w+)\}/g, (match, name: string) => values[name] ?? match);
@@ -40,6 +40,7 @@ const values = {
   models: number.format(modelCount),
   clips: number.format(clipCount),
   languages: number.format(languageCount),
+  languageNames: list.format(bestByLanguage.map((row) => languageNames.of(row.language) ?? row.language)),
   date: date.format(new Date(latestRun)),
 };
 
@@ -47,9 +48,8 @@ const columns: { key: "local" | "cloud"; label: string }[] = [
   { key: "local", label: t(locale, "benchmark.best.local") },
   { key: "cloud", label: t(locale, "benchmark.best.cloud") },
 ];
-const modelUrl = (model: BestModel) =>
-  `${benchmarkUrl}?view=model&model=${encodeURIComponent(model.id)}`;
-const measured = ["errors", "format", "speed", "price"];
+const page = localePath(locale, "/benchmark/");
+const modelUrl = (model: BestModel) => `${page}?view=model&model=${encodeURIComponent(model.id)}`;
 ---
 
 <BaseLayout
@@ -58,34 +58,30 @@ const measured = ["errors", "format", "speed", "price"];
   canonicalPath={canonicalPath(locale, "/benchmark")}
   locale={locale}
 >
-  <div class="site-page">
-    <PageHead
-      label={t(locale, "benchmark.label")}
-      title={t(locale, "benchmark.heading")}
-      lede={fill("benchmark.lede", values)}
-      meta={fill("benchmark.meta", values)}
-    >
-      <a href={benchmarkUrl} class="site-button">
-        {t(locale, "benchmark.open")}
-        <ArrowUpRight className="size-4" aria-hidden="true" />
-      </a>
-      <a href={localePath(locale, "/addons")} class="site-link">
-        {t(locale, "benchmark.addons")}
-        <ArrowRight className="size-4" aria-hidden="true" />
-      </a>
-    </PageHead>
+  <link rel="modulepreload" href={`${benchmarkUrl}embed/benchmark.js`} crossorigin="anonymous" />
+  <!-- Without scripts the figures below stay. With a query the visitor wants another view than this heading. -->
+  <script is:inline>
+    document.documentElement.classList.add(
+      ...(location.search ? ["benchmark-loading", "benchmark-view"] : ["benchmark-loading"]),
+    );
+  </script>
 
-    <section class="site-section site-section--tight-top">
-      <div class="site-wrap">
-        <SectionHead
-          label={t(locale, "benchmark.best.label")}
-          title={t(locale, "benchmark.best.title")}
-          lede={t(locale, "benchmark.best.lede")}
-          seed={11}
-          align="start"
-          reveal={false}
-        />
-        <div class="site-table utility-benchmark" data-testid="benchmark-best">
+  <div id="benchmark" data-url={benchmarkUrl} data-locale={locale} data-testid="benchmark-app"></div>
+
+  <div id="benchmark-static" class="utility-benchmark">
+    <div class="utility-benchmark__bar"></div>
+    <div class="site-wrap">
+      <div class="utility-benchmark__head">
+        <p class="utility-benchmark__label">{t(locale, "benchmark.label")}</p>
+        <h1>{t(locale, "benchmark.heading")}</h1>
+        <p class="utility-benchmark__lede">{fill("benchmark.lede", values)}</p>
+      </div>
+      <p class="utility-benchmark__loading" role="status">{t(locale, "benchmark.loading")}</p>
+      <div class="utility-benchmark__figures">
+        <p class="utility-benchmark__failed" role="alert" hidden>{t(locale, "benchmark.failed")}</p>
+        <h2>{t(locale, "benchmark.best.title")}</h2>
+        <p>{t(locale, "benchmark.best.lede")}</p>
+        <div class="site-table" data-testid="benchmark-best">
           <table>
             <thead>
               <tr>
@@ -97,9 +93,7 @@ const measured = ["errors", "format", "speed", "price"];
               {bestByLanguage.map((row) => (
                 <tr>
                   <th scope="row">
-                    <a href={`${benchmarkUrl}?lang=${row.language}`}>
-                      {languageNames.of(row.language)}
-                    </a>
+                    <a href={`${page}?lang=${row.language}`}>{languageNames.of(row.language)}</a>
                   </th>
                   {columns.map(({ key }) => {
                     const model = row[key];
@@ -121,42 +115,44 @@ const measured = ["errors", "format", "speed", "price"];
             </tbody>
           </table>
         </div>
-        <p class="site-footnote utility-benchmark__note">
-          {t(locale, "benchmark.best.note")}
-        </p>
+        <p>{fill("benchmark.best.note", values)}</p>
+        <p><a href={benchmarkUrl} data-benchmark-original>{t(locale, "benchmark.open")}</a></p>
       </div>
-    </section>
-
-    <section class="site-section site-section--tight-top">
-      <div class="site-wrap">
-        <SectionHead
-          label={t(locale, "benchmark.measured.label")}
-          title={t(locale, "benchmark.measured.title")}
-          seed={23}
-          align="start"
-          reveal={false}
-        />
-        <ul class="site-grid site-grid--2">
-          {measured.map((item) => (
-            <li class="site-grid__item">
-              <h3 class="site-heading">{t(locale, `benchmark.measured.${item}.title`)}</h3>
-              <p class="site-points__text">{t(locale, `benchmark.measured.${item}.text`)}</p>
-            </li>
-          ))}
-        </ul>
-        <div class="site-note">
-          <p>{t(locale, "benchmark.limits")}</p>
-          <a
-            class="site-link"
-            href="https://github.com/TypeWhisper/typewhisper-benchmark"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t(locale, "benchmark.source")}
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
-        </div>
-      </div>
-    </section>
+    </div>
   </div>
+
+  <script>
+    const element = document.getElementById("benchmark")!;
+    const placeholder = document.getElementById("benchmark-static")!;
+    const { url, locale } = element.dataset;
+    const state = document.documentElement.classList;
+
+    const mount = async (query = "") => {
+      const app = await import(/* @vite-ignore */ `${url}embed/benchmark.js${query}`);
+      await app.mount(element, {
+        locale,
+        // The language link in the header keeps the view.
+        onUrlChange: () => window.dispatchEvent(new Event("typewhisper:url-change")),
+      });
+      window.clearTimeout(timeout);
+      placeholder.remove();
+      state.remove("benchmark-loading", "benchmark-view");
+    };
+
+    const showFigures = () => {
+      state.remove("benchmark-loading", "benchmark-view");
+      placeholder.querySelector<HTMLElement>("[role=alert]")!.hidden = false;
+      placeholder.querySelector<HTMLAnchorElement>("[data-benchmark-original]")!.href = url + location.search;
+    };
+    const timeout = window.setTimeout(showFigures, 15_000);
+
+    mount()
+      // Right after a deploy the browser can still hold an entry file that names files of the previous one.
+      .catch(() => mount(`?${Date.now()}`))
+      .catch((error: unknown) => {
+        console.error(error);
+        window.clearTimeout(timeout);
+        showFigures();
+      });
+  </script>
 </BaseLayout>
