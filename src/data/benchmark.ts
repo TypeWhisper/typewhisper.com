@@ -1,76 +1,26 @@
-export type ProviderType = "cloud" | "local" | "system";
+import data from "./benchmark.json";
 
-export interface ModelRanking {
-  providerId: string;
-  model: string;
-  providerType: ProviderType;
-  avgWerNormalized: number;
-  avgCer: number;
-  avgRealtimeFactor: number;
-  avgDurationMs: number;
-  costPerHourAudio: number;
-  totalTests: number;
-  errorCount: number;
-  errorRate: number;
+/** Key figures of the benchmark, written by scripts/fetch-benchmark.mjs before dev and build. */
+export interface BestModel {
+  /** Model id in links to the benchmark, `<provider>:<model>`. */
+  id: string;
+  name: string;
+  /** Word error rate, 0 to 1. */
+  wer: number;
 }
 
-export interface BenchmarkData {
-  rankings: ModelRanking[];
-  metadata: {
-    timestamp: string;
-    totalModels: number;
-    totalTests: number;
-  };
+interface BenchmarkFigures {
+  models: number;
+  clips: number;
+  latestRun: string;
+  best: { language: string; local: BestModel | null; cloud: BestModel | null }[];
 }
 
-import data from "./benchmark-results.json";
-export const benchmarkData = data as BenchmarkData;
+const figures = data as BenchmarkFigures;
 
-export const providerTypeLabels: Record<ProviderType, string> = {
-  cloud: "Cloud",
-  local: "Local",
-  system: "System",
-};
-
-export type BenchmarkPlatform = "mac" | "windows";
-
-/** Maps providerId to the platforms where it's available */
-export const modelPlatforms: Record<string, BenchmarkPlatform[]> = {
-  openai: ["mac", "windows"],
-  groq: ["mac", "windows"],
-  deepgram: ["mac", "windows"],
-  "sherpa-onnx": ["mac", "windows"],
-  "apple-speech": ["mac"],
-};
-
-export function formatWer(wer: number): string {
-  return `${(wer * 100).toFixed(1)}%`;
-}
-
-export function formatCer(cer: number): string {
-  return `${(cer * 100).toFixed(1)}%`;
-}
-
-export function formatCost(cost: number): string {
-  if (cost === 0) return "Free";
-  return `$${cost.toFixed(2)}/h`;
-}
-
-export function formatRtf(rtf: number): string {
-  return `${rtf.toFixed(2)}x`;
-}
-
-export function modelDisplayName(ranking: ModelRanking): string {
-  return ranking.model;
-}
-
-export function providerDisplayName(providerId: string): string {
-  const names: Record<string, string> = {
-    openai: "OpenAI",
-    groq: "Groq",
-    deepgram: "Deepgram",
-    "sherpa-onnx": "Sherpa-ONNX",
-    "apple-speech": "Apple Speech",
-  };
-  return names[providerId] || providerId;
-}
+export const benchmarkUrl = "https://typewhisper.github.io/typewhisper-benchmark/";
+export const modelCount = figures.models;
+export const clipCount = figures.clips;
+export const latestRun = figures.latestRun;
+export const bestByLanguage = figures.best;
+export const languageCount = figures.best.length;

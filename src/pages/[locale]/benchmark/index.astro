@@ -1,9 +1,19 @@
 ---
 import "@/styles/utility.css";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { t, type Locale } from "@/i18n/index";
+import { PageHead, SectionHead } from "@/components/site";
+import {
+  benchmarkUrl,
+  bestByLanguage,
+  clipCount,
+  languageCount,
+  latestRun,
+  modelCount,
+  type BestModel,
+} from "@/data/benchmark";
+import { localePath, t, type Locale } from "@/i18n/index";
 import { canonicalPath, getLocaleStaticPaths } from "@/lib/locale-routes";
-import BenchmarkPage from "@/pages/benchmark/_index.tsx";
 
 interface Props {
   locale: Locale;
@@ -14,13 +24,139 @@ export function getStaticPaths() {
 }
 
 const { locale } = Astro.props;
+const language = locale === "de" ? "de-DE" : "en-US";
+const number = new Intl.NumberFormat(language);
+const percent = new Intl.NumberFormat(language, {
+  style: "percent",
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+const date = new Intl.DateTimeFormat(language, { dateStyle: "long", timeZone: "UTC" });
+const languageNames = new Intl.DisplayNames(language, { type: "language" });
+
+const fill = (key: string, values: Record<string, string>) =>
+  t(locale, key).replace(/\{(\w+)\}/g, (match, name: string) => values[name] ?? match);
+const values = {
+  models: number.format(modelCount),
+  clips: number.format(clipCount),
+  languages: number.format(languageCount),
+  date: date.format(new Date(latestRun)),
+};
+
+const columns: { key: "local" | "cloud"; label: string }[] = [
+  { key: "local", label: t(locale, "benchmark.best.local") },
+  { key: "cloud", label: t(locale, "benchmark.best.cloud") },
+];
+const modelUrl = (model: BestModel) =>
+  `${benchmarkUrl}?view=model&model=${encodeURIComponent(model.id)}`;
+const measured = ["errors", "format", "speed", "price"];
 ---
 
 <BaseLayout
   title={t(locale, "benchmark.title")}
-  description={t(locale, "benchmark.description")}
+  description={fill("benchmark.description", values)}
   canonicalPath={canonicalPath(locale, "/benchmark")}
   locale={locale}
 >
-  <BenchmarkPage locale={locale} />
+  <div class="site-page">
+    <PageHead
+      label={t(locale, "benchmark.label")}
+      title={t(locale, "benchmark.heading")}
+      lede={fill("benchmark.lede", values)}
+      meta={fill("benchmark.meta", values)}
+    >
+      <a href={benchmarkUrl} class="site-button">
+        {t(locale, "benchmark.open")}
+        <ArrowUpRight className="size-4" aria-hidden="true" />
+      </a>
+      <a href={localePath(locale, "/addons")} class="site-link">
+        {t(locale, "benchmark.addons")}
+        <ArrowRight className="size-4" aria-hidden="true" />
+      </a>
+    </PageHead>
+
+    <section class="site-section site-section--tight-top">
+      <div class="site-wrap">
+        <SectionHead
+          label={t(locale, "benchmark.best.label")}
+          title={t(locale, "benchmark.best.title")}
+          lede={t(locale, "benchmark.best.lede")}
+          seed={11}
+          align="start"
+          reveal={false}
+        />
+        <div class="site-table utility-benchmark" data-testid="benchmark-best">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{t(locale, "benchmark.best.language")}</th>
+                {columns.map((column) => <th scope="col">{column.label}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {bestByLanguage.map((row) => (
+                <tr>
+                  <th scope="row">
+                    <a href={`${benchmarkUrl}?lang=${row.language}`}>
+                      {languageNames.of(row.language)}
+                    </a>
+                  </th>
+                  {columns.map(({ key }) => {
+                    const model = row[key];
+                    return (
+                      <td>
+                        {model ? (
+                          <>
+                            <span class="utility-benchmark__value">{percent.format(model.wer)}</span>
+                            <a href={modelUrl(model)}>{model.name}</a>
+                          </>
+                        ) : (
+                          "–"
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="site-footnote utility-benchmark__note">
+          {t(locale, "benchmark.best.note")}
+        </p>
+      </div>
+    </section>
+
+    <section class="site-section site-section--tight-top">
+      <div class="site-wrap">
+        <SectionHead
+          label={t(locale, "benchmark.measured.label")}
+          title={t(locale, "benchmark.measured.title")}
+          seed={23}
+          align="start"
+          reveal={false}
+        />
+        <ul class="site-grid site-grid--2">
+          {measured.map((item) => (
+            <li class="site-grid__item">
+              <h3 class="site-heading">{t(locale, `benchmark.measured.${item}.title`)}</h3>
+              <p class="site-points__text">{t(locale, `benchmark.measured.${item}.text`)}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="site-note">
+          <p>{t(locale, "benchmark.limits")}</p>
+          <a
+            class="site-link"
+            href="https://github.com/TypeWhisper/typewhisper-benchmark"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t(locale, "benchmark.source")}
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
 </BaseLayout>

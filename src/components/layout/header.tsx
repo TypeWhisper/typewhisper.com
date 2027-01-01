@@ -21,6 +21,10 @@ function getNavLinks(locale: Locale) {
       label: t(locale, "nav.useCases"),
     },
     { href: localePath(locale, "/addons"), label: t(locale, "nav.addons") },
+    {
+      href: localePath(locale, "/benchmark"),
+      label: t(locale, "nav.benchmark"),
+    },
     { href: localePath(locale, "/pricing"), label: t(locale, "nav.pricing") },
     { href: localePath(locale, "/docs"), label: t(locale, "nav.docs") },
     {
@@ -77,7 +81,7 @@ export function Header({
         {/* Desktop Nav */}
         <nav
           aria-label={t(locale, "nav.mainLabel")}
-          className="hidden items-center gap-1 xl:flex"
+          className="hidden items-center gap-0.5 xl:flex"
         >
           {navLinks.map((link) => {
             const isActive =
@@ -88,7 +92,7 @@ export function Header({
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "px-3 py-2 text-xs font-medium rounded-full transition-colors",
+                  "px-2.5 py-2 text-xs font-medium whitespace-nowrap rounded-full transition-colors",
                   isActive ? foregroundClass : mutedForegroundClass,
                 )}
               >

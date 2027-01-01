@@ -4,7 +4,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import AddonsIndex from "@/pages/addons/_index.tsx";
 import { PageHead } from "@/components/site";
 import { getPlugins } from "@/data/addons";
-import { t, type Locale } from "@/i18n/index";
+import { localePath, t, type Locale } from "@/i18n/index";
 import { canonicalPath, getLocaleStaticPaths } from "@/lib/locale-routes";
 import { ArrowRight } from "lucide-react";
 
@@ -32,6 +32,10 @@ const basePath = canonicalPath(locale, "/addons");
       title={t(locale, "addons.heading")}
       lede={t(locale, "addons.subtitle")}
     >
+      <a href={localePath(locale, "/benchmark")} class="site-link">
+        {t(locale, "addons.benchmark")}
+        <ArrowRight className="size-4" aria-hidden="true" />
+      </a>
       <a href={`${basePath}develop/`} class="site-link">
         {t(locale, "addons.buildPlugin")}
         <ArrowRight className="size-4" aria-hidden="true" />

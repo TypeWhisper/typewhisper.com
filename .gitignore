@@ -7,6 +7,7 @@ src/data/releases.json
 src/data/downloads.json
 src/data/community-plugins.json
 src/data/social-stats.json
+src/data/benchmark.json
 playwright-report
 test-results
 
