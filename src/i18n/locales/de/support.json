@@ -31,6 +31,8 @@
   "support.community.github": "Projekt-Repositories durchsuchen",
   "support.email.title": "Schreib uns",
   "support.email.description": "Für Fragen, die eine direkte Antwort brauchen, nimm die passende Adresse.",
+  "support.email.premium.title": "Du nutzt Premium?",
+  "support.email.premium.description": "Fragen von Premium-Nutzern beantwortet der Entwickler persönlich und bevorzugt. Schreib kurz dazu, dass du Premium nutzt. Ohne Premium kannst du an dieselbe Adresse schreiben.",
   "support.email.general": "Allgemeiner Support und Fragen zu den Apps",
   "support.email.licensing": "Lizenzen, Abrechnung, Erstattungen und Vertrieb",
   "changelog.heading": "Changelog",
