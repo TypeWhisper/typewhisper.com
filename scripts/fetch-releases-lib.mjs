@@ -251,9 +251,12 @@ export async function fetchIosAppStoreVersion({
   timeoutMs = 15_000,
 } = {}) {
   try {
+    // Apple's CDN caches each lookup URL for up to 24 hours, so a changing
+    // parameter is needed to see a new release right away.
+    const url = `${IOS_LOOKUP_URL}&t=${Date.now()}`;
     // The signal also covers reading the body, so a stalled response cannot
     // hold up the build.
-    const response = await fetchFn(IOS_LOOKUP_URL, {
+    const response = await fetchFn(url, {
       headers: { Accept: "application/json" },
       signal: AbortSignal.timeout(timeoutMs),
     });

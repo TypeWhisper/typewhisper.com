@@ -353,7 +353,21 @@ test("fetchIosAppStoreVersion reads the live App Store version of the iOS app", 
     version: "1.2.0",
     releasedAt: "2026-10-25T09:35:22Z",
   });
-  assert.deepEqual(seen, [IOS_LOOKUP_URL]);
+  assert.equal(seen.length, 1);
+  assert.ok(seen[0].startsWith(`${IOS_LOOKUP_URL}&t=`), seen[0]);
+});
+
+test("fetchIosAppStoreVersion asks for a new URL on every lookup", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: 1_000 });
+  const { fetchFn, seen } = lookupFetch({
+    results: [{ bundleId: IOS_BUNDLE_ID, version: "1.2.0" }],
+  });
+
+  await fetchIosAppStoreVersion({ fetchFn, logger: quietLogger });
+  t.mock.timers.tick(1);
+  await fetchIosAppStoreVersion({ fetchFn, logger: quietLogger });
+
+  assert.deepEqual(seen, [`${IOS_LOOKUP_URL}&t=1000`, `${IOS_LOOKUP_URL}&t=1001`]);
 });
 
 test("fetchIosAppStoreVersion returns null for failed or unexpected lookups", async () => {
