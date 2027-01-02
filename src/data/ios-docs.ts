@@ -92,29 +92,24 @@ const en: Record<IosDocSlug, IosDocPage> = {
               "Guided setup starts on the first launch. You can go through it again later with Run Setup Assistant Again under Settings > General.",
           },
           {
-            title: "Choose your languages",
+            title: "Allow the microphone",
             description:
-              "Pick the language you dictate in or Automatic Detection, and a translation target if you want one. This does not change the app language.",
+              "The first of the four steps explains what TypeWhisper does and asks for microphone access. Every recording needs it.",
           },
           {
             title: "Choose speech recognition",
             description:
-              "Apple Speech Recognition is built into iOS and iPadOS and needs no download. The second option downloads a model once that then runs on your device. It reads Accurate & Offline and uses Cohere Transcribe 2 Nano. For languages Nano does not cover, it reads Fast & Offline.",
-          },
-          {
-            title: "Allow microphone and speech recognition",
-            description:
-              "Every recording needs microphone access. Speech recognition access is needed only for Apple Speech Recognition. On the same step you can choose a writing service or continue without one.",
+              "Under Spoken Language, pick the language you dictate in. Accurate & Offline downloads Cohere Transcribe 2 Nano once, which then runs on your device. For languages Nano does not cover, the option reads Fast & Offline. Apple Speech Recognition is built into iOS and iPadOS, needs no download, and asks for speech recognition access. You can go on with the setup while a model downloads.",
           },
           {
             title: "Choose your formats",
             description:
-              "Dictation is always on. Turn Note, Email, and Translation on or off, and decide whether Quick Fix also gets a button above the keys. Each one comes with a short example. Email is part of Premium. The formats you turn on appear on the Record tab and above the keys of the TypeWhisper keyboard. You can change this later under Settings > Smart Formatting and Settings > Keyboard.",
+              "Dictation is always on. Turn Note, Email, and Translation on or off, and decide whether Quick Fix also gets a button above the keys. Each one comes with a short example. Email is part of Premium. The formats you turn on appear on the Record tab and above the keys of the TypeWhisper keyboard. Formats that rewrite text need a writing service, which you choose under Settings > Writing Services. You can change the formats later under Settings > Smart Formatting and Settings > Keyboard > Top Bar.",
           },
           {
             title: "Run the test recording",
             description:
-              "Say a sentence and check the text. The test recording is temporary and is not saved to History.",
+              "Read the sentence on the screen aloud and check the text. The test recording is temporary and is not saved to History.",
           },
         ],
         callout: {
@@ -131,7 +126,7 @@ const en: Record<IosDocSlug, IosDocPage> = {
       {
         title: "Optional setup after the first recording",
         bullets: [
-          "Add the TypeWhisper keyboard if you want to dictate into other apps. Settings > Keyboard shows what is still missing.",
+          "Add the TypeWhisper keyboard if you want to dictate into other apps. Set Up Keyboard under Settings > Keyboard takes you through it.",
           "Install the Watch app if you want to start recordings from your wrist.",
           "Add the Start Recording control to Control Center, or assign it to the Action Button on supported iPhone models.",
           "Add TypeWhisper actions in Shortcuts or assign Quick Dictation to the Action Button.",
@@ -143,8 +138,11 @@ const en: Record<IosDocSlug, IosDocPage> = {
         title: "Find your way around the app",
         bullets: [
           "The four tabs are History, Dictionary, Record, and Settings.",
+          "The card at the top of Settings tells you whether everything is ready. Ready to dictate also says whether the keyboard works. Otherwise the card names what is missing, and Complete Setup takes you there.",
+          "Below it, the settings are grouped by topic: Dictation with Speech Recognition, Keyboard, and Control Center & Action Button, Writing with Smart Formatting, Writing Services, and Snippets, Recordings with File Transcription, Ask History, and Statistics, and App with General, Appearance, and Send Feedback. Apple Watch appears under Dictation once a Watch is paired, Voice Profiles under Recordings with Premium.",
           "Settings > General holds Input Languages, Read Aloud, Whisper Mode, New Paragraph After Pauses, Recording Storage, Siri and Shortcuts, Privacy with Local Only, and API Keys with Sync with iCloud Keychain.",
-          "Settings > Appearance changes the Waveform and the Color of the Record tab. The keyboard has its own Keyboard Style under Settings > Keyboard.",
+          "An info symbol next to a setting opens its explanation.",
+          "Settings > Appearance changes the Waveform and the Color of the Record tab. The keyboard has its own Keyboard Style under Settings > Keyboard > Appearance.",
           "Settings > Statistics shows active days, streaks, transcriptions, words, recording time, average words per minute, and time saved for a time period. Under Activity, switch between Words and Recording Time. Statistics stay on the device.",
           "What’s New in TypeWhisper under Settings > General shows the highlights of the latest update again.",
           "Send Feedback prepares an email that you can still edit in your mail app.",
@@ -157,9 +155,9 @@ const en: Record<IosDocSlug, IosDocPage> = {
     eyebrow: "Daily dictation",
     title: "Dictation and the voice keyboard",
     description:
-      "Record in TypeWhisper, add the keyboard, dictate into other apps, record in the keyboard with Premium, keep the keyboard ready, and use it next to a hardware keyboard on iPad.",
+      "Record in TypeWhisper, add the keyboard, dictate into other apps, record right in the keyboard, keep the keyboard ready, and use it next to a hardware keyboard on iPad.",
     intro:
-      "You can dictate in TypeWhisper itself or use the TypeWhisper keyboard in another app. Usually the TypeWhisper app records and transcribes. With Premium, the keyboard can do both by itself, so you stay in your app.",
+      "You can dictate in TypeWhisper itself or use the TypeWhisper keyboard in another app. The keyboard records and transcribes by itself, so you stay in your app. This is free. With Premium, your words also appear in the text field while you speak.",
     sections: [
       {
         title: "Record in the app",
@@ -167,17 +165,17 @@ const en: Record<IosDocSlug, IosDocPage> = {
           {
             title: "Choose a format",
             description:
-              "On the Record tab, the format decides what happens to the text after transcription. Dictation keeps the transcript as it is. All Formats shows the full list.",
+              "On the Record tab, the Format row decides what happens to the text after transcription. Dictation keeps the transcript as it is. All Formats shows the full list.",
           },
           {
             title: "Start recording",
             description:
-              "Tap the record button. The waveform shows the audio level. Speech recognition with a live preview also shows the text while you speak.",
+              "Tap Start Recording. The bars of the logo follow your voice. Speech recognition with a live preview also shows the text while you speak.",
           },
           {
             title: "Pause or stop",
             description:
-              "Pause and resume the same recording as often as you need. To stop, hold the stop button briefly.",
+              "Tap Pause and Resume as often as you need. One tap on Stop Recording ends the recording. Start Over discards what you recorded so far and begins again, after asking you first.",
           },
           {
             title: "Review the result",
@@ -186,10 +184,14 @@ const en: Record<IosDocSlug, IosDocPage> = {
           },
         ],
         bullets: [
-          "The speech recognition menu on the Record tab switches the model for the next recording and starts loading it right away.",
+          "The Speech Recognition row below the format switches the model for the next recording and starts loading it right away. Under Latest you find your most recent recording.",
           "Recording starts right away, even while speech recognition is still loading. If you stop before it is ready, the entry waits in History and gets its text there, and you can record again at once.",
           "While a speech model loads, the Record tab and Settings > Speech Recognition show the current step. The first load after an install or update can take a few minutes.",
-          "Format Text on the Record tab formats pasted or typed text without a recording.",
+          "At the bottom of the Record tab, Format Text formats pasted or typed text without a recording, and Transcribe File takes you to audio and video files.",
+          "TypeWhisper saves a recording in the app while it runs. If the app ends during a recording, what was saved is in the Inbox the next time you open TypeWhisper, and Try Again transcribes it. If storage runs out, the recording stops and keeps everything recorded until then.",
+          "Before you start, a hint below the rows tells you when your storage lasts for less than 3 hours of recording, when the battery is below 20% and not charging, or when Low Power Mode is on. During a recording, TypeWhisper warns you 10 minutes before storage runs out.",
+          "When a call interrupts a recording, the Record tab and the Lock Screen show it. The recording continues by itself afterwards. If it cannot, the notice reads Tap to restart. With Recording Notifications turned on, you also get a notification.",
+          "Models on your device transcribe long recordings in pieces. There is no fixed time limit.",
           "TypeWhisper copies a finished result to the clipboard by itself. That copy stays on this device and does not reach your other devices through Universal Clipboard. Text you copy with Copy does.",
           "With AirPods that support it, TypeWhisper records in full audio quality on iOS 26 and later instead of call quality.",
         ],
@@ -200,12 +202,12 @@ const en: Record<IosDocSlug, IosDocPage> = {
           {
             title: "Open the keyboard settings",
             description:
-              "In TypeWhisper, open Settings > Keyboard. The Setup section shows the status: Keyboard is off, Full Access is off, or Keyboard is ready. You do not have to open the keyboard for it.",
+              "In TypeWhisper, open Settings > Keyboard. Until the keyboard is ready, the Setup section shows the status: Keyboard is off, Full Access is off, or Waiting for the keyboard. Tap Set Up Keyboard for a guide through the next steps.",
           },
           {
             title: "Add the keyboard",
             description:
-              "Tap Open Settings. iOS Settings opens on the TypeWhisper page. Tap Keyboards there and turn on TypeWhisper. You can also add it under Settings > General > Keyboard > Keyboards > Add New Keyboard.",
+              "Tap Open Settings. iOS Settings opens on the TypeWhisper page. If it opens on the main page, go to Apps > TypeWhisper. Tap Keyboards there and turn on TypeWhisper. You can also add it under Settings > General > Keyboard > Keyboards > Add New Keyboard.",
           },
           {
             title: "Enable Allow Full Access",
@@ -219,14 +221,14 @@ const en: Record<IosDocSlug, IosDocPage> = {
           },
         ],
         callout: {
-          title: "Why the app opens",
+          title: "When the app opens",
           description:
-            "Without Record in the Keyboard, the TypeWhisper app records and transcribes, and the keyboard inserts the result. That is why the first dictation opens TypeWhisper. With Premium, the keyboard records by itself, as described under Record in the keyboard with Premium.",
+            "Usually it does not: the keyboard records by itself, as described under Record in the keyboard. The app opens for a dictation when Record in the Keyboard is off, when your speech recognition does not run in the keyboard, or when the keyboard cannot start the recording.",
         },
         image: {
           path: "/screenshots/ios/03-keyboard.png",
-          alt: "TypeWhisper voice keyboard in an iPhone text field",
-          caption: "TypeWhisper voice keyboard before version 1.3.2. Since 1.3.2, the microphone is at the top right.",
+          alt: "Dictating with the TypeWhisper keyboard in an iPhone text field",
+          caption: "The keyboard during a dictation with Type as You Speak, which is part of Premium. Without Premium, the text appears when you stop.",
           layout: "phone",
         },
         tutorial: {
@@ -235,9 +237,9 @@ const en: Record<IosDocSlug, IosDocPage> = {
         },
       },
       {
-        title: "Dictate from another app",
+        title: "Dictate through the TypeWhisper app",
         paragraphs: [
-          "Without Record in the Keyboard, a dictation goes through the TypeWhisper app. With Premium, this also applies to speech recognition the keyboard cannot run itself.",
+          "A dictation goes through the TypeWhisper app when Record in the Keyboard is off or when you use speech recognition the keyboard cannot run itself. The bullets below the steps apply to every keyboard dictation.",
         ],
         steps: [
           {
@@ -266,34 +268,37 @@ const en: Record<IosDocSlug, IosDocPage> = {
           "The keyboard records as soon as you tap the microphone, even while speech recognition is still loading. If you stop before it is ready, the keyboard shows Speech recognition is still loading… and inserts the text once it is done.",
           "Dictation Follows Keyboard Language under Settings > Keyboard > Keyboard Dictation is on by default. A dictation then uses the language shown on the space bar, unless the format sets one. If the speech model does not support that language, your Input Languages apply. Turn it off if you dictate in another language than you type. Your Input Languages under Settings > General then apply: with Detect Language Automatically on, the speech model detects the language. Models without detection, such as Cohere Transcribe 03-2026, use the first language in the list that they support. Put the language you dictate in at the top for them.",
           "The undo button in the top bar removes the dictation you just inserted.",
+          "The screen stays on while you dictate.",
+          "If nothing was understood, the keyboard shows No Speech Recognized. You can close the message, or it goes away by itself.",
           "iOS does not allow third-party keyboards in password fields and in some apps. Apple's keyboard appears there instead.",
         ],
       },
       {
-        title: "Record in the keyboard with Premium",
+        title: "Record in the keyboard",
         paragraphs: [
-          "With Premium, the TypeWhisper keyboard can record and transcribe by itself. When TypeWhisper is not ready in the background, for example after you closed it, a dictation no longer opens the app. You stay in your text field and do not need to swipe back.",
+          "The TypeWhisper keyboard records and transcribes by itself, also without Premium. When TypeWhisper is not ready in the background, for example after you closed it, a dictation does not open the app. You stay in your text field and do not need to swipe back.",
         ],
         bullets: [
-          "Record in the Keyboard under Settings > Keyboard > Keyboard Dictation is on by default with Premium. Turn it off there if every dictation should go through the app.",
+          "Record in the Keyboard under Settings > Keyboard > Keyboard Dictation is free and on by default. Turn it off there if every dictation should go through the app.",
           "Tap the keyboard microphone, speak, and tap it again to stop. The text appears at the cursor.",
-          "Type as You Speak in the same section is on by default. Your words appear in the text field while you speak. When you stop, the finished text replaces them, with your Dictionary and the chosen format. A cloud service without live transcription inserts the text when you stop.",
-          "While your words appear, the keyboard shows a large Stop key, Return, and the marks . , ? ! : ; in place of the letters. Marks and Return you type stay in the text and the dictation keeps running. ABC brings the letters back. If you tap Send in a messenger, the dictation continues and your next words start a new message.",
-          "This works with Apple Speech, Fast Local, Fast Local Ultra, Fluid Speech Pro, Live Local, Cohere Transcribe 2 Nano, and cloud services with your own API key. WhisperKit and TypeWhisper on Mac still open TypeWhisper. So do the other Cohere Transcribe (Local) models, whose keyboard dictations are transcribed with Fast Local.",
-          "For Transcribe 2 Nano, the keyboard uses its own copy of the model. TypeWhisper downloads it when Nano is your default and you have Premium. Nano in the Keyboard under Settings > Speech Recognition > Cohere Transcribe (Local) shows the copy and its Engine.",
-          "If the keyboard has too little memory for a local model, for example on iPad and on iPhones with 4 GB of memory, it uses Apple Speech instead. The footer under Settings > Keyboard says so too.",
+          "Type as You Speak in the same section is part of Premium and on by default there. Your words appear in the text field while you speak. When you stop, the finished text replaces them, with your Dictionary and the chosen format. A cloud service without live transcription inserts the text when you stop.",
+          "While your words appear, the keyboard shows a wide waveform in place of the letters. It moves with every syllable, and a tap on it stops the dictation. Cancel is at the top left, the time at the top right.",
+          "Below the waveform are the marks . , ? ! : ; and Return. What you type there stays in the text, and the dictation keeps running. Delete takes back a mark, a line break, or an emoji you typed without ending the dictation. ABC brings the letters back. If you tap Send in a messenger, the dictation continues and your next words start a new message.",
+          "Record in the Keyboard works with Apple Speech, Fast Local, Fast Local Ultra, Fluid Speech Pro, Cohere Transcribe 2 Nano, and cloud services with your own API key, and with Premium also with Live Local. WhisperKit and your paired Mac still open TypeWhisper. So do the other Cohere Transcribe models, whose keyboard dictations are transcribed with Fast Local.",
+          "For Transcribe 2 Nano, the keyboard uses its own copy of the model. TypeWhisper downloads it by itself when Nano is your default, also without Premium. Nano in the Keyboard, in the settings of the Cohere Transcribe models under Settings > Speech Recognition, shows the copy and its Engine. Without Premium, it runs on Core ML. The faster Metal engine is part of Premium and needs iOS 26 and a newer chip.",
+          "If the keyboard has too little memory for a local model, for example on iPad and on iPhones with 4 GB of memory, it uses Apple Speech instead.",
           "While a local model is still being prepared for the keyboard, for example after an update, Apple Speech writes that dictation. Later dictations use your model again.",
           "Music and other audio pause while you dictate.",
           "The keyboard needs Full Access and the microphone access you gave TypeWhisper. The orange microphone indicator shows while it records.",
           "The dictation appears in History the next time you open TypeWhisper.",
           "If the keyboard hides or the screen locks during a dictation, the dictation is kept. When the keyboard is back within 60 seconds, the recording continues. Otherwise the dictation is transcribed and saved to History, and the keyboard shows Dictation Saved with Insert when it is back.",
-          "While TypeWhisper is still ready from an earlier dictation, the app records the dictation, also without a switch. Type as You Speak then works with speech recognition that has a live preview.",
+          "While TypeWhisper is still ready from an earlier dictation, the app records the dictation, also without a switch. With Premium, Type as You Speak then works with speech recognition that has a live preview.",
           "If the keyboard cannot start recording, TypeWhisper opens and records instead.",
         ],
         callout: {
-          title: "Without Premium",
+          title: "With and without Premium",
           description:
-            "The keyboard opens TypeWhisper for the first dictation, as described above. While TypeWhisper is open for it, the card Dictate Without Switching Apps can appear above the swipe hint when the keyboard could have recorded the dictation itself. After you unlock Premium there, Record in the Keyboard is on. The close button hides the card for two weeks.",
+            "Dictating right in the keyboard is free. Your text appears when you stop. Premium adds Type as You Speak, which shows your words while you speak, and the Metal engine for Transcribe 2 Nano.",
         },
         tutorial: {
           slug: "record-in-the-keyboard",
@@ -303,30 +308,30 @@ const en: Record<IosDocSlug, IosDocPage> = {
       {
         title: "Stay ready for the next dictation",
         paragraphs: [
-          "After the first dictation, TypeWhisper stays ready in the background. Later dictations start directly from the keyboard, without opening the app again.",
+          "After a dictation that went through the app, TypeWhisper stays ready in the background. Later dictations start directly from the keyboard, without opening the app again.",
         ],
         bullets: [
           "Keep Ready for Next Dictation under Settings > Keyboard > Keyboard Dictation is on by default, with a Ready Time of 5 minutes.",
           "Set the Ready Time to 5, 15, or 30 minutes, 1, 4, or 12 hours, or Until Turned Off. Turning the option off ends the ready time right away.",
           "Between dictations, TypeWhisper mutes the microphone and records nothing. While TypeWhisper is ready, iOS shows the microphone indicator, and longer ready times use more battery. iOS can still close TypeWhisper when it needs memory.",
           "Music and other audio keep their volume while TypeWhisper stays ready.",
-          "Once the time has run out, the next dictation opens TypeWhisper again. With Record in the Keyboard, the keyboard records it instead.",
+          "Once the time has run out, the keyboard records the next dictation by itself. If Record in the Keyboard is off or your speech recognition does not run in the keyboard, the dictation opens TypeWhisper again.",
         ],
       },
       {
         title: "Formats and tools in the top bar",
         bullets: [
-          "With no format on, the keyboard types what you say. Tap a format in the top bar to turn it on for the next dictation, and tap it again to turn it off. After that dictation, the keyboard is back to plain dictation. Formats that do not fit in the bar are under Tools.",
-          "The button with four squares opens Tools in place of the letters: Quick Fix, Snippets, Speech Recognition, More Formats, and Reply to copied mail. Each one appears when you can use it. ABC brings the letters back.",
+          "With no format on, the keyboard types what you say. Tap a format in the top bar to turn it on for the next dictation, and tap it again to turn it off. After that dictation, the keyboard is back to plain dictation. To use a format for every dictation, hold it in the keyboard and choose Always Use, or pick it as Default Format under Settings > Keyboard > Keyboard Dictation. Another format you tap then counts for the next dictation only. Stop Always Using in the same menu ends it. Formats that do not fit in the bar are under Tools.",
+          "The button with four squares opens Tools in place of the letters: Quick Fix, Snippets, More Formats, and Reply to copied mail. Each one appears when you can use it. ABC brings the letters back.",
           "Right after a dictation, the format that shaped it is still on. Tap it again to put the text back as spoken, or tap another format to apply that one to the text you just inserted.",
           "Select up to 4,000 characters and tap a format to rewrite the selection.",
           "Quick Fix corrects spelling and grammar in the selected text or in the paragraph before the cursor. You can undo it for 30 seconds.",
           "Type a snippet's trigger and a space to insert the snippet, or pick one with Snippets under Tools. Delete right after to get the trigger back.",
           "With the Email format on, Reply to copied mail under Tools uses an email you copied beforehand as context for your reply.",
           "Formats that write with a downloaded local model work in the TypeWhisper app, but not in the keyboard. With your Mac as the writing service, dictation works, but rewriting text inside the keyboard needs another writing service.",
-          "Speech Recognition under Tools picks what the next dictations use: Default, a model on this device, a cloud service, or your Mac. It appears when more than one is set up. Speech recognition that needs Premium shows as locked.",
-          "The microphone sits at the top right. A tap starts a dictation and a second tap at the same place stops it. iOS shows no dictation key of its own below the TypeWhisper keyboard.",
-          "Change the order of the formats under Settings > Smart Formatting. Under Settings > Keyboard > Top Bar, you can show Quick Fix, Snippets, and Speech Recognition as buttons next to the formats as well. Formats Only in Tools does the opposite for the formats and keeps them out of the bar.",
+          "The keyboard uses the speech recognition of the format, or else the one you chose in the app. You change it on the Record tab or under Settings > Speech Recognition, no longer in the keyboard.",
+          "The microphone sits at the top right. A tap starts a dictation and a second tap at the same place stops it. With Type as You Speak, tap the waveform instead. iOS shows no dictation key of its own below the TypeWhisper keyboard.",
+          "Change the order of the formats under Settings > Smart Formatting. Under Settings > Keyboard > Top Bar, you can show Quick Fix and Snippets as buttons next to the formats as well. Formats Only in Tools does the opposite for the formats and keeps them out of the bar.",
         ],
       },
       {
@@ -335,6 +340,7 @@ const en: Record<IosDocSlug, IosDocPage> = {
           "On iPad, the key at the bottom right of the layout hides the TypeWhisper keyboard.",
           "Settings > Keyboard > Keyboard Mode offers Full Keyboard and Tools Only. Tools Only keeps the top bar and one row with the microphone, the space bar, delete, and return, without letter keys, for when you type with another keyboard. The globe key shows there only where iOS does not show its own.",
           "Tools Only with Hardware Keyboard is on by default. While a hardware keyboard such as the Magic Keyboard is connected, the TypeWhisper keyboard then shows only its tools, and the letter keys return when you detach it.",
+          "In Tools Only, hold the space bar for punctuation marks, and slide on the space bar or the microphone to move the cursor. Top Bar in Tools Only under Keyboard Mode hides the bar above the keys. Undo, the formats, and Tools are then not available in the keyboard.",
         ],
         callout: {
           title: "Next to a hardware keyboard",
@@ -345,24 +351,26 @@ const en: Record<IosDocSlug, IosDocPage> = {
       {
         title: "Typing and keyboard options",
         paragraphs: [
-          "All keyboard options are under Settings > Keyboard in TypeWhisper.",
+          "All keyboard options are under Settings > Keyboard in TypeWhisper, on the pages Keyboard Layouts, Appearance, Top Bar, Keyboard Mode, Typing, Keyboard Dictation, and Sounds & Haptics.",
         ],
         bullets: [
-          "Keyboard Style: System matches the iOS keyboard. Classic shows the keys on a grey panel, as in earlier versions. The preview at the top of the page shows every change right away.",
+          "Keyboard Style: System matches the iOS keyboard. Classic shows the keys on a grey panel, as in earlier versions. The preview on the Appearance page shows every change right away.",
           "Keyboard Layouts: check the layouts you type with among English, Deutsch, Español, Français, Italiano, Nederlands, Русский, and 简体中文（拼音）. With more than one, the space bar shows the current layout. Swipe quickly left or right across it to switch.",
           "Chinese with Pinyin: type Pinyin and choose Simplified Chinese characters above the keys. Space inserts the first candidate, Return the typed letters. Words you choose come first next time and stay on the device.",
           "Key Size in Compact, Standard, or Large, and Character Preview, which enlarges each letter above your finger.",
+          "Bottom Row on iPhone: Lower and At the Edge move the keys closer to the bottom of the screen in portrait. Standard keeps them where they were.",
           "The bottom row has 123, emoji, the space bar, period, and return. Hold the period key and slide to another mark, such as ? or @. Comma Key adds a comma left of the space bar, and Number Row the digits above the letters. Symbols on Letter Keys shows a symbol on each letter key. Hold the key and let go to type it, or slide to an accented letter.",
           "Auto-Capitalization, the “.” Shortcut for a period after a double tap on the space bar, Word Suggestions, Swipe to Type with Show Swipe Trail, and Expand Snippets While Typing. Swipe to Type is not available for the Russian layout yet.",
-          "The emoji key shows emoji in place of the letters, with Recently Used first. Hold an emoji that comes in skin tones to pick one. ABC brings the letters back.",
-          "Slide along the space bar to move the cursor through the text. Held still, the space bar starts a dictation. Without Full Access, holding it only moves the cursor.",
+          "The emoji key shows emoji in place of the letters, with Recently Used first. Search Emoji finds an emoji by name. Hold an emoji that comes in skin tones to pick one. ABC brings the letters back.",
+          "Slide along the space bar to move the cursor through the text. Slide up or down to move it by lines. Held still, the space bar starts a dictation. Without Full Access, holding it only moves the cursor.",
           "Auto-Correction replaces a clear typo with the word you meant when you type a space, a punctuation mark, or return after it. Delete right after a correction brings back what you typed. If you bring back the same word a second time within a month, it is kept and not corrected again. Reset Kept Words clears those words. Auto-Correction is available for the English, German, Spanish, French, Italian, and Dutch layouts. In Spanish, French, and Italian it also adds missing accents.",
+          "Double-tap or select a misspelled word, and the bar suggests corrections. For a word you swiped, it also offers other words that match the swipe.",
           "With Auto-Correction on, your text replacements from iOS Settings > General > Keyboard > Text Replacement work in the TypeWhisper keyboard too. Type the shortcut and a space or return. Delete right after brings the shortcut back. A snippet with the same trigger comes first.",
           "Learn Where You Tap lets the keyboard learn where your taps land. Near the border between two letters, it then types the one you usually aim at. Touch Areas shows what it learned and offers Reset Touch Areas. This stays on the device.",
           "Delete removes a character as soon as your finger lands. Hold it to delete letters first and then whole words. Slide from 123 or Shift to a key to type it, or hold Shift with one finger and type capitals with another. An empty text field starts with a capital letter.",
-          "Key Sounds and Haptics.",
+          "Key Sounds and Haptics under Sounds & Haptics.",
           "With Premium, Learn Typed Words adds an unfamiliar word to your Dictionary once you have typed it three times within a month with the TypeWhisper keyboard. Words that look like typos are skipped. The keyboard learns nothing in fields for email addresses, web addresses, searches, user names, passwords, and one-time codes, or in fields that turn off autocorrection.",
-          "Reset Keyboard Settings returns every option on this page to its default.",
+          "Reset Keyboard Settings returns every keyboard option to its default.",
         ],
       },
     ],
@@ -379,21 +387,25 @@ const en: Record<IosDocSlug, IosDocPage> = {
       {
         title: "Choose speech recognition",
         paragraphs: [
-          "Choose the default under Settings > Speech Recognition. The speech recognition menu on the Record tab switches it for the next recording.",
+          "Choose the default under Settings > Speech Recognition. The card at the top shows the active model and says where your recordings go. Tap a model under Ready to Use to switch. Recommended and More Models with the pages On This Device, In the Cloud, and On Your Mac lead to everything else. The Speech Recognition row on the Record tab switches it for the next recording.",
         ],
         bullets: [
           "Apple Speech is built in and needs no download. On iOS and iPadOS 26 and later it uses SpeechAnalyzer, Apple's newer speech recognition. iOS downloads the model for each dictation language once in the background. Until it is ready, and for languages SpeechAnalyzer does not support yet, Apple Speech uses the previous on-device recognition.",
           "Fast Local (Parakeet) recognizes 25 European languages on the device and needs at least 4 GB of memory. Fast Local Ultra is more accurate.",
-          "Fluid Speech Pro by FluidVoice is a Parakeet model for the same 25 languages as Fast Local. It recognizes English more accurately than Fast Local Ultra and transcribes long recordings faster. Download it under Fast Local Recognition in Settings > Speech Recognition. It needs a device with at least 4 GB of memory.",
-          "Cohere Transcribe 2 Nano under Accurate Local Recognition recognizes 14 languages on the device and detects the spoken language. The download is about 504 MB. It is the recommended speech recognition for new installations, and guided setup offers it as Accurate & Offline on devices with at least 4 GB of memory.",
+          "Fluid Speech Pro by FluidVoice is a Parakeet model for the same 25 languages as Fast Local. It recognizes English more accurately than Fast Local Ultra and transcribes long recordings faster. Download it under On This Device. It needs a device with at least 4 GB of memory.",
+          "Cohere Transcribe 2 Nano under On This Device recognizes 14 languages on the device and detects the spoken language. The download is about 504 MB. It is the recommended speech recognition for new installations, and guided setup offers it as Accurate & Offline on devices with at least 4 GB of memory.",
           "Live Local shows the text while you speak and runs on the device. It is part of Premium and needs at least 6 GB of memory.",
-          "Additional Local Models offers WhisperKit in five model sizes from about 39 to 800 MB with 99 languages and automatic detection, and Cohere Transcribe (Local) with 14 languages and downloads from about 0.5 to 2.4 GB. There, Transcribe 2 is the most accurate and detects the spoken language like Nano. The earlier 03-2026 models need a set input language.",
-          "TypeWhisper on Mac transcribes on your paired Mac with Premium.",
-          "Cloud Speech Recognition offers Groq, Soniox, Cohere, Reson8, ElevenLabs, OpenAI, Meta with Muse Voice Transcribe, Gemini, AssemblyAI, and Deepgram, each with your own API key. Add Server connects an OpenAI-compatible server.",
+          "Model Families under On This Device offers WhisperKit in four model sizes from about 76 to 626 MB with 99 languages and automatic detection, and Cohere Transcribe with 14 languages and downloads from about 0.5 to 2.4 GB. There, Transcribe 2 is the most accurate and detects the spoken language like Nano. The earlier 03-2026 models need a set input language.",
+          "Whisper Large v3 Turbo needs less memory since 1.4. If you used it before, TypeWhisper downloads it once more. Distil Large v3 understands only English and is no longer offered. If you already have it, you keep it.",
+          "On Your Mac transcribes on your paired Mac with Premium. If the Mac is not reachable, a model on your iPhone or iPad takes over.",
+          "In the Cloud offers Groq, Soniox, Cohere, Reson8, ElevenLabs, OpenAI, Meta with Muse Voice Transcribe, Gemini, AssemblyAI, and Deepgram, each with your own API key. Get API Key below the key field opens the provider's page for it.",
+          "Add Service or Server under In the Cloud adds Speechify Homer 1 or an OpenAI-compatible server. Homer 1 understands English only. Its Text Style is Formal, Casual, Very Casual, or Verbatim, and its text appears after you stop.",
+          "For your own server, Transcription Transport decides when it transcribes. Batch uploads the recording when you stop. Realtime transcribes while you speak, if the server supports the WebSocket API /v1/realtime. Auto picks by model.",
+          "TypeWhisper notices on your device when a dictation stays silent and then does not wait for the cloud service.",
           "For an OpenAI project with European data residency, set Region to Europe in the OpenAI settings. The choice applies to OpenAI speech recognition and to OpenAI as a writing service.",
           "Sync with iCloud Keychain under Settings > General syncs the API keys of the built-in providers with your other iPhone and iPad through iCloud Keychain. It is off by default. TypeWhisper for Mac 1.9 or later has the same setting. Keys for servers you add yourself stay on this device.",
           "A server you add yourself can use HTTPS, or HTTP on your local network or tailnet. Over HTTP, TypeWhisper sends the API key only after you turn on Send API Key Without Encryption for that server. If you change the server address, enter the API key again. The same applies to a writing service you add yourself.",
-          "You see a live preview while you speak with Apple Speech, WhisperKit, Live Local, Soniox, ElevenLabs, OpenAI, Meta, Gemini, AssemblyAI, and Deepgram. Fast Local, Fluid Speech Pro, Cohere Transcribe 2 Nano, Cohere Transcribe (Local), TypeWhisper on Mac, Groq, Cohere, and Reson8 show the text after you stop.",
+          "You see your words on the Record tab while you speak with Apple Speech and with Soniox, ElevenLabs, OpenAI, Meta, Gemini, AssemblyAI, and Deepgram when you use a model with live transcription. With Premium, this also works with the Parakeet models, Cohere Transcribe 2 and Transcribe 2 Nano, WhisperKit, and Live Local. When you stop, these models on your device transcribe the whole recording again. If the device gets too warm, the preview pauses. The 03-2026 models, your Mac, Groq, Cohere, and Reson8 show the text after you stop.",
         ],
         callout: {
           title: "Local is the default",
@@ -478,7 +490,7 @@ const en: Record<IosDocSlug, IosDocPage> = {
           {
             title: "Tap Format Text",
             description:
-              "The button is at the top of the Record tab while no recording is running.",
+              "The row is at the bottom of the Record tab while no recording is running.",
           },
           {
             title: "Choose the format",
@@ -508,11 +520,12 @@ const en: Record<IosDocSlug, IosDocPage> = {
           "With Premium, a paired Mac can transcribe your recordings, write for your formats with its language models, and run its text-processing workflows. This requires TypeWhisper for Mac 1.8 or later on the same local network and access to Premium features on both devices. The iOS overview shows the pairing steps.",
         ],
         bullets: [
-          "Pair under Settings > Premium > Mac or under Settings > Speech Recognition > TypeWhisper on Mac.",
+          "Pair under Settings > Premium > Mac or under Settings > Speech Recognition > On Your Mac.",
           "Scan QR Code pairs without comparing a code. TypeWhisper for Mac 1.9 or later shows the QR code when you start pairing there. TypeWhisper asks for camera access the first time you scan.",
           "With an earlier Mac version, or if you cannot scan, choose the Mac under Macs on This Network and confirm the six-digit code on both devices.",
           "If the section On Your Apple Account appears, tap a Mac there to pair without a code. It lists Macs signed in to the same Apple Account when iCloud Keychain is on and automatic pairing is allowed in TypeWhisper on the Mac. TypeWhisper for Mac does not offer automatic pairing up to version 1.9, so the section stays hidden for now and you pair with the QR code.",
           "Use for Speech Recognition sends recordings encrypted to the Mac over the local network. Under Model on the Mac, choose a model or As Selected on the Mac.",
+          "When Not Reachable decides which model takes over while the Mac cannot be reached. Automatic picks one that is set up on your device. The result and the keyboard then name the model that transcribed instead of your Mac.",
           "Use for Writing sets up the Mac as a writing service. Each workflow on the Mac also appears as a format at the end of your formats.",
           "Files you share to TypeWhisper from another app are always transcribed on the device.",
         ],
@@ -548,7 +561,7 @@ const en: Record<IosDocSlug, IosDocPage> = {
           {
             title: "Open File Transcription",
             description:
-              "Go to Settings > File Transcription and tap Add Audio or Video Files. The Transcribe Audio File action in Shortcuts works too.",
+              "Tap Transcribe File at the bottom of the Record tab, or go to Settings > File Transcription, and tap Add Audio or Video Files. The Transcribe Audio File action in Shortcuts works too.",
           },
           {
             title: "Choose the settings",
@@ -600,7 +613,7 @@ const en: Record<IosDocSlug, IosDocPage> = {
         ],
         image: {
           path: "/screenshots/ios/04-history.png",
-          alt: "TypeWhisper History and Capture Inbox on iPhone",
+          alt: "TypeWhisper History with entries from iPhone, Mac, Apple Watch, and the keyboard",
           layout: "phone",
         },
       },
@@ -698,12 +711,12 @@ const en: Record<IosDocSlug, IosDocPage> = {
       {
         title: "Work through Capture Inbox",
         paragraphs: [
-          "Quick Dictations, Apple Watch recordings, calendar drafts, and failed captures that need attention appear in Inbox. A badge and optional private notification make new results visible without mixing them into an unfiltered list.",
+          "Quick Dictations, Apple Watch recordings, calendar drafts, failed captures, and recordings that were cut off because TypeWhisper ended appear in Inbox. A badge and optional private notification make new results visible without mixing them into an unfiltered list.",
           "On iPad, the sidebar separates Inbox, all History, and device sources. Select an item to review it or to fix a failed processing route. A finished Quick Dictation or Watch recording leaves the Inbox once you have opened it. A calendar draft stays until you add the event or discard the draft.",
         ],
         image: {
           path: "/screenshots/ios/ipad/03-inbox.png",
-          alt: "TypeWhisper Capture Inbox and device filters on iPad",
+          alt: "An entry from Capture Inbox opened on iPad",
           layout: "tablet",
         },
       },
@@ -739,7 +752,7 @@ const en: Record<IosDocSlug, IosDocPage> = {
         ],
         bullets: [
           "With Premium, select misrecognized text in a transcript and choose Create Correction.",
-          "With Premium, Learn Typed Words under Settings > Keyboard adds an unfamiliar word once you have typed it three times within a month with the TypeWhisper keyboard. Words that look like typos are skipped.",
+          "With Premium, Learn Typed Words under Settings > Keyboard > Typing adds an unfamiliar word once you have typed it three times within a month with the TypeWhisper keyboard. Words that look like typos are skipped.",
           "Names from Contacts on the Dictionary tab adds the first names, last names, nicknames, and company names of your contacts to Terms. iOS asks for access on the first import. TypeWhisper reads only these names, never phone numbers or email addresses. Include Company Names and Update When TypeWhisper Starts are options there, and Remove Imported Names deletes the imported names again.",
           "In Terms, Auto-learned and From Contacts mark where a term came from. Speech recognition takes a limited number of terms. Terms you added come first, then auto-learned terms, then names from Contacts, newest first. When not every term fits, the list says how many are used.",
           "With an email address as a term, TypeWhisper writes the spoken address as an address. With anna@examplelabs.com in Terms, “Anna at Example Labs dot com” becomes anna@examplelabs.com. You have to speak the whole address.",
@@ -747,7 +760,7 @@ const en: Record<IosDocSlug, IosDocPage> = {
         ],
         image: {
           path: "/screenshots/ios/06-dictionary.png",
-          alt: "TypeWhisper dictionary with terms and corrections on iPhone",
+          alt: "Terms in the TypeWhisper dictionary with names from Contacts on iPhone",
           layout: "phone",
         },
       },
@@ -778,7 +791,7 @@ const en: Record<IosDocSlug, IosDocPage> = {
         bullets: [
           "In the TypeWhisper keyboard, type the trigger and a space or return to insert the snippet. Delete right after to get the trigger back.",
           "Snippets under Tools in the keyboard lists your snippets.",
-          "Expand Snippets While Typing under Settings > Keyboard turns the replacement while typing on or off.",
+          "Expand Snippets While Typing under Settings > Keyboard > Typing turns the replacement while typing on or off.",
           "A snippet with the clipboard placeholder that reached this device through sync inserts your clipboard only after you tap Allow Clipboard on it under Settings > Snippets. Until then, the placeholder stays in the text as written.",
         ],
         code: [
@@ -968,10 +981,10 @@ const en: Record<IosDocSlug, IosDocPage> = {
         bullets: [
           "A cloud speech engine receives audio only when you configure and select that provider.",
           "A cloud writing provider receives the text required for the writing action you run.",
-          "TypeWhisper on Mac sends recordings and writing text encrypted to your paired Mac over the local network. Models selected on the Mac may use the cloud providers configured there.",
+          "With a paired Mac, TypeWhisper sends recordings and writing text encrypted to your paired Mac over the local network. Models selected on the Mac may use the cloud providers configured there.",
           "Ask About Transcript sends the transcript and your questions to your selected writing service only when you send a question.",
           "Ask History sends your question and the matching excerpts to your selected writing service for each question, unless that service runs on the device. A cloud writing service asks once before the first question. Audio, the rest of your History, the dictionary, statistics, and device identifiers are not sent.",
-          "Keyboard Full Access lets the keyboard and the TypeWhisper app share the short-lived recording state and result. Usually the app records the microphone. With Record in the Keyboard, the keyboard records itself and transcribes with the speech recognition you selected, so a cloud service receives the audio only when you chose one.",
+          "Keyboard Full Access lets the keyboard and the TypeWhisper app share the short-lived recording state and result. With Record in the Keyboard, which is on by default, the keyboard records and transcribes by itself with the speech recognition you selected. Otherwise the app records. A cloud service receives the audio only when you chose one.",
           "Sync with iCloud Keychain under Settings > General is off by default. When it is on, the API keys of the built-in providers sync through iCloud Keychain, which is end-to-end encrypted, so only devices signed in to your Apple Account can read them. Keys for servers you add yourself stay on this device. With Local Only or on a device managed by an organization, API keys stay on this device.",
           "Premium entitlement requests carry account, device, and purchase status, not dictionary or snippet contents.",
         ],
@@ -983,10 +996,10 @@ const en: Record<IosDocSlug, IosDocPage> = {
           "Create reviewable email drafts with a subject and body, and calendar events that you check before saving.",
           "Ask About Transcript answers questions about a recording with your selected writing service.",
           "Ask History answers questions about all your recordings with their sources, also through Siri, and keeps the conversations.",
-          "Record in the Keyboard lets the keyboard record and transcribe by itself, so you stay in your app. Type as You Speak shows your words in the text field while you dictate.",
+          "Type as You Speak shows your words in the text field while you dictate with the keyboard. The faster Metal engine runs Transcribe 2 Nano in the keyboard. Dictating right in the keyboard is free.",
           "Use Your Mac transcribes and writes with the models and workflows on your paired Mac. It requires TypeWhisper for Mac 1.8 or later on the same local network and access to Premium features on both devices.",
           "Separate speakers on the device, name them, and save optional local voice profiles.",
-          "Use Live Local and copy the live transcript while a recording continues.",
+          "See your words on the Record tab while you record with Parakeet, Transcribe 2, WhisperKit, or Live Local, and copy the live transcript at any time.",
           "Create dictionary corrections from selected transcript text, and let the keyboard learn the words you type.",
           "Sync dictionary entries and snippets between your iPhone and iPad installations.",
           "Optionally sync History and Inbox text and metadata, together with your Ask History conversations. Audio sync applies only to new entries after you enable it.",
@@ -1018,7 +1031,12 @@ const en: Record<IosDocSlug, IosDocPage> = {
           {
             title: "Check devices and sync",
             description:
-              "Devices lists the devices that have synced. Sync Now starts a sync right away.",
+              "Devices lists the devices that have synced. Sync Now starts a sync right away. When a sync takes longer, a bar shows its progress.",
+          },
+          {
+            title: "Confirm a different Apple Account",
+            description:
+              "If this device is signed in to a different Apple Account than before, TypeWhisper asks Sync with this account? before it uploads anything. Sync merges your entries with the ones in that iCloud. Turn Off stops sync on this device.",
           },
           {
             title: "Review large deletions",
@@ -1028,7 +1046,7 @@ const en: Record<IosDocSlug, IosDocPage> = {
           {
             title: "Disconnect or delete the sync folder",
             description:
-              "Disconnect Folder removes the folder selection. Delete Private Sync Folder deletes TypeWhisper's sync data, including synced Ask History conversations, from the selected cloud location. Local dictionary entries, snippets, and conversations stay on the current device.",
+              "Disconnect Folder removes the folder selection. Delete Private Sync Folder deletes TypeWhisper's sync data, including synced Ask History conversations, from the selected cloud location and turns sync off on this device. Local dictionary entries, snippets, and conversations stay on the current device. Turn sync back on to upload them again.",
           },
         ],
       },
@@ -1088,7 +1106,7 @@ const en: Record<IosDocSlug, IosDocPage> = {
         bullets: [
           "Add TypeWhisper under Settings > General > Keyboard > Keyboards > Add New Keyboard, or tap Open Settings under Settings > Keyboard in TypeWhisper.",
           "Enable Allow Full Access for voice dictation and the shared result path.",
-          "Settings > Keyboard in TypeWhisper shows what is missing. Keyboard is off means that TypeWhisper is not turned on under Keyboards in iOS Settings, and Full Access is off that Allow Full Access is not on yet. If it shows Waiting for the keyboard, open the TypeWhisper keyboard once, for example in the field Try the keyboard here.",
+          "Settings > Keyboard in TypeWhisper shows what is missing, and Set Up Keyboard takes you through the steps. Keyboard is off means that TypeWhisper is not turned on under Keyboards in iOS Settings, and Full Access is off that Allow Full Access is not on yet. If it shows Waiting for the keyboard, open the TypeWhisper keyboard once, for example in the field Try the keyboard here.",
           "Open the main app once, complete its microphone and speech permissions, and run a test recording there.",
           "Use a normal text field for testing. iOS does not allow third-party keyboards in some secure fields.",
           "When TypeWhisper opens for a dictation, return with the hint Swipe up, then left or through the previous-app link, and keep the TypeWhisper keyboard selected until insertion finishes.",
@@ -1096,11 +1114,11 @@ const en: Record<IosDocSlug, IosDocPage> = {
         ],
       },
       {
-        title: "With Premium, the keyboard still opens TypeWhisper",
+        title: "The keyboard still opens TypeWhisper",
         bullets: [
-          "Record in the Keyboard needs Premium. Check that it is on under Settings > Keyboard > Keyboard Dictation.",
-          "It works with Apple Speech, Fast Local, Fast Local Ultra, Fluid Speech Pro, Live Local, Cohere Transcribe 2 Nano, and cloud services with a saved API key. WhisperKit, the other Cohere Transcribe (Local) models, and TypeWhisper on Mac open the app. A format with its own speech recognition under Advanced uses that one, unless you picked another with the Speech Recognition button in the keyboard.",
-          "Live Local opens the app until its model for the dictation language is prepared for the keyboard. Transcribe 2 Nano needs its keyboard copy, which you find under Settings > Speech Recognition > Cohere Transcribe (Local) in the section Nano in the Keyboard.",
+          "Check that Record in the Keyboard is on under Settings > Keyboard > Keyboard Dictation. It does not need Premium.",
+          "It works with Apple Speech, Fast Local, Fast Local Ultra, Fluid Speech Pro, Cohere Transcribe 2 Nano, and cloud services with a saved API key, and with Premium also with Live Local. WhisperKit, the other Cohere Transcribe models, and your Mac open the app. A format with its own speech recognition under Advanced uses that one.",
+          "Live Local opens the app until its model for the dictation language is prepared for the keyboard. Transcribe 2 Nano needs its keyboard copy, which you find in the settings of the Cohere Transcribe models under Settings > Speech Recognition, in the section Nano in the Keyboard.",
           "While TypeWhisper is still ready from an earlier dictation, the app records without a switch.",
           "If the keyboard cannot start recording, TypeWhisper opens and records instead. Check that TypeWhisper has microphone access under iOS Settings > Privacy & Security > Microphone and that Allow Full Access is on.",
         ],
@@ -1141,9 +1159,10 @@ const en: Record<IosDocSlug, IosDocPage> = {
           "If cloud services are missing or cannot be selected, check whether Local Only is on under Settings > General > Privacy. An organization that manages your device and the App Store for mainland China turn them off too, and TypeWhisper then says so.",
           "If TypeWhisper reports that the API key was not sent, the server you added uses HTTP. Turn on Send API Key Without Encryption in that server's settings, or use an HTTPS address.",
           "Switch to an on-device engine to separate provider problems from microphone or model problems.",
-          "For TypeWhisper on Mac, both devices need the same local network, TypeWhisper for Mac 1.8 or later, and access to Premium features. The Mac must allow paired devices.",
+          "To use your Mac, both devices need the same local network, TypeWhisper for Mac 1.8 or later, and access to Premium features. The Mac must allow paired devices.",
           "Scan QR Code needs TypeWhisper for Mac 1.9 or later and camera access for TypeWhisper. Without either, choose the Mac under Macs on This Network. If you removed this iPhone on the Mac, tap Forget This Mac and pair again.",
           "For Premium sync, confirm Premium access, the selected sync mode, and access to the chosen Files folder. Signing in with Apple is not required for sync.",
+          "If older entries are missing on another device after you changed the sync folder in the past, open TypeWhisper 1.4 or later on the device that still has them. It checks this once after the update and sends what is missing.",
           "Use Sync Now after reconnecting the folder. Re-select a folder when iOS reports that access is no longer available.",
           "A folder from Nextcloud or a similar storage app that does not let other apps open its folders cannot hold the sync folder. TypeWhisper says so next to the folder row. Choose a folder in iCloud Drive, on this device, or in another storage app that supports folder access.",
           "If Settings > Premium shows Review Deletions, another device deleted more items than usual. Nothing is deleted on this device until you choose Delete on This Device or Keep Everything.",
@@ -1190,29 +1209,24 @@ const de: Record<IosDocSlug, IosDocPage> = {
               "Die geführte Einrichtung startet beim ersten Öffnen. Später gehst du sie über „Einrichtungsassistent erneut ausführen“ unter Einstellungen > Allgemein noch einmal durch.",
           },
           {
-            title: "Sprachen wählen",
+            title: "Mikrofon erlauben",
             description:
-              "Wähle die Sprache, in der du diktierst, oder „Automatische Erkennung“ und auf Wunsch ein Übersetzungsziel. Die App-Sprache ändert sich dadurch nicht.",
+              "Der erste der vier Schritte erklärt, was TypeWhisper macht, und fragt nach dem Mikrofonzugriff. Jede Aufnahme braucht ihn.",
           },
           {
             title: "Spracherkennung wählen",
             description:
-              "„Apple Speech Spracherkennung“ ist in iOS und iPadOS eingebaut und braucht keinen Download. Die zweite Option lädt einmalig ein Modell, das danach auf deinem Gerät läuft. Sie heißt „Genau & offline“ und nutzt Cohere Transcribe 2 Nano. Für Sprachen, die Nano nicht abdeckt, heißt sie „Schnell & offline“.",
-          },
-          {
-            title: "Mikrofon und Spracherkennung erlauben",
-            description:
-              "Jede Aufnahme braucht den Mikrofonzugriff. Den Zugriff auf die Spracherkennung braucht nur „Apple Speech Spracherkennung“. Im selben Schritt wählst du einen Schreibdienst oder machst ohne weiter.",
+              "Unter „Gesprochene Sprache“ wählst du die Sprache, in der du diktierst. „Genau & offline“ lädt einmalig Cohere Transcribe 2 Nano, das danach auf deinem Gerät läuft. Für Sprachen, die Nano nicht abdeckt, heißt die Option „Schnell & offline“. „Apple-Spracherkennung“ ist in iOS und iPadOS eingebaut, braucht keinen Download und fragt nach dem Zugriff auf die Spracherkennung. Während ein Modell lädt, kannst du mit der Einrichtung weitermachen.",
           },
           {
             title: "Formate wählen",
             description:
-              "„Diktat“ ist immer an. Schalte „Notiz“, „E-Mail“ und „Übersetzung“ ein oder aus und lege fest, ob die „Schnellkorrektur“ zusätzlich eine Taste über den Tasten bekommt. Zu jedem Format siehst du ein kurzes Beispiel. „E-Mail“ gehört zu Premium. Eingeschaltete Formate erscheinen im Tab „Aufnehmen“ und über den Tasten der TypeWhisper-Tastatur. Später änderst du das unter Einstellungen > Intelligente Formatierung und Einstellungen > Tastatur.",
+              "„Diktat“ ist immer an. Schalte „Notiz“, „E-Mail“ und „Übersetzung“ ein oder aus und lege fest, ob die „Schnellkorrektur“ zusätzlich eine Taste über den Tasten bekommt. Zu jedem Format siehst du ein kurzes Beispiel. „E-Mail“ gehört zu Premium. Eingeschaltete Formate erscheinen im Tab „Aufnehmen“ und über den Tasten der TypeWhisper-Tastatur. Formate, die Text umschreiben, brauchen einen Schreibdienst. Den wählst du unter Einstellungen > Schreibdienste. Die Formate änderst du später unter Einstellungen > Intelligente Formatierung und Einstellungen > Tastatur > Obere Leiste.",
           },
           {
             title: "Testaufnahme machen",
             description:
-              "Sprich einen Satz und prüfe den Text. Die Testaufnahme ist temporär und landet nicht im Verlauf.",
+              "Lies den Satz auf dem Bildschirm vor und prüfe den Text. Die Testaufnahme ist temporär und landet nicht im Verlauf.",
           },
         ],
         callout: {
@@ -1229,7 +1243,7 @@ const de: Record<IosDocSlug, IosDocPage> = {
       {
         title: "Optionale Einrichtung nach der ersten Aufnahme",
         bullets: [
-          "Füge die TypeWhisper-Tastatur hinzu, wenn du in andere Apps diktieren möchtest. Unter Einstellungen > Tastatur siehst du, was noch fehlt.",
+          "Füge die TypeWhisper-Tastatur hinzu, wenn du in andere Apps diktieren möchtest. „Tastatur einrichten“ unter Einstellungen > Tastatur führt dich durch die Schritte.",
           "Installiere die Watch-App, wenn du Aufnahmen am Handgelenk starten möchtest.",
           "Füge „Aufnahme starten“ zum Kontrollzentrum hinzu oder weise es auf unterstützten iPhone-Modellen der Aktionstaste zu.",
           "Lege TypeWhisper-Aktionen in Kurzbefehle oder weise Schnelldiktat der Aktionstaste zu.",
@@ -1241,8 +1255,11 @@ const de: Record<IosDocSlug, IosDocPage> = {
         title: "In der App zurechtfinden",
         bullets: [
           "Die vier Tabs heißen Verlauf, Wörterbuch, Aufnehmen und Einstellungen.",
+          "Die Karte oben in den Einstellungen sagt dir, ob alles bereit ist. Bei „Bereit zum Diktieren“ steht dabei, ob auch die Tastatur funktioniert. Sonst nennt die Karte, was fehlt, und „Einrichtung abschließen“ bringt dich dorthin.",
+          "Darunter sind die Einstellungen nach Themen geordnet: „Diktat“ mit Spracherkennung, Tastatur und „Kontrollzentrum & Aktionstaste“, „Schreiben“ mit „Intelligente Formatierung“, Schreibdiensten und Textbausteinen, „Aufnahmen“ mit Dateitranskription, „Fragen zum Verlauf“ und Statistiken sowie „App“ mit Allgemein, Darstellung und „Feedback senden“. Die Apple Watch erscheint unter „Diktat“, sobald eine gekoppelt ist, die Sprecherprofile mit Premium unter „Aufnahmen“.",
           "Unter Einstellungen > Allgemein findest du Eingabesprachen, Vorlesen, Flüstermodus, „Neuer Absatz nach Pausen“, Aufnahmespeicher, „Siri und Kurzbefehle“, „Datenschutz“ mit „Nur lokal“ und „API-Schlüssel“ mit „Mit iCloud-Schlüsselbund synchronisieren“.",
-          "Einstellungen > Darstellung ändert Wellenform und Farbe im Tab „Aufnehmen“. Die Tastatur hat ihren eigenen „Tastaturstil“ unter Einstellungen > Tastatur.",
+          "Ein Info-Symbol neben einer Einstellung öffnet ihre Erklärung.",
+          "Einstellungen > Darstellung ändert Wellenform und Farbe im Tab „Aufnehmen“. Die Tastatur hat ihren eigenen „Tastaturstil“ unter Einstellungen > Tastatur > Darstellung.",
           "Einstellungen > Statistiken zeigt für einen Zeitraum aktive Tage, Serien, Transkriptionen, Wörter, Aufnahmezeit, durchschnittliche Wörter pro Minute und gesparte Zeit. Unter „Aktivität“ wechselst du zwischen „Wörter“ und „Aufnahmezeit“. Statistiken bleiben auf dem Gerät.",
           "„Neu in TypeWhisper“ unter Einstellungen > Allgemein zeigt die Highlights des letzten Updates noch einmal.",
           "„Feedback senden“ bereitet eine E-Mail vor, die du in deiner Mail-App noch bearbeiten kannst.",
@@ -1255,9 +1272,9 @@ const de: Record<IosDocSlug, IosDocPage> = {
     eyebrow: "Tägliches Diktieren",
     title: "Diktat und Diktier-Tastatur",
     description:
-      "In TypeWhisper aufnehmen, die Tastatur hinzufügen, in andere Apps diktieren, mit Premium in der Tastatur aufnehmen, die Tastatur bereit halten und sie auf dem iPad neben einer Hardware-Tastatur nutzen.",
+      "In TypeWhisper aufnehmen, die Tastatur hinzufügen, in andere Apps diktieren, direkt in der Tastatur aufnehmen, die Tastatur bereit halten und sie auf dem iPad neben einer Hardware-Tastatur nutzen.",
     intro:
-      "Du kannst direkt in TypeWhisper diktieren oder die TypeWhisper-Tastatur in einer anderen App verwenden. Meist nimmt die TypeWhisper-App auf und transkribiert. Mit Premium kann die Tastatur beides selbst, und du bleibst in deiner App.",
+      "Du kannst direkt in TypeWhisper diktieren oder die TypeWhisper-Tastatur in einer anderen App verwenden. Die Tastatur nimmt selbst auf und transkribiert, und du bleibst in deiner App. Das ist kostenlos. Mit Premium erscheinen deine Wörter außerdem schon beim Sprechen im Textfeld.",
     sections: [
       {
         title: "In der App aufnehmen",
@@ -1265,17 +1282,17 @@ const de: Record<IosDocSlug, IosDocPage> = {
           {
             title: "Format wählen",
             description:
-              "Im Tab „Aufnehmen“ legt das Format fest, was nach der Transkription mit dem Text passiert. „Diktat“ lässt das Transkript unverändert. „Alle Formate“ zeigt die ganze Liste.",
+              "Im Tab „Aufnehmen“ legt die Zeile „Format“ fest, was nach der Transkription mit dem Text passiert. „Diktat“ lässt das Transkript unverändert. „Alle Formate“ zeigt die ganze Liste.",
           },
           {
             title: "Aufnahme starten",
             description:
-              "Tippe auf die Aufnahmetaste. Die Wellenform zeigt den Audiopegel. Eine Spracherkennung mit Live-Vorschau zeigt den Text schon beim Sprechen.",
+              "Tippe auf „Aufnahme starten“. Die Balken aus dem Logo folgen deiner Stimme. Eine Spracherkennung mit Live-Vorschau zeigt den Text schon beim Sprechen.",
           },
           {
             title: "Pausieren oder stoppen",
             description:
-              "Pausiere dieselbe Aufnahme und setze sie fort, so oft du möchtest. Zum Stoppen hältst du die Stopptaste kurz gedrückt.",
+              "Tippe auf „Pause“ und „Fortsetzen“, so oft du möchtest. Ein Tipp auf „Aufnahme stoppen“ beendet die Aufnahme. „Neu beginnen“ verwirft nach einer Rückfrage, was du bisher aufgenommen hast, und fängt von vorn an.",
           },
           {
             title: "Ergebnis prüfen",
@@ -1284,10 +1301,14 @@ const de: Record<IosDocSlug, IosDocPage> = {
           },
         ],
         bullets: [
-          "Das Spracherkennungsmenü im Tab „Aufnehmen“ wechselt das Modell für die nächste Aufnahme und lädt es sofort.",
+          "Die Zeile „Spracherkennung“ unter dem Format wechselt das Modell für die nächste Aufnahme und lädt es sofort. Unter „Zuletzt“ findest du deine letzte Aufnahme.",
           "Die Aufnahme startet sofort, auch wenn die Spracherkennung noch lädt. Stoppst du, bevor sie bereit ist, wartet der Eintrag im Verlauf und bekommt dort seinen Text, und du kannst gleich weiter aufnehmen.",
           "Während ein Sprachmodell lädt, zeigen der Tab „Aufnehmen“ und Einstellungen > Spracherkennung den aktuellen Schritt. Das erste Laden nach einer Installation oder einem Update kann einige Minuten dauern.",
-          "„Text formatieren“ im Tab „Aufnehmen“ formatiert eingefügten oder getippten Text ohne Aufnahme.",
+          "Unten im Tab „Aufnehmen“ formatiert „Text formatieren“ eingefügten oder getippten Text ohne Aufnahme, und „Datei transkribieren“ führt zu Audio- und Videodateien.",
+          "TypeWhisper sichert eine Aufnahme in der App, während sie läuft. Wird die App dabei beendet, liegt das bis dahin Gesicherte beim nächsten Öffnen in der Inbox, und „Erneut versuchen“ transkribiert es. Ist der Speicher voll, stoppt die Aufnahme und behält alles bis dahin Aufgenommene.",
+          "Vor dem Start siehst du unter den Zeilen einen Hinweis, wenn dein Speicher für weniger als 3 Stunden Aufnahme reicht, der Akku unter 20 % liegt und nicht lädt oder der Stromsparmodus an ist. Während der Aufnahme warnt TypeWhisper 10 Minuten, bevor der Speicher voll ist.",
+          "Unterbricht ein Anruf die Aufnahme, siehst du das im Tab „Aufnehmen“ und auf dem Sperrbildschirm. Danach läuft sie von selbst weiter. Geht das nicht, steht im Hinweis „Zum Neustarten tippen“. Sind „Mitteilungen zur Aufnahme“ eingeschaltet, bekommst du auch eine Mitteilung.",
+          "Modelle auf deinem Gerät transkribieren lange Aufnahmen in Stücken. Eine feste Zeitgrenze gibt es nicht.",
           "TypeWhisper kopiert ein fertiges Ergebnis von selbst in die Zwischenablage. Diese Kopie bleibt auf diesem Gerät und gelangt nicht über die allgemeine Zwischenablage auf deine anderen Geräte. Text, den du mit „Kopieren“ kopierst, schon.",
           "Mit AirPods, die das unterstützen, nimmt TypeWhisper ab iOS 26 in voller Audioqualität auf statt in Telefonqualität.",
         ],
@@ -1298,12 +1319,12 @@ const de: Record<IosDocSlug, IosDocPage> = {
           {
             title: "Tastatureinstellungen öffnen",
             description:
-              "Öffne in TypeWhisper Einstellungen > Tastatur. Der Abschnitt „Einrichtung“ zeigt den Status: „Tastatur ist deaktiviert“, „Vollzugriff ist deaktiviert“ oder „Tastatur ist bereit“. Dafür musst du die Tastatur nicht öffnen.",
+              "Öffne in TypeWhisper Einstellungen > Tastatur. Bis die Tastatur bereit ist, zeigt der Abschnitt „Einrichtung“ den Status: „Tastatur ist deaktiviert“, „Vollzugriff ist deaktiviert“ oder „Warte auf die Tastatur“. „Tastatur einrichten“ führt dich durch die nächsten Schritte.",
           },
           {
             title: "Tastatur hinzufügen",
             description:
-              "Tippe auf „Einstellungen öffnen“. Die iOS-Einstellungen öffnen sich auf der TypeWhisper-Seite. Tippe dort auf „Tastaturen“ und schalte TypeWhisper ein. Alternativ fügst du sie unter Einstellungen > Allgemein > Tastatur > Tastaturen > Tastatur hinzufügen hinzu.",
+              "Tippe auf „Einstellungen öffnen“. Die iOS-Einstellungen öffnen sich auf der TypeWhisper-Seite. Landest du auf der Hauptseite, gehe zu Apps > TypeWhisper. Tippe dort auf „Tastaturen“ und schalte TypeWhisper ein. Alternativ fügst du sie unter Einstellungen > Allgemein > Tastatur > Tastaturen > Tastatur hinzufügen hinzu.",
           },
           {
             title: "Vollen Zugriff erlauben",
@@ -1317,14 +1338,14 @@ const de: Record<IosDocSlug, IosDocPage> = {
           },
         ],
         callout: {
-          title: "Warum sich die App öffnet",
+          title: "Wann sich die App öffnet",
           description:
-            "Ohne „In der Tastatur aufnehmen“ nimmt die TypeWhisper-App auf und transkribiert, und die Tastatur fügt das Ergebnis ein. Deshalb öffnet das erste Diktat TypeWhisper. Mit Premium nimmt die Tastatur selbst auf, wie unter „Mit Premium in der Tastatur aufnehmen“ beschrieben.",
+            "Meist öffnet sie sich nicht: Die Tastatur nimmt selbst auf, wie unter „In der Tastatur aufnehmen“ beschrieben. Für ein Diktat öffnet sich die App, wenn „In der Tastatur aufnehmen“ ausgeschaltet ist, deine Spracherkennung nicht in der Tastatur läuft oder die Tastatur die Aufnahme nicht starten kann.",
         },
         image: {
           path: "/screenshots/ios/03-keyboard.png",
-          alt: "TypeWhisper-Diktier-Tastatur in einem iPhone-Textfeld",
-          caption: "TypeWhisper-Diktier-Tastatur vor Version 1.3.2. Seit 1.3.2 sitzt das Mikrofon oben rechts.",
+          alt: "Diktieren mit der TypeWhisper-Tastatur in einem iPhone-Textfeld",
+          caption: "Die Tastatur während eines Diktats mit „Beim Sprechen schreiben“, das zu Premium gehört. Ohne Premium erscheint der Text, wenn du stoppst.",
           layout: "phone",
         },
         tutorial: {
@@ -1333,9 +1354,9 @@ const de: Record<IosDocSlug, IosDocPage> = {
         },
       },
       {
-        title: "Aus einer anderen App diktieren",
+        title: "Über die TypeWhisper-App diktieren",
         paragraphs: [
-          "Ohne „In der Tastatur aufnehmen“ läuft ein Diktat über die TypeWhisper-App. Mit Premium gilt das auch für Spracherkennungen, die die Tastatur nicht selbst ausführen kann.",
+          "Ein Diktat läuft über die TypeWhisper-App, wenn „In der Tastatur aufnehmen“ ausgeschaltet ist oder du eine Spracherkennung nutzt, die die Tastatur nicht selbst ausführen kann. Die Punkte unter den Schritten gelten für jedes Diktat mit der Tastatur.",
         ],
         steps: [
           {
@@ -1364,34 +1385,37 @@ const de: Record<IosDocSlug, IosDocPage> = {
           "Die Tastatur nimmt auf, sobald du auf das Mikrofon tippst, auch wenn die Spracherkennung noch lädt. Stoppst du, bevor sie bereit ist, zeigt die Tastatur „Spracherkennung lädt noch…“ und fügt den Text ein, sobald er fertig ist.",
           "„Diktat folgt der Tastatursprache“ unter Einstellungen > Tastatur > Tastatur-Diktat ist standardmäßig eingeschaltet. Ein Diktat nutzt dann die Sprache, die die Leertaste zeigt, außer das Format legt eine fest. Unterstützt das Modell diese Sprache nicht, gelten deine Eingabesprachen. Schalte es aus, wenn du in einer anderen Sprache diktierst, als du tippst. Dann gelten deine Eingabesprachen unter Einstellungen > Allgemein: Ist dort „Sprache automatisch erkennen“ eingeschaltet, erkennt das Modell die Sprache selbst. Modelle ohne Erkennung wie Cohere Transcribe 03-2026 nehmen die erste Sprache der Liste, die sie unterstützen. Setze dafür die Sprache, in der du diktierst, an den Anfang.",
           "Die Zurücknehmen-Taste in der oberen Leiste entfernt das gerade eingefügte Diktat.",
+          "Der Bildschirm bleibt an, solange du diktierst.",
+          "Wurde nichts verstanden, zeigt die Tastatur „Keine Sprache erkannt“. Du kannst die Meldung schließen, oder sie verschwindet von selbst.",
           "In Passwortfeldern und einzelnen Apps lässt iOS keine Tastaturen von Drittanbietern zu. Dort erscheint Apples Tastatur.",
         ],
       },
       {
-        title: "Mit Premium in der Tastatur aufnehmen",
+        title: "In der Tastatur aufnehmen",
         paragraphs: [
-          "Mit Premium kann die TypeWhisper-Tastatur selbst aufnehmen und transkribieren. Ist TypeWhisper nicht im Hintergrund bereit, etwa weil du die App geschlossen hast, öffnet ein Diktat die App nicht mehr. Du bleibst in deinem Textfeld und musst nicht zurückwischen.",
+          "Die TypeWhisper-Tastatur nimmt selbst auf und transkribiert, auch ohne Premium. Ist TypeWhisper nicht im Hintergrund bereit, etwa weil du die App geschlossen hast, öffnet ein Diktat die App nicht. Du bleibst in deinem Textfeld und musst nicht zurückwischen.",
         ],
         bullets: [
-          "„In der Tastatur aufnehmen“ unter Einstellungen > Tastatur > Tastatur-Diktat ist mit Premium standardmäßig eingeschaltet. Schalte es dort aus, wenn jedes Diktat über die App laufen soll.",
+          "„In der Tastatur aufnehmen“ unter Einstellungen > Tastatur > Tastatur-Diktat ist kostenlos und standardmäßig eingeschaltet. Schalte es dort aus, wenn jedes Diktat über die App laufen soll.",
           "Tippe auf das Tastatur-Mikrofon, sprich und tippe zum Stoppen erneut darauf. Der Text erscheint am Cursor.",
-          "„Beim Sprechen schreiben“ im selben Abschnitt ist standardmäßig eingeschaltet. Deine Wörter erscheinen schon beim Sprechen im Textfeld. Wenn du stoppst, ersetzt sie der fertige Text, mit deinem Wörterbuch und dem gewählten Format. Ein Cloud-Dienst ohne Live-Transkription fügt den Text erst beim Stoppen ein.",
-          "Solange deine Wörter erscheinen, zeigt die Tastatur statt der Buchstaben eine große Taste „Stopp“, den Zeilenumbruch und die Zeichen . , ? ! : ; an. Getippte Zeichen und Zeilenumbrüche bleiben im Text, und das Diktat läuft weiter. „ABC“ holt die Buchstaben zurück. Tippst du in einem Messenger auf Senden, läuft das Diktat weiter, und deine nächsten Wörter beginnen eine neue Nachricht.",
-          "Das funktioniert mit Apple Speech, „Schnell und lokal“, „Schnell und lokal Ultra“, Fluid Speech Pro, „Live lokal“, Cohere Transcribe 2 Nano und Cloud-Diensten mit deinem eigenen API-Schlüssel. WhisperKit und „TypeWhisper auf dem Mac“ öffnen weiterhin TypeWhisper. Das gilt auch für die anderen Modelle aus „Cohere Transcribe (Lokal)“, deren Tastatur-Diktate mit „Schnell und lokal“ transkribiert werden.",
-          "Für Transcribe 2 Nano nutzt die Tastatur eine eigene Kopie des Modells. TypeWhisper lädt sie, wenn Nano dein Standard ist und du Premium hast. „Nano in der Tastatur“ unter Einstellungen > Spracherkennung > Cohere Transcribe (Lokal) zeigt die Kopie und ihre „Engine“.",
-          "Hat die Tastatur zu wenig Speicher für ein lokales Modell, etwa auf dem iPad und auf iPhones mit 4 GB Arbeitsspeicher, nutzt sie stattdessen Apple Speech. Das steht auch unter Einstellungen > Tastatur.",
+          "„Beim Sprechen schreiben“ im selben Abschnitt gehört zu Premium und ist dort standardmäßig eingeschaltet. Deine Wörter erscheinen schon beim Sprechen im Textfeld. Wenn du stoppst, ersetzt sie der fertige Text, mit deinem Wörterbuch und dem gewählten Format. Ein Cloud-Dienst ohne Live-Transkription fügt den Text erst beim Stoppen ein.",
+          "Solange deine Wörter erscheinen, zeigt die Tastatur statt der Buchstaben eine breite Wellenform. Sie bewegt sich mit jeder Silbe, und ein Tipp darauf beendet das Diktat. Oben links steht „Abbrechen“, oben rechts die Zeit.",
+          "Unter der Wellenform liegen die Zeichen . , ? ! : ; und der Zeilenumbruch. Was du dort tippst, bleibt im Text, und das Diktat läuft weiter. Die Löschtaste nimmt ein getipptes Zeichen, einen Zeilenumbruch oder ein Emoji zurück, ohne das Diktat zu beenden. „ABC“ holt die Buchstaben zurück. Tippst du in einem Messenger auf Senden, läuft das Diktat weiter, und deine nächsten Wörter beginnen eine neue Nachricht.",
+          "„In der Tastatur aufnehmen“ funktioniert mit Apple Speech, „Schnell und lokal“, „Schnell und lokal Ultra“, Fluid Speech Pro, Cohere Transcribe 2 Nano und Cloud-Diensten mit deinem eigenen API-Schlüssel, mit Premium auch mit „Live lokal“. WhisperKit und dein gekoppelter Mac öffnen weiterhin TypeWhisper. Das gilt auch für die anderen Modelle von Cohere Transcribe, deren Tastatur-Diktate mit „Schnell und lokal“ transkribiert werden.",
+          "Für Transcribe 2 Nano nutzt die Tastatur eine eigene Kopie des Modells. TypeWhisper lädt sie von selbst, wenn Nano dein Standard ist, auch ohne Premium. „Nano in der Tastatur“ in den Einstellungen der Cohere-Transcribe-Modelle unter Einstellungen > Spracherkennung zeigt die Kopie und ihre „Engine“. Ohne Premium läuft sie mit Core ML. Die schnellere Metal-Engine gehört zu Premium und braucht iOS 26 und einen neueren Chip.",
+          "Hat die Tastatur zu wenig Speicher für ein lokales Modell, etwa auf dem iPad und auf iPhones mit 4 GB Arbeitsspeicher, nutzt sie stattdessen Apple Speech.",
           "Wird ein lokales Modell für die Tastatur noch vorbereitet, etwa nach einem Update, schreibt Apple Speech dieses Diktat. Spätere Diktate nutzen wieder dein Modell.",
           "Musik und andere Wiedergaben pausieren, während du diktierst.",
           "Die Tastatur braucht vollen Zugriff und den Mikrofonzugriff, den du TypeWhisper erlaubt hast. Während sie aufnimmt, ist die orange Mikrofonanzeige zu sehen.",
           "Das Diktat erscheint im Verlauf, sobald du TypeWhisper das nächste Mal öffnest.",
           "Wird die Tastatur während eines Diktats ausgeblendet oder der Bildschirm gesperrt, bleibt das Diktat erhalten. Ist die Tastatur innerhalb von 60 Sekunden zurück, läuft die Aufnahme weiter. Sonst wird das Diktat transkribiert und im Verlauf gesichert, und die Tastatur zeigt „Diktat gesichert“ mit „Einfügen“, sobald sie wieder da ist.",
-          "Ist TypeWhisper von einem früheren Diktat noch bereit, nimmt die App das Diktat auf, ebenfalls ohne App-Wechsel. „Beim Sprechen schreiben“ funktioniert dann mit einer Spracherkennung, die eine Live-Vorschau hat.",
+          "Ist TypeWhisper von einem früheren Diktat noch bereit, nimmt die App das Diktat auf, ebenfalls ohne App-Wechsel. Mit Premium funktioniert „Beim Sprechen schreiben“ dann mit einer Spracherkennung, die eine Live-Vorschau hat.",
           "Kann die Tastatur die Aufnahme nicht starten, öffnet sich TypeWhisper und nimmt stattdessen auf.",
         ],
         callout: {
-          title: "Ohne Premium",
+          title: "Mit und ohne Premium",
           description:
-            "Die Tastatur öffnet für das erste Diktat TypeWhisper, wie oben beschrieben. Während TypeWhisper dafür geöffnet ist, kann über dem Wischhinweis die Karte „Ohne App-Wechsel diktieren“ erscheinen, wenn die Tastatur das Diktat selbst hätte aufnehmen können. Schaltest du dort Premium frei, ist „In der Tastatur aufnehmen“ eingeschaltet. Die Schließen-Taste blendet die Karte für zwei Wochen aus.",
+            "Direkt in der Tastatur zu diktieren ist kostenlos. Dein Text erscheint, wenn du stoppst. Premium ergänzt „Beim Sprechen schreiben“, das deine Wörter schon beim Sprechen zeigt, und die Metal-Engine für Transcribe 2 Nano.",
         },
         tutorial: {
           slug: "record-in-the-keyboard",
@@ -1401,30 +1425,30 @@ const de: Record<IosDocSlug, IosDocPage> = {
       {
         title: "Für das nächste Diktat bereit bleiben",
         paragraphs: [
-          "Nach dem ersten Diktat bleibt TypeWhisper im Hintergrund bereit. Weitere Diktate starten dann direkt aus der Tastatur, ohne dass sich die App erneut öffnet.",
+          "Nach einem Diktat, das über die App lief, bleibt TypeWhisper im Hintergrund bereit. Weitere Diktate starten dann direkt aus der Tastatur, ohne dass sich die App erneut öffnet.",
         ],
         bullets: [
           "„Für nächstes Diktat bereit halten“ unter Einstellungen > Tastatur > Tastatur-Diktat ist standardmäßig eingeschaltet, mit einer Bereitschaftsdauer von 5 Minuten.",
           "Stelle die Bereitschaftsdauer auf 5, 15 oder 30 Minuten, 1, 4 oder 12 Stunden oder „Bis zum Ausschalten“. Schaltest du die Option aus, endet die Bereitschaft sofort.",
           "Zwischen zwei Diktaten schaltet TypeWhisper das Mikrofon stumm und nimmt nichts auf. Solange TypeWhisper bereit ist, zeigt iOS die Mikrofonanzeige, und längere Bereitschaftsdauern brauchen mehr Akku. iOS kann TypeWhisper trotzdem beenden, wenn es Speicher braucht.",
           "Musik und anderes Audio behalten ihre Lautstärke, während TypeWhisper bereit bleibt.",
-          "Ist die Zeit abgelaufen, öffnet das nächste Diktat wieder TypeWhisper. Mit „In der Tastatur aufnehmen“ nimmt stattdessen die Tastatur auf.",
+          "Ist die Zeit abgelaufen, nimmt die Tastatur das nächste Diktat selbst auf. Ist „In der Tastatur aufnehmen“ ausgeschaltet oder läuft deine Spracherkennung nicht in der Tastatur, öffnet das Diktat wieder TypeWhisper.",
         ],
       },
       {
         title: "Formate und Werkzeuge in der oberen Leiste",
         bullets: [
-          "Ist kein Format eingeschaltet, schreibt die Tastatur, was du sagst. Tippe in der oberen Leiste auf ein Format, um es für das nächste Diktat einzuschalten, und tippe erneut darauf, um es auszuschalten. Nach diesem Diktat diktiert die Tastatur wieder ohne Format. Formate, die nicht in die Leiste passen, liegen unter „Werkzeuge“.",
-          "Die Taste mit den vier Quadraten öffnet anstelle der Buchstaben die „Werkzeuge“: „Schnellkorrektur“, „Textbausteine“, „Spracherkennung“, „Weitere Formate“ und „Auf kopierte Mail antworten“. Jedes erscheint, wenn du es nutzen kannst. „ABC“ holt die Buchstaben zurück.",
+          "Ist kein Format eingeschaltet, schreibt die Tastatur, was du sagst. Tippe in der oberen Leiste auf ein Format, um es für das nächste Diktat einzuschalten, und tippe erneut darauf, um es auszuschalten. Nach diesem Diktat diktiert die Tastatur wieder ohne Format. Soll ein Format für jedes Diktat gelten, halte es in der Tastatur gedrückt und wähle „Immer verwenden“, oder lege es unter Einstellungen > Tastatur > Tastatur-Diktat als „Standard-Format“ fest. Ein anderes Format, auf das du tippst, gilt dann nur für das nächste Diktat. „Nicht mehr immer verwenden“ im selben Menü beendet das. Formate, die nicht in die Leiste passen, liegen unter „Werkzeuge“.",
+          "Die Taste mit den vier Quadraten öffnet anstelle der Buchstaben die „Werkzeuge“: „Schnellkorrektur“, „Textbausteine“, „Weitere Formate“ und „Auf kopierte Mail antworten“. Jedes erscheint, wenn du es nutzen kannst. „ABC“ holt die Buchstaben zurück.",
           "Direkt nach einem Diktat ist das Format, das den Text geformt hat, noch eingeschaltet. Tippe erneut darauf, um den Text wieder so zu bekommen, wie du ihn gesprochen hast, oder tippe auf ein anderes Format, um es auf den gerade eingefügten Text anzuwenden.",
           "Markiere bis zu 4.000 Zeichen und tippe auf ein Format, um die Auswahl umzuschreiben.",
           "Die Schnellkorrektur korrigiert Rechtschreibung und Grammatik im markierten Text oder im Absatz vor dem Cursor. 30 Sekunden lang kannst du sie rückgängig machen.",
           "Tippe den Auslöser eines Textbausteins und ein Leerzeichen, um ihn einzufügen, oder wähle einen über „Textbausteine“ unter „Werkzeuge“. Löschst du direkt danach, kommt der Auslöser zurück.",
           "Ist das Format „E-Mail“ eingeschaltet, nutzt „Auf kopierte Mail antworten“ unter „Werkzeuge“ eine zuvor kopierte E-Mail als Kontext für deine Antwort.",
           "Formate, die mit einem geladenen lokalen Modell schreiben, funktionieren in der TypeWhisper-App, aber nicht in der Tastatur. Mit deinem Mac als Schreibdienst funktioniert das Diktieren, das Umschreiben von Text in der Tastatur braucht aber einen anderen Schreibdienst.",
-          "„Spracherkennung“ unter „Werkzeuge“ legt fest, womit die nächsten Diktate erkannt werden: „Standard“, ein Modell auf diesem Gerät, ein Cloud-Dienst oder dein Mac. Sie erscheint, wenn mehr als eine Spracherkennung eingerichtet ist. Eine Spracherkennung, die Premium braucht, ist als gesperrt markiert.",
-          "Das Mikrofon sitzt oben rechts. Ein Tippen startet ein Diktat, ein zweites Tippen an derselben Stelle beendet es. Unter der TypeWhisper-Tastatur zeigt iOS keine eigene Diktiertaste.",
-          "Die Reihenfolge der Formate änderst du unter Einstellungen > Intelligente Formatierung. Unter Einstellungen > Tastatur > Obere Leiste zeigst du „Schnellkorrektur“, „Textbausteine“ und „Spracherkennung“ zusätzlich als Tasten neben den Formaten. „Formate nur unter Werkzeuge“ nimmt umgekehrt die Formate aus der Leiste.",
+          "Die Tastatur nutzt die Spracherkennung des Formats, sonst die, die du in der App gewählt hast. Du änderst sie im Tab „Aufnehmen“ oder unter Einstellungen > Spracherkennung, nicht mehr in der Tastatur.",
+          "Das Mikrofon sitzt oben rechts. Ein Tippen startet ein Diktat, ein zweites Tippen an derselben Stelle beendet es. Mit „Beim Sprechen schreiben“ tippst du stattdessen auf die Wellenform. Unter der TypeWhisper-Tastatur zeigt iOS keine eigene Diktiertaste.",
+          "Die Reihenfolge der Formate änderst du unter Einstellungen > Intelligente Formatierung. Unter Einstellungen > Tastatur > Obere Leiste zeigst du „Schnellkorrektur“ und „Textbausteine“ zusätzlich als Tasten neben den Formaten. „Formate nur unter Werkzeuge“ nimmt umgekehrt die Formate aus der Leiste.",
         ],
       },
       {
@@ -1433,6 +1457,7 @@ const de: Record<IosDocSlug, IosDocPage> = {
           "Auf dem iPad blendet die Taste unten rechts im Layout die TypeWhisper-Tastatur aus.",
           "Unter Einstellungen > Tastatur > Tastaturmodus wählst du „Volle Tastatur“ oder „Nur Werkzeuge“. „Nur Werkzeuge“ behält die obere Leiste und eine Zeile mit Mikrofon, Leertaste, Löschtaste und Zeilenumbruch, ohne Buchstabentasten, wenn du mit einer anderen Tastatur tippst. Die Globustaste erscheint dort nur, wo iOS keine eigene zeigt.",
           "„Nur Werkzeuge mit Hardware-Tastatur“ ist standardmäßig eingeschaltet. Solange eine Hardware-Tastatur wie das Magic Keyboard verbunden ist, zeigt die TypeWhisper-Tastatur dann nur ihre Werkzeuge, und die Buchstabentasten kommen zurück, sobald du sie abnimmst.",
+          "In „Nur Werkzeuge“ hältst du die Leertaste für Satzzeichen und gleitest auf der Leertaste oder dem Mikrofon, um den Cursor zu bewegen. „Obere Leiste in ‚Nur Werkzeuge‘“ unter „Tastaturmodus“ blendet die Leiste über den Tasten aus. Zurücknehmen, Formate und „Werkzeuge“ gibt es dann in der Tastatur nicht.",
         ],
         callout: {
           title: "Neben einer Hardware-Tastatur",
@@ -1443,24 +1468,26 @@ const de: Record<IosDocSlug, IosDocPage> = {
       {
         title: "Tippen und Tastatur-Optionen",
         paragraphs: [
-          "Alle Tastatur-Optionen findest du in TypeWhisper unter Einstellungen > Tastatur.",
+          "Alle Tastatur-Optionen findest du in TypeWhisper unter Einstellungen > Tastatur, auf den Seiten „Tastaturlayouts“, „Darstellung“, „Obere Leiste“, „Tastaturmodus“, „Tippen“, „Tastatur-Diktat“ und „Töne & Haptik“.",
         ],
         bullets: [
-          "Tastaturstil: „System“ passt zur iOS-Tastatur. „Klassisch“ zeigt die Tasten wie in früheren Versionen auf einer grauen Fläche. Die Vorschau oben auf der Seite zeigt jede Änderung sofort.",
+          "Tastaturstil: „System“ passt zur iOS-Tastatur. „Klassisch“ zeigt die Tasten wie in früheren Versionen auf einer grauen Fläche. Die Vorschau auf der Seite „Darstellung“ zeigt jede Änderung sofort.",
           "Tastaturlayouts: Hake die Layouts an, mit denen du tippst. Zur Wahl stehen English, Deutsch, Español, Français, Italiano, Nederlands, Русский und 简体中文（拼音）. Bei mehreren zeigt die Leertaste das aktuelle Layout. Wische schnell nach links oder rechts darüber, um zu wechseln.",
           "Chinesisch mit Pinyin: Tippe Pinyin und wähle die vereinfachten chinesischen Schriftzeichen über den Tasten. Die Leertaste fügt den ersten Vorschlag ein, der Zeilenumbruch die getippten Buchstaben. Gewählte Wörter stehen beim nächsten Mal vorn und bleiben auf dem Gerät.",
           "Tastengröße in Kompakt, Standard oder Groß und die Zeichenvorschau, die jeden Buchstaben über deinem Finger vergrößert.",
+          "Untere Reihe auf dem iPhone: „Tiefer“ und „Am Rand“ rücken die Tasten im Hochformat näher an den unteren Bildschirmrand. „Standard“ lässt sie, wo sie waren.",
           "In der unteren Reihe liegen 123, Emoji, Leertaste, Punkt und Zeilenumbruch. Halte die Punkttaste und gleite zu einem anderen Zeichen, etwa ? oder @. Die „Kommataste“ ergänzt links neben der Leertaste ein Komma, die „Zahlenreihe“ die Ziffern über den Buchstaben. „Symbole auf Buchstabentasten“ zeigt auf jeder Buchstabentaste ein Symbol. Halte die Taste und lass los, um es zu tippen, oder gleite zu einem Buchstaben mit Akzent.",
           "Auto-Großschreibung, der Kurzbefehl „.“ für einen Punkt nach doppeltem Tippen auf die Leertaste, Wortvorschläge, „Wischen zum Tippen“ mit „Wischspur anzeigen“ und „Textbausteine beim Tippen ersetzen“. „Wischen zum Tippen“ gibt es für das russische Layout noch nicht.",
-          "Die Emoji-Taste zeigt Emoji anstelle der Buchstaben, „Zuletzt verwendet“ zuerst. Halte ein Emoji, das es in Hautfarben gibt, um eine zu wählen. „ABC“ holt die Buchstaben zurück.",
-          "Gleite auf der Leertaste, um den Cursor durch den Text zu bewegen. Hältst du sie ruhig, startet ein Diktat. Ohne vollen Zugriff bewegt Halten nur den Cursor.",
+          "Die Emoji-Taste zeigt Emoji anstelle der Buchstaben, „Zuletzt verwendet“ zuerst. „Emoji suchen“ findet ein Emoji per Namen. Halte ein Emoji, das es in Hautfarben gibt, um eine zu wählen. „ABC“ holt die Buchstaben zurück.",
+          "Gleite auf der Leertaste, um den Cursor durch den Text zu bewegen. Gleitest du nach oben oder unten, bewegt er sich zeilenweise. Hältst du sie ruhig, startet ein Diktat. Ohne vollen Zugriff bewegt Halten nur den Cursor.",
           "Die „Autokorrektur“ ersetzt einen eindeutigen Tippfehler durch das gemeinte Wort, sobald du danach Leertaste, ein Satzzeichen oder den Zeilenumbruch tippst. Löschen direkt nach einer Korrektur bringt zurück, was du getippt hast. Holst du dasselbe Wort innerhalb eines Monats ein zweites Mal zurück, wird es behalten und nicht mehr korrigiert. „Behaltene Wörter zurücksetzen“ löscht diese Wörter. Die Autokorrektur gibt es für die Layouts Englisch, Deutsch, Spanisch, Französisch, Italienisch und Niederländisch. Auf Spanisch, Französisch und Italienisch ergänzt sie auch fehlende Akzente.",
+          "Tippe doppelt auf ein falsch geschriebenes Wort oder markiere es, und die Leiste schlägt Korrekturen vor. Bei einem gewischten Wort bietet sie auch andere Wörter an, die zur Wischspur passen.",
           "Mit eingeschalteter Autokorrektur funktionieren auch deine Textersetzungen aus iOS-Einstellungen > Allgemein > Tastatur > Textersetzung in der TypeWhisper-Tastatur. Tippe das Kürzel und ein Leerzeichen oder den Zeilenumbruch. Löschen direkt danach bringt das Kürzel zurück. Ein Textbaustein mit demselben Auslöser hat Vorrang.",
           "Mit „Lernen, wo du tippst“ lernt die Tastatur, wo du die Tasten triffst. An der Grenze zwischen zwei Buchstaben tippt sie dann den, den du meistens meinst. „Trefferzonen“ zeigt, was sie gelernt hat, und bietet „Trefferzonen zurücksetzen“. Das bleibt auf dem Gerät.",
           "Die Löschtaste löscht ein Zeichen, sobald dein Finger sie berührt. Hältst du sie, löscht sie erst Buchstaben und dann ganze Wörter. Gleite von 123 oder der Umschalttaste zu einer Taste, um sie zu tippen, oder halte die Umschalttaste mit einem Finger und tippe mit einem anderen Großbuchstaben. Ein leeres Textfeld beginnt mit einem Großbuchstaben.",
-          "Tastentöne und Haptik.",
+          "Tastentöne und Haptik unter „Töne & Haptik“.",
           "Mit Premium nimmt „Getippte Wörter lernen“ ein unbekanntes Wort in dein Wörterbuch auf, sobald du es innerhalb eines Monats dreimal mit der TypeWhisper-Tastatur getippt hast. Wörter, die nach Tippfehlern aussehen, werden übersprungen. In Feldern für E-Mail-Adressen, Webadressen, Suchen, Benutzernamen, Passwörter und Einmalcodes lernt die Tastatur nichts, ebenso wenig in Feldern, die die Autokorrektur abschalten.",
-          "„Tastatureinstellungen zurücksetzen“ setzt alle Optionen dieser Seite auf die Standardwerte zurück.",
+          "„Tastatureinstellungen zurücksetzen“ setzt alle Tastatur-Optionen auf die Standardwerte zurück.",
         ],
       },
     ],
@@ -1477,21 +1504,25 @@ const de: Record<IosDocSlug, IosDocPage> = {
       {
         title: "Spracherkennung wählen",
         paragraphs: [
-          "Den Standard wählst du unter Einstellungen > Spracherkennung. Das Spracherkennungsmenü im Tab „Aufnehmen“ wechselt ihn für die nächste Aufnahme.",
+          "Den Standard wählst du unter Einstellungen > Spracherkennung. Die Karte oben zeigt das aktive Modell und sagt, wohin deine Aufnahmen gehen. Zum Wechseln tippst du unter „Eingerichtet“ auf ein Modell. Alles Weitere findest du unter „Empfohlen“ und „Weitere Modelle“ mit den Seiten „Auf diesem Gerät“, „In der Cloud“ und „Auf deinem Mac“. Die Zeile „Spracherkennung“ im Tab „Aufnehmen“ wechselt ihn für die nächste Aufnahme.",
         ],
         bullets: [
           "Apple Speech ist eingebaut und braucht keinen Download. Ab iOS und iPadOS 26 nutzt es SpeechAnalyzer, Apples neuere Spracherkennung. iOS lädt das Modell für jede Diktiersprache einmalig im Hintergrund. Bis es bereit ist und für Sprachen, die SpeechAnalyzer noch nicht unterstützt, nutzt Apple Speech die bisherige Erkennung auf dem Gerät.",
           "„Schnell und lokal“ (Parakeet) erkennt 25 europäische Sprachen auf dem Gerät und braucht mindestens 4 GB Arbeitsspeicher. „Schnell und lokal Ultra“ ist genauer.",
-          "Fluid Speech Pro von FluidVoice ist ein Parakeet-Modell für dieselben 25 Sprachen wie „Schnell und lokal“. Es erkennt Englisch genauer als „Schnell und lokal Ultra“ und transkribiert lange Aufnahmen schneller. Du lädst es unter Einstellungen > Spracherkennung im Bereich „Schnelle lokale Erkennung“. Es braucht ein Gerät mit mindestens 4 GB Arbeitsspeicher.",
-          "Cohere Transcribe 2 Nano unter „Genaue lokale Erkennung“ erkennt 14 Sprachen auf dem Gerät und erkennt die gesprochene Sprache selbst. Der Download ist etwa 504 MB groß. Es ist die empfohlene Spracherkennung für neue Installationen, und die geführte Einrichtung bietet es auf Geräten mit mindestens 4 GB Arbeitsspeicher als „Genau & offline“ an.",
+          "Fluid Speech Pro von FluidVoice ist ein Parakeet-Modell für dieselben 25 Sprachen wie „Schnell und lokal“. Es erkennt Englisch genauer als „Schnell und lokal Ultra“ und transkribiert lange Aufnahmen schneller. Du lädst es unter „Auf diesem Gerät“. Es braucht ein Gerät mit mindestens 4 GB Arbeitsspeicher.",
+          "Cohere Transcribe 2 Nano unter „Auf diesem Gerät“ erkennt 14 Sprachen auf dem Gerät und erkennt die gesprochene Sprache selbst. Der Download ist etwa 504 MB groß. Es ist die empfohlene Spracherkennung für neue Installationen, und die geführte Einrichtung bietet es auf Geräten mit mindestens 4 GB Arbeitsspeicher als „Genau & offline“ an.",
           "„Live lokal“ zeigt den Text schon beim Sprechen und läuft auf dem Gerät. Es gehört zu Premium und braucht mindestens 6 GB Arbeitsspeicher.",
-          "„Weitere lokale Modelle“ bietet WhisperKit in fünf Modellgrößen von etwa 39 bis 800 MB mit 99 Sprachen und automatischer Erkennung sowie „Cohere Transcribe (Lokal)“ mit 14 Sprachen und Downloads von etwa 0,5 bis 2,4 GB. Dort ist Transcribe 2 am genauesten und erkennt die gesprochene Sprache wie Nano. Die früheren Modelle 03-2026 brauchen eine festgelegte Eingabesprache.",
-          "„TypeWhisper auf dem Mac“ transkribiert mit Premium auf deinem gekoppelten Mac.",
-          "„Spracherkennung in der Cloud“ bietet Groq, Soniox, Cohere, Reson8, ElevenLabs, OpenAI, Meta mit Muse Voice Transcribe, Gemini, AssemblyAI und Deepgram, jeweils mit deinem eigenen API-Schlüssel. „Server hinzufügen“ verbindet einen OpenAI-kompatiblen Server.",
+          "„Modellfamilien“ unter „Auf diesem Gerät“ bietet WhisperKit in vier Modellgrößen von etwa 76 bis 626 MB mit 99 Sprachen und automatischer Erkennung sowie Cohere Transcribe mit 14 Sprachen und Downloads von etwa 0,5 bis 2,4 GB. Dort ist Transcribe 2 am genauesten und erkennt die gesprochene Sprache wie Nano. Die früheren Modelle 03-2026 brauchen eine festgelegte Eingabesprache.",
+          "Whisper Large v3 Turbo braucht seit 1.4 weniger Speicher. Hast du es vorher genutzt, lädt TypeWhisper es einmal neu. Distil Large v3 versteht nur Englisch und wird nicht mehr angeboten. Hast du es schon, behältst du es.",
+          "„Auf deinem Mac“ transkribiert mit Premium auf deinem gekoppelten Mac. Ist der Mac nicht erreichbar, springt ein Modell auf deinem iPhone oder iPad ein.",
+          "„In der Cloud“ bietet Groq, Soniox, Cohere, Reson8, ElevenLabs, OpenAI, Meta mit Muse Voice Transcribe, Gemini, AssemblyAI und Deepgram, jeweils mit deinem eigenen API-Schlüssel. „API-Schlüssel erstellen“ unter dem Schlüsselfeld öffnet die passende Seite des Anbieters.",
+          "„Dienst oder Server hinzufügen“ unter „In der Cloud“ ergänzt Speechify Homer 1 oder einen OpenAI-kompatiblen Server. Homer 1 versteht nur Englisch. Seinen „Textstil“ stellst du auf „Formell“, „Locker“, „Sehr locker“ oder „Wortgetreu“, und der Text erscheint nach dem Stoppen.",
+          "Bei einem eigenen Server legt „Transkriptionsmodus“ fest, wann er transkribiert. „Batch“ lädt die Aufnahme nach dem Stoppen hoch. „Echtzeit“ transkribiert schon beim Sprechen, wenn der Server die WebSocket-Schnittstelle /v1/realtime unterstützt. „Automatisch“ richtet sich nach dem Modell.",
+          "Bleibt ein Diktat still, erkennt TypeWhisper das auf deinem Gerät und wartet nicht auf den Cloud-Dienst.",
           "Für ein OpenAI-Projekt mit europäischer Datenresidenz stellst du in den OpenAI-Einstellungen „Region“ auf „Europa“. Die Wahl gilt für die OpenAI-Spracherkennung und für OpenAI als Schreibdienst.",
           "„Mit iCloud-Schlüsselbund synchronisieren“ unter Einstellungen > Allgemein synchronisiert die API-Schlüssel der integrierten Anbieter über den iCloud-Schlüsselbund mit deinem anderen iPhone und iPad. Es ist standardmäßig ausgeschaltet. TypeWhisper für Mac ab Version 1.9 hat dieselbe Einstellung. Schlüssel für selbst hinzugefügte Server bleiben auf diesem Gerät.",
           "Ein selbst hinzugefügter Server kann HTTPS verwenden oder HTTP in deinem lokalen Netzwerk oder Tailnet. Über HTTP sendet TypeWhisper den API-Schlüssel erst, wenn du für diesen Server „API-Schlüssel unverschlüsselt senden“ einschaltest. Änderst du die Serveradresse, gibst du den API-Schlüssel neu ein. Dasselbe gilt für einen Schreibdienst, den du selbst hinzufügst.",
-          "Eine Live-Vorschau beim Sprechen siehst du mit Apple Speech, WhisperKit, „Live lokal“, Soniox, ElevenLabs, OpenAI, Meta, Gemini, AssemblyAI und Deepgram. „Schnell und lokal“, Fluid Speech Pro, Cohere Transcribe 2 Nano, „Cohere Transcribe (Lokal)“, „TypeWhisper auf dem Mac“, Groq, Cohere und Reson8 zeigen den Text nach dem Stoppen.",
+          "Im Tab „Aufnehmen“ siehst du deine Wörter schon beim Sprechen mit Apple Speech und mit Soniox, ElevenLabs, OpenAI, Meta, Gemini, AssemblyAI und Deepgram, wenn du dort ein Modell mit Live-Transkription nutzt. Mit Premium geht das auch mit den Parakeet-Modellen, Cohere Transcribe 2 und Transcribe 2 Nano, WhisperKit und „Live lokal“. Nach dem Stoppen transkribieren diese Modelle auf deinem Gerät die ganze Aufnahme noch einmal. Wird das Gerät zu warm, pausiert die Vorschau. Die Modelle 03-2026, dein Mac, Groq, Cohere und Reson8 zeigen den Text nach dem Stoppen.",
         ],
         callout: {
           title: "Lokal ist Standard",
@@ -1576,7 +1607,7 @@ const de: Record<IosDocSlug, IosDocPage> = {
           {
             title: "Auf „Text formatieren“ tippen",
             description:
-              "Die Taste steht oben im Tab „Aufnehmen“, solange keine Aufnahme läuft.",
+              "Die Zeile steht unten im Tab „Aufnehmen“, solange keine Aufnahme läuft.",
           },
           {
             title: "Format wählen",
@@ -1606,11 +1637,12 @@ const de: Record<IosDocSlug, IosDocPage> = {
           "Mit Premium kann ein gekoppelter Mac deine Aufnahmen transkribieren, mit seinen Sprachmodellen für deine Formate schreiben und seine Text-Workflows ausführen. Dafür brauchst du TypeWhisper für Mac ab Version 1.8 im selben lokalen Netzwerk und Zugang zu den Premium-Funktionen auf beiden Geräten. Die iOS-Übersicht zeigt die Schritte der Kopplung.",
         ],
         bullets: [
-          "Du koppelst unter Einstellungen > Premium > Mac oder unter Einstellungen > Spracherkennung > TypeWhisper auf dem Mac.",
+          "Du koppelst unter Einstellungen > Premium > Mac oder unter Einstellungen > Spracherkennung > Auf deinem Mac.",
           "„QR-Code scannen“ koppelt ohne Codevergleich. TypeWhisper für Mac ab Version 1.9 zeigt den QR-Code an, sobald du dort die Kopplung startest. Beim ersten Scannen fragt TypeWhisper nach dem Kamerazugriff.",
           "Mit einer früheren Mac-Version oder wenn du nicht scannen kannst, wählst du den Mac unter „Macs in diesem Netzwerk“ und bestätigst den sechsstelligen Code auf beiden Geräten.",
           "Erscheint der Abschnitt „In deinem Apple Account“, tippst du dort auf einen Mac und koppelst ohne Code. Er listet Macs mit demselben Apple Account, wenn der iCloud-Schlüsselbund aktiviert ist und automatisches Koppeln in TypeWhisper auf dem Mac erlaubt ist. TypeWhisper für Mac bietet automatisches Koppeln bis Version 1.9 nicht an. Der Abschnitt bleibt deshalb vorerst ausgeblendet, und du koppelst per QR-Code.",
           "„Für Spracherkennung verwenden“ sendet Aufnahmen verschlüsselt über das lokale Netzwerk an den Mac. Unter „Modell auf dem Mac“ wählst du ein Modell oder „Wie auf dem Mac ausgewählt“.",
+          "„Wenn nicht erreichbar“ legt fest, welches Modell einspringt, solange der Mac nicht erreichbar ist. „Automatisch“ wählt eines, das auf deinem Gerät eingerichtet ist. Ergebnis und Tastatur nennen dann das Modell, das statt deines Mac transkribiert hat.",
           "„Zum Schreiben verwenden“ richtet den Mac als Schreibdienst ein. Jeder Workflow des Macs erscheint außerdem als Format am Ende deiner Formate.",
           "Dateien, die du aus einer anderen App an TypeWhisper teilst, werden immer auf dem Gerät transkribiert.",
         ],
@@ -1646,7 +1678,7 @@ const de: Record<IosDocSlug, IosDocPage> = {
           {
             title: "Dateitranskription öffnen",
             description:
-              "Gehe zu Einstellungen > Dateitranskription und tippe auf „Audio- oder Videodateien hinzufügen“. Die Aktion „Audiodatei transkribieren“ in Kurzbefehle funktioniert ebenfalls.",
+              "Tippe unten im Tab „Aufnehmen“ auf „Datei transkribieren“ oder gehe zu Einstellungen > Dateitranskription und tippe auf „Audio- oder Videodateien hinzufügen“. Die Aktion „Audiodatei transkribieren“ in Kurzbefehle funktioniert ebenfalls.",
           },
           {
             title: "Einstellungen wählen",
@@ -1698,7 +1730,7 @@ const de: Record<IosDocSlug, IosDocPage> = {
         ],
         image: {
           path: "/screenshots/ios/04-history.png",
-          alt: "TypeWhisper-Verlauf und Capture Inbox auf dem iPhone",
+          alt: "TypeWhisper-Verlauf mit Einträgen von iPhone, Mac, Apple Watch und Tastatur",
           layout: "phone",
         },
       },
@@ -1796,12 +1828,12 @@ const de: Record<IosDocSlug, IosDocPage> = {
       {
         title: "Capture Inbox abarbeiten",
         paragraphs: [
-          "Schnelldiktate, Apple-Watch-Aufnahmen, Kalenderentwürfe und fehlgeschlagene Aufnahmen mit Handlungsbedarf erscheinen in der Inbox. Ein Badge und optionale private Mitteilungen machen neue Ergebnisse sichtbar.",
+          "Schnelldiktate, Apple-Watch-Aufnahmen, Kalenderentwürfe, fehlgeschlagene Aufnahmen und Aufnahmen, die abbrachen, weil TypeWhisper beendet wurde, erscheinen in der Inbox. Ein Badge und optionale private Mitteilungen machen neue Ergebnisse sichtbar.",
           "Auf dem iPad trennt die Seitenleiste Inbox, gesamten Verlauf und Gerätequellen. Wähle einen Eintrag, um ihn zu prüfen oder eine fehlgeschlagene Verarbeitung zu korrigieren. Ein fertiges Schnelldiktat oder eine fertige Watch-Aufnahme verlässt die Inbox, sobald du den Eintrag geöffnet hast. Ein Kalenderentwurf bleibt, bis du den Termin hinzufügst oder den Entwurf verwirfst.",
         ],
         image: {
           path: "/screenshots/ios/ipad/03-inbox.png",
-          alt: "TypeWhisper Capture Inbox und Gerätefilter auf dem iPad",
+          alt: "Ein geöffneter Eintrag aus der Capture Inbox auf dem iPad",
           layout: "tablet",
         },
       },
@@ -1837,7 +1869,7 @@ const de: Record<IosDocSlug, IosDocPage> = {
         ],
         bullets: [
           "Mit Premium markierst du falsch erkannten Text in einem Transkript und wählst „Korrektur anlegen“.",
-          "Mit Premium nimmt „Getippte Wörter lernen“ unter Einstellungen > Tastatur ein unbekanntes Wort auf, sobald du es innerhalb eines Monats dreimal mit der TypeWhisper-Tastatur getippt hast. Wörter, die nach Tippfehlern aussehen, werden übersprungen.",
+          "Mit Premium nimmt „Getippte Wörter lernen“ unter Einstellungen > Tastatur > Tippen ein unbekanntes Wort auf, sobald du es innerhalb eines Monats dreimal mit der TypeWhisper-Tastatur getippt hast. Wörter, die nach Tippfehlern aussehen, werden übersprungen.",
           "„Namen aus Kontakten“ im Tab „Wörterbuch“ übernimmt Vornamen, Nachnamen, Spitznamen und Firmennamen deiner Kontakte in die Begriffe. Beim ersten Import fragt iOS nach dem Zugriff. TypeWhisper liest nur diese Namen, nie Telefonnummern oder E-Mail-Adressen. „Firmennamen einbeziehen“ und „Beim Start von TypeWhisper abgleichen“ sind dort Optionen, und „Importierte Namen entfernen“ löscht die importierten Namen wieder.",
           "In den Begriffen zeigen „Automatisch gelernt“ und „Aus Kontakten“, woher ein Begriff stammt. Die Spracherkennung nimmt nur eine begrenzte Zahl von Begriffen auf. Selbst hinzugefügte Begriffe kommen zuerst, dann automatisch gelernte, dann Namen aus Kontakten, jeweils die neuesten zuerst. Passen nicht alle Begriffe, sagt die Liste, wie viele genutzt werden.",
           "Steht eine E-Mail-Adresse in den Begriffen, schreibt TypeWhisper die gesprochene Adresse als Adresse. Mit anna@examplelabs.com in den Begriffen wird aus „Anna at Example Labs dot com“ anna@examplelabs.com. Du musst die ganze Adresse sprechen.",
@@ -1845,7 +1877,7 @@ const de: Record<IosDocSlug, IosDocPage> = {
         ],
         image: {
           path: "/screenshots/ios/06-dictionary.png",
-          alt: "TypeWhisper-Wörterbuch mit Begriffen und Korrekturen auf dem iPhone",
+          alt: "Begriffe im TypeWhisper-Wörterbuch mit Namen aus Kontakten auf dem iPhone",
           layout: "phone",
         },
       },
@@ -1876,7 +1908,7 @@ const de: Record<IosDocSlug, IosDocPage> = {
         bullets: [
           "Tippe in der TypeWhisper-Tastatur den Auslöser und ein Leerzeichen oder einen Zeilenumbruch, um den Textbaustein einzufügen. Löschst du direkt danach, kommt der Auslöser zurück.",
           "„Textbausteine“ unter „Werkzeuge“ in der Tastatur listet deine Textbausteine auf.",
-          "„Textbausteine beim Tippen ersetzen“ unter Einstellungen > Tastatur schaltet das Ersetzen beim Tippen ein oder aus.",
+          "„Textbausteine beim Tippen ersetzen“ unter Einstellungen > Tastatur > Tippen schaltet das Ersetzen beim Tippen ein oder aus.",
           "Ein Textbaustein mit dem Zwischenablage-Platzhalter, der per Sync auf dieses Gerät gekommen ist, fügt deine Zwischenablage erst ein, wenn du unter Einstellungen > Textbausteine bei ihm auf „Zwischenablage erlauben“ tippst. Bis dahin bleibt der Platzhalter als Text stehen.",
         ],
         code: [
@@ -2066,10 +2098,10 @@ const de: Record<IosDocSlug, IosDocPage> = {
         bullets: [
           "Eine Cloud-Sprach-Engine erhält Audio nur, wenn du diesen Anbieter einrichtest und auswählst.",
           "Ein Cloud-Schreibanbieter erhält den Text, der für die von dir gestartete Schreibaktion nötig ist.",
-          "„TypeWhisper auf dem Mac“ sendet Aufnahmen und Text verschlüsselt über das lokale Netzwerk an deinen gekoppelten Mac. Auf dem Mac ausgewählte Modelle können dort eingerichtete Cloud-Anbieter nutzen.",
+          "Mit einem gekoppelten Mac sendet TypeWhisper Aufnahmen und Text verschlüsselt über das lokale Netzwerk an deinen gekoppelten Mac. Auf dem Mac ausgewählte Modelle können dort eingerichtete Cloud-Anbieter nutzen.",
           "„Fragen zum Transkript“ sendet das Transkript und deine Fragen nur dann an deinen gewählten Schreibdienst, wenn du eine Frage abschickst.",
           "„Fragen zum Verlauf“ sendet für jede Frage deine Frage und die passenden Auszüge an deinen gewählten Schreibdienst, außer er läuft auf dem Gerät. Ein Cloud-Schreibdienst fragt vor der ersten Frage einmal nach. Audio, der übrige Verlauf, Wörterbuch, Statistiken und Gerätekennungen werden nicht gesendet.",
-          "Der Tastatur-Vollzugriff erlaubt Tastatur und TypeWhisper-App, kurzlebigen Aufnahmezustand und Ergebnis zu teilen. Meist nimmt die App das Mikrofon auf. Mit „In der Tastatur aufnehmen“ nimmt die Tastatur selbst auf und transkribiert mit der gewählten Spracherkennung. Ein Cloud-Dienst erhält das Audio also nur, wenn du ihn gewählt hast.",
+          "Der Tastatur-Vollzugriff erlaubt Tastatur und TypeWhisper-App, kurzlebigen Aufnahmezustand und Ergebnis zu teilen. Mit „In der Tastatur aufnehmen“, das standardmäßig eingeschaltet ist, nimmt die Tastatur selbst auf und transkribiert mit der gewählten Spracherkennung. Sonst nimmt die App auf. Ein Cloud-Dienst erhält das Audio nur, wenn du ihn gewählt hast.",
           "„Mit iCloud-Schlüsselbund synchronisieren“ unter Einstellungen > Allgemein ist standardmäßig ausgeschaltet. Ist es eingeschaltet, werden die API-Schlüssel der integrierten Anbieter über den iCloud-Schlüsselbund synchronisiert. Er ist Ende-zu-Ende-verschlüsselt, daher können nur Geräte, die bei deinem Apple Account angemeldet sind, die Schlüssel lesen. Schlüssel für selbst hinzugefügte Server bleiben auf diesem Gerät. Mit „Nur lokal“ oder auf einem Gerät, das eine Organisation verwaltet, bleiben API-Schlüssel auf diesem Gerät.",
           "Premium-Berechtigungsanfragen enthalten Account-, Geräte- und Kaufstatus, nicht Wörterbuch- oder Textbaustein-Inhalte.",
         ],
@@ -2081,10 +2113,10 @@ const de: Record<IosDocSlug, IosDocPage> = {
           "Prüfbare E-Mail-Entwürfe mit Betreff und Text erstellen und Kalendertermine, die du vor dem Sichern prüfst.",
           "„Fragen zum Transkript“ beantwortet Fragen zu einer Aufnahme über deinen gewählten Schreibdienst.",
           "„Fragen zum Verlauf“ beantwortet Fragen zu all deinen Aufnahmen mit ihren Quellen, auch über Siri, und speichert die Gespräche.",
-          "„In der Tastatur aufnehmen“ lässt die Tastatur selbst aufnehmen und transkribieren, und du bleibst in deiner App. „Beim Sprechen schreiben“ zeigt deine Wörter schon während des Diktats im Textfeld.",
+          "„Beim Sprechen schreiben“ zeigt deine Wörter beim Diktieren mit der Tastatur schon im Textfeld. Die schnellere Metal-Engine führt Transcribe 2 Nano in der Tastatur aus. Direkt in der Tastatur zu diktieren ist kostenlos.",
           "„Deinen Mac nutzen“ transkribiert und schreibt mit den Modellen und Workflows deines gekoppelten Macs. Dafür brauchst du TypeWhisper für Mac ab Version 1.8 im selben lokalen Netzwerk und Zugang zu den Premium-Funktionen auf beiden Geräten.",
           "Sprecher auf dem Gerät unterscheiden, benennen und auf Wunsch lokale Sprecherprofile sichern.",
-          "„Live lokal“ nutzen und den Live-Text kopieren, während die Aufnahme weiterläuft.",
+          "Deine Wörter im Tab „Aufnehmen“ schon während der Aufnahme mit Parakeet, Transcribe 2, WhisperKit oder „Live lokal“ sehen und das Live-Transkript jederzeit kopieren.",
           "Wörterbuchkorrekturen aus markiertem Transkripttext anlegen und die Tastatur getippte Wörter lernen lassen.",
           "Wörterbuch und Textbausteine zwischen deinen iPhone- und iPad-Installationen synchronisieren.",
           "Optional Text und Metadaten aus Verlauf und Inbox synchronisieren, zusammen mit deinen Gesprächen aus „Fragen zum Verlauf“. Audio-Sync gilt nur für neue Einträge nach der Aktivierung.",
@@ -2116,7 +2148,12 @@ const de: Record<IosDocSlug, IosDocPage> = {
           {
             title: "Geräte prüfen und synchronisieren",
             description:
-              "„Geräte“ listet die Geräte auf, die synchronisiert haben. „Jetzt synchronisieren“ startet sofort einen Sync.",
+              "„Geräte“ listet die Geräte auf, die synchronisiert haben. „Jetzt synchronisieren“ startet sofort einen Sync. Dauert ein Sync länger, zeigt eine Leiste den Fortschritt.",
+          },
+          {
+            title: "Anderen Apple Account bestätigen",
+            description:
+              "Ist auf diesem Gerät ein anderer Apple Account angemeldet als vorher, fragt TypeWhisper „Mit diesem Account synchronisieren?“, bevor es etwas hochlädt. „Synchronisieren“ führt deine Einträge mit denen in dieser iCloud zusammen. „Ausschalten“ beendet den Sync auf diesem Gerät.",
           },
           {
             title: "Größere Löschungen prüfen",
@@ -2126,7 +2163,7 @@ const de: Record<IosDocSlug, IosDocPage> = {
           {
             title: "Sync-Ordner trennen oder löschen",
             description:
-              "„Ordner trennen“ hebt die Ordnerauswahl auf. „Privaten Synchronisierungsordner löschen“ löscht die Sync-Daten von TypeWhisper, auch synchronisierte Gespräche aus „Fragen zum Verlauf“, aus dem gewählten Cloud-Speicher. Lokale Wörterbucheinträge, Textbausteine und Gespräche bleiben auf dem aktuellen Gerät.",
+              "„Ordner trennen“ hebt die Ordnerauswahl auf. „Privaten Synchronisierungsordner löschen“ löscht die Sync-Daten von TypeWhisper, auch synchronisierte Gespräche aus „Fragen zum Verlauf“, aus dem gewählten Cloud-Speicher und schaltet den Sync auf diesem Gerät aus. Lokale Wörterbucheinträge, Textbausteine und Gespräche bleiben auf dem aktuellen Gerät. Schalte den Sync wieder ein, um sie erneut hochzuladen.",
           },
         ],
       },
@@ -2186,7 +2223,7 @@ const de: Record<IosDocSlug, IosDocPage> = {
         bullets: [
           "Füge TypeWhisper unter Einstellungen > Allgemein > Tastatur > Tastaturen > Tastatur hinzufügen hinzu oder tippe in TypeWhisper unter Einstellungen > Tastatur auf „Einstellungen öffnen“.",
           "Aktiviere „Vollen Zugriff erlauben“ für Diktat und gemeinsamen Rückgabeweg.",
-          "Einstellungen > Tastatur in TypeWhisper zeigt, was fehlt. „Tastatur ist deaktiviert“ heißt, dass TypeWhisper in den iOS-Einstellungen unter „Tastaturen“ nicht eingeschaltet ist, „Vollzugriff ist deaktiviert“, dass „Vollen Zugriff erlauben“ noch fehlt. Steht dort „Warte auf die Tastatur“, öffne die TypeWhisper-Tastatur einmal, zum Beispiel im Feld „Tastatur hier ausprobieren“.",
+          "Einstellungen > Tastatur in TypeWhisper zeigt, was fehlt, und „Tastatur einrichten“ führt dich durch die Schritte. „Tastatur ist deaktiviert“ heißt, dass TypeWhisper in den iOS-Einstellungen unter „Tastaturen“ nicht eingeschaltet ist, „Vollzugriff ist deaktiviert“, dass „Vollen Zugriff erlauben“ noch fehlt. Steht dort „Warte auf die Tastatur“, öffne die TypeWhisper-Tastatur einmal, zum Beispiel im Feld „Tastatur hier ausprobieren“.",
           "Öffne die Haupt-App einmal, erteile Mikrofon- und Sprachberechtigung und teste dort eine Aufnahme.",
           "Teste in einem normalen Textfeld. iOS erlaubt Drittanbieter-Tastaturen in manchen sicheren Feldern nicht.",
           "Öffnet sich TypeWhisper für ein Diktat, kehre über den Hinweis „Nach oben, dann nach links wischen“ oder den Link zur vorherigen App zurück und lasse die TypeWhisper-Tastatur bis zur Einfügung gewählt.",
@@ -2194,11 +2231,11 @@ const de: Record<IosDocSlug, IosDocPage> = {
         ],
       },
       {
-        title: "Mit Premium öffnet die Tastatur trotzdem TypeWhisper",
+        title: "Die Tastatur öffnet trotzdem TypeWhisper",
         bullets: [
-          "„In der Tastatur aufnehmen“ braucht Premium. Prüfe, ob es unter Einstellungen > Tastatur > Tastatur-Diktat eingeschaltet ist.",
-          "Es funktioniert mit Apple Speech, „Schnell und lokal“, „Schnell und lokal Ultra“, Fluid Speech Pro, „Live lokal“, Cohere Transcribe 2 Nano und Cloud-Diensten mit gespeichertem API-Schlüssel. WhisperKit, die anderen Modelle aus „Cohere Transcribe (Lokal)“ und „TypeWhisper auf dem Mac“ öffnen die App. Ein Format mit eigener Spracherkennung unter „Erweitert“ nutzt diese, außer du hast mit der Taste „Spracherkennung“ in der Tastatur eine andere gewählt.",
-          "„Live lokal“ öffnet die App, bis sein Modell für die Diktiersprache für die Tastatur vorbereitet ist. Transcribe 2 Nano braucht seine Kopie für die Tastatur. Du findest sie unter Einstellungen > Spracherkennung > Cohere Transcribe (Lokal) im Abschnitt „Nano in der Tastatur“.",
+          "Prüfe, ob „In der Tastatur aufnehmen“ unter Einstellungen > Tastatur > Tastatur-Diktat eingeschaltet ist. Premium brauchst du dafür nicht.",
+          "Es funktioniert mit Apple Speech, „Schnell und lokal“, „Schnell und lokal Ultra“, Fluid Speech Pro, Cohere Transcribe 2 Nano und Cloud-Diensten mit gespeichertem API-Schlüssel, mit Premium auch mit „Live lokal“. WhisperKit, die anderen Modelle von Cohere Transcribe und dein Mac öffnen die App. Ein Format mit eigener Spracherkennung unter „Erweitert“ nutzt diese.",
+          "„Live lokal“ öffnet die App, bis sein Modell für die Diktiersprache für die Tastatur vorbereitet ist. Transcribe 2 Nano braucht seine Kopie für die Tastatur. Du findest sie in den Einstellungen der Cohere-Transcribe-Modelle unter Einstellungen > Spracherkennung im Abschnitt „Nano in der Tastatur“.",
           "Ist TypeWhisper von einem früheren Diktat noch bereit, nimmt die App ohne App-Wechsel auf.",
           "Kann die Tastatur die Aufnahme nicht starten, öffnet sich TypeWhisper und nimmt stattdessen auf. Prüfe, ob TypeWhisper unter iOS-Einstellungen > Datenschutz & Sicherheit > Mikrofon Zugriff hat und „Vollen Zugriff erlauben“ eingeschaltet ist.",
         ],
@@ -2239,9 +2276,10 @@ const de: Record<IosDocSlug, IosDocPage> = {
           "Fehlen Cloud-Dienste oder lassen sie sich nicht auswählen, prüfe, ob „Nur lokal“ unter Einstellungen > Allgemein > Datenschutz eingeschaltet ist. Auch eine Organisation, die dein Gerät verwaltet, und der App Store für das chinesische Festland schalten sie aus, und TypeWhisper sagt das dann.",
           "Meldet TypeWhisper, dass der API-Schlüssel nicht gesendet wurde, verwendet der von dir hinzugefügte Server HTTP. Schalte in den Einstellungen dieses Servers „API-Schlüssel unverschlüsselt senden“ ein oder verwende eine HTTPS-Adresse.",
           "Wechsle auf eine lokale Engine, um Anbieterprobleme von Mikrofon- oder Modellproblemen zu trennen.",
-          "Für „TypeWhisper auf dem Mac“ brauchen beide Geräte dasselbe lokale Netzwerk, TypeWhisper für Mac ab Version 1.8 und Zugang zu den Premium-Funktionen. Der Mac muss gekoppelte Geräte erlauben.",
+          "Um deinen Mac zu nutzen, brauchen beide Geräte dasselbe lokale Netzwerk, TypeWhisper für Mac ab Version 1.8 und Zugang zu den Premium-Funktionen. Der Mac muss gekoppelte Geräte erlauben.",
           "„QR-Code scannen“ braucht TypeWhisper für Mac ab Version 1.9 und den Kamerazugriff für TypeWhisper. Fehlt eines davon, wähle den Mac unter „Macs in diesem Netzwerk“. Hast du dieses iPhone auf dem Mac entfernt, tippe auf „Diesen Mac vergessen“ und kopple erneut.",
           "Prüfe für Premium-Sync den Premium-Zugang, den gewählten Modus und den Zugriff auf den Cloud-Ordner. Die Anmeldung mit Apple ist für den Sync nicht nötig.",
+          "Fehlen auf einem anderen Gerät ältere Einträge, nachdem du früher den Sync-Ordner gewechselt hast, öffne TypeWhisper ab Version 1.4 auf dem Gerät, das sie noch hat. Es prüft das nach dem Update einmal und sendet, was fehlt.",
           "Nutze „Jetzt synchronisieren“ nach dem erneuten Verbinden. Wähle einen Ordner neu, wenn iOS den Zugriff nicht mehr bereitstellt.",
           "Ein Ordner aus Nextcloud oder einer ähnlichen Speicher-App, die andere Apps ihre Ordner nicht öffnen lässt, kann nicht als Sync-Ordner dienen. TypeWhisper sagt das neben der Ordnerzeile. Wähle einen Ordner in iCloud Drive, auf diesem Gerät oder in einer anderen Speicher-App, die Ordnerzugriff unterstützt.",
           "Zeigt Einstellungen > Premium „Löschungen prüfen“, hat ein anderes Gerät mehr Einträge gelöscht als üblich. Auf diesem Gerät wird nichts gelöscht, bis du „Auf diesem Gerät löschen“ oder „Alles behalten“ wählst.",

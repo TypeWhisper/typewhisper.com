@@ -52,11 +52,11 @@ export const tutorials: Tutorial[] = [
       en: {
         title: "Record in the Keyboard: dictate without leaving your app",
         description:
-          "With TypeWhisper Premium on iPhone, the keyboard records and transcribes by itself. See a dictation that stays in the chat, where the setting is, and which speech recognition it works with.",
+          "The TypeWhisper keyboard on iPhone records and transcribes by itself. See a dictation that stays in the chat, where the setting is, and which speech recognition it works with.",
         caption:
           "Record in the Keyboard in Messages: the app switch as it was, two dictations that stay in the chat, the setting under Settings > Keyboard, and the dictations in History.",
         steps: [
-          "Record in the Keyboard is part of TypeWhisper Premium and on by default with Premium. All it needs is the TypeWhisper keyboard with Full Access.",
+          "Record in the Keyboard is free since version 1.4 and on by default. All it needs is the TypeWhisper keyboard with Full Access.",
           "In a text field, for example in Messages, switch to the TypeWhisper keyboard and tap the microphone. When TypeWhisper is not running, the keyboard records by itself and you stay in your app.",
           "Talk, then tap the microphone again. The keyboard transcribes the dictation and inserts the text at the cursor.",
           "Dictate again to continue. The next sentence starts with a space, and you can say emoji by name, for example thumbs up emoji.",
@@ -64,11 +64,11 @@ export const tutorials: Tutorial[] = [
         ],
         notes: [
           "To turn it off, open Settings > Keyboard in TypeWhisper and switch off Record in the Keyboard under Keyboard Dictation. Every dictation then goes through the app again.",
-          "It works with Apple Speech, Fast Local, Fast Local Ultra, Fluid Speech Pro and cloud services with your own API key, since 1.3.1 also with Live Local and since 1.3.2 with Cohere Transcribe 2 Nano. Other speech models still open TypeWhisper.",
+          "It works with Apple Speech, Fast Local, Fast Local Ultra, Fluid Speech Pro, Cohere Transcribe 2 Nano and cloud services with your own API key, and with Premium also with Live Local. Other speech models still open TypeWhisper.",
           "On iPad and on iPhones with 4 GB of memory, the keyboard uses Apple Speech instead of the local models.",
           "Music and other audio pause while you dictate.",
           "The keyboard needs Full Access, as keyboard dictation did before.",
-          "Without Premium, the first dictation still opens TypeWhisper, and you return to your text field as before.",
+          "The video was recorded with version 1.3.0, when Record in the Keyboard was still part of Premium. Premium now adds Type as You Speak, which shows your words while you speak.",
           "The first dictation after installing or updating prepares the speech model once, which can take up to about 15 seconds.",
           "The video was recorded in the iOS Simulator, where recognition takes about a second. The video shortens that wait. On an iPhone 17, Fast Local recognizes a short dictation in about 0.3 seconds.",
         ],
@@ -77,11 +77,11 @@ export const tutorials: Tutorial[] = [
       de: {
         title: "In der Tastatur aufnehmen: diktieren, ohne die App zu wechseln",
         description:
-          "Mit TypeWhisper Premium nimmt die Tastatur auf dem iPhone selbst auf und transkribiert. Das Video zeigt ein Diktat, bei dem du im Chat bleibst, wo die Einstellung liegt und mit welcher Spracherkennung es funktioniert.",
+          "Die TypeWhisper-Tastatur nimmt auf dem iPhone selbst auf und transkribiert. Das Video zeigt ein Diktat, bei dem du im Chat bleibst, wo die Einstellung liegt und mit welcher Spracherkennung es funktioniert.",
         caption:
           "„In der Tastatur aufnehmen“ in Nachrichten: der bisherige App-Wechsel, zwei Diktate, bei denen du im Chat bleibst, die Einstellung unter Einstellungen > Tastatur und die Diktate im Verlauf.",
         steps: [
-          "„In der Tastatur aufnehmen“ gehört zu TypeWhisper Premium und ist mit Premium standardmäßig eingeschaltet. Du brauchst dafür nur die TypeWhisper-Tastatur mit vollem Zugriff.",
+          "„In der Tastatur aufnehmen“ ist seit Version 1.4 kostenlos und standardmäßig eingeschaltet. Du brauchst dafür nur die TypeWhisper-Tastatur mit vollem Zugriff.",
           "Wechsle in einem Textfeld, etwa in Nachrichten, zur TypeWhisper-Tastatur und tippe aufs Mikrofon. Läuft TypeWhisper nicht, nimmt die Tastatur selbst auf, und du bleibst in deiner App.",
           "Sprich und tippe noch mal aufs Mikrofon. Die Tastatur transkribiert das Diktat und fügt den Text am Cursor ein.",
           "Diktiere einfach weiter. Der nächste Satz beginnt mit einem Leerzeichen, und Emojis klappen per Namen, etwa mit „Daumen hoch Emoji“.",
@@ -89,11 +89,11 @@ export const tutorials: Tutorial[] = [
         ],
         notes: [
           "Zum Ausschalten öffnest du in TypeWhisper Einstellungen > Tastatur und schaltest unter Tastatur-Diktat „In der Tastatur aufnehmen“ aus. Dann läuft jedes Diktat wieder über die App.",
-          "Es funktioniert mit Apple Speech, „Schnell und lokal“, „Schnell und lokal Ultra“, Fluid Speech Pro und Cloud-Diensten mit deinem eigenen API-Schlüssel, seit 1.3.1 auch mit „Live lokal“ und seit 1.3.2 mit Cohere Transcribe 2 Nano. Andere Sprachmodelle öffnen weiterhin TypeWhisper.",
+          "Es funktioniert mit Apple Speech, „Schnell und lokal“, „Schnell und lokal Ultra“, Fluid Speech Pro, Cohere Transcribe 2 Nano und Cloud-Diensten mit deinem eigenen API-Schlüssel, mit Premium auch mit „Live lokal“. Andere Sprachmodelle öffnen weiterhin TypeWhisper.",
           "Auf dem iPad und auf iPhones mit 4 GB Arbeitsspeicher nutzt die Tastatur Apple Speech statt der lokalen Modelle.",
           "Musik und andere Wiedergaben pausieren, solange du diktierst.",
           "Die Tastatur braucht vollen Zugriff, wie das Tastatur-Diktat bisher auch.",
-          "Ohne Premium öffnet das erste Diktat weiterhin TypeWhisper, und du wechselst wie bisher zurück in dein Textfeld.",
+          "Das Video zeigt Version 1.3.0, als „In der Tastatur aufnehmen“ noch zu Premium gehörte. Premium ergänzt heute „Beim Sprechen schreiben“, das deine Wörter schon beim Sprechen zeigt.",
           "Das erste Diktat nach der Installation oder einem Update bereitet das Sprachmodell einmal vor. Das kann bis zu etwa 15 Sekunden dauern.",
           "Das Video ist im iOS-Simulator aufgenommen, dort dauert die Erkennung etwa eine Sekunde. Das Video kürzt diese Wartezeit. Auf einem iPhone 17 erkennt „Schnell und lokal“ ein kurzes Diktat in etwa 0,3 Sekunden.",
         ],
@@ -118,7 +118,7 @@ export const tutorials: Tutorial[] = [
         caption:
           "The TypeWhisper keyboard in Messages: setup with Full Access, the first dictation through the app, the next ones right in the keyboard, and Tools Only next to a hardware keyboard on iPad.",
         steps: [
-          "In TypeWhisper, open Settings > Keyboard and tap Keyboard Enabled. In iOS Settings, open Keyboards, then turn on TypeWhisper and Allow Full Access.",
+          "In TypeWhisper, open Settings > Keyboard, tap Set Up Keyboard, and then Open Settings. In iOS Settings, open Keyboards, then turn on TypeWhisper and Allow Full Access.",
           "In a text field, for example in Messages, switch to TypeWhisper with the globe key.",
           "Tap the microphone. TypeWhisper opens and starts the recording. To get back, tap the previous app's name at the top left, here Messages, or swipe as the hint in TypeWhisper shows. Talk once the keyboard says Listening.",
           "Tap the microphone again. Your words are inserted at the cursor.",
@@ -126,7 +126,7 @@ export const tutorials: Tutorial[] = [
         ],
         notes: [
           "Dictation needs Full Access: it's how the keyboard and the TypeWhisper app talk to each other. Normal typing works without it. iOS shows the same warning for every keyboard that asks for Full Access.",
-          "In this video, recorded with version 1.2.4, the app records for the keyboard. That's why it opens on the first dictation. Since 1.3, this applies without Premium or with Record in the Keyboard turned off. With Premium, the keyboard records by itself.",
+          "In this video, recorded with version 1.2.4, the app records for the keyboard. That's why it opens on the first dictation. Since 1.4, the keyboard records by itself, also without Premium. The app opens only if Record in the Keyboard is off, your speech recognition does not run in the keyboard, or the keyboard cannot start the recording.",
           "Set the Ready Time under Settings > Keyboard > Keyboard Dictation (5 minutes to 12 hours, or Until Turned Off), or turn Keep Ready for Next Dictation off. While TypeWhisper is ready, iOS shows the microphone indicator. Since 1.3, TypeWhisper mutes the microphone between keyboard dictations. Music and videos keep their normal volume while the keyboard stays ready.",
           "The first time, preparing a local speech model can take a few minutes. Keep TypeWhisper open until it's done.",
           "On iPad, the key at the bottom right of the keyboard hides it.",
@@ -142,7 +142,7 @@ export const tutorials: Tutorial[] = [
         caption:
           "Die TypeWhisper-Tastatur in Nachrichten: Einrichtung mit vollem Zugriff, das erste Diktat über die App, die nächsten direkt in der Tastatur und „Nur Werkzeuge“ neben einer Hardware-Tastatur am iPad.",
         steps: [
-          "Öffne in TypeWhisper Einstellungen > Tastatur und tippe auf „Tastatur aktiviert“. Öffne in den iOS-Einstellungen „Tastaturen“ und schalte TypeWhisper und „Vollen Zugriff erlauben“ ein.",
+          "Öffne in TypeWhisper Einstellungen > Tastatur, tippe auf „Tastatur einrichten“ und dann auf „Einstellungen öffnen“. Öffne in den iOS-Einstellungen „Tastaturen“ und schalte TypeWhisper und „Vollen Zugriff erlauben“ ein.",
           "Wechsle in einem Textfeld, etwa in Nachrichten, mit der Globustaste zu TypeWhisper.",
           "Tippe aufs Mikrofon. TypeWhisper öffnet sich und startet die Aufnahme. Um zurückzukommen, tippe oben links auf den Namen der vorherigen App, hier „Nachrichten“, oder wische wie im Hinweis von TypeWhisper. Sprich, sobald die Tastatur „Hört zu …“ zeigt.",
           "Tippe noch mal aufs Mikrofon. Deine Worte werden am Cursor eingefügt.",
@@ -150,7 +150,7 @@ export const tutorials: Tutorial[] = [
         ],
         notes: [
           "Fürs Diktat braucht die Tastatur vollen Zugriff: So reden Tastatur und TypeWhisper-App miteinander. Normales Tippen geht auch ohne. Die Warnung dazu zeigt iOS bei jeder Tastatur, die vollen Zugriff möchte.",
-          "In diesem Video, aufgenommen mit Version 1.2.4, nimmt die App für die Tastatur auf. Darum öffnet sie sich beim ersten Diktat. Seit 1.3 gilt das ohne Premium oder wenn „In der Tastatur aufnehmen“ ausgeschaltet ist. Mit Premium nimmt die Tastatur selbst auf.",
+          "In diesem Video, aufgenommen mit Version 1.2.4, nimmt die App für die Tastatur auf. Darum öffnet sie sich beim ersten Diktat. Seit 1.4 nimmt die Tastatur selbst auf, auch ohne Premium. Die App öffnet sich nur, wenn „In der Tastatur aufnehmen“ ausgeschaltet ist, deine Spracherkennung nicht in der Tastatur läuft oder die Tastatur die Aufnahme nicht starten kann.",
           "Die Bereitschaftsdauer stellst du unter Einstellungen > Tastatur > Tastatur-Diktat ein (5 Minuten bis 12 Stunden oder „Bis zum Ausschalten“), oder du schaltest „Für nächstes Diktat bereit halten“ aus. Solange TypeWhisper bereit ist, zeigt iOS die Mikrofonanzeige. Seit 1.3 schaltet TypeWhisper das Mikrofon zwischen zwei Tastatur-Diktaten stumm. Musik und Videos behalten ihre normale Lautstärke, solange die Tastatur bereit ist.",
           "Beim ersten Mal kann es einige Minuten dauern, bis ein lokales Sprachmodell vorbereitet ist. Lass TypeWhisper so lange geöffnet.",
           "Auf dem iPad blendet die Taste unten rechts die Tastatur aus.",

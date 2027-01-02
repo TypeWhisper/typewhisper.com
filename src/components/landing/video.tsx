@@ -31,7 +31,7 @@ export function Video({ locale = "en" }: { locale?: Locale }) {
   if (iosPreview) {
     source =
       locale === "de" ? "/ios-app-preview-de.mp4" : "/ios-app-preview-en.mp4";
-    poster = screenshotPath(locale, "/screenshots/ios/01-recording.webp");
+    poster = screenshotPath(locale, "/screenshots/ios/03-keyboard.webp");
     titleKey = "howItWorks.ios.title";
     captionKey = "howItWorks.ios.caption";
   }

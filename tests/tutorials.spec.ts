@@ -204,15 +204,15 @@ test.describe("Tutorials", () => {
       await expect(card).toContainText(locale === "de" ? "3:24" : "3:03");
     });
 
-    test(`${locale} iOS docs show the Record in the Keyboard video in its Premium section`, async ({
+    test(`${locale} iOS docs show the Record in the Keyboard video in its section`, async ({
       page,
     }) => {
       await page.goto(`/${locale}/docs/ios/dictation-and-keyboard/`);
       const section = page.locator("#section-4");
       await expect(section.getByRole("heading").first()).toContainText(
         locale === "de"
-          ? "Mit Premium in der Tastatur aufnehmen"
-          : "Record in the keyboard with Premium",
+          ? "In der Tastatur aufnehmen"
+          : "Record in the keyboard",
       );
       await expect(section.getByTestId("studio-video")).toHaveCount(1);
       await expect(section.getByTestId("studio-video").locator("source")).toHaveAttribute(
@@ -228,8 +228,8 @@ test.describe("Tutorials", () => {
       ).toHaveCount(5);
       await expect(page.getByTestId("tutorial-steps")).toContainText(
         locale === "de"
-          ? "mit Premium standardmäßig eingeschaltet"
-          : "on by default with Premium",
+          ? "seit Version 1.4 kostenlos und standardmäßig eingeschaltet"
+          : "free since version 1.4 and on by default",
       );
       await expect(
         page.locator(`a[href="/${locale}/docs/ios/dictation-and-keyboard/#section-4"]`),
