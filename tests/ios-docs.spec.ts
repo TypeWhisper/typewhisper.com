@@ -89,7 +89,7 @@ test.describe("detailed iOS documentation", () => {
     ).toBeVisible();
     await expect(
       page.getByText(
-        /Without Record in the Keyboard, the TypeWhisper app records and transcribes/,
+        /A dictation goes through the TypeWhisper app when Record in the Keyboard is off/,
       ),
     ).toBeVisible();
     await expect(page.getByText(/previous-app link/).first()).toBeVisible();
@@ -107,27 +107,27 @@ test.describe("detailed iOS documentation", () => {
           level: 2,
           name:
             locale === "de"
-              ? "Mit Premium in der Tastatur aufnehmen"
-              : "Record in the keyboard with Premium",
+              ? "In der Tastatur aufnehmen"
+              : "Record in the keyboard",
         }),
       ).toBeVisible();
       await expect(
         section.getByText(
           locale === "de"
-            ? /„In der Tastatur aufnehmen“ unter Einstellungen > Tastatur > Tastatur-Diktat ist mit Premium standardmäßig eingeschaltet/
-            : /Record in the Keyboard under Settings > Keyboard > Keyboard Dictation is on by default with Premium/,
+            ? /„In der Tastatur aufnehmen“ unter Einstellungen > Tastatur > Tastatur-Diktat ist kostenlos und standardmäßig eingeschaltet/
+            : /Record in the Keyboard under Settings > Keyboard > Keyboard Dictation is free and on by default/,
         ),
       ).toBeVisible();
       await expect(section.getByText(/Fluid Speech Pro/)).toBeVisible();
       await expect(
         section.getByText(
           locale === "de"
-            ? /Ohne App-Wechsel diktieren/
-            : /Dictate Without Switching Apps/,
+            ? /Direkt in der Tastatur zu diktieren ist kostenlos/
+            : /Dictating right in the keyboard is free/,
         ),
       ).toBeVisible();
 
-      // The app switch stays documented for dictations without Premium.
+      // The app switch stays documented for dictations that go through the app.
       await expect(
         page
           .locator("#section-3")
@@ -209,6 +209,35 @@ test.describe("detailed iOS documentation", () => {
   }
 
   for (const locale of ["en", "de"] as const) {
+    test(`${locale} overview says that 1.4 dictates in the keyboard without Premium`, async ({
+      page,
+    }) => {
+      await page.goto(`/${locale}/docs/ios/`);
+
+      await expect(page.locator("#new-in-1-4")).toContainText(
+        locale === "de" ? "Neu in 1.4" : "What's new in 1.4",
+      );
+      const entry = page.locator("#release-status li").first();
+      await expect(entry).toContainText(
+        locale === "de" ? "jetzt auch ohne Premium" : "now also without Premium",
+      );
+      await expect(entry.getByRole("link")).toHaveAttribute(
+        "href",
+        `/${locale}/docs/ios/dictation-and-keyboard/#section-4`,
+      );
+
+      await page.goto(`/${locale}/release-status/`);
+      await expect(
+        page.getByText(
+          locale === "de"
+            ? /Mit Version 1\.4 diktierst du auch ohne Premium/
+            : /With version 1\.4, you dictate right in the keyboard without Premium/,
+        ),
+      ).toBeVisible();
+    });
+  }
+
+  for (const locale of ["en", "de"] as const) {
     test(`${locale} overview links the 1.3 additions to their guides`, async ({
       page,
     }) => {
@@ -226,8 +255,8 @@ test.describe("detailed iOS documentation", () => {
         [
           "dictation-and-keyboard/#section-4",
           locale === "de"
-            ? "Mit Premium in der Tastatur aufnehmen"
-            : "Record in the keyboard with Premium",
+            ? "In der Tastatur aufnehmen"
+            : "Record in the keyboard",
         ],
         [
           "files-history-and-inbox/#section-5",

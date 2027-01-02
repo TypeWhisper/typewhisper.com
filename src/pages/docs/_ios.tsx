@@ -22,26 +22,26 @@ const phoneScreenshots = [
   {
     filename: "03-keyboard.png",
     alt: {
-      en: "TypeWhisper voice keyboard in an iPhone text field",
-      de: "TypeWhisper-Diktier-Tastatur in einem iPhone-Textfeld",
+      en: "Dictating with the TypeWhisper keyboard in an iPhone text field",
+      de: "Diktat mit der TypeWhisper-Tastatur in einem iPhone-Textfeld",
     },
     caption: {
-      en: "TypeWhisper voice keyboard before version 1.3.2. Since 1.3.2, the microphone is at the top right.",
-      de: "TypeWhisper-Diktier-Tastatur vor Version 1.3.2. Seit 1.3.2 sitzt das Mikrofon oben rechts.",
+      en: "The keyboard during a dictation with Type as You Speak, which is part of Premium. Without Premium, the text appears when you stop.",
+      de: "Die Tastatur während eines Diktats mit „Beim Sprechen schreiben“, das zu Premium gehört. Ohne Premium erscheint der Text, wenn du stoppst.",
     },
   },
   {
     filename: "04-history.png",
     alt: {
-      en: "TypeWhisper History and Capture Inbox on iPhone",
-      de: "TypeWhisper-Verlauf und Capture Inbox auf dem iPhone",
+      en: "TypeWhisper History on iPhone",
+      de: "TypeWhisper-Verlauf auf dem iPhone",
     },
   },
   {
     filename: "05-profiles.png",
     alt: {
-      en: "Choosing a format for a result on iPhone",
-      de: "Formatauswahl für ein Ergebnis auf dem iPhone",
+      en: "The formats under Smart Formatting on iPhone",
+      de: "Die Formate unter „Intelligente Formatierung“ auf dem iPhone",
     },
   },
 ] as const;
@@ -70,13 +70,97 @@ const watchScreenshots = [
   },
 ] as const;
 
+// What the App Store release notes of 1.4 name, with the guide that explains it.
+const newIn14 = [
+  {
+    en: "The keyboard records your dictation by itself, now also without Premium. TypeWhisper stays closed, and Transcribe 2 Nano gets its own copy for the keyboard automatically",
+    de: "Die Tastatur nimmt dein Diktat selbst auf, jetzt auch ohne Premium. TypeWhisper bleibt geschlossen, und Transcribe 2 Nano bekommt automatisch eine eigene Kopie für die Tastatur",
+    path: "/docs/ios/dictation-and-keyboard#section-4",
+  },
+  {
+    en: "Type as You Speak has a new view: the waveform shows every syllable, and a tap on it stops. Delete takes back marks, line breaks, and emoji without ending the dictation (Premium)",
+    de: "„Beim Sprechen schreiben“ hat eine neue Ansicht: Die Wellenform zeigt jede Silbe, ein Tipp darauf stoppt. Die Löschtaste nimmt Satzzeichen, Zeilenumbrüche und Emoji zurück, ohne das Diktat zu beenden (Premium)",
+    path: "/docs/ios/dictation-and-keyboard#section-4",
+  },
+  {
+    en: "The faster Metal engine for Transcribe 2 Nano in the keyboard (Premium)",
+    de: "Die schnellere Metal-Engine für Transcribe 2 Nano in der Tastatur (Premium)",
+    path: "/docs/ios/dictation-and-keyboard#section-4",
+  },
+  {
+    en: "Hold a format in the keyboard and choose Always Use to apply it to every dictation",
+    de: "Halte ein Format in der Tastatur gedrückt und wähle „Immer verwenden“, damit es für jedes Diktat gilt",
+    path: "/docs/ios/dictation-and-keyboard#section-6",
+  },
+  {
+    en: "Search for emoji, slide up or down on the space bar to move the cursor by lines, and double-tap a misspelled word for corrections",
+    de: "Emoji suchen, auf der Leertaste nach oben oder unten wischen, um den Cursor zeilenweise zu bewegen, und doppelt auf ein falsch geschriebenes Wort tippen, um Korrekturen zu sehen",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
+  },
+  {
+    en: "Bottom Row under Settings > Keyboard > Appearance moves the lowest keys on iPhone closer to the edge",
+    de: "„Untere Reihe“ unter Einstellungen > Tastatur > Darstellung rückt die untersten Tasten auf dem iPhone näher an den Rand",
+    path: "/docs/ios/dictation-and-keyboard#section-8",
+  },
+  {
+    en: "A new Record page with labeled buttons. Format, speech recognition, and your latest recording are below them",
+    de: "Eine neue Aufnahme-Seite mit beschrifteten Tasten. Darunter stehen Format, Spracherkennung und deine letzte Aufnahme",
+    path: "/docs/ios/dictation-and-keyboard#section-1",
+  },
+  {
+    en: "Recordings in the app are saved while they run. If the app ends or storage runs out, what was saved is kept",
+    de: "Aufnahmen in der App werden gesichert, während sie laufen. Wird die App beendet oder ist der Speicher voll, bleibt das Gesicherte erhalten",
+    path: "/docs/ios/dictation-and-keyboard#section-1",
+  },
+  {
+    en: "Long recordings without a fixed time limit for models on your device, hints about storage and battery, and a notice when a call interrupts",
+    de: "Lange Aufnahmen ohne feste Zeitgrenze für Modelle auf deinem Gerät, Hinweise zu Speicher und Akku und eine Anzeige, wenn ein Anruf unterbricht",
+    path: "/docs/ios/dictation-and-keyboard#section-1",
+  },
+  {
+    en: "Your words on the Record page while you speak, now also with Parakeet, Transcribe 2, and WhisperKit (Premium)",
+    de: "Deine Wörter auf der Aufnahme-Seite schon beim Sprechen, jetzt auch mit Parakeet, Transcribe 2 und WhisperKit (Premium)",
+    path: "/docs/ios/profiles-and-processing#section-1",
+  },
+  {
+    en: "Sync checks once for older entries that are missing on your other devices, asks before it uploads with a different Apple Account, and shows its progress when it takes longer (Premium)",
+    de: "Der Sync prüft einmal, ob ältere Einträge auf deinen anderen Geräten fehlen, fragt bei einem anderen Apple Account vor dem Hochladen und zeigt den Fortschritt, wenn er länger dauert (Premium)",
+    path: "/docs/ios/privacy-and-premium#section-4",
+  },
+  {
+    en: "Settings grouped by topic, with a card at the top that tells you whether everything is ready",
+    de: "Einstellungen nach Themen geordnet, mit einer Karte oben, die zeigt, ob alles bereit ist",
+    path: "/docs/ios/installation#section-4",
+  },
+  {
+    en: "Setup in four steps",
+    de: "Einrichtung in vier Schritten",
+    path: "/docs/ios/installation#section-2",
+  },
+  {
+    en: "A model on your iPhone or iPad takes over when your paired Mac is not reachable",
+    de: "Ein Modell auf deinem iPhone oder iPad springt ein, wenn dein gekoppelter Mac nicht erreichbar ist",
+    path: "/docs/ios/profiles-and-processing#section-6",
+  },
+  {
+    en: "Speechify Homer 1 as a cloud service for English, and live transcription with your own servers over /v1/realtime",
+    de: "Speechify Homer 1 als Cloud-Dienst für Englisch und Live-Transkription mit eigenen Servern über /v1/realtime",
+    path: "/docs/ios/profiles-and-processing#section-1",
+  },
+  {
+    en: "Whisper Large v3 Turbo needs less memory and downloads once more. Distil Large v3 is no longer offered, and you keep it if you already have it",
+    de: "Whisper Large v3 Turbo braucht weniger Speicher und wird einmal neu geladen. Distil Large v3 wird nicht mehr angeboten. Hast du es schon, behältst du es",
+    path: "/docs/ios/profiles-and-processing#section-1",
+  },
+] as const;
+
 // What the App Store release notes of 1.3.2 name, with the guide that explains it.
 // Keep Ready for up to 12 hours, dictation after Send, the Delete key, the two
 // greeting options and Claude are in 1.3.2 without a line in the release notes.
 const newIn132 = [
   {
-    en: "Cohere Transcribe 2 Nano is the recommended speech recognition for new installations. With Premium it also runs inside the keyboard, so these dictations no longer open the app",
-    de: "Cohere Transcribe 2 Nano ist die empfohlene Spracherkennung für neue Installationen. Mit Premium läuft es auch in der Tastatur, sodass diese Diktate die App nicht mehr öffnen",
+    en: "Cohere Transcribe 2 Nano is the recommended speech recognition for new installations. It also runs inside the keyboard, so these dictations no longer open the app (with Premium in 1.3.2, free since 1.4)",
+    de: "Cohere Transcribe 2 Nano ist die empfohlene Spracherkennung für neue Installationen. Es läuft auch in der Tastatur, sodass diese Diktate die App nicht mehr öffnen (in 1.3.2 mit Premium, seit 1.4 kostenlos)",
     path: "/docs/ios/dictation-and-keyboard#section-4",
   },
   {
@@ -95,8 +179,8 @@ const newIn132 = [
     path: "/docs/ios/dictation-and-keyboard#section-3",
   },
   {
-    en: "Tools, the button with four squares, opens Quick Fix, Snippets, Speech Recognition, all formats, and Reply to copied mail. Formats Only in Tools keeps the bar short",
-    de: "„Werkzeuge“, die Taste mit den vier Quadraten, öffnet Schnellkorrektur, Textbausteine, Spracherkennung, alle Formate und „Auf kopierte Mail antworten“. „Formate nur unter Werkzeuge“ hält die Leiste kurz",
+    en: "Tools, the button with four squares, opens Quick Fix, Snippets, all formats, and Reply to copied mail. Formats Only in Tools keeps the bar short",
+    de: "„Werkzeuge“, die Taste mit den vier Quadraten, öffnet Schnellkorrektur, Textbausteine, alle Formate und „Auf kopierte Mail antworten“. „Formate nur unter Werkzeuge“ hält die Leiste kurz",
     path: "/docs/ios/dictation-and-keyboard#section-6",
   },
   {
@@ -178,11 +262,6 @@ const newIn131 = [
     path: "/docs/ios/dictation-and-keyboard#section-8",
   },
   {
-    en: "Pick the speech recognition for the next dictations right in the keyboard",
-    de: "Die Spracherkennung für die nächsten Diktate direkt in der Tastatur wählen",
-    path: "/docs/ios/dictation-and-keyboard#section-6",
-  },
-  {
     en: "Formats in the keyboard turn on with a tap and off with a second tap, and apply to one dictation",
     de: "Formate in der Tastatur schaltest du mit einem Tippen ein und mit einem zweiten wieder aus, und sie gelten für ein Diktat",
     path: "/docs/ios/dictation-and-keyboard#section-6",
@@ -253,8 +332,8 @@ const newIn13 = [
     path: "/docs/ios/files-history-and-inbox#section-5",
   },
   {
-    en: "Record in the Keyboard: dictate with the TypeWhisper keyboard without switching to the app (Premium)",
-    de: "In der Tastatur aufnehmen: mit der TypeWhisper-Tastatur diktieren, ohne zur App zu wechseln (Premium)",
+    en: "Record in the Keyboard: dictate with the TypeWhisper keyboard without switching to the app (with Premium in 1.3, free since 1.4)",
+    de: "In der Tastatur aufnehmen: mit der TypeWhisper-Tastatur diktieren, ohne zur App zu wechseln (in 1.3 mit Premium, seit 1.4 kostenlos)",
     path: "/docs/ios/dictation-and-keyboard#section-4",
   },
   {
@@ -468,7 +547,7 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
     : "/ios-app-preview-en.mp4";
   const previewPoster = screenshotPath(
     locale,
-    "/screenshots/ios/01-recording.webp",
+    "/screenshots/ios/03-keyboard.webp",
   );
   const previewLabel = isDe ? "Aktuelle App-Vorschau" : "Current App Preview";
 
@@ -479,16 +558,16 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
         label={previewLabel}
         title={
           isDe
-            ? "Der komplette Ablauf in 30 Sekunden."
-            : "The complete flow in 30 seconds."
+            ? "Mit der Tastatur diktieren, in 30 Sekunden."
+            : "Dictating with the keyboard in 30 seconds."
         }
       >
         <div className="docs-beside">
           <div>
             <p>
               {isDe
-                ? "Die aktuelle Studio-Fassung zeigt Aufnahme, Live-Text und den Rückweg über die TypeWhisper-Tastatur in ein anderes Textfeld."
-                : "The current Studio cut shows recording, live text, and the return flow through the TypeWhisper keyboard into another text field."}
+                ? "Das Video zeigt Diktate direkt in der TypeWhisper-Tastatur, das Diktieren mit gehaltener Leertaste und das Tippen per Wischen. Die Wörter, die schon beim Sprechen erscheinen, gehören zu Premium."
+                : "The video shows dictating right in the TypeWhisper keyboard, holding the space bar to dictate, and typing by swiping. The words that appear while you speak are part of Premium."}
             </p>
             <dl className="docs-facts">
               <div>
@@ -628,8 +707,8 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
       >
         <p>
           {isDe
-            ? "Die Motive stammen aus den aktuellen lokalisierten App-Store-Renderings und zeigen Aufnahme, Tastatur sowie Verlauf und Capture Inbox."
-            : "These images come from the current localized App Store renders and show recording, keyboard, and History with Capture Inbox."}
+            ? "Die Bilder zeigen Version 1.4: Aufnahme, Tastatur, Verlauf und Formate auf dem iPhone und einen Eintrag aus der Capture Inbox auf dem iPad."
+            : "These images show version 1.4: recording, the keyboard, History, and formats on iPhone, and an entry from Capture Inbox on iPad."}
         </p>
         <div className="docs-figures">
           {phoneScreenshots.map((screenshot) => (
@@ -652,8 +731,8 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
           src={screenshotPath(locale, "/screenshots/ios/ipad/03-inbox.png")}
           alt={
             isDe
-              ? "TypeWhisper Capture Inbox auf dem iPad"
-              : "TypeWhisper Capture Inbox on iPad"
+              ? "Ein Eintrag aus der Capture Inbox auf dem iPad"
+              : "An entry from Capture Inbox on iPad"
           }
         />
       </DocsSection>
@@ -709,6 +788,17 @@ export default function DocsIOS({ locale = "en" }: { locale?: Locale }) {
           {isDe ? "App Store öffnen" : "Open the App Store"}
           <ArrowRight className="size-4" aria-hidden="true" />
         </a>
+
+        <DocsSubheading id="new-in-1-4">
+          {isDe ? "Neu in 1.4" : "What's new in 1.4"}
+        </DocsSubheading>
+        <ul>
+          {newIn14.map((entry) => (
+            <li key={entry.en}>
+              <a href={localePath(locale, entry.path)}>{entry[locale]}</a>
+            </li>
+          ))}
+        </ul>
 
         <DocsSubheading id="new-in-1-3-2">
           {isDe ? "Neu in 1.3.2" : "What's new in 1.3.2"}
